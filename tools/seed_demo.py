@@ -5,6 +5,7 @@ from pathlib import Path
 import secrets
 import sys
 from datetime import timedelta
+from private_cluster import read_directory_bytes,matches_private_directory
 
 ROOT=Path(__file__).resolve().parents[1]
 database=os.environ.get('POSTGRES_DB','')
@@ -21,10 +22,8 @@ from django.db import connection,transaction
 from django.utils import timezone
 from devices.models import Device,Reservation,Server
 
-with connection.cursor() as cursor:
-    cursor.execute('SHOW data_directory')
-    if Path(cursor.fetchone()[0]).resolve()!=(ROOT/'.local/postgres-data').resolve():
-        raise RuntimeError('Refusing to seed a database outside this project private cluster.')
+if not matches_private_directory(read_directory_bytes(connection),ROOT/'.local/postgres-data'):
+    raise RuntimeError('Refusing to seed a database outside this project private cluster.')
 path=ROOT/'.local'/('ui-accounts-'+database+'.json' if isolated_test else 'demo-accounts.json')
 accounts=json.loads(path.read_text(encoding='utf-8')) if path.exists() else {}
 with transaction.atomic():

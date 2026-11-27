@@ -34,11 +34,20 @@ def free_port():
         return sock.getsockname()[1]
 
 def prepare():
-    node = executable('GPU_NODE', 'node.exe', [Path(os.environ.get('ProgramFiles', 'C:/Program Files'))/'nodejs/node.exe'])
+    # Prefer installed tools; also recognise the supplied machine's existing task cache.
+    task_cache = Path(os.environ.get('TEMP', str(LOCAL)))
+    node_candidates = [Path(os.environ.get('ProgramFiles', 'C:/Program Files'))/'nodejs/node.exe', *sorted((task_cache/'gpu-reservation-11-tools').glob('node-v24.*-win-x64/node.exe'), reverse=True)]
+    node = executable('GPU_NODE', 'node.exe', node_candidates)
+    if not os.environ.get('GPU_NODE') and not Path(node).with_name('npm.cmd').is_file() and not os.environ.get('GPU_NPM') and not shutil.which('npm.cmd'):
+        paired=next((value for value in node_candidates if value.is_file() and value.with_name('npm.cmd').is_file()),None)
+        if paired:node=str(paired.resolve())
     npm = executable('GPU_NPM', 'npm.cmd', [Path(node).with_name('npm.cmd')])
     env = os.environ.copy()
     env['PATH'] = str(Path(node).parent) + os.pathsep + env['PATH']
     env['PYTHONUTF8'] = '1'
+    browser_cache=task_cache/'gpu-reservation-11-tools/browsers'
+    if not env.get('PLAYWRIGHT_BROWSERS_PATH') and list(browser_cache.glob('chromium_headless_shell-*')):
+        env['PLAYWRIGHT_BROWSERS_PATH']=str(browser_cache)
     node_version = subprocess.check_output([node, '--version'], text=True).strip()
     if not node_version.startswith('v24.'):
         raise RuntimeError(f'Node.js 24 is required; found {node_version}.')
@@ -57,7 +66,7 @@ def prepare():
     if not (ROOT/'frontend/node_modules').exists() or not npm_stamp.exists() or npm_stamp.read_text() != npm_hash:
         run([npm, '--prefix', ROOT/'frontend', 'ci'], env=env)
         npm_stamp.write_text(npm_hash)
-    pg_candidates = list(Path(os.environ.get('ProgramFiles', 'C:/Program Files')).glob('PostgreSQL/17*/bin/pg_ctl.exe'))
+    pg_candidates = [*Path(os.environ.get('ProgramFiles', 'C:/Program Files')).glob('PostgreSQL/17*/bin/pg_ctl.exe'), task_cache/'gpu-reservation-11-pg/pgsql/bin/pg_ctl.exe']
     pg = executable('GPU_PG_CTL', 'pg_ctl.exe', pg_candidates)
     pg_version = subprocess.check_output([pg, '--version'], text=True).strip()
     if ' 17.' not in pg_version:
