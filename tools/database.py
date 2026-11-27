@@ -36,7 +36,8 @@ def main():
             run('psql.exe',['-d',name,'-v','ON_ERROR_STOP=1','-q','-f',snapshot],True)
             query="SELECT (SELECT count(*) FROM devices_device),(SELECT count(*) FROM devices_server),(SELECT count(*) FROM auth_user),(SELECT count(*) FROM devices_reservation),(SELECT count(*) FROM django_session),(SELECT count(*) FROM information_schema.tables WHERE table_schema='public')"
             counts=list(map(int,run('psql.exe',['-d',name,'-At','-F',',','-c',query],True).stdout.strip().split(',')))
-            assert counts[:4]==[6,2,3,3],counts
+            source_counts=list(map(int,run('psql.exe',['-d','gpu_course_demo','-At','-F',',','-c',query],True).stdout.strip().split(',')))
+            assert counts[:4]==source_counts[:4],(counts,source_counts)
             assert counts[4]==0 and counts[5]>40,counts
             report.update(status='PASS',restoration_verified=True,restored_counts=dict(zip(['devices','servers','accounts','reservations','sessions','tables'],counts)),verification_database_dropped=True)
         finally:run('dropdb.exe',[name])

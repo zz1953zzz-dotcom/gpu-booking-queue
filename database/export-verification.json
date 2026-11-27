@@ -1,0 +1,20 @@
+{
+  "status": "PASS",
+  "exported_at": "2026-11-27T21:00:00",
+  "timezone": "Asia/Shanghai",
+  "postgres_version": "17.12",
+  "source": "private synthetic demonstration database",
+  "sessions_exported": false,
+  "schema_sha256": "e831037d6e78e389593d193b478983bfd67980c370b8e4c937ad3d9df212cadc",
+  "snapshot_sha256": "7cb59858f56393007ee5365662c38190465ce828aa20bfd2980ff212fb92520c",
+  "restoration_verified": true,
+  "restored_counts": {
+    "devices": 6,
+    "servers": 2,
+    "accounts": 3,
+    "reservations": 3,
+    "sessions": 0,
+    "tables": 52
+  },
+  "verification_database_dropped": true
+}

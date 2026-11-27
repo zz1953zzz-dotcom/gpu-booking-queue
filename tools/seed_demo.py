@@ -7,7 +7,9 @@ import sys
 from datetime import timedelta
 
 ROOT=Path(__file__).resolve().parents[1]
-if os.environ.get('POSTGRES_DB')!='gpu_course_demo' or os.environ.get('POSTGRES_USER')!='gpu_course':
+database=os.environ.get('POSTGRES_DB','')
+isolated_test=os.environ.get('GPU_DEMO_TESTING')=='1' and database.startswith('gpu_ui_test_') and database.removeprefix('gpu_ui_test_').isalnum()
+if (database!='gpu_course_demo' and not isolated_test) or os.environ.get('POSTGRES_USER')!='gpu_course':
     raise RuntimeError('Demo fixtures only support the private gpu_course_demo database.')
 sys.path.insert(0,str(ROOT/'backend'))
 os.environ.setdefault('DJANGO_SETTINGS_MODULE','config.settings')
@@ -23,7 +25,7 @@ with connection.cursor() as cursor:
     cursor.execute('SHOW data_directory')
     if Path(cursor.fetchone()[0]).resolve()!=(ROOT/'.local/postgres-data').resolve():
         raise RuntimeError('Refusing to seed a database outside this project private cluster.')
-path=ROOT/'.local/demo-accounts.json'
+path=ROOT/'.local'/('ui-accounts-'+database+'.json' if isolated_test else 'demo-accounts.json')
 accounts=json.loads(path.read_text(encoding='utf-8')) if path.exists() else {}
 with transaction.atomic():
     users={}
@@ -39,7 +41,7 @@ with transaction.atomic():
     for index,(model,memory) in enumerate(models,1):
         device,_=Device.objects.get_or_create(server=nodes[0 if index<=3 else 1],gpu_identifier=f'GPU-{index:02d}',defaults={'model':model,'memory_gb':memory,'administrator':users['demo-admin']})
         cards.append(device)
-    marker=ROOT/'.local/demo-seeded-v2.json'
+    marker=ROOT/'.local'/('ui-seeded-'+database+'.json' if isolated_test else 'demo-seeded-v2.json')
     if not marker.exists():
         if not Reservation.objects.exists():
             tomorrow=timezone.localtime(timezone.now()).replace(hour=9,minute=0,second=0,microsecond=0)+timedelta(days=1)
@@ -48,4 +50,4 @@ with transaction.atomic():
                 Reservation.objects.create(device=cards[offset],user=users['demo-member'],start_at=start,end_at=start+timedelta(minutes=minutes),min_memory_gb='16')
         marker.write_text(json.dumps({'created_on':timezone.now().isoformat(),'synthetic_data':True,'accounts':3,'servers':2,'devices':6}),encoding='utf-8')
 path.write_text(json.dumps(accounts,ensure_ascii=False,indent=2),encoding='utf-8')
-print('Demo ready: 3 synthetic accounts, 2 servers, 6 GPUs. Local passwords: .local/demo-accounts.json')
+print('Demo ready: 3 synthetic accounts, 2 servers, 6 GPUs. Local passwords:',path.relative_to(ROOT))
