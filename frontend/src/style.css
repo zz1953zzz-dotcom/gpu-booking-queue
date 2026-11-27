@@ -1,0 +1,130 @@
+:root {
+  font: 16px/1.5 Inter, "Microsoft YaHei UI", "PingFang SC", system-ui, sans-serif;
+  color: #1d2f33;
+  background: #edf3f1;
+  font-synthesis: none;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-width: 280px;
+  min-height: 100vh;
+  margin: 0;
+}
+
+.site-header {
+  padding: 1.15rem clamp(1.25rem, 5vw, 3.5rem);
+  color: #f4fbf8;
+  background: #173b37;
+  font-size: 0.95rem;
+  font-weight: 650;
+}
+
+main {
+  display: grid;
+  justify-items: center;
+  padding: clamp(2rem, 11vh, 7rem) 1rem 3rem;
+}
+
+.account-card {
+  width: min(100%, 27rem);
+  padding: clamp(1.35rem, 5vw, 2.5rem);
+  border: 1px solid #d2dfda;
+  border-radius: 1rem;
+  background: #fff;
+  box-shadow: 0 16px 48px #173b3710;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(1.55rem, 5vw, 2rem);
+  line-height: 1.25;
+}
+
+.description {
+  margin: 0.75rem 0 1.65rem;
+  color: #526360;
+}
+
+form {
+  display: grid;
+  gap: 0.45rem;
+}
+
+label {
+  font-weight: 600;
+}
+
+input,
+button {
+  min-height: 2.85rem;
+  width: 100%;
+  border-radius: 0.45rem;
+  font: inherit;
+}
+
+input {
+  margin-bottom: 0.75rem;
+  padding: 0.55rem 0.7rem;
+  border: 1px solid #9aada6;
+  background: #fff;
+  color: inherit;
+}
+
+button {
+  margin-top: 0.4rem;
+  padding: 0.55rem 0.85rem;
+  border: 1px solid transparent;
+  background: #126153;
+  color: #fff;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+button:hover:not(:disabled) {
+  background: #0c4c41;
+}
+
+button:disabled {
+  opacity: 0.7;
+  cursor: wait;
+}
+
+:focus-visible {
+  outline: 2px solid #126153;
+  outline-offset: 3px;
+}
+
+.identity {
+  display: grid;
+  gap: 1rem;
+  margin: 1.65rem 0;
+}
+
+.identity div {
+  padding-bottom: 0.8rem;
+  border-bottom: 1px solid #dce5e0;
+}
+
+dt {
+  color: #526360;
+  font-size: 0.875rem;
+}
+
+dd {
+  margin: 0.25rem 0 0;
+  font-weight: 650;
+  overflow-wrap: anywhere;
+}
+
+.error {
+  margin: 0.4rem 0 0.75rem;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid #f1c7bb;
+  border-radius: 0.45rem;
+  background: #fff3f0;
+  color: #842e1b;
+}

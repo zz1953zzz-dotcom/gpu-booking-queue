@@ -1,0 +1,38 @@
+{
+  "captured_for": "2026/11/21最终交付检查",
+  "no_git_mutations": true,
+  "commands": [
+    {
+      "command": [
+        "git",
+        "status",
+        "--short",
+        "--untracked-files=normal"
+      ],
+      "exit_code": 0,
+      "stdout": "?? .agents/\n?? .env.example\n?? .gitignore\n?? \"BMAD\\350\\256\\262\\344\\271\\211+\\344\\275\\234\\344\\270\\232.pptx\"\n?? DELIVERY-MISSING.md\n?? README.md\n?? _bmad-output/\n?? _bmad/\n?? backend/\n?? config.example.ps1\n?? decision-log.md\n?? demo/\n?? docs/\n?? evidence/\n?? frontend/\n?? retrospective.md\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "git",
+        "log",
+        "-1",
+        "--format=%H %ad %s"
+      ],
+      "exit_code": 128,
+      "stdout": "",
+      "stderr": "fatal: your current branch 'main' does not have any commits yet\n"
+    },
+    {
+      "command": [
+        "git",
+        "remote",
+        "-v"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ]
+}

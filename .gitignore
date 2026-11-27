@@ -1,0 +1,25 @@
+# Personal BMAD settings
+_bmad/config.user.toml
+_bmad/custom/config.user.toml
+
+# Python caches and environments
+__pycache__/
+*.py[cod]
+.venv/
+
+# Local dependencies and build outputs
+node_modules/
+dist/
+coverage/
+
+# Local secrets
+.env
+.env.*
+!.env.example
+
+# OS files
+Thumbs.db
+.DS_Store
+
+# Local handoff runtime and private demo credentials
+.local/
