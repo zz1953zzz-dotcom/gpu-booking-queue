@@ -1,5 +1,6 @@
 <script setup>
-import { nextTick, onMounted, reactive, ref } from 'vue'
+import { computed, nextTick, onMounted, reactive, ref } from 'vue'
+import ManagementTable from './ManagementTable.vue'
 import { isDeviceList, request, write } from './api.js'
 
 const props = defineProps({
@@ -11,6 +12,9 @@ const emit = defineEmits(['session-changed'])
 
 const servers = ref([])
 const devices = ref([])
+const selectedDeviceId=ref(null),registrationOpen=ref(false)
+const deviceColumns=[{key:'device',label:'GPU / 服务器'},{key:'model',label:'型号'},{key:'memory',label:'总显存'},{key:'status',label:'资料状态'}]
+const deviceRows=computed(()=>devices.value.map(item=>({id:item.id,device:item.gpu_identifier+'\n'+item.server,model:item.model??'待补填',memory:item.memory_gb===null?'待补填':item.memory_gb+' GB',status:item.model===null||item.memory_gb===null?'待补填':'资料完整'})))
 const loading = ref(true)
 const loadError = ref('')
 const pending = ref(false)
@@ -116,6 +120,8 @@ async function registerDevice() {
     showDevice(device)
     Object.assign(registration, { server: device.server, gpu_identifier: '', model: '', memory_gb: '' })
     registrationNotice.value = '设备已登记'
+    registrationOpen.value=false
+    selectedDeviceId.value=device.id
   } catch (failure) {
     registrationError.value = handleError(failure)
     if (failure.code === 'DEVICE_ALREADY_REGISTERED') {
@@ -181,7 +187,9 @@ onMounted(loadDevices)
         <button type="button" :disabled="sessionPending" @click="loadDevices">重试读取设备</button>
       </template>
       <template v-else>
-        <h3 id="register-device-title">登记设备</h3>
+        <div class="record-page-actions"><p>集中登记 GPU，并核对服务器、型号及显存资料。</p><button :disabled="pending||!!unconfirmedMessage" @click="registrationOpen=true;selectedDeviceId=null">新增设备</button></div>
+        <div v-show="registrationOpen" class="record-detail-workspace" role="region" aria-label="新增设备表单">
+        <header class="record-detail-title"><div><span>设备台账</span><h3 id="register-device-title">登记设备</h3></div><button class="button-secondary" :disabled="pending||!!unconfirmedMessage" @click="registrationOpen=false">关闭新增设备</button></header>
         <form aria-labelledby="register-device-title" @submit.prevent="registerDevice">
           <fieldset :disabled="pending || sessionPending">
             <label for="register-server">所属服务器</label>
@@ -198,16 +206,19 @@ onMounted(loadDevices)
             <button type="submit" :disabled="!!unconfirmedMessage">登记设备</button>
           </fieldset>
         </form>
+        </div>
         <p v-if="registrationNotice" role="status">{{ registrationNotice }}</p>
         <p v-if="registrationError" class="error" role="alert">
           {{ registrationError }}
-          <a v-if="duplicateId !== null" :href="`#device-${duplicateId}`">查看原记录</a>
+          <a v-if="duplicateId !== null" :href="`#device-${duplicateId}`" @click.prevent="selectedDeviceId=duplicateId;registrationOpen=false">查看原记录</a>
         </p>
 
         <h3 ref="recordsHeading" tabindex="-1">已登记设备</h3>
-        <p v-if="!devices.length">暂无已登记设备。</p>
+        <ManagementTable name="设备台账记录" noun="设备" :rows="deviceRows" :columns="deviceColumns" :selected-id="selectedDeviceId" :busy="loading" :selection-disabled="pending||editingId!==null||registrationOpen" empty-text="尚未登记设备，请点击新增设备。" @select="selectedDeviceId=$event" @filter-change="!pending&&editingId===null&&(selectedDeviceId=null)" />
+        <div v-show="selectedDeviceId!==null&&!registrationOpen" class="record-detail-workspace" role="region" aria-label="设备详情与资料">
+        <header class="record-detail-title"><div><span>设备台账</span><h3>设备 #{{ selectedDeviceId }}</h3></div><button class="button-secondary" :disabled="pending||editingId!==null" @click="selectedDeviceId=null">关闭设备详情</button></header>
         <div class="device-records-grid">
-        <article v-for="device in devices" :id="`device-${device.id}`" :key="device.id" class="device-record" tabindex="-1">
+        <article v-for="device in devices" v-show="selectedDeviceId===device.id" :id="`device-${device.id}`" :key="device.id" class="device-record" tabindex="-1">
           <h4>{{ device.server }} · {{ device.gpu_identifier }}</h4>
           <dl class="device-details">
             <div>
@@ -245,6 +256,7 @@ onMounted(loadDevices)
             </form>
           </template>
         </article>
+        </div>
         </div>
       </template>
     </div>

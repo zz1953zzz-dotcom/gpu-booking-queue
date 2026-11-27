@@ -1,5 +1,6 @@
 <script setup>
 import { computed, nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
+import ManagementTable from './ManagementTable.vue'
 import { beijingStart, estimateUse, extendUse, listUses, releaseUse, savedUseExtensions } from './api.js'
 
 const props = defineProps({
@@ -10,6 +11,9 @@ const props = defineProps({
 })
 const emit = defineEmits(['session-changed', 'usage-changed'])
 const uses = ref([])
+const selectedRecordId=ref(null)
+const useColumns=[{key:'device',label:'设备 / 服务器'},{key:'period',label:'确认用卡时段（北京时间）'},{key:'status',label:'状态'}]
+const useRows=computed(()=>uses.value.map(item=>({id:item.id,device:item.gpu_identifier+'\n'+item.server,period:formatTime(item.start_at)+'\n至 '+formatTime(item.end_at),status:item.display_status||(item.status==='RELEASED'?'已结束':'使用中')})))
 const recovery = ref({})
 const loaded = ref(false)
 const loading = ref(false)
@@ -189,6 +193,7 @@ watch([() => props.notificationTarget, uses, loading, saving, hidden], async () 
   const use = uses.value.find((item) => item.id === target.id)
   if (!use) return
   handledNotification = target.nonce
+  selectedRecordId.value=use.id
   form.value = null
   if (use.status === 'IN_USE') open(use, 'release')
   await nextTick()
@@ -209,9 +214,12 @@ onUnmounted(() => {
     <h2 id="usage-title">我的用卡</h2>
     <button type="button" :disabled="loading || saving" @click="refresh">刷新用卡</button>
     <p v-if="loading" role="status">正在读取用卡…</p>
-    <p v-if="loaded && !uses.length">暂无用卡记录</p>
+    <p v-if="error" class="error" role="alert">{{ error }}</p>
+    <ManagementTable name="用卡记录" noun="用卡" :rows="useRows" :columns="useColumns" :selected-id="selectedRecordId" :busy="loading" :selection-disabled="saving||!!form" empty-text="暂无用卡记录，可从预约登记开始或申请立即使用。" @select="selectedRecordId=$event" @filter-change="!form&&!saving&&(selectedRecordId=null)" />
+    <div v-show="selectedRecordId!==null" class="record-detail-workspace" aria-label="用卡详情与办理" role="region">
+    <header class="record-detail-title"><div><span>用卡办理</span><h3>用卡 #{{ selectedRecordId }}</h3></div><button class="button-secondary" :disabled="saving||!!form" @click="selectedRecordId=null">关闭用卡详情</button></header>
     <ul v-if="uses.length" class="usage-list">
-      <li v-for="use in uses" :id="`use-record-${use.id}`" :key="use.id" tabindex="-1">
+      <li v-for="use in uses" v-show="selectedRecordId===use.id" :id="`use-record-${use.id}`" :key="use.id" tabindex="-1">
         <strong>{{ use.server }} · {{ use.gpu_identifier }}</strong>
         <p>用卡 #{{ use.id }} · {{ use.display_status || (use.status === 'RELEASED' ? '已结束' : '使用中') }}</p>
         <p v-if="use.fault">故障 #{{ use.fault.id }} · {{ use.fault.reason || '原因待确认' }}</p>
@@ -240,7 +248,6 @@ onUnmounted(() => {
       </li>
     </ul>
     <p v-if="notice" role="status">{{ notice }}</p>
-    <p v-if="error" class="error" role="alert">{{ error }}</p>
     <section v-if="form" class="usage-editor" aria-labelledby="usage-editor-title">
       <h3 id="usage-editor-title" ref="heading" tabindex="-1">
         {{ form.mode === 'estimate' ? '更新预计结束' : form.mode === 'extend' ? '申请续用' : '登记释放' }} #{{ form.use.id }}
@@ -273,6 +280,7 @@ onUnmounted(() => {
         </div>
       </form>
     </section>
+    </div>
   </section>
 </template>
 

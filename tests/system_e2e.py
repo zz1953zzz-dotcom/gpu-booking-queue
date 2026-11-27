@@ -15,7 +15,7 @@ APP=ROOT
 BASE='http://127.0.0.1:5173'
 SCENES=[{'title':name,'duration':duration} for name,duration in zip(
     ['工作台','导航与查询','预约申请','预约修改','立即使用','冲突排队','登记释放','领取','刷新与释放','设备登记','维护预览','管理员各功能'],
-    [45,45,60,45,45,60,25,45,40,65,65,60])]
+    [35,45,60,45,45,60,25,45,40,80,60,60])]
 ACCOUNTS={}
 
 def main():
@@ -79,6 +79,13 @@ def main():
         def click(locator):
             locator.scroll_into_view_if_needed()
             locator.hover(); wait(650); locator.click();wait(500)
+        def select_record(noun,record_id):
+            prefix={'预约':'reservation-record-','用卡':'use-record-','等待':'wait-record-','设备':'device-'}[noun]
+            record=page.locator('#'+prefix+str(record_id))
+            if not record.is_visible():
+                click(page.get_by_role('button',name=f'查看{noun} #{record_id}',exact=True))
+            expect(record).to_be_visible()
+            return record
         def login(name):
             page.goto(BASE)
             expect(page.get_by_role('heading',name=re.compile('^(账号登录|当前账号)$'))).to_be_visible()
@@ -118,7 +125,7 @@ def main():
         def release(use_id):
             go('usage')
             panel=uses();click(panel.get_by_role('button',name='刷新用卡',exact=True))
-            record=page.locator(f'#use-record-{use_id}');show(record)
+            record=select_record('用卡',use_id);show(record)
             click(record.get_by_role('button',name='登记释放',exact=True))
             with page.expect_response(f'**/api/uses/{use_id}/release/') as observed:
                 click(panel.get_by_role('button',name='确认释放',exact=True))
@@ -150,17 +157,21 @@ def main():
                 page.locator('.system-workspace').evaluate('el=>el.scrollBy({top:300,behavior:"smooth"})');wait(6000)
                 page.locator('.system-workspace').evaluate('el=>el.scrollTo({top:0,behavior:"smooth"})')
                 end(0);begin(1)
-                go('reservations');wait(7500);go('account');wait(6000)
+                go('reservations');wait(2500)
+                fill(page.get_by_label('预约关键词',exact=True),'GPU-02');wait(2500)
+                click(page.get_by_role('button',name='重置筛选',exact=True))
+                select_record('预约',1);wait(2500);click(page.get_by_role('button',name='关闭预约详情',exact=True))
+                go('account');wait(3000)
                 search(30);wait(5000)
                 cards=page.locator('.search-devices > li')
                 show(cards.nth(2));wait(5000);show(cards.first);end(1)
             else:
-                navigation_checks(page,go,passed,click,folder)
+                navigation_checks(page,go,passed,click,folder,select_record)
             begin(2);search(60,tomorrow+'T18:00')
             _,reservation=apply('GPU-03');rid=reservation['reservation']['id']
             report['receipts']['reservation']=reservation
             close_application();go('reservations')
-            record=page.locator(f'#reservation-record-{rid}');expect(record).to_be_visible();show(record);end(2)
+            record=select_record('预约',rid);show(record);end(2)
             begin(3);click(record.get_by_role('button',name='修改预约',exact=True))
             page.get_by_label('开始时间（北京时间）',exact=True).last.fill(tomorrow+'T19:00');wait(2000)
             with page.expect_response(lambda r:urlsplit(r.url).path==f'/api/reservations/{rid}/' and r.request.method=='PATCH') as observed:
@@ -170,7 +181,7 @@ def main():
             report['receipts']['reservation_change']=changed;show(record);end(3)
             begin(4);search(30);_,immediate=apply('GPU-01')
             uid=immediate['usage']['id'];report['receipts']['immediate']=immediate
-            close_application();go('usage');click(uses().get_by_role('button',name='刷新用卡',exact=True));show(uses());end(4)
+            close_application();go('usage');click(uses().get_by_role('button',name='刷新用卡',exact=True));select_record('用卡',uid);show(uses());end(4)
             begin(5);login('demo-waiter');search(20);form,rejected=apply('GPU-01',risk=True,status=409)
             report['receipts']['conflict']=rejected;wait(3000)
             click(form.get_by_role('button',name='查看等待选项',exact=True))
@@ -181,31 +192,52 @@ def main():
             joined=observed.value.json();wid=joined['wait']['id'];report['receipts']['wait_join']=joined
             close_application();go('waiting')
             waits=page.get_by_role('region',name='我的等待',exact=True)
-            click(waits.get_by_role('button',name='刷新等待记录',exact=True));show(waits);end(5)
+            click(waits.get_by_role('button',name='刷新等待记录',exact=True));select_record('等待',wid);show(waits);end(5)
             begin(6);login('demo-member');report['receipts']['release_a']=release(uid);end(6)
             begin(7);login('demo-waiter');go('waiting');waits=page.get_by_role('region',name='我的等待',exact=True)
-            click(waits.get_by_role('button',name='刷新等待记录',exact=True));show(waits)
+            click(waits.get_by_role('button',name='刷新等待记录',exact=True));select_record('等待',wid);show(waits)
             expect(waits.get_by_role('heading',name=f'等待 #{wid} · 待领取',exact=True)).to_be_visible(timeout=15000)
             click(waits.get_by_role('link',name='核对领取信息 · 分配 #',exact=False));wait(3000)
             with page.expect_response(lambda r:'/api/claim-allocations/' in r.url and r.url.endswith('/claim/') and r.request.method=='POST') as observed:
                 click(waits.get_by_role('button',name='确认领取并登记开始',exact=True))
             assert observed.value.status==200,observed.value.text()
             claimed=observed.value.json();uid_b=claimed['usage']['id'];report['receipts']['claim']=claimed
-            go('usage');click(uses().get_by_role('button',name='刷新用卡',exact=True));show(uses());passed('领取后用卡记录存在');end(7)
-            begin(8);page.reload();record_b=page.locator(f'#use-record-{uid_b}');expect(record_b).to_be_visible();show(record_b);wait(5000)
+            go('usage');click(uses().get_by_role('button',name='刷新用卡',exact=True));select_record('用卡',uid_b);show(uses());passed('领取后用卡记录存在');end(7)
+            begin(8);page.reload();record_b=select_record('用卡',uid_b);show(record_b);wait(5000)
             report['receipts']['release_b']=release(uid_b);end(8)
             begin(9);login('demo-admin');wait(4000);go('devices');panel=page.get_by_role('region',name='设备管理',exact=True);show(panel)
+            click(panel.get_by_role('button',name='新增设备',exact=True))
             register=panel.get_by_role('form',name='登记设备',exact=True)
             gpu='GPU-DEMO-07' if args.record else 'GPU-UI-'+str(int(time.time()))
             fill(register.get_by_label('所属服务器',exact=True),'计算节点 B')
             fill(register.get_by_label('GPU 标识',exact=True),gpu)
-            fill(register.get_by_label('型号',exact=True),'RTX 4090')
-            fill(register.get_by_label('总显存（GB）',exact=True),'24');wait(2500)
+            if not args.record:
+                go('dashboard');go('devices');expect(register.get_by_label('GPU 标识',exact=True)).to_have_value(gpu)
+                passed('新增设备表单切页保留草稿')
+            wait(2000)
             with page.expect_response('**/api/devices/register/') as observed:
                 click(register.get_by_role('button',name='登记设备',exact=True))
             assert observed.value.status==201,observed.value.text()
             new_device=observed.value.json();report['receipts']['new_device']=new_device
-            show(panel.get_by_role('heading',name='计算节点 B · '+gpu,exact=True));end(9)
+            expect(panel.get_by_role('heading',name='计算节点 B · '+gpu,exact=True)).to_be_visible()
+            click(panel.get_by_role('button',name='补填设备资料',exact=True))
+            missing=panel.get_by_role('form',name='补填设备资料',exact=True)
+            fill(missing.get_by_label('型号',exact=True),'RTX 4090');fill(missing.get_by_label('总显存（GB）',exact=True),'24');wait(2000)
+            with page.expect_response(lambda r:urlsplit(r.url).path==f"/api/devices/{new_device['device']['id']}/missing/" and r.request.method=='PATCH') as updated:
+                click(missing.get_by_role('button',name='保存',exact=True))
+            assert updated.value.status==200,updated.value.text()
+            filled=updated.value.json();assert filled['device']['model']=='RTX 4090' and filled['device']['memory_gb']==24
+            report['receipts']['device_metadata_filled']=filled;passed('设备登记后实际补填资料')
+            show(panel.get_by_role('heading',name='计算节点 B · '+gpu,exact=True));wait(2500)
+            click(panel.get_by_role('button',name='关闭设备详情',exact=True))
+            table=panel.get_by_role('table',name='设备台账记录',exact=True)
+            expect(table.locator('tbody tr[data-record-id]')).to_have_count(1)
+            click(panel.get_by_role('button',name='上一页记录',exact=True));expect(table.locator('tbody tr[data-record-id]')).to_have_count(6)
+            page.screenshot(path=str(folder/'devices-table.png'))
+            click(panel.get_by_role('button',name='下一页记录',exact=True));expect(table.locator('tbody tr[data-record-id]')).to_have_count(1)
+            fill(panel.get_by_label('设备关键词',exact=True),gpu);expect(table.locator('tbody tr[data-record-id]')).to_have_count(1)
+            passed('设备列表真实筛选与分页')
+            select_record('设备',new_device['device']['id']);end(9)
             begin(10);go('preview');preview=page.get_by_role('form',name='维护影响预览',exact=True);show(preview)
             preview.get_by_label('维护 GPU',exact=True).select_option(label='计算节点 A · GPU-03');wait(1500)
             preview.get_by_label('维护开始（北京时间，UTC+08:00）',exact=True).fill(tomorrow+'T19:10:00');wait(1500)
@@ -237,7 +269,7 @@ def main():
     print('WORKFLOW_'+report['status'],json.dumps({k:report[k] for k in ['duration_seconds','reservation_id','first_usage_id','wait_id','claimed_usage_id']},ensure_ascii=False),flush=True)
 
 
-def navigation_checks(page,go,passed,click,folder):
+def navigation_checks(page,go,passed,click,folder,select_record):
     assert page.locator('nav a[href="#/devices"]').count()==0
     passed('组员无管理员导航')
     page.goto(BASE+'/#/devices')
@@ -255,6 +287,26 @@ def navigation_checks(page,go,passed,click,folder):
     passed('浏览器返回同步导航')
     assert page.evaluate('document.documentElement.scrollHeight <= window.innerHeight+2')
     passed('桌面外层页面没有长滚动')
+    tabs=page.get_by_role('navigation',name='已打开页面',exact=True)
+    go('search');page.get_by_label('最低总显存（GB）',exact=True).fill('32')
+    click(tabs.get_by_role('button',name='关闭设备查询与申请标签',exact=True))
+    expect(page.locator('.module-page[data-view="search"]')).not_to_be_visible()
+    go('search');expect(page.get_by_label('最低总显存（GB）',exact=True)).to_have_value('32')
+    passed('页面标签关闭后可从导航重开且保留草稿')
+    go('reservations');table=page.get_by_role('table',name='预约记录',exact=True)
+    expect(table.locator('tbody tr[data-record-id]')).to_have_count(3)
+    page.get_by_label('预约关键词',exact=True).fill('GPU-02');expect(table.locator('tbody tr[data-record-id]')).to_have_count(1)
+    passed('预约关键词筛选')
+    go('usage');go('reservations');expect(page.get_by_label('预约关键词',exact=True)).to_have_value('GPU-02')
+    passed('表格筛选跨页面保留')
+    page.get_by_label('预约关键词',exact=True).fill('不存在的GPU');expect(table.locator('tbody tr[data-record-id]')).to_have_count(0)
+    expect(table.get_by_text('没有符合筛选条件的记录，请调整条件。',exact=True)).to_be_visible();passed('表格无匹配结果提示')
+    click(page.get_by_role('button',name='重置筛选',exact=True));page.get_by_label('预约状态筛选',exact=True).select_option(label='已确认')
+    expect(table.locator('tbody tr[data-record-id]')).to_have_count(3);passed('预约状态筛选')
+    click(page.get_by_role('button',name='重置筛选',exact=True));select_record('预约',1)
+    assert page.locator('.reservation-list > li:visible').count()==1;passed('选中一条预约后办理，其他详情保持收起')
+    click(page.get_by_role('button',name='关闭预约详情',exact=True))
+    page.screenshot(path=str(folder/'reservations-table.png'))
     go('dashboard');page.screenshot(path=str(folder/'dashboard-desktop.png'))
     page.set_viewport_size({'width':390,'height':844})
     click(page.get_by_role('button',name='展开导航',exact=True))
@@ -262,6 +314,10 @@ def navigation_checks(page,go,passed,click,folder):
     go('search')
     assert page.evaluate('document.documentElement.scrollWidth <= window.innerWidth+1')
     passed('手机导航与无横向溢出');page.screenshot(path=str(folder/'mobile-search.png'))
+    click(page.get_by_role('button',name='展开导航',exact=True));go('reservations')
+    assert page.evaluate('document.documentElement.scrollWidth <= window.innerWidth+1')
+    expect(page.get_by_role('table',name='预约记录',exact=True)).to_be_visible()
+    passed('手机表格在内容区域内滚动，外层无横向溢出');page.screenshot(path=str(folder/'mobile-records.png'))
     page.set_viewport_size({'width':1440,'height':900})
 
 if __name__=='__main__':main()
