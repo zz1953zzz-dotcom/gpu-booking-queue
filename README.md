@@ -1,13 +1,16 @@
-# 课题组 GPU 资源管理系统 V2.0
+# 课题组 GPU 资源管理系统 V2.1
 
-管理系统版：登录后进入工作台，左侧导航切换独立功能页。组员办理查询、预约、用卡和排队；管理员维护设备、预览维护影响、协调安排及处理故障。页面通过真实 Django API 读写 PostgreSQL，工作台统计来自当前账号的实际记录。
+管理记录版：登录后进入工作台，侧栏和页面标签切换独立功能页；预约、用卡、等待和设备用表格查询、筛选、分页，选择记录后办理。组员办理查询、预约、用卡和排队；管理员维护设备、预览维护影响、协调安排及处理故障。页面通过真实 Django API 读写 PostgreSQL，工作台统计来自当前账号的实际记录。
 
-本版实跑：**546 项完整后端测试通过，快速入口 56 项核心测试及 54 个新版浏览器检查点通过，SQL 空库恢复通过，十分钟 MP4 已验证**。界面见 [工作台截图](docs/screenshots/workbench.png)，详细范围见 [验证汇总](docs/v2-validation.json)。
+**先看 [00-要求逐项验收.md](00-要求逐项验收.md)**：你提出的R01–R14分别对应实现、文件、操作和证据。
+
+本轮实跑：**56项核心后端、72个新版浏览器检查点通过；SQL再次空库还原通过**。后端业务源码与同日546项完整通过版本相同，完整日志保留原执行时间。新版视频按当前界面重录，成片验证见 demo/video-verification.json。界面见 [预约表格](docs/screenshots/reservations-table.png) 和 [设备台账](docs/screenshots/devices-table.png)，详细范围见 [本轮验证](docs/v21-validation.json)。
 
 **先完整解压到较短路径（例如 `D:\GPU-System`），再双击下列入口。不要在 ZIP 预览内运行。**
 
 | 点击入口 | 执行内容 |
 |---|---|
+| [00-verify-delivery.cmd](00-verify-delivery.cmd) | 不用安装项目依赖：核对必交文件、源码/SQL/视频哈希、状态副本和本版报告；功能测试另点01 |
 | [01-test.cmd](01-test.cmd) | 快速验收：构建前端、请求恢复校验、后端核心测试、新版浏览器回归；最终显示 PASS / 非零失败退出码 |
 | [02-start-demo.cmd](02-start-demo.cmd) | 启动数据库、后端、扫描任务、前端，自动打开系统页面 |
 | [03-export-database.cmd](03-export-database.cmd) | 演示服务运行时导出 SQL，并在全新临时库验证恢复 |
@@ -52,7 +55,7 @@ python .\tools\course.py start --backend-port 8800 --frontend-port 5180
 | [decision-log.md](decision-log.md) | 原 33 条决策及本次系统重构决策，标明被否决方案和理由 |
 | [iteration-plan.md](iteration-plan.md) / [sprint-status.yaml](sprint-status.yaml) | 原 24 个故事和本次 V2 重构迭代、测试及交付状态 |
 | [retrospective.md](retrospective.md) | 前后对比、实测度量、实验 A/B 的现有结论及缺口、后续行动 |
-| [docs/v2-validation.json](docs/v2-validation.json) | 本版实跑结论，日志和截图见 `tests/evidence/` |
+| [docs/v21-validation.json](docs/v21-validation.json) | 本版实跑结论，日志和截图见 `tests/evidence/` |
 | [process/](process/README.md) | 本轮实际 Git 提交记录与可恢复的 Git bundle；历史材料来源说明 |
 
 前端、后端和数据库目录分别交付；开发启动仍由一个脚本协同启动，便于同学运行。数据库 SQL 是课程提交快照，正常启动使用迁移和动态演示数据，无需先手动导入。源码与依赖环境分离，不转发 `.venv/`、`node_modules/`、`.local/` 或本机随机密码。
@@ -69,10 +72,10 @@ python .\tools\course.py start --backend-port 8800 --frontend-port 5180
 
 ## 测试口径与过程材料
 
-快速入口运行 `accounts`、`devices.test_application`、`devices.test_search`、`devices.test_maintenance_preview` 后端核心分支，以及 `tests/system_e2e.py`。浏览器覆盖角色导航/直达保护、草稿保留、返回、手机布局、预约改期、冲突排队、释放领取、设备登记和维护预览。完整入口把后端范围扩展到 `accounts devices` 的 546 项。
+快速入口运行 `accounts`、`devices.test_application`、`devices.test_search`、`devices.test_maintenance_preview` 后端核心分支，以及 `tests/system_e2e.py`。浏览器覆盖角色导航/直达保护、页面标签、草稿和筛选保留、状态/关键词筛选、分页、按记录办理、手机表格、预约改期、冲突排队、释放领取、设备登记后补填和维护预览。完整入口把后端范围扩展到 `accounts devices` 的 546 项。
 
 旧 `frontend/tests/browser_*.py` 是原版页面的历史专项脚本，部分定位依赖原单页布局；本版主入口不声称这些旧 299 项浏览器专项全部重跑。NFR 性能/通知旧测量的证据口径及本版重跑范围见 [tests/README.md](tests/README.md)。
 
-本版已形成真实本地 Git 多次提交，可通过 bundle 恢复。这是本轮 AI 辅助实现过程，不代表原 24 故事完整开发历史或组员个人贡献。成员姓名学号、实际分工、真人接手测量和课程实验 A/B 原始对照仍须团队补齐，详见 [DELIVERY-MISSING.md](DELIVERY-MISSING.md)。
+本版包含V2.0和V2.1的真实本地 Git 多次提交，可通过 bundle 恢复。这是本轮 AI 辅助实现过程，不代表原 24 故事完整开发历史或组员个人贡献。成员姓名学号、实际分工、真人接手测量和课程实验 A/B 原始对照仍须团队补齐，详见 [DELIVERY-MISSING.md](DELIVERY-MISSING.md)。
 
 AI 使用声明：Codex 辅助 UI 重构、脚本、自动测试、文档及网页操作录制，使用 frontend-design 技能指导布局；不把自动操作写成真人实验或小组成员贡献。原业务规则和历史证据保留来源日期。

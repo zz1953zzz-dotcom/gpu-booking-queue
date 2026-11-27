@@ -1,0 +1,16 @@
+{
+  "status": "PASS",
+  "started_at": "2026-11-27T21:56:50",
+  "timezone": "Asia/Shanghai",
+  "mode": "ui-only",
+  "report": ".local\\check-20261127-215650",
+  "frontend_build": "PASS",
+  "request_recovery_validation": "PASS",
+  "browser": "PASS",
+  "browser_check_count": 72,
+  "browser_duration_seconds": 44.619,
+  "browser_test_database": "gpu_ui_test_11961322a51d",
+  "mocked_business_responses": false,
+  "isolated_database_removed": true,
+  "finished_at": "2026-11-27T21:57:53"
+}

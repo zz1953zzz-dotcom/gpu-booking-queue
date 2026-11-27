@@ -1,0 +1,32 @@
+﻿$ErrorActionPreference='Stop'
+$gpuRoot=Split-Path $PSScriptRoot -Parent
+$gpuFailures=0
+function Check-Artifact([string]$Name,[bool]$Pass) {
+    if($Pass) {Write-Host ('PASS  '+$Name) -ForegroundColor Green}
+    else {$script:gpuFailures++;Write-Host ('FAIL  '+$Name) -ForegroundColor Red}
+}
+$gpuRequired=@('frontend/src/App.vue','frontend/src/ManagementTable.vue','frontend/dist/index.html','backend/manage.py','database/schema.sql','database/gpu_reservation_demo.sql','README.md','01-test.cmd','02-start-demo.cmd','03-export-database.cmd','04-full-test.cmd','sprint-status.yaml','iteration-plan.md','decision-log.md','retrospective.md','00-要求逐项验收.md','demo/10分钟系统演示.mp4','demo/video-verification.json','docs/v21-validation.json','process/gpu-system-v2.bundle')
+foreach($gpuName in $gpuRequired) {Check-Artifact $gpuName (Test-Path -LiteralPath (Join-Path $gpuRoot $gpuName) -PathType Leaf)}
+if($gpuFailures -eq 0) {
+    $gpuValidation=Get-Content -LiteralPath (Join-Path $gpuRoot 'docs/v21-validation.json') -Raw -Encoding UTF8 | ConvertFrom-Json
+    Check-Artifact 'V2.1 actual validation report' ($gpuValidation.status -eq 'PASS' -and $gpuValidation.version -eq '2.1.0')
+    $gpuVideo=Get-Content -LiteralPath (Join-Path $gpuRoot 'demo/video-verification.json') -Raw -Encoding UTF8 | ConvertFrom-Json
+    Check-Artifact '600-second normal-speed video; zero audio/subtitle tracks' ($gpuVideo.status -eq 'PASS' -and $gpuVideo.duration_seconds -eq 600 -and $gpuVideo.audio_tracks -eq 0 -and $gpuVideo.subtitle_tracks -eq 0 -and $gpuVideo.speed_multiplier -eq 1)
+    $gpuActualVideo=(Get-FileHash -LiteralPath (Join-Path $gpuRoot $gpuVideo.file) -Algorithm SHA256).Hash.ToLowerInvariant()
+    Check-Artifact 'Video SHA256 matches inspected artifact' ($gpuActualVideo -eq $gpuVideo.sha256)
+    $gpuSql=Get-Content -LiteralPath (Join-Path $gpuRoot 'database/export-verification.json') -Raw -Encoding UTF8 | ConvertFrom-Json
+    Check-Artifact 'Database SQL SHA256 matches restored snapshot' ((Get-FileHash -LiteralPath (Join-Path $gpuRoot 'database/gpu_reservation_demo.sql') -Algorithm SHA256).Hash.ToLowerInvariant() -eq $gpuSql.snapshot_sha256)
+    Check-Artifact 'Database schema SHA256 matches restored schema' ((Get-FileHash -LiteralPath (Join-Path $gpuRoot 'database/schema.sql') -Algorithm SHA256).Hash.ToLowerInvariant() -eq $gpuSql.schema_sha256)
+    foreach($gpuFile in $gpuValidation.source_sha256.PSObject.Properties) {
+        Check-Artifact ('Source hash '+$gpuFile.Name) ((Get-FileHash -LiteralPath (Join-Path $gpuRoot $gpuFile.Name) -Algorithm SHA256).Hash.ToLowerInvariant() -eq $gpuFile.Value)
+    }
+    $gpuRootStatus=Get-FileHash -LiteralPath (Join-Path $gpuRoot 'sprint-status.yaml') -Algorithm SHA256
+    $gpuOriginalStatus=Get-FileHash -LiteralPath (Join-Path $gpuRoot '_bmad-output/implementation-artifacts/sprint-status.yaml') -Algorithm SHA256
+    Check-Artifact 'Sprint status copies agree' ($gpuRootStatus.Hash -eq $gpuOriginalStatus.Hash)
+}
+Write-Host ''
+Write-Host 'This checks files and hashes. Run 01-test.cmd for actual API/browser tests.'
+Write-Host 'Team identities and human course experiments still require real team records.'
+if($gpuFailures -gt 0) {Write-Host ('DELIVERY AUDIT FAILED: '+$gpuFailures);exit 1}
+Write-Host 'DELIVERY ARTIFACT AUDIT PASS' -ForegroundColor Green
+exit 0
