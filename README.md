@@ -4,7 +4,7 @@
 
 **先看 [00-要求逐项验收.md](00-要求逐项验收.md)**：你提出的R01–R14分别对应实现、文件、操作和证据。
 
-本轮实跑：**56项核心后端、72个新版浏览器检查点通过；SQL再次空库还原通过**。后端业务源码与同日546项完整通过版本相同，完整日志保留原执行时间。新版视频按当前界面重录，成片验证见 demo/video-verification.json。界面见 [预约表格](docs/screenshots/reservations-table.png) 和 [设备台账](docs/screenshots/devices-table.png)，详细范围见 [本轮验证](docs/v21-validation.json)。
+本轮实跑：**56项核心后端、72个新版浏览器检查点通过；SQL再次空库还原通过**。后端业务源码与同日546项完整通过版本相同，完整日志保留原执行时间。新版600秒视频已按当前界面重录并验证，成片证据见 demo/video-verification.json。界面见 [预约表格](docs/screenshots/reservations-table.png) 和 [设备台账](docs/screenshots/devices-table.png)，详细范围见 [本轮验证](docs/v21-validation.json)。
 
 **先完整解压到较短路径（例如 `D:\GPU-System`），再双击下列入口。不要在 ZIP 预览内运行。**
 
@@ -14,7 +14,7 @@
 | [01-test.cmd](01-test.cmd) | 快速验收：构建前端、请求恢复校验、后端核心测试、新版浏览器回归；最终显示 PASS / 非零失败退出码 |
 | [02-start-demo.cmd](02-start-demo.cmd) | 启动数据库、后端、扫描任务、前端，自动打开系统页面 |
 | [03-export-database.cmd](03-export-database.cmd) | 演示服务运行时导出 SQL，并在全新临时库验证恢复 |
-| [04-full-test.cmd](04-full-test.cmd) | 完整 546 项后端回归，再执行新版浏览器回归；耗时较长 |
+| [04-full-test.cmd](04-full-test.cmd) | 完整546项后端再执行新版浏览器回归；本机完整后端约25分钟 |
 | [10分钟系统演示.mp4](demo/10分钟系统演示.mp4) | 正常速度的实际页面操作，无解说、无字幕、无桌面或 Codex 界面 |
 
 Markdown 阅读器若不支持直接启动 `.cmd`，在文件夹中双击同名文件即可。每次测试的详细日志和结果写入 `.local/check-日期时间/`，失败会返回非零退出码；不能只看窗口里某一行绿色文字。

@@ -27,7 +27,6 @@ Thumbs.db
 # Supplied historical evidence and generated release artifacts travel in the ZIP.
 _bmad-output/implementation-artifacts/evidence/
 _references/
-demo/*.mp4
 demo/*.webm
 process/*.bundle
 process/git-log.txt
