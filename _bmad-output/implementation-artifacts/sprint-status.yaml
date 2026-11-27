@@ -29,7 +29,7 @@
 # - Dev moves story to 'review', then runs code-review (fresh context, different LLM recommended)
 # - Retrospective appends its action items to action_items; the status view surfaces open ones
 generated: 11-15-2026 21:48
-last_updated: 11-21-2026 19:01
+last_updated: 11-27-2026 21:15
 project: bmad-course
 project_key: NOKEY
 tracking_system: file-system
@@ -79,11 +79,31 @@ development_status:
 # 真人接手、实验A/B和团队贡献不在故事done的声明范围内。
 
 handoff:
-  prepared_on: "2026-11-21"
+  prepared_on: "2026-11-27"
   timezone: "Asia/Shanghai"
-  scope: "group-handoff-source-tests-documents"
-  validation_report: "docs/handoff-validation.json"
+  scope: "management-system-v2-frontend-backend-sql-tests-video-documents"
+  validation_report: "docs/v2-validation.json"
   course_submission_ready: false
-  video_included: false
+  video_included: pending-verification
+
+v2_iteration:
+  date: "2026-11-27"
+  timezone: "Asia/Shanghai"
+  v2-01-system-shell-and-role-navigation: done
+  v2-02-dashboard-and-independent-business-pages: done
+  v2-03-separated-source-and-sql-restoration: done
+  v2-04-clickable-isolated-tests: done
+  v2-05-process-documents-and-engineering-retrospective: review
+  v2-06-ten-minute-page-only-video-and-desktop-package: in-progress
+  current_ui_checkpoints: 54
+  quick_backend_cases: 56
+  full_backend_report: "tests/evidence/backend-full/result.json"
+  sql_report: "database/export-verification.json"
+  video_report: "demo/video-verification.json"
+  git_history: "process/gpu-system-v2.bundle"
+  human_takeover_and_course_experiments: pending-team-evidence
+
+# 原史诗回顾 optional 是历史状态；本轮 retrospective.md 已提供工程复盘，
+# 不冒称已进行原各史诗的真人团队会议。课程材料整体状态包含真实成员/实验缺口。
 
 # 本次交接复跑：546项后端通过，前端构建/恢复校验及演示启动通过；见docs/handoff-validation.json。

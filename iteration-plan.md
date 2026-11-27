@@ -1,11 +1,32 @@
 ---
 project_name: 课题组 GPU 预约与排队系统
-version: "V1.1"
+version: "V2.0"
 baseline_date: 2026-11-15
 schedule_dates: pending
 ---
 
-# 迭代计划 V1.1（小组交接版）
+# 迭代计划 V2.0（管理系统版）
+
+## 本轮改造迭代：2026-11-27
+
+触发：组员反馈旧版像公众号、页面过长、功能不清楚；用户要求管理系统界面、前后端/数据库分开、SQL、点击测试、过程文件和复盘、正常速度十分钟演示。本轮是已实现业务之上的呈现及交付改造，以下日期是本轮实际工作日，不回填为原课程冲刺的计划日期。
+
+| 任务 | 本轮安排 | 验收标准 | 状态/证据 |
+|---|---|---|---|
+| V2-01 管理系统框架 | 11/27 实现并截图核对 | 固定侧栏/顶栏，15 个模块，角色过滤，一次显示一页，支持返回 | 已实现；App.vue 与 UI 回归 |
+| V2-02 工作台和业务页 | 11/27 实现并真实 API 联验 | 实际统计、近期预约、查询筛选、设备卡片、右侧申请编辑区 | 已实现；54 检查点报告 |
+| V2-03 交付目录和 SQL | 11/27 导出、还原 | frontend/backend/database 分目录；结构与数据 SQL 在空库成功导入 | 已通过；database/export-verification.json |
+| V2-04 点击测试 | 11/27 实跑 | README 可到达 .cmd；56 核心后端与新版 UI 测试失败返回非零；完整入口覆盖 546 | 快速通过，完整结果见验证汇总 |
+| V2-05 同步过程文件 | 11/27 整理 | 状态、计划、决策、复盘、AI 声明和实测范围一致 | 本文与根目录对应文件 |
+| V2-06 视频和桌面交付 | 11/27 录制及校验 | 正常速度十分钟纯网页，无解说/字幕/Codex；完整 ZIP CRC 与桌面副本 SHA 相同 | 以 demo/video-verification.json 及外部 ZIP 校验为准 |
+
+执行顺序为 V2-01/02 → SQL 还原与 UI 回归 → 独立演示库录制，同时运行完整后端回归 → 汇总实测 → 提交文档 → 打包核对。首次 UI 核对会写入持久演示库，正式自动验收和录制已切换为新建独立库，完成后清理本次库。
+
+本轮不修改既有调度政策；没有把 UI 验收替代原 NFR 压测或真人实验。后端、浏览器、SQL 和视频分别保存证据。原版浏览器 299 项为历史范围，新版本轮为 54 个检查点；完整后端实际结果在 docs/v2-validation.json 中单列。
+
+Git 本轮实际分次提交，见 process/git-log.txt；作者为 Codex，不冒充小组成员，不补造原 24 故事历史。十分钟视频章节见 demo/README.md。成员真实信息、实验 A/B 和真人接手计划由团队补充，见 DELIVERY-MISSING.md。
+
+## 原两轮课程计划与实际记录（保留来源）
 
 本计划以 [PRD §6](_bmad-output/planning-artifacts/PRD.md)、[产品简报 §8.3](_bmad-output/planning-artifacts/product-brief.md)、[史诗与故事](_bmad-output/planning-artifacts/epics.md)和[项目上下文 V1.0](_bmad-output/planning-artifacts/project-context.md)为依据。课程已安排第 3 周和第 4 周两个实施冲刺。V1.0 记录本轮建议的故事分组和前置顺序，具体日历日期待团队确认。当前进度由 [冲刺状态表](_bmad-output/implementation-artifacts/sprint-status.yaml)跟踪。
 

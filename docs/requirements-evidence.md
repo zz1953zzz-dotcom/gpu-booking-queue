@@ -1,3 +1,5 @@
+> 历史材料（截至 2026-11-21）。本版 V2 的 SQL、视频、Git 和实跑状态请以根目录 README、DELIVERY-MISSING.md 及 docs/v2-validation.json 为准。以下保留原验收口径，历史性能与浏览器数字不冒充本轮重测。
+
 # 最终需求与证据索引
 
 审计日期：2026/11/21，Asia/Shanghai。全部24故事、4史诗已获用户验收关闭；课程提交仍有缺口，见[最终交付检查](final-delivery-audit.md)。此表给每条FR提供一个已通过的代表性见证，完整边界继续看对应故事卡、测试模块和原验收表，不能以代表用例代替全部断言。ADR列是实现机制关联，需求语义以PRD为准。最终同版源包及构建哈希见[最终验证](../_bmad-output/implementation-artifacts/evidence/4-5/final-verification.json)。
