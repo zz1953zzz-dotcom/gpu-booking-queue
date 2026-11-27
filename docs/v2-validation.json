@@ -1,0 +1,100 @@
+{
+  "status": "PASS",
+  "assembled_at": "2026-11-27T21:34:19",
+  "timezone": "Asia/Shanghai",
+  "version": "2.0.0",
+  "implementation_commit": "adc0ba1d9920c444efc4b2db136214bf593f16d0",
+  "source_sha256": {
+    "frontend/src/App.vue": "6ffd4a6c71b709ebc85c82eb21299c414ba5ab49679e9b3abd130082d818836b",
+    "frontend/src/style.css": "499c8fe17b1c1fe73ae423921f0a8e6abf9997ab0d0777714a4780ef44c04334",
+    "frontend/src/SystemDashboard.vue": "b735186944244a44d217d5d3ae882eee64be99afadefe2a03374bc838e3e5b22",
+    "frontend/src/DeviceSearch.vue": "123979c30397c563053b3e699ab6b47eebca8834185fba7aa57ad3ffcd799351",
+    "frontend/src/DevicePanel.vue": "13c196b8494fbcf039ddecd8db4566be871255d2337a05c48fa9af9edebb5530",
+    "frontend/package-lock.json": "f1df1012838bca4ec5f7df8fba312eb13130f4f9a3e7e59d4615e1009350e08b",
+    "backend/requirements.lock": "21a3bfbf9e74bb9134c13275bbb1aaf000aa693f19b7ede1c89e518e6d388e21",
+    "tools/course.py": "eb3b72a32daed53e6e15ffaafbcb19ecec9b7556a939441e4a5eb83fb3ec1472",
+    "tools/check.py": "3f992a005e31be534f9c7bc2b3fa3187776ef4c493c76a1c656c77af8f74e97a",
+    "tools/seed_demo.py": "f23c5d184ab18d13381e339d017bb0919c44c08baccedcd6a9efb088a880fbda",
+    "tools/private_cluster.py": "d856f7d93611eef31ed173ac87c9a66c9223ea0e5b14762f94aa6a56b69c9536",
+    "tools/database.py": "a526e0f6e94f62447a57b38da33becce4dc60df8a2185216eeb86305a3d1ab72",
+    "tools/launch.ps1": "f578e5c9b7c7e82c743cdfc7e77fcd46664ff9fed2a6994db5d26ba6f082d2c1",
+    "tests/system_e2e.py": "7e54c1fc32aad240e1cbb0d61908321e100c385c02d8b592e7cadaba09325cf8"
+  },
+  "frontend": {
+    "build": "PASS",
+    "modules": 44,
+    "request_recovery_validation": "PASS",
+    "roles": [
+      "member",
+      "admin"
+    ],
+    "independent_module_count": 15
+  },
+  "backend_full": {
+    "status": "PASS",
+    "test_count": 546,
+    "duration_seconds": 1490.816,
+    "log": "tests/evidence/backend-full/backend.log",
+    "isolated_database": true
+  },
+  "quick_entry": {
+    "status": "PASS",
+    "backend_test_count": 56,
+    "browser_checkpoints": 54,
+    "report": "tests/evidence/quick-check/result.json",
+    "mocked_business_responses": false
+  },
+  "chinese_path_relocation": {
+    "status": "PASS",
+    "backend_test_count": 56,
+    "browser_checkpoints": 54,
+    "report": "tests/evidence/relocation-check/result.json",
+    "initial_failures_preserved": true,
+    "project_dependencies_installed_from_locks": true
+  },
+  "sql": {
+    "status": "PASS",
+    "restoration_verified": true,
+    "restored_counts": {
+      "devices": 6,
+      "servers": 2,
+      "accounts": 3,
+      "reservations": 3,
+      "sessions": 0,
+      "tables": 52
+    },
+    "report": "database/export-verification.json",
+    "retested_in_chinese_path": true
+  },
+  "video": {
+    "status": "PASS",
+    "file": "demo/10分钟系统演示.mp4",
+    "duration_seconds": 600.0,
+    "audio_tracks": 0,
+    "subtitle_tracks": 0,
+    "speed_multiplier": 1,
+    "desktop_or_codex_captured": false,
+    "full_decode": "PASS",
+    "visually_reviewed_frame_seconds": [
+      115,
+      270,
+      350,
+      510,
+      575
+    ],
+    "report": "demo/video-verification.json"
+  },
+  "history_scope": {
+    "prior_backend_tests": 546,
+    "prior_chromium_tests": 299,
+    "prior_extra_integration_tests": 11,
+    "old_chromium_suite_rerun": false,
+    "performance_and_precise_notification_latency_rerun": false
+  },
+  "course_materials": {
+    "software_source_sql_tests_documents_video_ready": true,
+    "human_takeover_experiments_and_team_contribution_records_complete": false,
+    "details": "DELIVERY-MISSING.md"
+  },
+  "archive_and_desktop_checksum_report": "sibling .zip.verify.json (generated after ZIP creation)"
+}

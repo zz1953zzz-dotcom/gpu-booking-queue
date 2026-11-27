@@ -29,7 +29,7 @@
 # - Dev moves story to 'review', then runs code-review (fresh context, different LLM recommended)
 # - Retrospective appends its action items to action_items; the status view surfaces open ones
 generated: 11-15-2026 21:48
-last_updated: 11-27-2026 21:15
+last_updated: 11-27-2026 21:34
 project: bmad-course
 project_key: NOKEY
 tracking_system: file-system
@@ -75,7 +75,7 @@ development_status:
 
 # 2026-11-21 小组交接更新：24个故事/4个史诗done；回顾仍optional。
 # 顶层与BMAD原目录副本一致；可运行入口与实测记录见 README.md。
-# 未建立真实Git过程提交，不将ZIP归档当作版本控制历史。
+# 11/21 当时未建立 Git；11/27 本轮实际提交和 bundle 见 process/，不替代此前开发历史。
 # 真人接手、实验A/B和团队贡献不在故事done的声明范围内。
 
 handoff:
@@ -84,7 +84,7 @@ handoff:
   scope: "management-system-v2-frontend-backend-sql-tests-video-documents"
   validation_report: "docs/v2-validation.json"
   course_submission_ready: false
-  video_included: pending-verification
+  video_included: true
 
 v2_iteration:
   date: "2026-11-27"
@@ -93,8 +93,8 @@ v2_iteration:
   v2-02-dashboard-and-independent-business-pages: done
   v2-03-separated-source-and-sql-restoration: done
   v2-04-clickable-isolated-tests: done
-  v2-05-process-documents-and-engineering-retrospective: review
-  v2-06-ten-minute-page-only-video-and-desktop-package: in-progress
+  v2-05-process-documents-and-engineering-retrospective: done
+  v2-06-ten-minute-page-only-video: done
   current_ui_checkpoints: 54
   quick_backend_cases: 56
   full_backend_report: "tests/evidence/backend-full/result.json"
@@ -107,3 +107,5 @@ v2_iteration:
 # 不冒称已进行原各史诗的真人团队会议。课程材料整体状态包含真实成员/实验缺口。
 
 # 本次交接复跑：546项后端通过，前端构建/恢复校验及演示启动通过；见docs/handoff-validation.json。
+
+# ZIP/桌面复制在归档后单独核验，结果随压缩包旁的 .zip.verify.json 交付。

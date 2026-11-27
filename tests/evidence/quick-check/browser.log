@@ -7,4 +7,4 @@ SCENE 7 领取
 SCENE 8 刷新与释放
 SCENE 9 设备登记
 SCENE 10 维护预览
-WORKFLOW_PASS {"duration_seconds": 32.52, "reservation_id": 4, "first_usage_id": 1, "wait_id": 1, "claimed_usage_id": 2}
+WORKFLOW_PASS {"duration_seconds": 36.349, "reservation_id": 4, "first_usage_id": 1, "wait_id": 1, "claimed_usage_id": 2}

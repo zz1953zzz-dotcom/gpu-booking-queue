@@ -1,12 +1,12 @@
 {
   "status": "PASS",
-  "exported_at": "2026-11-27T21:00:00",
+  "exported_at": "2026-11-27T21:32:40",
   "timezone": "Asia/Shanghai",
   "postgres_version": "17.12",
   "source": "private synthetic demonstration database",
   "sessions_exported": false,
-  "schema_sha256": "e831037d6e78e389593d193b478983bfd67980c370b8e4c937ad3d9df212cadc",
-  "snapshot_sha256": "7cb59858f56393007ee5365662c38190465ce828aa20bfd2980ff212fb92520c",
+  "schema_sha256": "77de05931271a0fcb182792b221fa9599a4cc9d4f8199b6fc15a81e9a9a465f2",
+  "snapshot_sha256": "f0a3de27a52bbefe1a18c93379b18de337966de04c254d7c9dfa7093db70f25c",
   "restoration_verified": true,
   "restored_counts": {
     "devices": 6,

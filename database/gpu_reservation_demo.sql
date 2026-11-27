@@ -2,7 +2,7 @@
 -- PostgreSQL database dump
 --
 
-\restrict xHB6YX6wjTbON37kmjsILRzgozFfuxaJILzVMud4hd0wawEsAffEHP3ESY1NDBe
+\restrict VEiSCrkwsUROJSwbfb3I5a4LaIOJOW81RGUuvtuwYbEiKwKeQ5swvcLYlAITuaB
 
 -- Dumped from database version 17.12
 -- Dumped by pg_dump version 17.12
@@ -1828,9 +1828,9 @@ COPY public.auth_permission (id, name, content_type_id, codename) FROM stdin;
 --
 
 COPY public.auth_user (id, password, last_login, is_superuser, username, first_name, last_name, email, is_staff, is_active, date_joined) FROM stdin;
-2	pbkdf2_sha256$1000000$2wrYd8oGuELffzYEJr2aYR$6TNXfLYZl9UQykQDIjuNrmeGIdqOG3+CHY22cEptY/8=	\N	f	demo-waiter				f	t	2026-11-27 20:56:36.890852+08
-3	pbkdf2_sha256$1000000$cQRmLviiRgecyRmJCd40TZ$b2+HS42bXThjwBo5k3LJfJ/AQRxdSxz19XClsK4SmQ4=	\N	f	demo-admin				f	t	2026-11-27 20:56:37.115639+08
-1	pbkdf2_sha256$1000000$rp5znezTb7Q3soZBOBWKwg$oBTwwmYiSbKiOBjYaNhBDsNrbryWYUKpyhlyU2C/bOk=	2026-11-27 20:57:51.27005+08	f	demo-member				f	t	2026-11-27 20:56:36.653298+08
+1	pbkdf2_sha256$1000000$pAaP7vQxetAJ9qFNGpm2rM$QgDQHUQSn9/qfkvRe4pCkLvcGmS3XkMNOA49axs+rso=	\N	f	demo-member				f	t	2026-11-27 21:32:39.320264+08
+2	pbkdf2_sha256$1000000$dUrJXvxL2aepEwm78mfmAS$NOEszSseahiYPIqjiy6z8TAkCjlyVK2wejoAggjnkpM=	\N	f	demo-waiter				f	t	2026-11-27 21:32:39.51281+08
+3	pbkdf2_sha256$1000000$STDKdxnXHJWl7Jq0tsJzFY$MWvlSZFBEvVO0SfRB6VOx/OvdWOD0xKrASWWzFXf5Xo=	\N	f	demo-admin				f	t	2026-11-27 21:32:39.699845+08
 \.
 
 
@@ -2269,49 +2269,49 @@ COPY public.django_content_type (id, app_label, model) FROM stdin;
 --
 
 COPY public.django_migrations (id, app, name, applied) FROM stdin;
-1	contenttypes	0001_initial	2026-11-27 20:56:30.609736+08
-2	contenttypes	0002_remove_content_type_name	2026-11-27 20:56:30.617244+08
-3	auth	0001_initial	2026-11-27 20:56:30.702566+08
-4	auth	0002_alter_permission_name_max_length	2026-11-27 20:56:30.711578+08
-5	auth	0003_alter_user_email_max_length	2026-11-27 20:56:30.718839+08
-6	auth	0004_alter_user_username_opts	2026-11-27 20:56:30.724986+08
-7	auth	0005_alter_user_last_login_null	2026-11-27 20:56:30.732329+08
-8	auth	0006_require_contenttypes_0002	2026-11-27 20:56:30.733629+08
-9	auth	0007_alter_validators_add_error_messages	2026-11-27 20:56:30.740458+08
-10	auth	0008_alter_user_username_max_length	2026-11-27 20:56:30.752915+08
-11	auth	0009_alter_user_last_name_max_length	2026-11-27 20:56:30.761446+08
-12	auth	0010_alter_group_name_max_length	2026-11-27 20:56:30.769566+08
-13	auth	0011_update_proxy_permissions	2026-11-27 20:56:30.775742+08
-14	auth	0012_alter_user_first_name_max_length	2026-11-27 20:56:30.782825+08
-15	devices	0001_initial	2026-11-27 20:56:30.814178+08
-16	devices	0002_availability_facts	2026-11-27 20:56:30.995378+08
-17	devices	0003_availability_integrity	2026-11-27 20:56:31.021913+08
-18	devices	0004_scheduled_application	2026-11-27 20:56:31.07098+08
-19	devices	0005_immediate_application	2026-11-27 20:56:31.190617+08
-20	devices	0006_reservation_change	2026-11-27 20:56:31.294718+08
-21	devices	0007_reservation_cancellation	2026-11-27 20:56:31.387448+08
-22	devices	0008_reservation_start	2026-11-27 20:56:31.53414+08
-23	devices	0009_start_contact_references	2026-11-27 20:56:31.562802+08
-24	devices	0010_device_use_release_match	2026-11-27 20:56:31.606127+08
-25	devices	0011_deviceuse_initial_confirmed_end_at_and_more	2026-11-27 20:56:31.689181+08
-26	devices	0012_notification	2026-11-27 20:56:31.738027+08
-27	devices	0013_pendingadminreminder	2026-11-27 20:56:31.781416+08
-28	devices	0014_application_recovery	2026-11-27 20:56:31.859071+08
-29	devices	0015_recovery_fence	2026-11-27 20:56:31.868797+08
-30	devices	0016_durable_recovery_timeout	2026-11-27 20:56:31.879351+08
-31	devices	0017_wait_registration	2026-11-27 20:56:31.939327+08
-32	devices	0018_gap_match_handoff	2026-11-27 20:56:32.004721+08
-33	devices	0019_claim_publication	2026-11-27 20:56:32.192642+08
-34	devices	0020_claim_confirmation	2026-11-27 20:56:32.367209+08
-35	devices	0021_wait_cancellation	2026-11-27 20:56:32.640918+08
-36	devices	0022_intakeentry_maintenanceplan_maintenanceversion_and_more	2026-11-27 20:56:33.263717+08
-37	devices	0023_fault_recovery	2026-11-27 20:56:33.753601+08
-38	devices	0024_release_verification	2026-11-27 20:56:34.50902+08
-39	devices	0025_release_verification_release_link	2026-11-27 20:56:34.558075+08
-40	devices	0026_verification_origin	2026-11-27 20:56:34.693785+08
-41	devices	0027_arrangement_coordination	2026-11-27 20:56:35.192562+08
-42	devices	0028_queue_projection	2026-11-27 20:56:35.200613+08
-43	sessions	0001_initial	2026-11-27 20:56:35.219256+08
+1	contenttypes	0001_initial	2026-11-27 21:32:32.434286+08
+2	contenttypes	0002_remove_content_type_name	2026-11-27 21:32:32.441609+08
+3	auth	0001_initial	2026-11-27 21:32:32.53976+08
+4	auth	0002_alter_permission_name_max_length	2026-11-27 21:32:32.549024+08
+5	auth	0003_alter_user_email_max_length	2026-11-27 21:32:32.555383+08
+6	auth	0004_alter_user_username_opts	2026-11-27 21:32:32.560971+08
+7	auth	0005_alter_user_last_login_null	2026-11-27 21:32:32.569509+08
+8	auth	0006_require_contenttypes_0002	2026-11-27 21:32:32.570854+08
+9	auth	0007_alter_validators_add_error_messages	2026-11-27 21:32:32.57618+08
+10	auth	0008_alter_user_username_max_length	2026-11-27 21:32:32.588882+08
+11	auth	0009_alter_user_last_name_max_length	2026-11-27 21:32:32.595099+08
+12	auth	0010_alter_group_name_max_length	2026-11-27 21:32:32.602568+08
+13	auth	0011_update_proxy_permissions	2026-11-27 21:32:32.607488+08
+14	auth	0012_alter_user_first_name_max_length	2026-11-27 21:32:32.614153+08
+15	devices	0001_initial	2026-11-27 21:32:32.64267+08
+16	devices	0002_availability_facts	2026-11-27 21:32:32.79605+08
+17	devices	0003_availability_integrity	2026-11-27 21:32:32.822809+08
+18	devices	0004_scheduled_application	2026-11-27 21:32:32.87074+08
+19	devices	0005_immediate_application	2026-11-27 21:32:33.000575+08
+20	devices	0006_reservation_change	2026-11-27 21:32:33.124155+08
+21	devices	0007_reservation_cancellation	2026-11-27 21:32:33.216707+08
+22	devices	0008_reservation_start	2026-11-27 21:32:33.363503+08
+23	devices	0009_start_contact_references	2026-11-27 21:32:33.387699+08
+24	devices	0010_device_use_release_match	2026-11-27 21:32:33.422944+08
+25	devices	0011_deviceuse_initial_confirmed_end_at_and_more	2026-11-27 21:32:33.505948+08
+26	devices	0012_notification	2026-11-27 21:32:33.559646+08
+27	devices	0013_pendingadminreminder	2026-11-27 21:32:33.61754+08
+28	devices	0014_application_recovery	2026-11-27 21:32:33.695487+08
+29	devices	0015_recovery_fence	2026-11-27 21:32:33.703168+08
+30	devices	0016_durable_recovery_timeout	2026-11-27 21:32:33.711159+08
+31	devices	0017_wait_registration	2026-11-27 21:32:33.770152+08
+32	devices	0018_gap_match_handoff	2026-11-27 21:32:33.835672+08
+33	devices	0019_claim_publication	2026-11-27 21:32:34.020002+08
+34	devices	0020_claim_confirmation	2026-11-27 21:32:34.188326+08
+35	devices	0021_wait_cancellation	2026-11-27 21:32:34.43651+08
+36	devices	0022_intakeentry_maintenanceplan_maintenanceversion_and_more	2026-11-27 21:32:35.235615+08
+37	devices	0023_fault_recovery	2026-11-27 21:32:35.997498+08
+38	devices	0024_release_verification	2026-11-27 21:32:37.102304+08
+39	devices	0025_release_verification_release_link	2026-11-27 21:32:37.156301+08
+40	devices	0026_verification_origin	2026-11-27 21:32:37.331531+08
+41	devices	0027_arrangement_coordination	2026-11-27 21:32:38.032911+08
+42	devices	0028_queue_projection	2026-11-27 21:32:38.042235+08
+43	sessions	0001_initial	2026-11-27 21:32:38.069161+08
 \.
 
 
@@ -5053,5 +5053,5 @@ ALTER TABLE ONLY public.devices_waitrequest
 -- PostgreSQL database dump complete
 --
 
-\unrestrict xHB6YX6wjTbON37kmjsILRzgozFfuxaJILzVMud4hd0wawEsAffEHP3ESY1NDBe
+\unrestrict VEiSCrkwsUROJSwbfb3I5a4LaIOJOW81RGUuvtuwYbEiKwKeQ5swvcLYlAITuaB
 

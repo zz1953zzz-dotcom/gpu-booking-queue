@@ -1,4 +1,4 @@
-Creating test database for alias 'default' ('test_gpu_check_1119d61509b9')...
+Creating test database for alias 'default' ('test_gpu_check_cbae81d74ce2')...
 Found 56 test(s).
 Operations to perform:
   Synchronize unmigrated apps: accounts, rest_framework
@@ -240,9 +240,9 @@ test_ten_acceptance_criteria_and_all_overlaps_are_read_only (devices.test_mainte
 test_unpersisted_timely_claim_ingress_is_included_until_its_deadline (devices.test_maintenance_preview.MaintenancePreviewTests.test_unpersisted_timely_claim_ingress_is_included_until_its_deadline) ... ok
 
 ----------------------------------------------------------------------
-Ran 56 tests in 24.335s
+Ran 56 tests in 24.541s
 
 OK
-Destroying test database for alias 'default' ('test_gpu_check_1119d61509b9')...
+Destroying test database for alias 'default' ('test_gpu_check_cbae81d74ce2')...
  OK
 System check identified no issues (0 silenced).

@@ -1,0 +1,23 @@
+{
+  "initial_project_dependencies": "installed from locks in an initially clean relocated directory",
+  "initial_files_excluded": [
+    ".venv",
+    "node_modules",
+    ".local"
+  ],
+  "debug_environment_variables_required": false,
+  "initial_runtime_probe_issues": [
+    "PATH node did not have paired npm",
+    "default Python was not 3.14",
+    "PowerShell quoting hid version assertion"
+  ],
+  "chinese_path_issues": [
+    "UTF8 text decoding of Windows path GUC failed",
+    "SQL convert_to still rejected non-UTF8 path bytes"
+  ],
+  "final_resolution": "version probing and cached paired tools; exact directory check using raw libpq/psql bytes",
+  "final_check_report": "result.json",
+  "final_status": "PASS",
+  "foreign_cluster_guard_removed": false,
+  "business_database_encoding_changed": false
+}
