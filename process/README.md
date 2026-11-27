@@ -1,6 +1,6 @@
 # 过程与历史
 
-本轮 2026-11-27 实际建立 Git 仓库，先提交收到的基线，再分次提交系统 UI、隔离测试和 SQL、文档与交付验证。`git-log.txt` 是实际提交记录；`gpu-system-v2.bundle` 可恢复本轮代码历史：
+2026-11-27 实际建立 Git 仓库，保留V2.0及本轮V2.1系统化修改，先提交收到的基线，再分次提交系统 UI、隔离测试和 SQL、文档与交付验证。`git-log.txt` 是实际提交记录；`gpu-system-v2.bundle` 可恢复本轮代码历史：
 
 ```powershell
 git clone --config core.autocrlf=false .\process\gpu-system-v2.bundle GPU-System-V2

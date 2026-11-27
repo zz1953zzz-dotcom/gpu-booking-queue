@@ -1,0 +1,248 @@
+Creating test database for alias 'default' ('test_gpu_check_3a1399acad70')...
+Found 56 test(s).
+Operations to perform:
+  Synchronize unmigrated apps: accounts, rest_framework
+  Apply all migrations: auth, contenttypes, devices, sessions
+Synchronizing apps without migrations:
+  Creating tables...
+    Running deferred SQL...
+Running migrations:
+  Applying contenttypes.0001_initial... OK
+  Applying contenttypes.0002_remove_content_type_name... OK
+  Applying auth.0001_initial... OK
+  Applying auth.0002_alter_permission_name_max_length... OK
+  Applying auth.0003_alter_user_email_max_length... OK
+  Applying auth.0004_alter_user_username_opts... OK
+  Applying auth.0005_alter_user_last_login_null... OK
+  Applying auth.0006_require_contenttypes_0002... OK
+  Applying auth.0007_alter_validators_add_error_messages... OK
+  Applying auth.0008_alter_user_username_max_length... OK
+  Applying auth.0009_alter_user_last_name_max_length... OK
+  Applying auth.0010_alter_group_name_max_length... OK
+  Applying auth.0011_update_proxy_permissions... OK
+  Applying auth.0012_alter_user_first_name_max_length... OK
+  Applying devices.0001_initial... OK
+  Applying devices.0002_availability_facts... OK
+  Applying devices.0003_availability_integrity... OK
+  Applying devices.0004_scheduled_application... OK
+  Applying devices.0005_immediate_application... OK
+  Applying devices.0006_reservation_change... OK
+  Applying devices.0007_reservation_cancellation... OK
+  Applying devices.0008_reservation_start... OK
+  Applying devices.0009_start_contact_references... OK
+  Applying devices.0010_device_use_release_match... OK
+  Applying devices.0011_deviceuse_initial_confirmed_end_at_and_more... OK
+  Applying devices.0012_notification... OK
+  Applying devices.0013_pendingadminreminder... OK
+  Applying devices.0014_application_recovery... OK
+  Applying devices.0015_recovery_fence... OK
+  Applying devices.0016_durable_recovery_timeout... OK
+  Applying devices.0017_wait_registration... OK
+  Applying devices.0018_gap_match_handoff... OK
+  Applying devices.0019_claim_publication... OK
+  Applying devices.0020_claim_confirmation... OK
+  Applying devices.0021_wait_cancellation... OK
+  Applying devices.0022_intakeentry_maintenanceplan_maintenanceversion_and_more... OK
+  Applying devices.0023_fault_recovery... OK
+  Applying devices.0024_release_verification... OK
+  Applying devices.0025_release_verification_release_link... OK
+  Applying devices.0026_verification_origin... OK
+  Applying devices.0027_arrangement_coordination... OK
+  Applying devices.0028_queue_projection... OK
+  Applying sessions.0001_initial...test_admin_login_and_current_account (accounts.tests.AuthTests.test_admin_login_and_current_account)
+AC-1.1-02 ... ok
+test_csrf_rejected_logout_does_not_change_cookie (accounts.tests.AuthTests.test_csrf_rejected_logout_does_not_change_cookie) ... ok
+test_current_account_never_refreshes_session_cookie (accounts.tests.AuthTests.test_current_account_never_refreshes_session_cookie) ... ok
+test_current_account_reads_roles_from_django_groups (accounts.tests.AuthTests.test_current_account_reads_roles_from_django_groups) ... ok
+test_dual_login_and_current_account (accounts.tests.AuthTests.test_dual_login_and_current_account)
+AC-1.1-03 ... ok
+test_expired_database_session_requires_new_login (accounts.tests.AuthTests.test_expired_database_session_requires_new_login) ... ok
+test_inactive_account_session_cannot_be_reused_after_reactivation (accounts.tests.AuthTests.test_inactive_account_session_cannot_be_reused_after_reactivation) ... ok
+test_invalid_input (accounts.tests.AuthTests.test_invalid_input) ... ok
+test_invalid_password_and_unassigned_account_cannot_log_in (accounts.tests.AuthTests.test_invalid_password_and_unassigned_account_cannot_log_in) ... ok
+test_login_requires_csrf (accounts.tests.AuthTests.test_login_requires_csrf) ... ok
+test_login_rotates_token_and_logout_deletes_session (accounts.tests.AuthTests.test_login_rotates_token_and_logout_deletes_session) ... ok
+test_logout_rejects_get_and_checks_csrf_before_unsafe_methods (accounts.tests.AuthTests.test_logout_rejects_get_and_checks_csrf_before_unsafe_methods) ... ok
+test_member_login_and_current_account (accounts.tests.AuthTests.test_member_login_and_current_account)
+AC-1.1-01 ... ok
+test_missing_account_cannot_establish_session (accounts.tests.AuthTests.test_missing_account_cannot_establish_session)
+AC-1.1-04 ... ok
+test_oversized_json_returns_invalid_input (accounts.tests.AuthTests.test_oversized_json_returns_invalid_input) ... ok
+test_stale_current_account_response_preserves_new_login_cookie (accounts.tests.AuthTests.test_stale_current_account_response_preserves_new_login_cookie) ... ok
+test_stale_logout_response_preserves_new_login_cookie (accounts.tests.AuthTests.test_stale_logout_response_preserves_new_login_cookie) ... ok
+test_hidden_input_fallback_does_not_read_password (accounts.tests.ProvisionAccountTests.test_hidden_input_fallback_does_not_read_password) ... ok
+test_invalid_unicode_password_does_not_create_account (accounts.tests.ProvisionAccountTests.test_invalid_unicode_password_does_not_create_account) ... ok
+test_mismatched_passwords_do_not_create_account (accounts.tests.ProvisionAccountTests.test_mismatched_passwords_do_not_create_account) ... ok
+test_provisions_hashed_password_and_roles (accounts.tests.ProvisionAccountTests.test_provisions_hashed_password_and_roles) ... ok
+test_role_assignment_failure_rolls_back_user_and_groups (accounts.tests.ProvisionAccountTests.test_role_assignment_failure_rolls_back_user_and_groups) ... ok
+test_application_limits_are_inclusive_and_use_submission_clock (devices.test_application.DeviceApplicationTests.test_application_limits_are_inclusive_and_use_submission_clock) ... ok
+test_immediate_recheck_uses_new_time_and_session_account_without_occupancy_changes (devices.test_application.DeviceApplicationTests.test_immediate_recheck_uses_new_time_and_session_account_without_occupancy_changes)
+AC-2.1-02、03。 ... ok
+test_json_types_and_start_mode_specific_fields (devices.test_application.DeviceApplicationTests.test_json_types_and_start_mode_specific_fields) ... ok
+test_scheduled_recheck_preserves_offset_and_cross_year_end (devices.test_application.DeviceApplicationTests.test_scheduled_recheck_preserves_offset_and_cross_year_end)
+AC-2.1-01。 ... ok
+test_session_csrf_role_and_account_denials_never_reach_intake (devices.test_application.DeviceApplicationTests.test_session_csrf_role_and_account_denials_never_reach_intake)
+AC-2.1-03。 ... ok
+test_admin_fill_keeps_device_identity_in_member_search (devices.test_search.DeviceSearchTests.test_admin_fill_keeps_device_identity_in_member_search)
+AC-1.3-03 ... ok
+test_bad_parameters_and_date_overflow (devices.test_search.DeviceSearchTests.test_bad_parameters_and_date_overflow) ... ok
+test_decimal_minimum_and_missing_memory (devices.test_search.DeviceSearchTests.test_decimal_minimum_and_missing_memory)
+AC-1.3-01、02 ... ok
+test_duration_and_advance_are_notices (devices.test_search.DeviceSearchTests.test_duration_and_advance_are_notices)
+AC-1.3-07、11、12、13 ... ok
+test_each_role_can_search_without_token_but_only_admins_manage (devices.test_search.DeviceSearchTests.test_each_role_can_search_without_token_but_only_admins_manage) ... ok
+test_empty_registry (devices.test_search.DeviceSearchTests.test_empty_registry)
+AC-1.3-09 ... ok
+test_exact_start_and_application_boundaries (devices.test_search.DeviceSearchTests.test_exact_start_and_application_boundaries) ... ok
+test_immediate_start_uses_each_requests_actual_clock (devices.test_search.DeviceSearchTests.test_immediate_start_uses_each_requests_actual_clock)
+AC-1.3-08 ... ok
+test_missing_and_expired_session_and_unsupported_method (devices.test_search.DeviceSearchTests.test_missing_and_expired_session_and_unsupported_method) ... ok
+test_no_known_match_with_and_without_missing_memory (devices.test_search.DeviceSearchTests.test_no_known_match_with_and_without_missing_memory)
+AC-1.3-10 ... ok
+test_only_missing_records_are_listed_without_false_empty_notice (devices.test_search.DeviceSearchTests.test_only_missing_records_are_listed_without_false_empty_notice) ... ok
+test_past_and_zero_memory_are_field_errors (devices.test_search.DeviceSearchTests.test_past_and_zero_memory_are_field_errors)
+AC-1.3-05、06 ... ok
+test_removing_last_role_expires_the_session (devices.test_search.DeviceSearchTests.test_removing_last_role_expires_the_session) ... ok
+test_scheduled_crosses_year (devices.test_search.DeviceSearchTests.test_scheduled_crosses_year)
+AC-1.3-04 ... ok
+test_adjustments_queries_are_bounded_and_404_priority_keeps_request_order (devices.test_maintenance_preview.MaintenancePreviewTests.test_adjustments_queries_are_bounded_and_404_priority_keeps_request_order) ... ok
+test_confirmed_use_overlap_survives_earlier_estimated_end (devices.test_maintenance_preview.MaintenancePreviewTests.test_confirmed_use_overlap_survives_earlier_estimated_end) ... ok
+test_database_failure_and_nested_transaction_refuse_cleanly (devices.test_maintenance_preview.MaintenancePreviewTests.test_database_failure_and_nested_transaction_refuse_cleanly) ... Maintenance preview could not read its snapshot
+Traceback (most recent call last):
+  File "C:\Users\chenyuren\Documents\Codex\2026-11-21\new-chat\work\gpu-system-v2\backend\devices\views.py", line 106, in preview_maintenance
+    return JsonResponse(maintenance_preview.compute(payload, device_data))
+                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\chenyuren\Documents\Codex\2026-11-21\new-chat\work\gpu-system-v2\backend\devices\maintenance_preview.py", line 97, in compute
+    device = Device.objects.select_related("server").get(pk=device_id)
+             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "C:\Users\CHENYU~1\AppData\Local\Temp\gpu-reservation-11-tools\python-3.14.10\tools\Lib\unittest\mock.py", line 1176, in __call__
+    return self._mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\CHENYU~1\AppData\Local\Temp\gpu-reservation-11-tools\python-3.14.10\tools\Lib\unittest\mock.py", line 1180, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\CHENYU~1\AppData\Local\Temp\gpu-reservation-11-tools\python-3.14.10\tools\Lib\unittest\mock.py", line 1241, in _execute_mock_call
+    raise effect
+django.db.utils.DatabaseError: unavailable
+Maintenance preview could not read its snapshot
+Traceback (most recent call last):
+  File "C:\Users\chenyuren\Documents\Codex\2026-11-21\new-chat\work\gpu-system-v2\backend\devices\views.py", line 106, in preview_maintenance
+    return JsonResponse(maintenance_preview.compute(payload, device_data))
+                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\chenyuren\Documents\Codex\2026-11-21\new-chat\work\gpu-system-v2\backend\devices\maintenance_preview.py", line 92, in compute
+    raise RuntimeError("Maintenance preview requires a top-level transaction")
+RuntimeError: Maintenance preview requires a top-level transaction
+ok
+test_holds_processing_boundaries_visibility_other_card_and_handoff (devices.test_maintenance_preview.MaintenancePreviewTests.test_holds_processing_boundaries_visibility_other_card_and_handoff) ... ok
+test_independent_single_category_intersections (devices.test_maintenance_preview.MaintenancePreviewTests.test_independent_single_category_intersections) ... ok
+test_malformed_offsets_in_maintenance_and_adjustments_rejected_without_writes (devices.test_maintenance_preview.MaintenancePreviewTests.test_malformed_offsets_in_maintenance_and_adjustments_rejected_without_writes) ... ok
+test_microsecond_cross_year_and_unrestricted_long_past_periods (devices.test_maintenance_preview.MaintenancePreviewTests.test_microsecond_cross_year_and_unrestricted_long_past_periods) ... ok
+test_multiple_adjustments_truthful_originals_and_null_wait_history (devices.test_maintenance_preview.MaintenancePreviewTests.test_multiple_adjustments_truthful_originals_and_null_wait_history) ... ok
+test_permissions_csrf_expired_and_binding_three_rounds (devices.test_maintenance_preview.MaintenancePreviewTests.test_permissions_csrf_expired_and_binding_three_rounds) ... ok
+test_preview_does_not_block_member_booking_start_or_claim (devices.test_maintenance_preview.MaintenancePreviewTests.test_preview_does_not_block_member_booking_start_or_claim) ... ok
+test_read_only_transaction_enforced_by_postgresql (devices.test_maintenance_preview.MaintenancePreviewTests.test_read_only_transaction_enforced_by_postgresql) ... Maintenance preview could not read its snapshot
+Traceback (most recent call last):
+  File "C:\Users\chenyuren\Documents\Codex\2026-11-21\new-chat\work\gpu-system-v2\backend\.venv\Lib\site-packages\django\db\backends\utils.py", line 105, in _execute
+    return self.cursor.execute(sql, params)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "C:\Users\chenyuren\Documents\Codex\2026-11-21\new-chat\work\gpu-system-v2\backend\.venv\Lib\site-packages\psycopg\cursor.py", line 117, in execute
+    raise ex.with_traceback(None)
+psycopg.errors.ReadOnlySqlTransaction: cannot execute INSERT in a read-only transaction
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\chenyuren\Documents\Codex\2026-11-21\new-chat\work\gpu-system-v2\backend\devices\views.py", line 106, in preview_maintenance
+    return JsonResponse(maintenance_preview.compute(payload, device_data))
+                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\chenyuren\Documents\Codex\2026-11-21\new-chat\work\gpu-system-v2\backend\devices\maintenance_preview.py", line 96, in compute
+    checked_at = search.now()
+  File "C:\Users\CHENYU~1\AppData\Local\Temp\gpu-reservation-11-tools\python-3.14.10\tools\Lib\unittest\mock.py", line 1176, in __call__
+    return self._mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\CHENYU~1\AppData\Local\Temp\gpu-reservation-11-tools\python-3.14.10\tools\Lib\unittest\mock.py", line 1180, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\CHENYU~1\AppData\Local\Temp\gpu-reservation-11-tools\python-3.14.10\tools\Lib\unittest\mock.py", line 1247, in _execute_mock_call
+    result = effect(*args, **kwargs)
+  File "C:\Users\chenyuren\Documents\Codex\2026-11-21\new-chat\work\gpu-system-v2\backend\devices\test_maintenance_preview.py", line 336, in writing_clock
+    DeviceWait.objects.create(device=self.card, user=self.member)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\chenyuren\Documents\Codex\2026-11-21\new-chat\work\gpu-system-v2\backend\.venv\Lib\site-packages\django\db\models\manager.py", line 87, in manager_method
+    return getattr(self.get_queryset(), name)(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\chenyuren\Documents\Codex\2026-11-21\new-chat\work\gpu-system-v2\backend\.venv\Lib\site-packages\django\db\models\query.py", line 665, in create
+    obj.save(force_insert=True, using=self.db)
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\chenyuren\Documents\Codex\2026-11-21\new-chat\work\gpu-system-v2\backend\.venv\Lib\site-packages\django\db\models\base.py", line 902, in save
+    self.save_base(
+    ~~~~~~~~~~~~~~^
+        using=using,
+        ^^^^^^^^^^^^
+    ...<2 lines>...
+        update_fields=update_fields,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\chenyuren\Documents\Codex\2026-11-21\new-chat\work\gpu-system-v2\backend\.venv\Lib\site-packages\django\db\models\base.py", line 1008, in save_base
+    updated = self._save_table(
+        raw,
+    ...<4 lines>...
+        update_fields,
+    )
+  File "C:\Users\chenyuren\Documents\Codex\2026-11-21\new-chat\work\gpu-system-v2\backend\.venv\Lib\site-packages\django\db\models\base.py", line 1169, in _save_table
+    results = self._do_insert(
+        cls._base_manager, using, fields, returning_fields, raw
+    )
+  File "C:\Users\chenyuren\Documents\Codex\2026-11-21\new-chat\work\gpu-system-v2\backend\.venv\Lib\site-packages\django\db\models\base.py", line 1210, in _do_insert
+    return manager._insert(
+           ~~~~~~~~~~~~~~~^
+        [self],
+        ^^^^^^^
+    ...<3 lines>...
+        raw=raw,
+        ^^^^^^^^
+    )
+    ^
+  File "C:\Users\chenyuren\Documents\Codex\2026-11-21\new-chat\work\gpu-system-v2\backend\.venv\Lib\site-packages\django\db\models\manager.py", line 87, in manager_method
+    return getattr(self.get_queryset(), name)(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\chenyuren\Documents\Codex\2026-11-21\new-chat\work\gpu-system-v2\backend\.venv\Lib\site-packages\django\db\models\query.py", line 1873, in _insert
+    return query.get_compiler(using=using).execute_sql(returning_fields)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "C:\Users\chenyuren\Documents\Codex\2026-11-21\new-chat\work\gpu-system-v2\backend\.venv\Lib\site-packages\django\db\models\sql\compiler.py", line 1882, in execute_sql
+    cursor.execute(sql, params)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "C:\Users\chenyuren\Documents\Codex\2026-11-21\new-chat\work\gpu-system-v2\backend\.venv\Lib\site-packages\django\db\backends\utils.py", line 79, in execute
+    return self._execute_with_wrappers(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        sql, params, many=False, executor=self._execute
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\chenyuren\Documents\Codex\2026-11-21\new-chat\work\gpu-system-v2\backend\.venv\Lib\site-packages\django\db\backends\utils.py", line 92, in _execute_with_wrappers
+    return executor(sql, params, many, context)
+  File "C:\Users\chenyuren\Documents\Codex\2026-11-21\new-chat\work\gpu-system-v2\backend\.venv\Lib\site-packages\django\db\backends\utils.py", line 100, in _execute
+    with self.db.wrap_database_errors:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\chenyuren\Documents\Codex\2026-11-21\new-chat\work\gpu-system-v2\backend\.venv\Lib\site-packages\django\db\utils.py", line 91, in __exit__
+    raise dj_exc_value.with_traceback(traceback) from exc_value
+  File "C:\Users\chenyuren\Documents\Codex\2026-11-21\new-chat\work\gpu-system-v2\backend\.venv\Lib\site-packages\django\db\backends\utils.py", line 105, in _execute
+    return self.cursor.execute(sql, params)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "C:\Users\chenyuren\Documents\Codex\2026-11-21\new-chat\work\gpu-system-v2\backend\.venv\Lib\site-packages\psycopg\cursor.py", line 117, in execute
+    raise ex.with_traceback(None)
+django.db.utils.InternalError: cannot execute INSERT in a read-only transaction
+ok
+test_real_read_only_repeatable_snapshot_and_next_query_observes_commits (devices.test_maintenance_preview.MaintenancePreviewTests.test_real_read_only_repeatable_snapshot_and_next_query_observes_commits) ... ok
+test_strict_input_and_not_found_errors_never_write (devices.test_maintenance_preview.MaintenancePreviewTests.test_strict_input_and_not_found_errors_never_write) ... ok
+test_ten_acceptance_criteria_and_all_overlaps_are_read_only (devices.test_maintenance_preview.MaintenancePreviewTests.test_ten_acceptance_criteria_and_all_overlaps_are_read_only) ... ok
+test_unpersisted_timely_claim_ingress_is_included_until_its_deadline (devices.test_maintenance_preview.MaintenancePreviewTests.test_unpersisted_timely_claim_ingress_is_included_until_its_deadline) ... ok
+
+----------------------------------------------------------------------
+Ran 56 tests in 27.100s
+
+OK
+Destroying test database for alias 'default' ('test_gpu_check_3a1399acad70')...
+ OK
+System check identified no issues (0 silenced).
