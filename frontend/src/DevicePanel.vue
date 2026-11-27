@@ -206,6 +206,7 @@ onMounted(loadDevices)
 
         <h3 ref="recordsHeading" tabindex="-1">已登记设备</h3>
         <p v-if="!devices.length">暂无已登记设备。</p>
+        <div class="device-records-grid">
         <article v-for="device in devices" :id="`device-${device.id}`" :key="device.id" class="device-record" tabindex="-1">
           <h4>{{ device.server }} · {{ device.gpu_identifier }}</h4>
           <dl class="device-details">
@@ -244,6 +245,7 @@ onMounted(loadDevices)
             </form>
           </template>
         </article>
+        </div>
       </template>
     </div>
   </section>

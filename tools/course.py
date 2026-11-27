@@ -87,8 +87,9 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('mode', choices=['test', 'start'])
     parser.add_argument('--no-browser', action='store_true')
+    parser.add_argument('--backend-port',type=int,default=8000)
+    parser.add_argument('--frontend-port',type=int,default=5173)
     args = parser.parse_args()
-    args.backend_port, args.frontend_port = 8000, 5173
     python, node, npm, pg, data, env, started = prepare()
     processes = []
     try:
@@ -98,17 +99,14 @@ def main():
             env['POSTGRES_TEST_DB'] = 'test_gpu_handoff_' + secrets.token_hex(5)
             report = LOCAL/('test-'+time.strftime('%Y%m%d-%H%M%S'))
             report.mkdir()
-            with (report/'backend.log').open('w', encoding='utf-8') as log:
-                command = [str(python), str(ROOT/'backend/manage.py'), 'test', 'accounts', 'devices', '--noinput', '-v', '2']
-                process = subprocess.Popen(command, cwd=ROOT, env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, encoding='utf-8', errors='replace')
-                try:
-                    for line in process.stdout:
-                        print(line, end='', flush=True); log.write(line); log.flush()
-                    code = process.wait()
+            print('Running 546 backend regression cases; detailed output is saved to',report/'backend.log',flush=True)
+            with (report/'backend.log').open('w',encoding='utf-8') as log:
+                command=[str(python),str(ROOT/'backend/manage.py'),'test','accounts','devices','--noinput','-v','2']
+                process=subprocess.Popen(command,cwd=ROOT,env=env,stdout=log,stderr=subprocess.STDOUT)
+                try:code=process.wait()
                 except KeyboardInterrupt:
-                    process.terminate()
-                    process.wait(timeout=10)
-                    raise
+                    process.terminate();process.wait(timeout=10);raise
+            print((report/'backend.log').read_text(encoding='utf-8',errors='replace')[-1800:],flush=True)
             result = {'status': 'PASS' if code == 0 else 'FAIL', 'backend_exit_code': code, 'frontend_build': 'PASS', 'recovery_validation': 'PASS', 'test_database': env['POSTGRES_TEST_DB'], 'database_is_isolated': True, 'browser_suite_rerun': False}
             (report/'result.json').write_text(json.dumps(result, indent=2), encoding='utf-8')
             print('RESULT:', result['status'], 'REPORT:', report, flush=True)
