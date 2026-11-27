@@ -1,5 +1,6 @@
 <script setup>
 import { computed, nextTick, onBeforeUnmount, onMounted, reactive, ref, useId, watch } from 'vue'
+import ManagementTable from './ManagementTable.vue'
 import { acceptWaitResult, canonicalWaitId, clearWaitCache, confirmClaim, isWaitDuration, isWaitInput, joinWait, listWaits, queryClaimAllocation, queryWaitRequest, readClaimLookups, readWaitCache, cancelWait, queryWaitCancellation, readWaitCancelCache, acceptWaitCancelResult } from './api.js'
 
 const props = defineProps({ accountId: { type: Number, required: true }, sessionPending: Boolean,
@@ -11,6 +12,9 @@ const duration = ref(String(props.target?.duration_minutes ?? ''))
 const maxDuration = ref(null)
 const entries = ref([])
 const waits = ref([])
+const selectedRecordId=ref(null)
+const waitColumns=[{key:'device',label:'设备 / 服务器'},{key:'sequence',label:'原顺序'},{key:'duration',label:'申请时长'},{key:'status',label:'状态'}]
+const waitRows=computed(()=>listStatus.value==='verified'?waits.value.map(item=>({id:item.id,device:item.gpu_identifier+'\n'+item.server,sequence:item.sequence??'待确认',duration:(item.duration_minutes??'待确认')+' 分钟',status:labels[item.status]})):[])
 const states = reactive({})
 const warning = ref('')
 const listError = ref('')
@@ -479,8 +483,8 @@ onBeforeUnmount(() => {
       <p v-else-if="listStatus !== 'verified'">等待名额和记录尚未核对。</p>
       <p v-if="listStatus === 'verified' && occupied">本人已有等待占用名额。</p>
       <p v-else-if="listStatus === 'verified'">本人当前未占等待名额。</p>
-      <p v-if="listStatus === 'verified' && !waits.length">暂无等待记录</p>
-      <article v-for="record in listStatus === 'verified' ? waits : []" :key="record.id" class="wait-record">
+      <ManagementTable name="等待记录" noun="等待" :rows="waitRows" :columns="waitColumns" :selected-id="selectedRecordId" :busy="listStatus==='loading'" :selection-disabled="claimBusy||claimSubmitting||!!cancelTarget" empty-text="暂无等待记录。设备申请遇到冲突时，可核对后主动加入等待。" @select="selectedRecordId=$event" @filter-change="!claimBusy&&!claimSubmitting&&!cancelTarget&&(selectedRecordId=null)" />
+      <article v-for="record in listStatus === 'verified' ? waits : []" v-show="selectedRecordId===record.id" :key="record.id" class="wait-record selected-wait-record" :id="`wait-record-${record.id}`">
         <h3>等待 #{{ record.id }} · {{ labels[record.status] }}</h3>
         <p v-if="record.status === 'AFFECTED' && record.affected_issue">{{ record.affected_issue.kind === 'FAULT' ? '故障' : '维护' }} #{{ record.affected_issue.id }} · {{ record.affected_issue.reason || '交接受阻' }}。保留原名额和顺序，等待可交接。</p>
         <p>{{ record.server }} · {{ record.gpu_identifier }} · {{ record.duration_minutes ?? '待确认' }} 分钟</p>
@@ -553,6 +557,7 @@ onBeforeUnmount(() => {
         </template>
         <p v-for="(conflict, index) in claimResult?.conflicts ?? []" :key="index">{{ conflict.message }}：{{ time(conflict.overlap.start_at) }}–{{ time(conflict.overlap.end_at) }}</p>
       </section>
+      <details class="record-audit" :open="!!warning||displayed.some(data=>!states[data.request_id]?.result)"><summary>提交记录与结果核对</summary>
       <h3>原等待请求核对</h3>
       <p v-if="warning" class="error" role="alert">{{ warning }}</p>
       <p v-if="!displayed.length && !warning">暂无未确认等待请求</p>
@@ -576,6 +581,7 @@ onBeforeUnmount(() => {
         </template>
         <p v-if="states[data.request_id]?.error" class="error" role="alert">{{ states[data.request_id].error }}</p>
       </article>
+      </details>
     </template>
   </section>
 </template>

@@ -1,5 +1,6 @@
 <script setup>
 import { computed, nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
+import ManagementTable from './ManagementTable.vue'
 import {
   beijingStart, cancelReservation, changeReservation, isTerminalReservationChange, listReservations,
   reservationChangeFieldErrors, startReservation, timestampMicroseconds,
@@ -13,6 +14,10 @@ const props = defineProps({
 })
 const emit = defineEmits(['session-changed', 'usage-changed'])
 const reservations = ref([])
+const selectedRecordId=ref(null)
+const reservationColumns=[{key:'device',label:'设备 / 服务器'},{key:'period',label:'预约时段（北京时间）'},{key:'status',label:'状态'}]
+const reservationRows=computed(()=>reservations.value.map(item=>({id:item.id,device:item.gpu_identifier+'\n'+item.server,period:formatPeriod(item),status:reservationStatus(item)})))
+const recordBusy=computed(()=>submitting.value||!!draft.value||!!cancellation.value||!!starting.value)
 const devices = ref([])
 const loaded = ref(false)
 const loading = ref(false)
@@ -464,12 +469,13 @@ onMounted(() => {
   refreshTimer = window.setInterval(refreshStartStatus, 5000)
   document.addEventListener('visibilitychange', refreshStartStatus)
 })
-watch([() => props.notificationTarget, reservations, loading, submitting, sessionHidden], async () => {
+watch([() => props.notificationTarget, reservations, loading, submitting, sessionHidden,recordBusy], async () => {
   const target = props.notificationTarget
   if (!target || target.type !== 'reservation' || target.nonce === handledNotification
-    || sessionHidden.value || loading.value || submitting.value || successfulReadRevision !== props.revision) return
+    || sessionHidden.value || loading.value || recordBusy.value || successfulReadRevision !== props.revision) return
   if (!reservations.value.some((item) => item.id === target.id)) return
   handledNotification = target.nonce
+  selectedRecordId.value=target.id
   await nextTick()
   const record = document.getElementById(`reservation-record-${target.id}`)
   record?.scrollIntoView({ block: 'center' })
@@ -494,9 +500,11 @@ onUnmounted(() => {
     </button>
     <p v-if="loading" role="status">正在读取预约…</p>
     <p v-if="listError" class="error" role="alert">{{ listError }}</p>
-    <p v-if="loaded && !reservations.length">暂无预约</p>
-    <ul v-else-if="reservations.length" class="reservation-list">
-      <li v-for="reservation in reservations" :id="`reservation-record-${reservation.id}`" :key="reservation.id" tabindex="-1">
+    <ManagementTable name="预约记录" noun="预约" :rows="reservationRows" :columns="reservationColumns" :selected-id="selectedRecordId" :busy="loading" :selection-disabled="recordBusy" empty-text="暂无预约，请从设备查询与申请发起预约。" @select="selectedRecordId=$event" @filter-change="!recordBusy&&(selectedRecordId=null)" />
+    <div v-show="selectedRecordId!==null" class="record-detail-workspace" aria-label="预约详情与办理" role="region">
+    <header class="record-detail-title"><div><span>预约办理</span><h3>预约 #{{ selectedRecordId }}</h3></div><button class="button-secondary" :disabled="recordBusy" @click="selectedRecordId=null">关闭预约详情</button></header>
+    <ul v-if="reservations.length" class="reservation-list">
+      <li v-for="reservation in reservations" v-show="selectedRecordId===reservation.id" :id="`reservation-record-${reservation.id}`" :key="reservation.id" tabindex="-1">
         <strong>{{ reservation.server }} · {{ reservation.gpu_identifier }}</strong>
         <p :role="reservation.start_pending ? 'status' : undefined">预约 #{{ reservation.id }} · {{ reservationStatus(reservation) }}</p>
         <p>{{ formatPeriod(reservation) }}（北京时间）</p>
@@ -637,6 +645,7 @@ onUnmounted(() => {
         </li>
       </ul>
     </section>
+    </div>
   </section>
 </template>
 

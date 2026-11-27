@@ -81,8 +81,8 @@ development_status:
 handoff:
   prepared_on: "2026-11-27"
   timezone: "Asia/Shanghai"
-  scope: "management-system-v2-frontend-backend-sql-tests-video-documents"
-  validation_report: "docs/v2-validation.json"
+  scope: "management-system-v2.1-tabbed-records-sql-tests-video-documents"
+  validation_report: "docs/v21-validation.json"
   course_submission_ready: false
   video_included: true
 
@@ -109,3 +109,19 @@ v2_iteration:
 # 本次交接复跑：546项后端通过，前端构建/恢复校验及演示启动通过；见docs/handoff-validation.json。
 
 # ZIP/桌面复制在归档后单独核验，结果随压缩包旁的 .zip.verify.json 交付。
+
+
+v21_iteration:
+  user_request: "更加系统化，原要求逐项落实"
+  date: "2026-11-27"
+  v21-01-management-tables-filters-pagination-and-record-workspaces: done
+  v21-02-portal-login-and-open-page-tabs: done
+  v21-03-itemized-requirements-audit: review
+  v21-04-real-browser-regression: done
+  v21-05-refresh-ten-minute-page-only-video: in-progress
+  current_ui_checkpoints: 72
+  quick_backend_cases: 56
+  backend_business_code_changed: false
+  full_backend_evidence: "tests/evidence/backend-full/result.json"
+  current_validation_report: "docs/v21-validation.json"
+  requirements_audit: "00-要求逐项验收.md"
