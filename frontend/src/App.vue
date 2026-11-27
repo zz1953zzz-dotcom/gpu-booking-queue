@@ -1,6 +1,8 @@
 <script setup>
-import { onMounted, onUnmounted, ref } from 'vue'
+import { computed, nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
 import { auth } from './auth.js'
+import SystemIcon from './SystemIcon.vue'
+import SystemDashboard from './SystemDashboard.vue'
 import DevicePanel from './DevicePanel.vue'
 import DeviceSearch from './DeviceSearch.vue'
 import ReservationPanel from './ReservationPanel.vue'
@@ -39,6 +41,7 @@ function openNotificationRecord(item) {
   notificationTarget.value = { ...item.record, nonce: crypto.randomUUID() }
   if (item.record.type === 'use') usageRevision.value++
   if (item.record.type === 'reservation') reservationRevision.value++
+  navigate(item.entry?.type === 'handoff_review' && account.value?.roles.includes('admin') ? 'verification' : item.record.type === 'reservation' ? 'reservations' : 'usage')
 }
 let refreshQueued = false
 const sessionVerifications = new Set()
@@ -166,133 +169,89 @@ onMounted(() => {
   checkSession()
 })
 onUnmounted(() => document.removeEventListener('visibilitychange', checkVisibleSession))
+
+const activeView = ref('dashboard'), mobileNav = ref(false), routeWarning = ref('')
+const contentArea = ref(null)
+const pageDefinitions = [
+  { id:'dashboard', label:'工作台', icon:'home', group:'总览', description:'集中查看设备、个人安排和待处理事项。' },
+  { id:'search', label:'设备查询与申请', icon:'search', group:'资源使用', description:'按时段、时长和总显存筛选设备，核对后发起申请。' },
+  { id:'reservations', label:'我的预约', icon:'calendar', group:'资源使用', role:'member', description:'查看确认时段，修改预约、取消或登记开始。' },
+  { id:'usage', label:'我的用卡', icon:'activity', group:'资源使用', role:'member', description:'管理当前用卡、预计结束、续用与实际释放。' },
+  { id:'waiting', label:'排队与领取', icon:'queue', group:'资源使用', role:'member', description:'查看等待顺序、领取分配与超时处理结果。' },
+  { id:'notifications', label:'消息中心', icon:'bell', group:'协作与消息', description:'核对站内提醒和关联业务记录。' },
+  { id:'coordination', label:'安排协调', icon:'team', group:'协作与消息', description:'查看安排调整方案和本人确认进度。' },
+  { id:'confirmations', label:'维护调整确认', icon:'check', group:'协作与消息', role:'member', description:'逐版核对涉及本人的维护调整，表达或撤回意见。' },
+  { id:'recovery', label:'原申请恢复', icon:'history', group:'协作与消息', role:'member', description:'结果不确定时，按原请求编号查询和重试。' },
+  { id:'devices', label:'设备台账', icon:'server', group:'管理员', role:'admin', description:'登记服务器与GPU，补填型号、显存等基础资料。' },
+  { id:'preview', label:'维护影响预览', icon:'search', group:'管理员', role:'admin', description:'只读核对维护与预约、用卡、领取和等待的交集。' },
+  { id:'maintenance', label:'维护计划', icon:'calendar', group:'管理员', role:'admin', description:'保存挂起方案、收集意见并执行最终复检。' },
+  { id:'faults', label:'故障与恢复', icon:'tool', group:'管理员', role:'admin', description:'登记设备故障、维护到点和修复恢复事实。' },
+  { id:'verification', label:'释放核实', icon:'shield', group:'管理员', role:'admin', description:'核对交接障碍，保存依据与代登记记录。' },
+  { id:'account', label:'账号信息', icon:'shield', group:'个人', description:'查看当前身份与权限；离开时请退出登录。' },
+]
+const pages = computed(() => pageDefinitions.filter(page => !page.role || account.value?.roles.includes(page.role)))
+const groups = computed(() => [...new Set(pages.value.map(page => page.group))].map(name => ({name,pages:pages.value.filter(page => page.group === name)})))
+const currentPage = computed(() => pages.value.find(page => page.id === activeView.value) || pageDefinitions[0])
+const revision = computed(() => reservationRevision.value + usageRevision.value + waitRevision.value)
+const todayLabel = new Intl.DateTimeFormat('zh-CN',{timeZone:'Asia/Shanghai',year:'numeric',month:'long',day:'numeric',weekday:'long'}).format(new Date())
+function navigate(id, replace = false) {
+  if(!account.value) return
+  if(!pages.value.some(page => page.id === id)) {
+    routeWarning.value = '该页面不可用或当前账号没有访问权限，已返回工作台。'
+    id = 'dashboard'
+  } else routeWarning.value = ''
+  activeView.value=id; mobileNav.value=false
+  const hash='#/'+id
+  if(window.location.hash !== hash) {
+    if(replace) window.history.replaceState(null,'',hash)
+    else window.location.hash=hash
+  }
+  document.title=currentPage.value.label+' · 课题组GPU资源管理系统'
+  nextTick(() => {if(contentArea.value) contentArea.value.scrollTop=0})
+}
+function readRoute() {
+  const id=window.location.hash.replace(/^#\/?/,'') || 'dashboard'
+  if(account.value) navigate(id,true)
+}
+watch(() => account.value ? `${account.value.id}:${account.value.roles.join(',')}` : '', () => {
+  if(account.value) readRoute()
+  else {activeView.value='dashboard';mobileNav.value=false;document.title='登录 · 课题组GPU资源管理系统'}
+})
+onMounted(() => {window.addEventListener('hashchange',readRoute);readRoute()})
+onUnmounted(() => window.removeEventListener('hashchange',readRoute))
 </script>
-
 <template>
-  <header class="site-header">课题组 GPU 预约与排队系统</header>
-  <main>
-    <section class="account-card" aria-labelledby="account-title">
-      <template v-if="!checked">
-        <h1 id="account-title">账号状态</h1>
-        <p v-if="pending" role="status">正在读取登录状态…</p>
-        <template v-else>
-          <p v-if="error" class="error" role="alert">{{ error }}</p>
-          <button type="button" @click="checkSession">重试</button>
-        </template>
-      </template>
-
-      <template v-else-if="account">
-        <h1 id="account-title">当前账号</h1>
-        <dl class="identity">
-          <div>
-            <dt>账号</dt>
-            <dd>{{ account.username }}</dd>
-          </div>
-          <div>
-            <dt>角色</dt>
-            <dd>{{ account.roles.map((role) => roleLabels[role] ?? role).join('、') }}</dd>
-          </div>
-        </dl>
-        <p v-if="error" class="error" role="alert">{{ error }}</p>
-        <p v-else-if="!pending && retryLogoutFor === account.id" class="error" role="alert">当前仍处于登录状态，请重试退出。</p>
-        <button type="button" :disabled="!!pending" @click="logout">{{ pending === 'logout' ? '正在退出…' : '退出登录' }}</button>
-      </template>
-
-      <template v-else>
-        <h1 id="account-title">账号登录</h1>
-        <p class="description">使用负责人预配的课题组账号登录。</p>
-        <form novalidate @submit.prevent="login">
-          <label for="username">账号</label>
-          <input id="username" v-model="username" name="username" autocomplete="username" required>
-          <label for="password">密码</label>
-          <input id="password" v-model="password" name="password" type="password" autocomplete="current-password" required>
-          <p v-if="error" class="error" role="alert">{{ error }}</p>
-          <button type="submit" :disabled="!!pending">{{ pending === 'login' ? '正在登录…' : '登录' }}</button>
-        </form>
-      </template>
-    </section>
-    <DeviceSearch
-      v-if="account"
-      :key="`search-${account.deviceSession ?? account.id}`"
-      :account="account"
-      :recovered-application="recoveredApplication"
-      :wait-revision="waitRevision"
-      :session-pending="!!pending || !checked"
-      @session-changed="recheckReservationSession"
-      @reservation-confirmed="reservationRevision++"
-      @usage-confirmed="usageRevision++"
-    />
-    <NotificationPanel
-      v-if="account"
-      :key="`notifications-${account.id}-${account.roles.join('-')}`"
-      :account-id="account.id"
-      :session-pending="!!pending || !checked"
-      @session-changed="recheckReservationSession"
-      @open-record="openNotificationRecord"
-    />
-    <ApplicationRecovery v-if="account?.roles.includes('member')"
-      :key="`application-recovery-${account.id}`" :account-id="account.id"
-      :session-pending="!!pending || !checked" @session-changed="recheckReservationSession"
-      @settled="recoveredOriginal" />
-    <WaitPanel v-if="account?.roles.includes('member')"
-      :key="`waits-${account.id}`" :account-id="account.id" :session-pending="!!pending || !checked"
-      @session-changed="recheckReservationSession" @settled="waitRevision++"
-      @claimed="usageRevision++; reservationRevision++; waitRevision++" />
-    <ReservationPanel
-      v-if="account?.roles.includes('member')"
-      :key="`reservations-${account.deviceSession ?? account.id}`"
-      :account-id="account.id"
-      :revision="reservationRevision"
-      :notification-target="notificationTarget"
-      :session-pending="!!pending || !checked"
-      @session-changed="recheckReservationSession"
-      @usage-changed="usageRevision++"
-    />
-    <UsagePanel
-      v-if="account?.roles.includes('member')"
-      :key="`usage-${account.deviceSession ?? account.id}`"
-      :account-id="account.id"
-      :revision="usageRevision"
-      :notification-target="notificationTarget"
-      :session-pending="!!pending || !checked"
-      @session-changed="recheckReservationSession"
-      @usage-changed="reservationRevision++"
-    />
-    <CoordinationPanel v-if="account"
-      :key="`coordination-${account.deviceSession ?? account.id}`" :account="account"
-      :session-pending="!checked || !!pending" @session-changed="checkSession"
-      @changed="reservationRevision++; usageRevision++; waitRevision++" />
-    <MaintenanceConfirmations v-if="account?.roles.includes('member')"
-      :key="`maintenance-confirmations-${account.deviceSession ?? account.id}`"
-      :account-id="account.id" :session-pending="!checked || !!pending"
-      @session-changed="checkSession" />
-    <ReleaseVerificationPanel v-if="account?.roles.includes('admin') && account.deviceSession"
-      :key="`release-verifications-${account.deviceSession}`" :account-id="account.id" :device-session="account.deviceSession"
-      :notification-target="notificationTarget" :session-pending="!checked || !!pending" @session-changed="checkSession"
-      @changed="reservationRevision++; usageRevision++; waitRevision++" />
-    <FaultPanel v-if="account?.roles.includes('admin') && account.deviceSession"
-      :key="`faults-${account.deviceSession}`" :account-id="account.id" :device-session="account.deviceSession"
-      :session-pending="!checked || !!pending" @session-changed="checkSession"
-      @changed="reservationRevision++; usageRevision++; waitRevision++" />
-    <MaintenancePlans v-if="account?.roles.includes('admin') && account.deviceSession"
-      :key="`maintenance-plans-${account.deviceSession}`"
-      :account-id="account.id" :device-session="account.deviceSession" :session-pending="!checked || !!pending" :session-unverified="!checked"
-      @session-changed="checkSession" @activated="reservationRevision++; usageRevision++; waitRevision++" />
-    <MaintenancePreview
-      v-if="account?.roles.includes('admin') && account.deviceSession"
-      :key="`maintenance-${account.deviceSession}`"
-      :device-session="account.deviceSession"
-      :session-pending="!checked || !!pending"
-      :session-unverified="!checked"
-      @session-changed="checkSession"
-    />
-    <DevicePanel
-      v-if="account?.roles.includes('admin') && account.deviceSession"
-      :key="account.deviceSession"
-      :device-session="account.deviceSession"
-      :session-pending="!checked || !!pending"
-      :session-unverified="!checked"
-      @session-changed="checkSession"
-    />
+  <main v-if="!account" class="login-screen">
+    <section class="login-introduction"><div class="login-brand"><span class="brand-mark"><SystemIcon name="chip" :size="27" /></span><strong>课题组资源管理</strong></div><div class="login-copy"><span class="login-kicker">GPU 预约与排队系统</span><h1>资源清晰，<br>用卡有序。</h1><p>从查找空档到确认交接，<br>把课题组的设备安排放在同一个系统。</p><div class="login-feature"><SystemIcon name="calendar" /><span>按时段预约，提交时复检</span></div><div class="login-feature"><SystemIcon name="queue" /><span>主动排队，释放后领取</span></div><div class="login-feature"><SystemIcon name="shield" /><span>分角色管理，业务记录可追溯</span></div></div><div class="login-foot">课题组 GPU 资源管理系统</div></section>
+    <section class="login-form-area"><section class="login-card" aria-labelledby="account-title"><template v-if="!checked"><span class="login-form-tag">身份验证</span><h2 id="account-title">账号状态</h2><p v-if="pending" role="status">正在读取登录状态…</p><template v-else><p v-if="error" class="error" role="alert">{{ error }}</p><button @click="checkSession">重新查询登录状态</button></template></template><template v-else><span class="login-form-tag">欢迎使用</span><h2 id="account-title">账号登录</h2><p class="description">使用负责人预配的课题组账号登录。</p><form novalidate @submit.prevent="login"><label for="username">账号</label><input id="username" v-model="username" name="username" autocomplete="username" placeholder="请输入课题组账号" required><label for="password">密码</label><input id="password" v-model="password" name="password" type="password" autocomplete="current-password" placeholder="请输入密码" required><p v-if="error" class="error" role="alert">{{ error }}</p><button class="login-submit" type="submit" :disabled="!!pending">{{ pending==='login'?'正在登录…':'登录' }}</button></form><p class="login-help"><SystemIcon name="info" :size="16" />如需开通账号，请联系课题组负责人。</p></template></section><p class="login-page-foot">预约、用卡、交接信息以系统确认记录为准。</p></section>
   </main>
+  <div v-else class="system-layout">
+    <button v-if="mobileNav" class="nav-backdrop" aria-label="收起导航" @click="mobileNav=false"></button>
+    <aside class="system-sidebar" :class="{open:mobileNav}"><a class="sidebar-brand" href="#/dashboard" @click.prevent="navigate('dashboard')"><span class="brand-mark"><SystemIcon name="chip" :size="24" /></span><span><strong>GPU 资源管理</strong><small>课题组预约与排队系统</small></span></a><nav class="system-navigation" aria-label="系统主导航"><section v-for="group in groups" :key="group.name" class="nav-group"><h2>{{ group.name }}</h2><a v-for="page in group.pages" :key="page.id" :href="`#/${page.id}`" :class="{selected:activeView===page.id}" :aria-current="activeView===page.id?'page':undefined" @click.prevent="navigate(page.id)"><SystemIcon :name="page.icon" :size="19" /><span>{{ page.label }}</span></a></section></nav><div class="sidebar-footer"><SystemIcon name="shield" :size="17" /><span>{{ account.roles.map(role=>roleLabels[role]).join(' / ') }}</span></div></aside>
+    <div class="system-main"><header class="system-topbar"><div class="topbar-location"><button class="mobile-toggle icon-button" :aria-expanded="mobileNav" aria-label="展开导航" @click="mobileNav=!mobileNav"><SystemIcon name="menu" /></button><span class="topbar-product">资源管理平台</span><SystemIcon name="chevron" :size="15" /><span>{{ currentPage.label }}</span></div><section class="topbar-account" aria-labelledby="current-account-title"><h2 id="current-account-title" class="sr-only">当前账号</h2><span class="topbar-avatar">{{ account.username.slice(0,1).toUpperCase() }}</span><span class="topbar-user"><strong>{{ account.username }}</strong><small>{{ account.roles.map(role=>roleLabels[role]).join(' / ') }}</small></span><button class="topbar-logout" :disabled="!!pending" @click="logout"><SystemIcon name="logout" :size="17" />{{ pending==='logout'?'正在退出…':'退出登录' }}</button></section></header>
+    <main ref="contentArea" class="system-workspace" id="main-content"><header class="page-heading"><div><h1>{{ currentPage.label }}</h1><p>{{ currentPage.description }}</p></div><time>{{ todayLabel }}</time></header>
+      <p v-if="routeWarning" class="route-warning" role="alert">{{ routeWarning }}</p>
+      <div v-if="!checked || error || retryLogoutFor===account.id" class="session-notice" role="status"><span>{{ error || (retryLogoutFor===account.id?'当前仍处于登录状态，请重试退出。':'正在核对登录状态，暂不能提交操作。') }}</span><button v-if="!pending" class="button-secondary" @click="checkSession">重新核对身份</button></div>
+
+      <div v-show="activeView==='dashboard'" class="module-page" data-view="dashboard"><SystemDashboard v-if="account" :key="`dashboard-${account.id}-${account.roles.join('-')}`" :account="account" :session-pending="!!pending || !checked" :revision="revision" :active="activeView==='dashboard'" @navigate="navigate" @session-changed="checkSession" /></div>
+      <div v-show="activeView==='search'" class="module-page" data-view="search">
+        <DeviceSearch :key="`search-${account.deviceSession ?? account.id}`" :account="account" :recovered-application="recoveredApplication" :wait-revision="waitRevision" :session-pending="!!pending || !checked" @session-changed="recheckReservationSession" @reservation-confirmed="reservationRevision++" @usage-confirmed="usageRevision++" />
+      </div>
+      <div v-show="activeView==='notifications'" class="module-page" data-view="notifications"><NotificationPanel :key="`notifications-${account.id}-${account.roles.join('-')}`" :account-id="account.id" :session-pending="!!pending || !checked" @session-changed="recheckReservationSession" @open-record="openNotificationRecord" /></div>
+      <div v-if="account.roles.includes('member')" v-show="activeView==='recovery'" class="module-page" data-view="recovery"><ApplicationRecovery :key="`recovery-${account.id}`" :account-id="account.id" :session-pending="!!pending || !checked" @session-changed="recheckReservationSession" @settled="recoveredOriginal" /></div>
+      <div v-if="account.roles.includes('member')" v-show="activeView==='waiting'" class="module-page" data-view="waiting"><WaitPanel :key="`waits-${account.id}`" :account-id="account.id" :session-pending="!!pending || !checked" @session-changed="recheckReservationSession" @settled="waitRevision++" @claimed="usageRevision++;reservationRevision++;waitRevision++" /></div>
+      <div v-if="account.roles.includes('member')" v-show="activeView==='reservations'" class="module-page" data-view="reservations"><ReservationPanel :key="`reservations-${account.deviceSession ?? account.id}`" :account-id="account.id" :revision="reservationRevision" :notification-target="notificationTarget" :session-pending="!!pending || !checked" @session-changed="recheckReservationSession" @usage-changed="usageRevision++" /></div>
+      <div v-if="account.roles.includes('member')" v-show="activeView==='usage'" class="module-page" data-view="usage"><UsagePanel :key="`uses-${account.deviceSession ?? account.id}`" :account-id="account.id" :revision="usageRevision" :notification-target="notificationTarget" :session-pending="!!pending || !checked" @session-changed="recheckReservationSession" @usage-changed="reservationRevision++" /></div>
+      <div v-show="activeView==='coordination'" class="module-page" data-view="coordination"><CoordinationPanel :key="`coordination-${account.deviceSession ?? account.id}`" :account="account" :session-pending="!checked || !!pending" @session-changed="checkSession" @changed="reservationRevision++;usageRevision++;waitRevision++" /></div>
+      <div v-if="account.roles.includes('member')" v-show="activeView==='confirmations'" class="module-page" data-view="confirmations"><MaintenanceConfirmations :key="`confirmations-${account.deviceSession ?? account.id}`" :account-id="account.id" :session-pending="!checked || !!pending" @session-changed="checkSession" /></div>
+      <template v-if="account.roles.includes('admin') && account.deviceSession">
+        <div v-show="activeView==='verification'" class="module-page" data-view="verification"><ReleaseVerificationPanel :key="`verification-${account.deviceSession}`" :account-id="account.id" :device-session="account.deviceSession" :notification-target="notificationTarget" :session-pending="!checked || !!pending" @session-changed="checkSession" @changed="reservationRevision++;usageRevision++;waitRevision++" /></div>
+        <div v-show="activeView==='faults'" class="module-page" data-view="faults"><FaultPanel :key="`faults-${account.deviceSession}`" :account-id="account.id" :device-session="account.deviceSession" :session-pending="!checked || !!pending" @session-changed="checkSession" @changed="reservationRevision++;usageRevision++;waitRevision++" /></div>
+        <div v-show="activeView==='maintenance'" class="module-page" data-view="maintenance"><MaintenancePlans :key="`maintenance-${account.deviceSession}`" :account-id="account.id" :device-session="account.deviceSession" :session-pending="!checked || !!pending" :session-unverified="!checked" @session-changed="checkSession" @activated="reservationRevision++;usageRevision++;waitRevision++" /></div>
+        <div v-show="activeView==='preview'" class="module-page" data-view="preview"><MaintenancePreview :key="`preview-${account.deviceSession}`" :device-session="account.deviceSession" :session-pending="!checked || !!pending" :session-unverified="!checked" @session-changed="checkSession" /></div>
+        <div v-show="activeView==='devices'" class="module-page" data-view="devices"><DevicePanel :key="`devices-${account.deviceSession}`" :device-session="account.deviceSession" :session-pending="!!pending || !checked" :session-unverified="!checked" @session-changed="checkSession" /></div>
+      </template>
+      <div v-show="activeView==='account'" class="module-page" data-view="account"><section class="surface account-information" aria-label="账号信息"><div class="profile-avatar">{{ account.username.slice(0,1).toUpperCase() }}</div><h2>{{ account.username }}</h2><p>当前账号由课题组负责人预配</p><dl class="profile-details"><div><dt>账号编号</dt><dd>{{ account.id }}</dd></div><div><dt>当前角色</dt><dd>{{ account.roles.map(role => roleLabels[role]).join('、') }}</dd></div><div><dt>权限范围</dt><dd>{{ account.roles.includes('admin')?'含设备与维护管理权限':'本人预约、用卡与等待记录' }}</dd></div></dl><button :disabled="!!pending" @click="logout">退出登录</button></section></div>
+<footer class="workspace-footer"><span>课题组 GPU 资源管理系统</span><span>时间显示为北京时间</span></footer></main></div>
+  </div>
 </template>

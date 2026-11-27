@@ -123,6 +123,7 @@ onMounted(() => heading.value.focus())
 
 <template>
   <section class="application" aria-labelledby="application-title">
+    <button type="button" class="application-dismiss" aria-label="关闭用卡申请" @click="emit('close')">关闭</button>
     <h5 id="application-title" ref="heading" tabindex="-1">{{ scheduled ? '提前预约' : '立即使用' }}</h5>
     <p class="device-name">{{ device.server }} · {{ device.gpu_identifier }}</p>
     <div v-if="hasRisk" class="application-risk">
