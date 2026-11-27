@@ -85,7 +85,10 @@ def main():
     result_file=report/'result.json'
     def save():result_file.write_text(json.dumps(result,ensure_ascii=False,indent=2),encoding='utf-8')
     save()
-    python,node,npm,pg,data,env,started=prepare()
+    try:
+        python,node,npm,pg,data,env,started=prepare()
+    except BaseException as error:
+        result.update(status='FAIL',error=str(error),finished_at=datetime.now().isoformat(timespec='seconds'));save();raise
     try:
         logged([npm,'--prefix',ROOT/'frontend','run','build'],env,report/'frontend-build.log')
         result['frontend_build']='PASS';save()
