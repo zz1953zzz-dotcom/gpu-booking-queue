@@ -1,3 +1,5 @@
+> 历史材料（截至 2026-11-21）。本版 V2 的 SQL、视频、Git 和实跑状态请以根目录 README、DELIVERY-MISSING.md 及 docs/v2-validation.json 为准。以下保留原验收口径，历史性能与浏览器数字不冒充本轮重测。
+
 > 交接补充：本文件下文保留原包的课程审计。后续整理已新增顶层三个文档、README、双击运行/测试脚本、独立本机演示初始化及详细录屏操作说明。本次复跑结果见 [handoff-validation.json](handoff-validation.json)。本包未附视频；Git过程、团队资料和真人实验等缺项仍按实记录。
 
 # 最终交付检查（2026/11/21）

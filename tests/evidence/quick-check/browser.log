@@ -1,0 +1,10 @@
+SCENE 2 预约申请
+SCENE 3 预约修改
+SCENE 4 立即使用
+SCENE 5 冲突排队
+SCENE 6 登记释放
+SCENE 7 领取
+SCENE 8 刷新与释放
+SCENE 9 设备登记
+SCENE 10 维护预览
+WORKFLOW_PASS {"duration_seconds": 32.52, "reservation_id": 4, "first_usage_id": 1, "wait_id": 1, "claimed_usage_id": 2}

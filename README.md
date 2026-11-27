@@ -1,46 +1,74 @@
-# GPU预约与排队系统｜小组交接
+# 课题组 GPU 资源管理系统 V2.0
 
-本包对应课程红框要求，并补充同学要求的迭代计划、运行测试说明及详细录屏操作脚本。先解压完整文件夹再操作，不能直接在ZIP内运行。历史证据文件名较长，建议解压到较短目录（如 `D:\GPU课程`）。
+管理系统版：登录后进入工作台，左侧导航切换独立功能页。组员办理查询、预约、用卡和排队；管理员维护设备、预览维护影响、协调安排及处理故障。页面通过真实 Django API 读写 PostgreSQL，工作台统计来自当前账号的实际记录。
 
-本次实跑：**546项后端测试通过**，前端构建、原请求恢复校验及3账号/3GPU演示启动检查通过。完整Chromium套件本次未重跑，视频按用户要求不制作。
+**先完整解压到较短路径（例如 `D:\GPU-System`），再双击下列入口。不要在 ZIP 预览内运行。**
 
-## 交给同学的内容
-
-| 文件或目录 | 用途 |
+| 点击入口 | 执行内容 |
 |---|---|
-| [decision-log.md](decision-log.md) | 原33条决策及实施验证索引，其中8条否决/实质修改；追加本次交接说明 |
-| [iteration-plan.md](iteration-plan.md) | 两轮冲刺、24个故事及已有实际起止时间；计划日期待团队确认 |
-| [sprint-status.yaml](sprint-status.yaml) | 4个史诗、24个故事均done；复盘仍optional |
-| [backend](backend/) / [frontend](frontend/) | 完整业务源码、迁移、锁定依赖、后端测试和浏览器测试 |
-| [01-test.cmd](01-test.cmd) | 双击：独占测试库 → 后端完整测试 → 构建/JS校验；任何步骤失败会返回失败 |
-| [02-start-demo.cmd](02-start-demo.cmd) | 双击：独立数据库 → 迁移 → 演示数据 → 服务和扫描任务 |
-| [录屏操作说明.md](录屏操作说明.md) / [demo](demo/) | 约10分钟录屏脚本：逐步输入、按钮和预期结果（本包未附视频） |
-| [docs/requirements-evidence.md](docs/requirements-evidence.md) | 30FR/5NFR逐项测试证据；NFR004真人部分仍未完成 |
-| [docs/handoff-validation.json](docs/handoff-validation.json) | 本次整理后实际复跑结果，和历史验收分别记录 |
+| [01-test.cmd](01-test.cmd) | 快速验收：构建前端、请求恢复校验、后端核心测试、新版浏览器回归；最终显示 PASS / 非零失败退出码 |
+| [02-start-demo.cmd](02-start-demo.cmd) | 启动数据库、后端、扫描任务、前端，自动打开系统页面 |
+| [03-export-database.cmd](03-export-database.cmd) | 演示服务运行时导出 SQL，并在全新临时库验证恢复 |
+| [04-full-test.cmd](04-full-test.cmd) | 完整 546 项后端回归，再执行新版浏览器回归；耗时较长 |
+| [10分钟系统演示.mp4](demo/10分钟系统演示.mp4) | 正常速度的实际页面操作，无解说、无字幕、无桌面或 Codex 界面 |
 
-## 第一次运行
+Markdown 阅读器若不支持直接启动 `.cmd`，在文件夹中双击同名文件即可。每次测试的详细日志和结果写入 `.local/check-日期时间/`，失败会返回非零退出码；不能只看窗口里某一行绿色文字。
 
-1. 使用 Windows 10/11，先安装 **Python 3.14、Node.js 24（含npm）、PostgreSQL 17**。原项目锁定基线为 Python 3.14.10、Node 24.22.3/npm 11.19.1、PostgreSQL 17.12；项目依赖使用包内锁文件安装。
-2. 安装时将 Python / Node 加入 PATH；PostgreSQL 安装在默认 `C:\Program Files\PostgreSQL\17` 时会自动识别。无需创建数据库或填写现有数据库密码。首次安装项目依赖需要联网。
-3. 双击 `01-test.cmd`，等待控制台完成。看到 `OK` 且最终退出码为0才表示通过，窗口会保留结果。新测试日志保存于 `.local/test-日期时间/backend.log`，同目录 `result.json` 记录退出码和结论。
-4. 双击 `02-start-demo.cmd`。启动就绪后自动打开 `http://127.0.0.1:5173/`；使用 `.local/demo-accounts.json` 中本机随机生成的演示账号密码。`demo-member`、`demo-waiter` 是组员，`demo-admin` 是管理员。
-5. 演示数据是3个虚构账号、3张GPU。原数据再次启动保留；结束时在启动窗口按 Ctrl+C，会关闭本次启动的前后端、扫描任务及本包数据库。
+## 首次启动
 
-找不到依赖时请按错误提示安装；自定义安装路径可在 PowerShell 设置 `GPU_PYTHON`（python.exe）、`GPU_NODE`（node.exe）、`GPU_NPM`（npm.cmd）、`GPU_PG_CTL`（pg_ctl.exe），再执行 `powershell -NoProfile -ExecutionPolicy Bypass -File .\tools\launch.ps1 -Mode test` 或 `-Mode start`。启动端口8000/5173须空闲。
+1. Windows 10/11，安装 **Python 3.14、Node.js 24（含 npm）、PostgreSQL 17**，将 Python / Node 加入 PATH。默认 PostgreSQL 安装目录会自动识别。依赖按包内锁文件安装，首次运行需联网下载 Python/npm 依赖及 Chromium。
+2. 双击 [02-start-demo.cmd](02-start-demo.cmd)。默认前端 `http://127.0.0.1:5173/`、后端 `http://127.0.0.1:8000/`，数据库使用空闲端口。启动窗口显示 READY 后打开浏览器。
+3. 查看首次启动生成的 `.local/demo-accounts.json`：`demo-member` 和 `demo-waiter` 为组员，`demo-admin` 为管理员，密码在本机随机生成。
+4. 初始演示数据：**3 个虚构账号、2 台服务器、6 张 GPU、3 条次日/后日预约**。再次启动保留本机数据。结束时在启动窗口按 Ctrl+C 关闭本次服务。
 
-脚本在 `.local/postgres-data` 内初始化独立、仅监听127.0.0.1的演示实例，使用随机数据库密码；完整测试用每次唯一的新测试库。`.local/`、`.venv/`、`node_modules/` 是本机生成内容，不应转发或提交。不要把POSTGRES变量指向业务库。
+启动器使用项目 `.local/postgres-data` 内独立数据库实例，仅监听本机，不需要填写其他数据库密码。`01/04` 测试另建唯一测试库，测试结束删除该测试库，不清空持久演示库。
 
-## 测试包含什么
+若依赖安装在自定义位置，在 PowerShell 设置 `GPU_PYTHON`、`GPU_NODE`、`GPU_NPM`、`GPU_PG_CTL` 为对应可执行文件路径，再执行：
 
-`01-test.cmd` 依次安装锁定依赖（仅首次/锁文件变化）、构建前端、执行 `frontend/tests/recovery_validation.mjs`，再运行 `python backend/manage.py test accounts devices --noinput -v 2`。后端包含真实PostgreSQL事务、并发、权限、截止、迁移和请求恢复检查。全量测试用时较长，请不要同时做性能测试。
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File .\tools\launch.ps1 -Mode start
+# -Mode test / full / export 对应另外三个入口
+```
 
-本入口不自动重跑全部浏览器专项；原Playwright脚本完整保留。需要复跑时，在项目虚拟环境执行 `python -m playwright install chromium`，根据 [详细技术说明](docs/original-README.md) 配置每套独占测试库和证据目录，执行对应的 `frontend/tests/browser_*.py`。原546个后端、299项Chromium和11项跨故事联验结论属于原包验收；本次结果只按本次实跑记录说明。
+8000/5173 端口被占用时，先关闭占用服务，或使用：
 
-## 课程提交前还要补的材料
+```powershell
+python .\tools\course.py start --backend-port 8800 --frontend-port 5180
+```
 
-源码故事完成与课程材料齐全分别记录。真实Git多次提交历史、成员姓名学号和贡献、原计划日期、实验A/B原始资料、NFR004真人60分钟接手及SM01/SM02真人测量尚未提供。录屏操作脚本不能代替这些记录，详见 [交付缺项](DELIVERY-MISSING.md)。
+## 源码、数据库和交付文档
 
-本包保留原始文字/JSON/日志及4.5最终浏览器和关键NFR截图；省去BMAD安装技能和重复的历史截图，被文档直接引用的课程资料保留于_references及原证据路径，以便传给同学。`omitted-historical-images.json` 列出省略图片，完整原图在用户提供的原ZIP。本包清单及SHA见 `HANDOFF-MANIFEST.json`；旧证据清单只描述原归档，不能用来要求本精简交接包包含所有旧图片。
+| 位置 | 内容 |
+|---|---|
+| [frontend/](frontend/) | Vue 3 前端：登录、固定侧栏、工作台、15 个角色可见模块；Vite 通过 `/api` 代理访问后端 |
+| [backend/](backend/) | Django / DRF 后端：认证、权限、业务服务、迁移、真实 PostgreSQL 测试 |
+| [database/](database/README.md) | `schema.sql` 结构、`gpu_reservation_demo.sql` 演示数据快照、恢复验证报告 |
+| [tests/](tests/README.md) | 新版端到端测试与录制入口；实际浏览器请求，无业务 API 模拟 |
+| [tools/](tools/) | 本机服务、独立数据库、测试、SQL 导出脚本 |
+| [decision-log.md](decision-log.md) | 原 33 条决策及本次系统重构决策，标明被否决方案和理由 |
+| [iteration-plan.md](iteration-plan.md) / [sprint-status.yaml](sprint-status.yaml) | 原 24 个故事和本次 V2 重构迭代、测试及交付状态 |
+| [retrospective.md](retrospective.md) | 前后对比、实测度量、实验 A/B 的现有结论及缺口、后续行动 |
+| [docs/v2-validation.json](docs/v2-validation.json) | 本版实跑结论，日志和截图见 `tests/evidence/` |
+| [process/](process/README.md) | 本轮实际 Git 提交记录与可恢复的 Git bundle；历史材料来源说明 |
 
-AI使用：本次文件整理、辅助脚本和录屏操作说明由Codex协助完成；不将自动操作记作真人接手实验或小组成员贡献。
+前端、后端和数据库目录分别交付；开发启动仍由一个脚本协同启动，便于同学运行。数据库 SQL 是课程提交快照，正常启动使用迁移和动态演示数据，无需先手动导入。源码与依赖环境分离，不转发 `.venv/`、`node_modules/`、`.local/` 或本机随机密码。
 
+## 系统页面和演示流程
+
+组员：工作台 → 设备查询与申请 → 我的预约 → 我的用卡 → 排队与领取 → 消息中心 → 安排协调 → 维护调整确认 → 原申请恢复 → 账号信息。
+
+管理员：工作台 → 设备查询 → 设备台账 → 维护影响预览 → 维护计划 → 故障与恢复 → 释放核实 → 安排协调 → 消息中心 → 账号信息。管理员功能同时受后端权限校验约束。
+
+演示依次操作：登录与工作台、设备查询、提前预约和改期、立即使用、另一组员冲突排队、原使用者释放、等待者领取和释放、管理员登记 GPU、维护影响预览及管理模块。视频里的操作发生在独立虚构演示数据库内。章节时间见 [demo/README.md](demo/README.md)。
+
+本系统登记预约、占用及交接事实，不执行服务器上的训练任务、不采集实时剩余显存、不提供校级学籍/成绩管理。GPU 调度规则沿用课程已实现范围。
+
+## 测试口径与过程材料
+
+快速入口运行 `accounts`、`devices.test_application`、`devices.test_search`、`devices.test_maintenance_preview` 后端核心分支，以及 `tests/system_e2e.py`。浏览器覆盖角色导航/直达保护、草稿保留、返回、手机布局、预约改期、冲突排队、释放领取、设备登记和维护预览。完整入口把后端范围扩展到 `accounts devices` 的 546 项。
+
+旧 `frontend/tests/browser_*.py` 是原版页面的历史专项脚本，部分定位依赖原单页布局；本版主入口不声称这些旧 299 项浏览器专项全部重跑。NFR 性能/通知旧测量的证据口径及本版重跑范围见 [tests/README.md](tests/README.md)。
+
+本版已形成真实本地 Git 多次提交，可通过 bundle 恢复。这是本轮 AI 辅助实现过程，不代表原 24 故事完整开发历史或组员个人贡献。成员姓名学号、实际分工、真人接手测量和课程实验 A/B 原始对照仍须团队补齐，详见 [DELIVERY-MISSING.md](DELIVERY-MISSING.md)。
+
+AI 使用声明：Codex 辅助 UI 重构、脚本、自动测试、文档及网页操作录制，使用 frontend-design 技能指导布局；不把自动操作写成真人实验或小组成员贡献。原业务规则和历史证据保留来源日期。
