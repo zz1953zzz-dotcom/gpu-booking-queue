@@ -1,0 +1,272 @@
+[
+  {
+    "fr": "FR-001",
+    "story": "1.3",
+    "adr": "ADR-001",
+    "witness_test_id": "devices.test_search.DeviceSearchTests.test_scheduled_crosses_year",
+    "source": "backend/devices/test_search.py",
+    "successful_log": "_bmad-output/implementation-artifacts/evidence/4-5/first-wide-attempt/root-final-backend-remaining.log",
+    "status": "evidence-present"
+  },
+  {
+    "fr": "FR-002",
+    "story": "1.3",
+    "adr": "ADR-001",
+    "witness_test_id": "devices.test_search.DeviceSearchTests.test_decimal_minimum_and_missing_memory",
+    "source": "backend/devices/test_search.py",
+    "successful_log": "_bmad-output/implementation-artifacts/evidence/4-5/first-wide-attempt/root-final-backend-remaining.log",
+    "status": "evidence-present"
+  },
+  {
+    "fr": "FR-003",
+    "story": "1.4",
+    "adr": "ADR-001",
+    "witness_test_id": "devices.test_availability.DeviceAvailabilityTests.test_status_priority_preserves_all_match_ids_and_reasons",
+    "source": "backend/devices/test_availability.py",
+    "successful_log": "_bmad-output/implementation-artifacts/evidence/4-5/first-wide-attempt/root-final-backend-remaining.log",
+    "status": "evidence-present"
+  },
+  {
+    "fr": "FR-004",
+    "story": "1.4",
+    "adr": "ADR-001",
+    "witness_test_id": "devices.test_availability.DeviceAvailabilityTests.test_database_rejects_estimates_without_update_timestamp",
+    "source": "backend/devices/test_availability.py",
+    "successful_log": "_bmad-output/implementation-artifacts/evidence/4-5/first-wide-attempt/root-final-backend-remaining.log",
+    "status": "evidence-present"
+  },
+  {
+    "fr": "FR-005",
+    "story": "2.1",
+    "adr": "ADR-001",
+    "witness_test_id": "devices.test_application.DeviceApplicationTests.test_scheduled_recheck_preserves_offset_and_cross_year_end",
+    "source": "backend/devices/test_application.py",
+    "successful_log": "_bmad-output/implementation-artifacts/evidence/4-5/first-wide-attempt/root-final-backend-remaining.log",
+    "status": "evidence-present"
+  },
+  {
+    "fr": "FR-006",
+    "story": "2.2",
+    "adr": "ADR-002",
+    "witness_test_id": "devices.test_reservations.ScheduledReservationTests.test_30_live_http_races_preserve_order_and_refresh",
+    "source": "backend/devices/test_reservations.py",
+    "successful_log": "_bmad-output/implementation-artifacts/evidence/4-5/first-wide-attempt/root-final-backend-remaining.log",
+    "status": "evidence-present"
+  },
+  {
+    "fr": "FR-007",
+    "story": "2.3",
+    "adr": "ADR-002",
+    "witness_test_id": "devices.test_immediate.ImmediateUseTests.test_handoff_ignores_estimates_and_respects_contact_visibility",
+    "source": "backend/devices/test_immediate.py",
+    "successful_log": "_bmad-output/implementation-artifacts/evidence/4-5/first-wide-attempt/root-final-backend-remaining.log",
+    "status": "evidence-present"
+  },
+  {
+    "fr": "FR-008",
+    "story": "2.4",
+    "adr": "ADR-002",
+    "witness_test_id": "devices.test_reservation_change.ReservationChangeTests.test_conflicts_include_target_and_own_intersections_and_keep_live_record",
+    "source": "backend/devices/test_reservation_change.py",
+    "successful_log": "_bmad-output/implementation-artifacts/evidence/4-5/first-wide-attempt/root-final-backend-remaining.log",
+    "status": "evidence-present"
+  },
+  {
+    "fr": "FR-009",
+    "story": "2.5",
+    "adr": "ADR-002",
+    "witness_test_id": "devices.test_cancellations.ReservationCancellationTests.test_cancel_wins_and_match_is_visible_only_after_commit",
+    "source": "backend/devices/test_cancellations.py",
+    "successful_log": "_bmad-output/implementation-artifacts/evidence/4-5/first-wide-attempt/root-final-backend-remaining.log",
+    "status": "evidence-present"
+  },
+  {
+    "fr": "FR-010",
+    "story": "2.6",
+    "adr": "ADR-003",
+    "witness_test_id": "devices.test_starts.ReservationStartTests.test_scan_deadline_and_post_expiry_obstruction",
+    "source": "backend/devices/test_starts.py",
+    "successful_log": "_bmad-output/implementation-artifacts/evidence/4-5/first-wide-attempt/root-final-backend-remaining.log",
+    "status": "evidence-present"
+  },
+  {
+    "fr": "FR-011",
+    "story": "2.7",
+    "adr": "ADR-002",
+    "witness_test_id": "devices.test_uses.DeviceUseTests.test_estimate_empty_updated_and_cleared_preserves_period_and_quota",
+    "source": "backend/devices/test_uses.py",
+    "successful_log": "_bmad-output/implementation-artifacts/evidence/4-5/first-wide-attempt/root-final-backend-remaining.log",
+    "status": "evidence-present"
+  },
+  {
+    "fr": "FR-012",
+    "story": "2.8",
+    "adr": "ADR-002",
+    "witness_test_id": "devices.test_extensions.ExtensionTests.test_original_reservation_duration_and_cumulative_limit",
+    "source": "backend/devices/test_extensions.py",
+    "successful_log": "_bmad-output/implementation-artifacts/evidence/4-5/first-wide-attempt/root-final-backend-remaining.log",
+    "status": "evidence-present"
+  },
+  {
+    "fr": "FR-013",
+    "story": "2.7",
+    "adr": "ADR-002",
+    "witness_test_id": "devices.test_uses.DeviceUseTests.test_concurrent_release_replays_single_result_on_independent_connections",
+    "source": "backend/devices/test_uses.py",
+    "successful_log": "_bmad-output/implementation-artifacts/evidence/4-5/first-wide-attempt/root-final-backend-remaining.log",
+    "status": "evidence-present"
+  },
+  {
+    "fr": "FR-014",
+    "story": "2.9",
+    "adr": "ADR-003",
+    "witness_test_id": "devices.test_notifications.NotificationTests.test_ac01_02_10_end_boundary_preserves_use_and_exact_message",
+    "source": "backend/devices/test_notifications.py",
+    "successful_log": "_bmad-output/implementation-artifacts/evidence/4-5/first-wide-attempt/root-final-backend-remaining.log",
+    "status": "evidence-present"
+  },
+  {
+    "fr": "FR-015",
+    "story": "3.1",
+    "adr": "ADR-002",
+    "witness_test_id": "devices.test_waiting.WaitingTests.test_all_four_quota_states_include_null_legacy_metadata",
+    "source": "backend/devices/test_waiting.py",
+    "successful_log": "_bmad-output/implementation-artifacts/evidence/4-5/first-wide-attempt/root-final-backend-remaining.log",
+    "status": "evidence-present"
+  },
+  {
+    "fr": "FR-016",
+    "story": "3.2",
+    "adr": "ADR-002",
+    "witness_test_id": "devices.test_matching.GapMatchingTests.test_ac01_actual_recheck_gap_1530_to_1600",
+    "source": "backend/devices/test_matching.py",
+    "successful_log": "_bmad-output/implementation-artifacts/evidence/4-5/first-wide-attempt/root-final-backend-remaining.log",
+    "status": "evidence-present"
+  },
+  {
+    "fr": "FR-017",
+    "story": "3.3",
+    "adr": "ADR-003",
+    "witness_test_id": "devices.test_claim_publication.ClaimPublicationTests.test_ac20_no_notification_at_six_seconds_is_failure_with_original_readiness_fact",
+    "source": "backend/devices/test_claim_publication.py",
+    "successful_log": "_bmad-output/implementation-artifacts/evidence/4-5/first-wide-attempt/root-final-backend-remaining.log",
+    "status": "evidence-present"
+  },
+  {
+    "fr": "FR-018",
+    "story": "3.4",
+    "adr": "ADR-002",
+    "witness_test_id": "devices.test_claims.ClaimTests.test_ac03_04_11_12_http_unique_use_idempotence_and_readonly_original_result",
+    "source": "backend/devices/test_claims.py",
+    "successful_log": "_bmad-output/implementation-artifacts/evidence/4-5/root-final-backend-claims.log",
+    "status": "evidence-present"
+  },
+  {
+    "fr": "FR-019",
+    "story": "3.5",
+    "adr": "ADR-002",
+    "witness_test_id": "devices.test_wait_cancellations.WaitCancellationHTTPRaces.test_cons02_real_http_forty_five_rounds_observe_independent_pg_lock_wait",
+    "source": "backend/devices/test_wait_cancellations.py",
+    "successful_log": "_bmad-output/implementation-artifacts/evidence/4-5/first-wide-attempt/root-final-backend-remaining.log",
+    "status": "evidence-present"
+  },
+  {
+    "fr": "FR-020",
+    "story": "3.5",
+    "adr": "ADR-003",
+    "witness_test_id": "devices.test_wait_cancellations.WaitCancellationTests.test_generic_and_cancel_sources_remain_distinct_after_successor_timeouts",
+    "source": "backend/devices/test_wait_cancellations.py",
+    "successful_log": "_bmad-output/implementation-artifacts/evidence/4-5/first-wide-attempt/root-final-backend-remaining.log",
+    "status": "evidence-present"
+  },
+  {
+    "fr": "FR-021",
+    "story": "4.3",
+    "adr": "ADR-003",
+    "witness_test_id": "devices.test_fault_recovery.FaultRecoveryTests.test_ac04_07_20_21_maintenance_with_ready_allocation_at_1600",
+    "source": "backend/devices/test_fault_recovery.py",
+    "successful_log": "_bmad-output/implementation-artifacts/evidence/4-5/first-wide-attempt/root-final-backend-remaining.log",
+    "status": "evidence-present"
+  },
+  {
+    "fr": "FR-022",
+    "story": "1.2",
+    "adr": "ADR-005",
+    "witness_test_id": "devices.tests.DeviceApiTests.test_admin_writes_require_csrf_header",
+    "source": "backend/devices/tests.py",
+    "successful_log": "_bmad-output/implementation-artifacts/evidence/4-5/first-wide-attempt/root-final-backend-remaining.log",
+    "status": "evidence-present"
+  },
+  {
+    "fr": "FR-023",
+    "story": "4.1",
+    "adr": "ADR-001",
+    "witness_test_id": "devices.test_maintenance_preview.MaintenancePreviewTests.test_confirmed_use_overlap_survives_earlier_estimated_end",
+    "source": "backend/devices/test_maintenance_preview.py",
+    "successful_log": "_bmad-output/implementation-artifacts/evidence/4-5/first-wide-attempt/root-final-backend-remaining.log",
+    "status": "evidence-present"
+  },
+  {
+    "fr": "FR-024",
+    "story": "4.2",
+    "adr": "ADR-002",
+    "witness_test_id": "devices.test_maintenance.MaintenanceCoordinationTests.test_ac06_13_14_atomic_success_keeps_original_id_and_confirmation_snapshot",
+    "source": "backend/devices/test_maintenance.py",
+    "successful_log": "_bmad-output/implementation-artifacts/evidence/4-5/first-wide-attempt/root-final-backend-remaining.log",
+    "status": "evidence-present"
+  },
+  {
+    "fr": "FR-025",
+    "story": "4.3",
+    "adr": "ADR-003",
+    "witness_test_id": "devices.test_fault_recovery.FaultRecoveryTests.test_ac01_02_13_14_15_real_report_original_use_future_booking_and_private_notification",
+    "source": "backend/devices/test_fault_recovery.py",
+    "successful_log": "_bmad-output/implementation-artifacts/evidence/4-5/first-wide-attempt/root-final-backend-remaining.log",
+    "status": "evidence-present"
+  },
+  {
+    "fr": "FR-026",
+    "story": "4.4",
+    "adr": "ADR-005",
+    "witness_test_id": "devices.test_release_verification.ReleaseVerificationTests.test_ac04_14_15_auth02_four_branches_three_rounds_preserve_use_and_release",
+    "source": "backend/devices/test_release_verification.py",
+    "successful_log": "_bmad-output/implementation-artifacts/evidence/4-5/first-wide-attempt/root-final-backend-remaining.log",
+    "status": "evidence-present"
+  },
+  {
+    "fr": "FR-027",
+    "story": "4.5",
+    "adr": "ADR-002",
+    "witness_test_id": "devices.test_coordination.ArrangementCoordinationTests.test_ac07_actual_transfer_and_lock_time_recusal",
+    "source": "backend/devices/test_coordination.py",
+    "successful_log": "_bmad-output/implementation-artifacts/evidence/4-5/root-final-backend-arrangement-coordination.log",
+    "status": "evidence-present"
+  },
+  {
+    "fr": "FR-028",
+    "story": "1.1",
+    "adr": "ADR-005",
+    "witness_test_id": "accounts.tests.AuthTests.test_member_login_and_current_account",
+    "source": "backend/accounts/tests.py",
+    "successful_log": "_bmad-output/implementation-artifacts/evidence/4-5/first-wide-attempt/root-final-backend-remaining.log",
+    "status": "evidence-present"
+  },
+  {
+    "fr": "FR-029",
+    "story": "2.10",
+    "adr": "ADR-004",
+    "witness_test_id": "devices.test_recovery.ApplicationRecoveryTests.test_read_is_readonly_retry_requires_owner_csrf_binding_and_exact_parameters",
+    "source": "backend/devices/test_recovery.py",
+    "successful_log": "_bmad-output/implementation-artifacts/evidence/4-5/root-final-backend-recovery.log",
+    "status": "evidence-present"
+  },
+  {
+    "fr": "FR-030",
+    "story": "2.9",
+    "adr": "ADR-003",
+    "witness_test_id": "devices.test_notifications.NotificationTests.test_ac03_04_11_blocked_reservation_and_admin_keep_original_records",
+    "source": "backend/devices/test_notifications.py",
+    "successful_log": "_bmad-output/implementation-artifacts/evidence/4-5/first-wide-attempt/root-final-backend-remaining.log",
+    "status": "evidence-present"
+  }
+]
