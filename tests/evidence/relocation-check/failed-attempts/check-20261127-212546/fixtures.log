@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "C:\Users\chenyuren\Documents\Codex\2026-11-21\new-chat\work\clean-v2-smoke\课程系统\tools\seed_demo.py", line 26, in <module>
+    if Path(cursor.fetchone()[0]).resolve()!=(ROOT/'.local/postgres-data').resolve():
+            ~~~~~~~~~~~~~~~^^
+  File "C:\Users\chenyuren\Documents\Codex\2026-11-21\new-chat\work\clean-v2-smoke\课程系统\backend\.venv\Lib\site-packages\django\db\utils.py", line 98, in inner
+    return func(*args, **kwargs)
+  File "C:\Users\chenyuren\Documents\Codex\2026-11-21\new-chat\work\clean-v2-smoke\课程系统\backend\.venv\Lib\site-packages\psycopg\cursor.py", line 250, in fetchone
+    record = self._tx.load_row(self._pos, self._make_row)
+  File "psycopg_binary/_psycopg/transform.pyx", line 515, in psycopg_binary._psycopg.Transformer.load_row
+  File "psycopg_binary/types/string.pyx", line 160, in psycopg_binary._psycopg._TextLoader.cload
+UnicodeDecodeError: 'utf-8' codec can't decode byte 0xbf in position 75: invalid start byte

@@ -2,6 +2,8 @@
 
 管理系统版：登录后进入工作台，左侧导航切换独立功能页。组员办理查询、预约、用卡和排队；管理员维护设备、预览维护影响、协调安排及处理故障。页面通过真实 Django API 读写 PostgreSQL，工作台统计来自当前账号的实际记录。
 
+本版实跑：**546 项完整后端测试通过，快速入口 56 项核心测试及 54 个新版浏览器检查点通过，SQL 空库恢复通过，十分钟 MP4 已验证**。界面见 [工作台截图](docs/screenshots/workbench.png)，详细范围见 [验证汇总](docs/v2-validation.json)。
+
 **先完整解压到较短路径（例如 `D:\GPU-System`），再双击下列入口。不要在 ZIP 预览内运行。**
 
 | 点击入口 | 执行内容 |
@@ -16,12 +18,14 @@ Markdown 阅读器若不支持直接启动 `.cmd`，在文件夹中双击同名�
 
 ## 首次启动
 
-1. Windows 10/11，安装 **Python 3.14、Node.js 24（含 npm）、PostgreSQL 17**，将 Python / Node 加入 PATH。默认 PostgreSQL 安装目录会自动识别。依赖按包内锁文件安装，首次运行需联网下载 Python/npm 依赖及 Chromium。
+1. Windows 10/11 x64，安装 **Python 3.14、Node.js 24（含 npm）、PostgreSQL 17**，将 Python / Node 加入 PATH。默认 PostgreSQL 安装目录会自动识别。依赖按包内锁文件安装，首次运行需联网下载 Python/npm 依赖及 Chromium。
 2. 双击 [02-start-demo.cmd](02-start-demo.cmd)。默认前端 `http://127.0.0.1:5173/`、后端 `http://127.0.0.1:8000/`，数据库使用空闲端口。启动窗口显示 READY 后打开浏览器。
 3. 查看首次启动生成的 `.local/demo-accounts.json`：`demo-member` 和 `demo-waiter` 为组员，`demo-admin` 为管理员，密码在本机随机生成。
 4. 初始演示数据：**3 个虚构账号、2 台服务器、6 张 GPU、3 条次日/后日预约**。再次启动保留本机数据。结束时在启动窗口按 Ctrl+C 关闭本次服务。
 
 启动器使用项目 `.local/postgres-data` 内独立数据库实例，仅监听本机，不需要填写其他数据库密码。`01/04` 测试另建唯一测试库，测试结束删除该测试库，不清空持久演示库。
+
+这台电脑已有的本次 Python 3.14 / Node 24 / PostgreSQL 17 工具缓存会自动识别；转发到其他电脑时仍需先安装上面的依赖。不会把缓存或虚拟环境打入源码 ZIP。Windows 中文目录的启动、数据库路径校验与测试另做了搬迁验证。
 
 若依赖安装在自定义位置，在 PowerShell 设置 `GPU_PYTHON`、`GPU_NODE`、`GPU_NPM`、`GPU_PG_CTL` 为对应可执行文件路径，再执行：
 
