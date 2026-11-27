@@ -3,10 +3,12 @@
 本轮 2026-11-27 实际建立 Git 仓库，先提交收到的基线，再分次提交系统 UI、隔离测试和 SQL、文档与交付验证。`git-log.txt` 是实际提交记录；`gpu-system-v2.bundle` 可恢复本轮代码历史：
 
 ```powershell
-git clone .\process\gpu-system-v2.bundle GPU-System-V2
+git clone --config core.autocrlf=false .\process\gpu-system-v2.bundle GPU-System-V2
 ```
 
 提交身份为 `Codex <codex@local.invalid>`，不冒充任何小组成员。bundle 只包含本轮 Git 中的源码与文档；视频、生成的构建和大体积历史验收材料在完整交付 ZIP 中。
+
+禁用本次克隆的自动换行转换是为了与交付 SQL 和脚本的 SHA256 按字节一致，不改变用户的全局 Git 设置。
 
 原 24 故事的文档、复审、JSON、日志、最终截图及 NFR 证据按原路径保留在 `_bmad-output/`，课程参考课件在 `_references/`。这些材料来自用户提供的原交付包，日期和测量结果不改写为本次实测。旧证据自身清单仍描述它原来对应的归档，不能据此推断本轮新文件的哈希。
 
