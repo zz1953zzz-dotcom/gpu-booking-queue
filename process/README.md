@@ -6,7 +6,7 @@
 git clone --config core.autocrlf=false .\process\gpu-system-v2.bundle GPU-System-V2
 ```
 
-提交身份为 `Codex <codex@local.invalid>`，不冒充任何小组成员。bundle 只包含本轮 Git 中的源码与文档；视频、生成的构建和大体积历史验收材料在完整交付 ZIP 中。
+提交身份为 `Codex <codex@local.invalid>`，不冒充任何小组成员。bundle包含源码、测试、SQL、过程文件、README及V2.1演示成片，提交物可一并恢复。生成的前端构建和大体积历史验收材料另外放在完整交付ZIP中，依赖环境和本机运行密码不入库。
 
 禁用本次克隆的自动换行转换是为了与交付 SQL 和脚本的 SHA256 按字节一致，不改变用户的全局 Git 设置。
 

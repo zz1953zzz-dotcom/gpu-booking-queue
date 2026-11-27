@@ -29,7 +29,7 @@
 # - Dev moves story to 'review', then runs code-review (fresh context, different LLM recommended)
 # - Retrospective appends its action items to action_items; the status view surfaces open ones
 generated: 11-15-2026 21:48
-last_updated: 11-27-2026 21:34
+last_updated: 11-27-2026 22:12
 project: bmad-course
 project_key: NOKEY
 tracking_system: file-system
@@ -99,7 +99,7 @@ v2_iteration:
   quick_backend_cases: 56
   full_backend_report: "tests/evidence/backend-full/result.json"
   sql_report: "database/export-verification.json"
-  video_report: "demo/video-verification.json"
+  video_report: "docs/history/v2-video-verification.json"
   git_history: "process/gpu-system-v2.bundle"
   human_takeover_and_course_experiments: pending-team-evidence
 
@@ -116,9 +116,9 @@ v21_iteration:
   date: "2026-11-27"
   v21-01-management-tables-filters-pagination-and-record-workspaces: done
   v21-02-portal-login-and-open-page-tabs: done
-  v21-03-itemized-requirements-audit: review
+  v21-03-itemized-requirements-audit: done
   v21-04-real-browser-regression: done
-  v21-05-refresh-ten-minute-page-only-video: in-progress
+  v21-05-refresh-ten-minute-page-only-video: done
   current_ui_checkpoints: 72
   quick_backend_cases: 56
   backend_business_code_changed: false

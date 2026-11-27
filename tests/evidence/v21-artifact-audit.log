@@ -1,0 +1,62 @@
+PASS  frontend/src/App.vue
+PASS  frontend/src/ManagementTable.vue
+PASS  frontend/dist/index.html
+PASS  backend/manage.py
+PASS  database/schema.sql
+PASS  database/gpu_reservation_demo.sql
+PASS  README.md
+PASS  01-test.cmd
+PASS  02-start-demo.cmd
+PASS  03-export-database.cmd
+PASS  04-full-test.cmd
+PASS  sprint-status.yaml
+PASS  iteration-plan.md
+PASS  decision-log.md
+PASS  retrospective.md
+PASS  00-要求逐项验收.md
+PASS  demo/10分钟系统演示.mp4
+PASS  demo/video-verification.json
+PASS  docs/v21-validation.json
+PASS  process/gpu-system-v2.bundle
+PASS  V2.1 actual validation report
+PASS  600-second normal-speed video; zero audio/subtitle tracks
+PASS  Video SHA256 matches inspected artifact
+PASS  Database SQL SHA256 matches restored snapshot
+PASS  Database schema SHA256 matches restored schema
+PASS  Source hash frontend/src/api.js
+PASS  Source hash frontend/src/App.vue
+PASS  Source hash frontend/src/ApplicationRecovery.vue
+PASS  Source hash frontend/src/ApplicationRejectionDetails.vue
+PASS  Source hash frontend/src/auth.js
+PASS  Source hash frontend/src/coordination-api.js
+PASS  Source hash frontend/src/CoordinationPanel.vue
+PASS  Source hash frontend/src/DeviceApplication.vue
+PASS  Source hash frontend/src/DevicePanel.vue
+PASS  Source hash frontend/src/DeviceSearch.vue
+PASS  Source hash frontend/src/FaultPanel.vue
+PASS  Source hash frontend/src/main.js
+PASS  Source hash frontend/src/MaintenanceConfirmations.vue
+PASS  Source hash frontend/src/MaintenancePlans.vue
+PASS  Source hash frontend/src/MaintenancePreview.vue
+PASS  Source hash frontend/src/ManagementTable.vue
+PASS  Source hash frontend/src/NotificationPanel.vue
+PASS  Source hash frontend/src/ReleaseVerificationPanel.vue
+PASS  Source hash frontend/src/ReservationPanel.vue
+PASS  Source hash frontend/src/style.css
+PASS  Source hash frontend/src/SystemDashboard.vue
+PASS  Source hash frontend/src/SystemIcon.vue
+PASS  Source hash frontend/src/UsagePanel.vue
+PASS  Source hash frontend/src/WaitPanel.vue
+PASS  Source hash tools/course.py
+PASS  Source hash tools/check.py
+PASS  Source hash tools/launch.ps1
+PASS  Source hash tools/seed_demo.py
+PASS  Source hash tools/private_cluster.py
+PASS  Source hash tools/database.py
+PASS  Source hash tools/verify-delivery.ps1
+PASS  Source hash tests/system_e2e.py
+PASS  Sprint status copies agree
+
+This checks files and hashes. Run 01-test.cmd for actual API/browser tests.
+Team identities and human course experiments still require real team records.
+DELIVERY ARTIFACT AUDIT PASS
