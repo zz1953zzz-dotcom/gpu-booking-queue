@@ -1,0 +1,267 @@
+"""Record only the project's private, loopback-only browser demo, never desktop Chrome."""
+import argparse
+from datetime import datetime, timedelta
+import json
+import os
+import re
+from pathlib import Path
+import time
+from urllib.parse import urlsplit
+
+from playwright.sync_api import sync_playwright, expect
+
+ROOT=Path(__file__).resolve().parents[1]
+APP=ROOT
+BASE='http://127.0.0.1:5173'
+SCENES=[{'title':name,'duration':duration} for name,duration in zip(
+    ['工作台','导航与查询','预约申请','预约修改','立即使用','冲突排队','登记释放','领取','刷新与释放','设备登记','维护预览','管理员各功能'],
+    [45,45,60,45,45,60,25,45,40,65,65,60])]
+ACCOUNTS={}
+
+def main():
+    global BASE,ACCOUNTS
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--record', action='store_true')
+    parser.add_argument('--base-url',default=BASE)
+    parser.add_argument('--accounts',default=str(ROOT/'.local/demo-accounts.json'))
+    parser.add_argument('--output',default=str(ROOT/'.local/ui-check'))
+    parser.add_argument('--browsers-path')
+    args = parser.parse_args()
+    global_url=args.base_url.rstrip('/')
+    BASE=global_url;ACCOUNTS=json.loads(Path(args.accounts).read_text(encoding='utf-8'))
+    if args.browsers_path:os.environ['PLAYWRIGHT_BROWSERS_PATH']=args.browsers_path
+    folder = Path(args.output)
+    folder.mkdir(parents=True,exist_ok=True)
+    report = {'status':'RUNNING', 'recorded_at':datetime.now().isoformat(timespec='seconds'),'checks':[],
+              'mode':'private local Chromium browser test recording', 'external_network_allowed':False,
+              'desktop_chrome_controlled':False, 'mocked_business_responses':False,
+              'business_clock':'real local clock', 'scenes':[], 'receipts':{}}
+    def save():
+        (folder/'run.json').write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding='utf-8')
+    tomorrow = (datetime.now()+timedelta(days=1)).strftime('%Y-%m-%d')
+    with sync_playwright() as p:
+        browser = p.chromium.launch(headless=True, slow_mo=200 if args.record else 0)
+        context = browser.new_context(viewport={'width':1440,'height':900},
+            record_video_dir=str(folder/'raw'), record_video_size={'width':1440,'height':900},
+            locale='zh-CN', timezone_id='Asia/Shanghai')
+        def allow_local(route):
+            if urlsplit(route.request.url).hostname in ('127.0.0.1','localhost'):
+                route.continue_()
+            else:
+                report.setdefault('blocked_external_requests',[]).append(route.request.url)
+                route.abort()
+        context.route('**/*',allow_local)
+        page = context.new_page()
+        page.set_default_timeout(15000)
+        video = page.video
+        start = time.monotonic()
+        planned = 0
+        current_scene = None
+        def passed(name):
+            report['checks'].append({'name':name,'status':'PASS'});save()
+        def go(view):
+            page.locator(f'nav[aria-label="系统主导航"] a[href="#/{view}"]').click()
+            expect(page.locator(f'.module-page[data-view="{view}"]')).to_be_visible()
+            assert page.locator('.module-page:visible').count()==1
+            passed('独立页面：'+view)
+        def close_application():
+            button=page.get_by_role('button',name='关闭用卡申请',exact=True)
+            if button.is_visible():click(button)
+        def wait(ms):
+            page.wait_for_timeout(ms if args.record else min(ms,150))
+        def fill(locator,value):
+            if args.record and locator.get_attribute('type') not in ('datetime-local','date','number'):
+                locator.fill('');locator.press_sequentially(str(value),delay=75)
+            else:locator.fill(str(value))
+        def show(locator):
+            locator.evaluate("el => el.scrollIntoView({block:'start',behavior:'instant'})")
+            wait(500)
+        def click(locator):
+            locator.scroll_into_view_if_needed()
+            locator.hover(); wait(650); locator.click();wait(500)
+        def login(name):
+            page.goto(BASE)
+            expect(page.get_by_role('heading',name=re.compile('^(账号登录|当前账号)$'))).to_be_visible()
+            if page.get_by_role('button',name='退出登录',exact=True).count():
+                click(page.get_by_role('button',name='退出登录',exact=True))
+            expect(page.get_by_role('heading',name='账号登录',exact=True)).to_be_visible()
+            fill(page.get_by_label('账号',exact=True),name)
+            fill(page.get_by_label('密码',exact=True),ACCOUNTS[name])
+            click(page.get_by_role('button',name='登录',exact=True))
+            expect(page.get_by_role('heading',name='当前账号',exact=True)).to_be_visible()
+            expect(page.get_by_role('region',name='当前账号',exact=True).get_by_text(name,exact=True)).to_be_visible()
+            passed('登录与身份：'+name)
+        def search(duration, when=''):
+            go('search')
+            form=page.get_by_role('form',name='按时段和显存查卡',exact=True)
+            show(form)
+            fill(form.get_by_label('最低总显存（GB）',exact=True),'16');wait(800)
+            form.get_by_label('开始方式',exact=True).select_option('scheduled' if when else 'now')
+            if when:form.get_by_label('开始时间（北京时间）',exact=True).fill(when)
+            fill(form.get_by_label('预计使用时长（分钟）',exact=True),duration);wait(800)
+            with page.expect_response(lambda r:urlsplit(r.url).path=='/api/devices/search/' and r.request.method=='GET') as observed:
+                click(form.get_by_role('button',name='查卡',exact=True))
+            assert observed.value.status==200,observed.value.text()
+            return observed.value.json()
+        def apply(device, risk=False, status=200):
+            card=page.locator('.search-devices > li').filter(has=page.get_by_role('heading',name='计算节点 A · '+device,exact=True))
+            show(card)
+            click(card.get_by_role('button',name='核对用卡申请' if risk else '发起用卡申请',exact=True))
+            form=card.locator('form')
+            with page.expect_response(lambda r:urlsplit(r.url).path=='/api/applications/' and r.request.method=='POST') as observed:
+                click(form.get_by_role('button',name='提交申请',exact=True))
+            assert observed.value.status==status,observed.value.text()
+            show(form)
+            passed('真实申请状态：'+str(status))
+            return form, observed.value.json()
+        def uses():return page.get_by_role('region',name='我的用卡',exact=True)
+        def release(use_id):
+            go('usage')
+            panel=uses();click(panel.get_by_role('button',name='刷新用卡',exact=True))
+            record=page.locator(f'#use-record-{use_id}');show(record)
+            click(record.get_by_role('button',name='登记释放',exact=True))
+            with page.expect_response(f'**/api/uses/{use_id}/release/') as observed:
+                click(panel.get_by_role('button',name='确认释放',exact=True))
+            assert observed.value.status==200,observed.value.text()
+            show(panel)
+            passed('实际释放：'+str(use_id))
+            return observed.value.json()
+        def begin(index):
+            nonlocal current_scene
+            current_scene={'index':index,'title':SCENES[index]['title'],'planned_start':planned,
+                           'actual_start':round(time.monotonic()-start,3)}
+            print('SCENE',index,SCENES[index]['title'],flush=True)
+        def end(index):
+            nonlocal planned
+            current_scene['actions_finished_at']=round(time.monotonic()-start,3)
+            if args.record:
+                planned += SCENES[index]['duration']
+                remaining=start+planned-time.monotonic()
+                if remaining>0:page.wait_for_timeout(remaining*1000)
+            page.screenshot(path=str(folder/f'scene-{index:02d}.png'))
+            current_scene['actual_end']=round(time.monotonic()-start,3)
+            report['scenes'].append(current_scene);save()
+        try:
+            if args.record:begin(0)
+            login('demo-member')
+            if args.record:
+                expect(page.locator('.dashboard .metric strong').first).to_have_text('6')
+                wait(6000)
+                page.locator('.system-workspace').evaluate('el=>el.scrollBy({top:300,behavior:"smooth"})');wait(6000)
+                page.locator('.system-workspace').evaluate('el=>el.scrollTo({top:0,behavior:"smooth"})')
+                end(0);begin(1)
+                go('reservations');wait(7500);go('account');wait(6000)
+                search(30);wait(5000)
+                cards=page.locator('.search-devices > li')
+                show(cards.nth(2));wait(5000);show(cards.first);end(1)
+            else:
+                navigation_checks(page,go,passed,click,folder)
+            begin(2);search(60,tomorrow+'T18:00')
+            _,reservation=apply('GPU-03');rid=reservation['reservation']['id']
+            report['receipts']['reservation']=reservation
+            close_application();go('reservations')
+            record=page.locator(f'#reservation-record-{rid}');expect(record).to_be_visible();show(record);end(2)
+            begin(3);click(record.get_by_role('button',name='修改预约',exact=True))
+            page.get_by_label('开始时间（北京时间）',exact=True).last.fill(tomorrow+'T19:00');wait(2000)
+            with page.expect_response(lambda r:urlsplit(r.url).path==f'/api/reservations/{rid}/' and r.request.method=='PATCH') as observed:
+                click(page.get_by_role('button',name='提交修改',exact=True))
+            assert observed.value.status==200,observed.value.text()
+            changed=observed.value.json();assert changed['reservation']['id']==rid
+            report['receipts']['reservation_change']=changed;show(record);end(3)
+            begin(4);search(30);_,immediate=apply('GPU-01')
+            uid=immediate['usage']['id'];report['receipts']['immediate']=immediate
+            close_application();go('usage');click(uses().get_by_role('button',name='刷新用卡',exact=True));show(uses());end(4)
+            begin(5);login('demo-waiter');search(20);form,rejected=apply('GPU-01',risk=True,status=409)
+            report['receipts']['conflict']=rejected;wait(3000)
+            click(form.get_by_role('button',name='查看等待选项',exact=True))
+            waiting=form.get_by_role('region',name='确认加入等待',exact=True)
+            with page.expect_response(lambda r:urlsplit(r.url).path=='/api/waits/' and r.request.method=='POST') as observed:
+                click(waiting.get_by_role('button',name='确认加入等待',exact=True))
+            assert observed.value.status==201,observed.value.text()
+            joined=observed.value.json();wid=joined['wait']['id'];report['receipts']['wait_join']=joined
+            close_application();go('waiting')
+            waits=page.get_by_role('region',name='我的等待',exact=True)
+            click(waits.get_by_role('button',name='刷新等待记录',exact=True));show(waits);end(5)
+            begin(6);login('demo-member');report['receipts']['release_a']=release(uid);end(6)
+            begin(7);login('demo-waiter');go('waiting');waits=page.get_by_role('region',name='我的等待',exact=True)
+            click(waits.get_by_role('button',name='刷新等待记录',exact=True));show(waits)
+            expect(waits.get_by_role('heading',name=f'等待 #{wid} · 待领取',exact=True)).to_be_visible(timeout=15000)
+            click(waits.get_by_role('link',name='核对领取信息 · 分配 #',exact=False));wait(3000)
+            with page.expect_response(lambda r:'/api/claim-allocations/' in r.url and r.url.endswith('/claim/') and r.request.method=='POST') as observed:
+                click(waits.get_by_role('button',name='确认领取并登记开始',exact=True))
+            assert observed.value.status==200,observed.value.text()
+            claimed=observed.value.json();uid_b=claimed['usage']['id'];report['receipts']['claim']=claimed
+            go('usage');click(uses().get_by_role('button',name='刷新用卡',exact=True));show(uses());passed('领取后用卡记录存在');end(7)
+            begin(8);page.reload();record_b=page.locator(f'#use-record-{uid_b}');expect(record_b).to_be_visible();show(record_b);wait(5000)
+            report['receipts']['release_b']=release(uid_b);end(8)
+            begin(9);login('demo-admin');wait(4000);go('devices');panel=page.get_by_role('region',name='设备管理',exact=True);show(panel)
+            register=panel.get_by_role('form',name='登记设备',exact=True)
+            gpu='GPU-DEMO-07' if args.record else 'GPU-UI-'+str(int(time.time()))
+            fill(register.get_by_label('所属服务器',exact=True),'计算节点 B')
+            fill(register.get_by_label('GPU 标识',exact=True),gpu)
+            fill(register.get_by_label('型号',exact=True),'RTX 4090')
+            fill(register.get_by_label('总显存（GB）',exact=True),'24');wait(2500)
+            with page.expect_response('**/api/devices/register/') as observed:
+                click(register.get_by_role('button',name='登记设备',exact=True))
+            assert observed.value.status==201,observed.value.text()
+            new_device=observed.value.json();report['receipts']['new_device']=new_device
+            show(panel.get_by_role('heading',name='计算节点 B · '+gpu,exact=True));end(9)
+            begin(10);go('preview');preview=page.get_by_role('form',name='维护影响预览',exact=True);show(preview)
+            preview.get_by_label('维护 GPU',exact=True).select_option(label='计算节点 A · GPU-03');wait(1500)
+            preview.get_by_label('维护开始（北京时间，UTC+08:00）',exact=True).fill(tomorrow+'T19:10:00');wait(1500)
+            preview.get_by_label('维护结束（北京时间，UTC+08:00）',exact=True).fill(tomorrow+'T19:30:00');wait(1500)
+            fill(preview.get_by_label('维护原因',exact=True),'设备例行检查');wait(2000)
+            with page.expect_response('**/api/maintenance/preview/') as observed:
+                click(preview.get_by_role('button',name='预览维护影响',exact=True))
+            assert observed.value.status==200,observed.value.text()
+            impact=observed.value.json();assert any(row['id']==rid for row in impact['reservations']),impact
+            report['receipts']['maintenance_preview']=impact
+            show(page.get_by_role('region',name='维护预览结果',exact=True));end(10)
+            passed('维护只读预览显示真实预约交集')
+            if args.record:begin(11)
+            for view in ['maintenance','faults','verification','coordination','notifications','devices','dashboard']:
+                go(view)
+                if args.record:wait(6500)
+            passed('管理员各模块均可打开')
+            expect(page.locator('.dashboard .metric strong').first).to_have_text('7')
+            if args.record:end(11)
+            page.screenshot(path=str(folder/'dashboard-admin.png'))
+            report.update(status='PASS',duration_seconds=round(time.monotonic()-start,3),
+                reservation_id=rid,first_usage_id=uid,wait_id=wid,claimed_usage_id=uid_b)
+        except Exception as error:
+            report.update(status='FAIL',error=str(error),failed_scene=current_scene)
+            page.screenshot(path=str(folder/'failure.png'),full_page=True)
+            raise
+        finally:
+            save();context.close();video.save_as(str(folder/'browser-recording.webm'));browser.close()
+    print('WORKFLOW_'+report['status'],json.dumps({k:report[k] for k in ['duration_seconds','reservation_id','first_usage_id','wait_id','claimed_usage_id']},ensure_ascii=False),flush=True)
+
+
+def navigation_checks(page,go,passed,click,folder):
+    assert page.locator('nav a[href="#/devices"]').count()==0
+    passed('组员无管理员导航')
+    page.goto(BASE+'/#/devices')
+    expect(page.get_by_role('alert').filter(has_text='没有访问权限')).to_be_visible()
+    assert page.url.endswith('#/dashboard')
+    passed('组员直达管理URL被拒绝')
+    page.goto(BASE+'/#/not-a-page')
+    expect(page.get_by_role('alert').filter(has_text='不可用')).to_be_visible()
+    passed('未知路由回到工作台')
+    for view in ['search','reservations','usage','waiting','notifications','coordination','confirmations','recovery','account','dashboard']:go(view)
+    go('search');page.get_by_label('最低总显存（GB）',exact=True).fill('32');go('reservations');go('search')
+    expect(page.get_by_label('最低总显存（GB）',exact=True)).to_have_value('32')
+    passed('切换页面保留查询草稿')
+    page.go_back();expect(page.locator('.module-page[data-view="reservations"]')).to_be_visible()
+    passed('浏览器返回同步导航')
+    assert page.evaluate('document.documentElement.scrollHeight <= window.innerHeight+2')
+    passed('桌面外层页面没有长滚动')
+    go('dashboard');page.screenshot(path=str(folder/'dashboard-desktop.png'))
+    page.set_viewport_size({'width':390,'height':844})
+    click(page.get_by_role('button',name='展开导航',exact=True))
+    expect(page.get_by_role('navigation',name='系统主导航',exact=True)).to_be_visible()
+    go('search')
+    assert page.evaluate('document.documentElement.scrollWidth <= window.innerWidth+1')
+    passed('手机导航与无横向溢出');page.screenshot(path=str(folder/'mobile-search.png'))
+    page.set_viewport_size({'width':1440,'height':900})
+
+if __name__=='__main__':main()

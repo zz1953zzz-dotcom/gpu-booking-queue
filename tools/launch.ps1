@@ -1,4 +1,4 @@
-param([ValidateSet('test','start')][string]$Mode='test')
+param([ValidateSet('test','full','start','export')][string]$Mode='test')
 $ErrorActionPreference='Stop'
 Set-Location -LiteralPath (Split-Path $PSScriptRoot -Parent)
 $env:PYTHONUTF8='1'
@@ -18,12 +18,20 @@ if(-not $gpuPython) {
 if(-not $gpuPython) {Write-Host 'Please install Python 3.14, Node.js 24 and PostgreSQL 17. See README.md.'; exit 1}
 & $gpuPython -c 'import sys; assert sys.version_info[:2] == (3,14), "Python 3.14 is required by this handoff"'
 if($LASTEXITCODE -ne 0) {exit $LASTEXITCODE}
-if($Mode -eq 'test') {
+if($Mode -in @('test','full')) {
     New-Item -ItemType Directory -Path '.local' -Force | Out-Null
     Start-Transcript -LiteralPath '.local\last-test.log' -Force | Out-Null
 }
 try {
-    & $gpuPython (Join-Path $PSScriptRoot 'course.py') $Mode
+    if($Mode -eq 'start') {
+        & $gpuPython (Join-Path $PSScriptRoot 'course.py') start
+    } elseif($Mode -eq 'export') {
+        & $gpuPython (Join-Path $PSScriptRoot 'database.py') --verify
+    } elseif($Mode -eq 'full') {
+        & $gpuPython (Join-Path $PSScriptRoot 'check.py') --full
+    } else {
+        & $gpuPython (Join-Path $PSScriptRoot 'check.py')
+    }
     $gpuResult=$LASTEXITCODE
-} finally {if($Mode -eq 'test') {Stop-Transcript | Out-Null}}
+} finally {if($Mode -in @('test','full')) {Stop-Transcript | Out-Null}}
 exit $gpuResult
