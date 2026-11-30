@@ -257,9 +257,9 @@ watch(() => props.waitRevision, async () => {
   width: min(100%, 42rem);
   margin-top: 1.5rem;
   padding: clamp(1.35rem, 5vw, 2.5rem);
-  border: 1px solid #d2dfda;
+  border: 1px solid var(--line);
   border-radius: 1rem;
-  background: #fff;
+  background: var(--surface);
 }
 
 h2 {
@@ -285,9 +285,9 @@ select {
   min-height: 2.85rem;
   margin-bottom: 0.75rem;
   padding: 0.55rem 0.7rem;
-  border: 1px solid #9aada6;
+  border: 1px solid var(--control-border);
   border-radius: 0.45rem;
-  background: #fff;
+  background: var(--surface);
   color: inherit;
   font: inherit;
 }
@@ -301,7 +301,7 @@ select {
 .notices {
   padding: 0.75rem 0.75rem 0.75rem 2rem;
   border-radius: 0.45rem;
-  background: #edf3f1;
+  background: var(--surface-soft);
 }
 
 .search-devices {
@@ -312,7 +312,7 @@ select {
 .search-devices > li {
   margin-block: 0.75rem;
   padding: 1rem;
-  border: 1px solid #d2dfda;
+  border: 1px solid var(--line);
   border-radius: 0.45rem;
 }
 
@@ -327,17 +327,17 @@ select {
 
 .availability-status {
   margin: 0.4rem 0;
-  color: #285b46;
+  color: var(--positive);
   font-weight: 700;
 }
 
-.availability-status[data-status="UNAVAILABLE"] { color: #a12121; }
-.availability-status[data-status="CONFLICT"] { color: #8a4317; }
-.availability-status[data-status="NEEDS_CONFIRMATION"] { color: #735a12; }
+.availability-status[data-status="UNAVAILABLE"] { color: var(--danger); }
+.availability-status[data-status="CONFLICT"] { color: var(--warning); }
+.availability-status[data-status="NEEDS_CONFIRMATION"] { color: var(--warning); }
 
 .availability-details {
   margin-top: 1rem;
-  border-top: 1px solid #d2dfda;
+  border-top: 1px solid var(--line);
   padding-top: 0.75rem;
   overflow-wrap: anywhere;
 }

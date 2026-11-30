@@ -1,6 +1,7 @@
 <script setup>
 import { computed, nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
 import ManagementTable from './ManagementTable.vue'
+import { useRecordWorkspace } from './useRecordWorkspace.js'
 import {
   beijingStart, cancelReservation, changeReservation, isTerminalReservationChange, listReservations,
   reservationChangeFieldErrors, startReservation, timestampMicroseconds,
@@ -15,9 +16,11 @@ const props = defineProps({
 const emit = defineEmits(['session-changed', 'usage-changed'])
 const reservations = ref([])
 const selectedRecordId=ref(null)
+const workspaceRoot=ref(null)
 const reservationColumns=[{key:'device',label:'设备 / 服务器'},{key:'period',label:'预约时段（北京时间）'},{key:'status',label:'状态'}]
 const reservationRows=computed(()=>reservations.value.map(item=>({id:item.id,device:item.gpu_identifier+'\n'+item.server,period:formatPeriod(item),status:reservationStatus(item)})))
 const recordBusy=computed(()=>submitting.value||!!draft.value||!!cancellation.value||!!starting.value)
+useRecordWorkspace(workspaceRoot,selectedRecordId,()=>!recordBusy.value,()=>{selectedRecordId.value=null})
 const devices = ref([])
 const loaded = ref(false)
 const loading = ref(false)
@@ -493,14 +496,14 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <section v-show="!sessionHidden" class="reservation-panel" aria-labelledby="reservation-title">
+  <section ref="workspaceRoot" v-show="!sessionHidden" class="reservation-panel" aria-labelledby="reservation-title">
     <h2 id="reservation-title" ref="panelHeading" tabindex="-1">我的预约</h2>
     <button type="button" class="reservation-refresh" :disabled="loading || submitting" @click="refresh">
       刷新预约
     </button>
     <p v-if="loading" role="status">正在读取预约…</p>
     <p v-if="listError" class="error" role="alert">{{ listError }}</p>
-    <ManagementTable name="预约记录" noun="预约" :rows="reservationRows" :columns="reservationColumns" :selected-id="selectedRecordId" :busy="loading" :selection-disabled="recordBusy" empty-text="暂无预约，请从设备查询与申请发起预约。" @select="selectedRecordId=$event" @filter-change="!recordBusy&&(selectedRecordId=null)" />
+    <ManagementTable :inert="selectedRecordId!==null" name="预约记录" noun="预约" :rows="reservationRows" :columns="reservationColumns" :selected-id="selectedRecordId" :busy="loading" :selection-disabled="recordBusy" empty-text="暂无预约，请从设备查询与申请发起预约。" @select="selectedRecordId=$event" @filter-change="!recordBusy&&(selectedRecordId=null)" />
     <div v-show="selectedRecordId!==null" class="record-detail-workspace" aria-label="预约详情与办理" role="region">
     <header class="record-detail-title"><div><span>预约办理</span><h3>预约 #{{ selectedRecordId }}</h3></div><button class="button-secondary" :disabled="recordBusy" @click="selectedRecordId=null">关闭预约详情</button></header>
     <ul v-if="reservations.length" class="reservation-list">
@@ -654,9 +657,9 @@ onUnmounted(() => {
   width: min(100%, 42rem);
   margin-top: 1.5rem;
   padding: clamp(1.35rem, 5vw, 2.5rem);
-  border: 1px solid #d2dfda;
+  border: 1px solid var(--line);
   border-radius: 1rem;
-  background: #fff;
+  background: var(--surface);
 }
 
 h2 { margin: 0; }
@@ -675,12 +678,12 @@ h2 { margin: 0; }
 .reservation-list > li, .reservation-change, .reservation-cancellation {
   margin-block: 0.75rem;
   padding: 1rem;
-  border: 1px solid #d2dfda;
+  border: 1px solid var(--line);
   border-radius: 0.45rem;
   overflow-wrap: anywhere;
 }
 
-.reservation-change, .reservation-cancellation { background: #f6f9f8; }
+.reservation-change, .reservation-cancellation { background: var(--surface-soft); }
 .reservation-change h3, .reservation-cancellation h3 { margin: 0 0 0.8rem; }
 .reservation-list p { margin: 0.25rem 0; }
 
@@ -698,9 +701,9 @@ select {
   min-height: 2.85rem;
   margin-bottom: 0.75rem;
   padding: 0.55rem 0.7rem;
-  border: 1px solid #9aada6;
+  border: 1px solid var(--control-border);
   border-radius: 0.45rem;
-  background: #fff;
+  background: var(--surface);
   color: inherit;
   font: inherit;
 }
@@ -717,7 +720,7 @@ select {
 
 .reservation-merge button { width: auto; justify-self: start; }
 
-.close-button { border-color: #9aada6; background: #fff; color: #1d2f33; }
-.close-button:hover:not(:disabled) { background: #edf3f1; }
+.close-button { border-color: var(--control-border); background: var(--surface); color: var(--text-main); }
+.close-button:hover:not(:disabled) { background: var(--surface-soft); }
 ul.error { padding-inline-start: 1.75rem; }
 </style>

@@ -241,9 +241,9 @@ onUnmounted(() => { invalidate(); listGeneration++; listController?.abort() })
   width: min(100%, 42rem);
   margin-top: 1.5rem;
   padding: clamp(1.35rem, 5vw, 2.5rem);
-  border: 1px solid #d2dfda;
+  border: 1px solid var(--line);
   border-radius: 1rem;
-  background: #fff;
+  background: var(--surface);
   overflow-wrap: anywhere;
 }
 h2 { margin: 0; }
@@ -258,7 +258,7 @@ fieldset {
 fieldset fieldset, article {
   margin-block: 0.75rem;
   padding: 1rem;
-  border: 1px solid #d2dfda;
+  border: 1px solid var(--line);
   border-radius: 0.45rem;
 }
 legend { font-weight: 650; }
@@ -268,9 +268,9 @@ select, textarea {
   min-height: 2.85rem;
   padding: 0.55rem 0.7rem;
   margin-bottom: 0.75rem;
-  border: 1px solid #9aada6;
+  border: 1px solid var(--control-border);
   border-radius: 0.45rem;
-  background: #fff;
+  background: var(--surface);
   color: inherit;
   font: inherit;
 }

@@ -82,7 +82,7 @@ onUnmounted(invalidate)
   </section>
 </template>
 <style scoped>
-.maintenance-confirmations { width: min(100%, 44rem); margin-top: 1.5rem; padding: 1.5rem; border: 1px solid #d2dfda; border-radius: 1rem; background: white; overflow-wrap: anywhere; }
-article { margin-block: 1rem; padding: 1rem; border: 1px solid #d2dfda; border-radius: .45rem; }
+.maintenance-confirmations { width: min(100%, 44rem); margin-top: 1.5rem; padding: 1.5rem; border: 1px solid var(--line); border-radius: 1rem; background: var(--surface); overflow-wrap: anywhere; }
+article { margin-block: 1rem; padding: 1rem; border: 1px solid var(--line); border-radius: .45rem; }
 fieldset { display: flex; flex-wrap: wrap; gap: .4rem; border: 0; padding: 0; min-width: 0; } legend { margin-bottom: .5rem; }
 </style>

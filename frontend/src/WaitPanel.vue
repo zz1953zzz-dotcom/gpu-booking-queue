@@ -587,8 +587,8 @@ onBeforeUnmount(() => {
 </template>
 
 <style scoped>
-.wait-panel { margin-top: 1rem; padding: 1.25rem; border: 1px solid #d2dfda; border-radius: .5rem; background: white; }
+.wait-panel { margin-top: 1rem; padding: 1.25rem; border: 1px solid var(--line); border-radius: .5rem; background: var(--surface); }
 .wait-confirm { margin-block: .75rem; }
-.wait-record, .wait-request { border-top: 1px solid #d2dfda; padding-block: .75rem; overflow-wrap: anywhere; }
+.wait-record, .wait-request { border-top: 1px solid var(--line); padding-block: .75rem; overflow-wrap: anywhere; }
 button { width: auto; margin: .25rem .5rem .25rem 0; }
 </style>

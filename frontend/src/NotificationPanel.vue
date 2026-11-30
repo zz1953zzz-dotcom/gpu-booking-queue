@@ -172,9 +172,9 @@ onUnmounted(() => { lifetime.abort(); window.clearInterval(timer) })
 </template>
 
 <style scoped>
-.notification-panel { margin-top: 1.5rem; padding: 1.5rem; border: 1px solid #ccd6df; border-radius: .6rem; background: #fff; }
+.notification-panel { margin-top: 1.5rem; padding: 1.5rem; border: 1px solid var(--line); border-radius: .6rem; background: var(--surface); }
 .notification-list { padding-left: 1.3rem; }
-.notification-list > li { padding: .5rem 0 1rem; border-bottom: 1px solid #dce2e7; }
-.notification-detail { margin-top: 1rem; padding: 1rem; border: 2px solid #496c8c; border-radius: .4rem; }
+.notification-list > li { padding: .5rem 0 1rem; border-bottom: 1px solid var(--line); }
+.notification-detail { margin-top: 1rem; padding: 1rem; border: 2px solid var(--text-secondary); border-radius: .4rem; }
 button { margin-right: .6rem; }
 </style>

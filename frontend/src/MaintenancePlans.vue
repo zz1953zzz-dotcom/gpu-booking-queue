@@ -240,8 +240,8 @@ onUnmounted(invalidate)
 </template>
 
 <style scoped>
-.maintenance-plans { width: min(100%, 44rem); margin-top: 1.5rem; padding: 1.5rem; border: 1px solid #d2dfda; border-radius: 1rem; background: white; overflow-wrap: anywhere; }
+.maintenance-plans { width: min(100%, 44rem); margin-top: 1.5rem; padding: 1.5rem; border: 1px solid var(--line); border-radius: 1rem; background: var(--surface); overflow-wrap: anywhere; }
 fieldset { display: grid; gap: .5rem; min-width: 0; border: 0; padding: 0; }
-fieldset fieldset, article { margin-block: .6rem; padding: 1rem; border: 1px solid #d2dfda; border-radius: .45rem; }
-label { display: grid; gap: .3rem; } select, textarea { width: 100%; min-height: 2.8rem; font: inherit; color: inherit; padding: .5rem; border: 1px solid #9aada6; border-radius: .45rem; } button { margin-block: .25rem; } ul { list-style: none; padding: 0; }
+fieldset fieldset, article { margin-block: .6rem; padding: 1rem; border: 1px solid var(--line); border-radius: .45rem; }
+label { display: grid; gap: .3rem; } select, textarea { width: 100%; min-height: 2.8rem; font: inherit; color: inherit; padding: .5rem; border: 1px solid var(--control-border); border-radius: .45rem; } button { margin-block: .25rem; } ul { list-style: none; padding: 0; }
 </style>
