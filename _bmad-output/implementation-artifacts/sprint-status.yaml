@@ -29,7 +29,7 @@
 # - Dev moves story to 'review', then runs code-review (fresh context, different LLM recommended)
 # - Retrospective appends its action items to action_items; the status view surfaces open ones
 generated: 11-15-2026 21:48
-last_updated: 11-30-2026 19:07
+last_updated: 11-30-2026 19:29
 project: bmad-course
 project_key: NOKEY
 tracking_system: file-system
@@ -160,3 +160,19 @@ v23_iteration:
   design_system: "design-system/gpu-campus-console-v23/MASTER.md"
   previous_videos_preserved: true
   human_takeover_and_course_experiments: pending-team-evidence
+
+latest_recording_delivery:
+  id: "20261130-191758"
+  date: "2026-11-30"
+  current_ui_version: "2.3.0"
+  fresh_real_workflow_recording: done
+  seconds: 600
+  speed_multiplier: 1
+  audio_tracks: 0
+  subtitle_tracks: 0
+  capture_scope: "webpage-only"
+  source_code_changed: false
+  source_commit_during_recording: "e1143f64083e337969f51fc11b18d11624190d75"
+  delivery_report: "docs/latest-delivery-refresh.json"
+  desktop_video: "GPU资源管理系统-V2.3-最新版录屏-20261130-191758.mp4"
+  previous_videos_preserved: true

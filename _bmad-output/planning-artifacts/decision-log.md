@@ -2,7 +2,7 @@
 project: 课题组 GPU 预约与排队系统
 status: delivery-audit
 created: 2026-11-15
-updated: 2026-11-27
+updated: 2026-11-30
 ---
 
 # 分析阶段
@@ -773,3 +773,11 @@ updated: 2026-11-27
 - 决定：本地提供官方Noto Sans SC可变字体及OFL，明确字号层次，浏览器核对实际使用的自定义字体，不请求远程字体。
 - 被否决方案与理由：只列系统字体栈会依赖不同机器的回退字形，远程字体会增加课堂演示对外网的依赖。
 - 证据：frontend/public/fonts/source-verification.json、OFL.txt，tests/evidence/v23-ui/browser/typography.json。未据此宣称完整无障碍认证或新的性能测量。
+
+
+## DEC-061 · 再次录制最新版并同步对应交付
+
+- 用户要求：录一个最新版的视频放桌面，文件对应更新。
+- 决定：对已通过验证的同版源码执行新的独立数据库录制，保持正常速度、纯网页、无解说和字幕；同步成片、回执、状态、计划、README与复盘，生成新的桌面工程包。
+- 被否决方案与理由：直接把上一段成片改名不能代表本次重新录制；把历史测试标成新跑会误导同学；覆盖旧视频违背用户保留原版的要求。
+- 证据：docs/latest-delivery-refresh.json、demo/video-verification.json、demo/recording-run.json；源码哈希一致，桌面视频与包内视频SHA256一致。

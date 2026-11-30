@@ -1,14 +1,14 @@
 {
   "status": "PASS",
-  "verified_at": "2026-11-30T19:07:03",
+  "verified_at": "2026-11-30T19:29:08",
   "timezone": "Asia/Shanghai",
   "file": "demo/10分钟系统演示.mp4",
   "duration_seconds": 600.0,
-  "recording_wall_clock_seconds": 600.22,
+  "recording_wall_clock_seconds": 600.199,
   "speed_multiplier": 1,
-  "final_frame_hold_seconds": 1.2,
+  "final_frame_hold_seconds": 1.32,
   "trimmed_final_hold_seconds": 0,
-  "source_video_duration_seconds": 598.8,
+  "source_video_duration_seconds": 598.68,
   "codec": "H.264",
   "pixel_format": "yuv420p",
   "dimensions": [
@@ -36,14 +36,17 @@
     575,
     599.0
   ],
-  "bytes": 12101371,
-  "sha256": "9a58d374462c22f3384326f56a1893fd98c85978e0e45fb9b03fd2bcb6d627b2",
+  "bytes": 12179179,
+  "sha256": "2169610bf9276b9a8593522f202dd43fa0cb9211afef0daf7f8dace90d0a60c4",
   "mocked_business_responses": false,
   "isolated_synthetic_database": true,
   "ui_release": "2.3.0",
   "source_ui_commit": "f5eb28245d742fffc8d6e92116f0868258b75aec",
+  "source_repository_commit": "e1143f64083e337969f51fc11b18d11624190d75",
   "source_unchanged_during_recording": true,
-  "frame_directory": "tests/evidence/v23-video-frames",
+  "frame_directory": "tests/evidence/v23-video-frames-20261130-191758",
+  "recording_run_id": "record-20261130-191758",
+  "previous_desktop_videos_preserved": true,
   "visually_reviewed_frame_seconds": [
     5,
     75,
@@ -51,6 +54,5 @@
     445,
     510,
     599
-  ],
-  "visual_review": "Actual encoded frames reviewed: personal schedule, resource explorer, structured reservation details, admin device editing, maintenance preview and grouped server inventory; webpage only."
+  ]
 }
