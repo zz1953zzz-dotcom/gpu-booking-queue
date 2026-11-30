@@ -1,4 +1,5 @@
 <script setup>
+import SystemIcon from './SystemIcon.vue'
 import { computed, nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
 import ManagementTable from './ManagementTable.vue'
 import { useRecordWorkspace } from './useRecordWorkspace.js'
@@ -215,16 +216,15 @@ onUnmounted(() => {
 <template>
   <section ref="workspaceRoot" v-show="!hidden" class="usage-panel" aria-labelledby="usage-title">
     <h2 id="usage-title">我的用卡</h2>
-    <button type="button" :disabled="loading || saving" @click="refresh">刷新用卡</button>
+    <button v-show="selectedRecordId===null" type="button" :disabled="loading || saving" @click="refresh">刷新用卡</button>
     <p v-if="loading" role="status">正在读取用卡…</p>
     <p v-if="error" class="error" role="alert">{{ error }}</p>
     <ManagementTable :inert="selectedRecordId!==null" name="用卡记录" noun="用卡" :rows="useRows" :columns="useColumns" :selected-id="selectedRecordId" :busy="loading" :selection-disabled="saving||!!form" empty-text="暂无用卡记录，可从预约登记开始或申请立即使用。" @select="selectedRecordId=$event" @filter-change="!form&&!saving&&(selectedRecordId=null)" />
     <div v-show="selectedRecordId!==null" class="record-detail-workspace" aria-label="用卡详情与办理" role="region">
-    <header class="record-detail-title"><div><span>用卡办理</span><h3>用卡 #{{ selectedRecordId }}</h3></div><button class="button-secondary" :disabled="saving||!!form" @click="selectedRecordId=null">关闭用卡详情</button></header>
+    <header class="record-detail-title"><div><span>用卡办理</span><h3>用卡 #{{ selectedRecordId }}</h3></div><div class="record-detail-tools"><button type="button" class="button-secondary" :disabled="loading || saving" @click="refresh">刷新用卡</button><button class="button-secondary" :disabled="saving||!!form" @click="selectedRecordId=null">关闭用卡详情</button></div></header>
     <ul v-if="uses.length" class="usage-list">
       <li v-for="use in uses" v-show="selectedRecordId===use.id" :id="`use-record-${use.id}`" :key="use.id" tabindex="-1">
-        <strong>{{ use.server }} · {{ use.gpu_identifier }}</strong>
-        <p>用卡 #{{ use.id }} · {{ use.display_status || (use.status === 'RELEASED' ? '已结束' : '使用中') }}</p>
+        <header class="record-resource-summary"><span class="resource-gpu-icon"><SystemIcon name="activity" :size="27"/></span><div><strong>{{ use.server }} · {{ use.gpu_identifier }}</strong><small>用卡记录 #{{ use.id }}</small></div><span class="record-state" :data-tone="use.status==='IN_USE'?'positive':'quiet'">{{ use.display_status || (use.status === 'RELEASED' ? '已结束' : '使用中') }}</span></header><h4 class="record-section-heading">确认时段与续用额度</h4>
         <p v-if="use.fault">故障 #{{ use.fault.id }} · {{ use.fault.reason || '原因待确认' }}</p>
         <dl>
           <div><dt>登记开始</dt><dd>{{ formatTime(use.start_at) }}</dd></div>

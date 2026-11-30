@@ -1,0 +1,83 @@
+.management-records { min-width: 0; }
+.record-caption { display: flex; justify-content: space-between; align-items: center; gap: 15px; min-height: 38px; margin-bottom: 18px; padding-right: 140px; }
+.record-caption h3 { font-size: 1rem; margin: 0; }
+.record-total { display: inline-flex; align-items: center; min-height: 24px; padding: 2px 8px; font-size: .75rem; color: var(--text-muted); background: var(--surface-soft); border: 1px solid var(--line); border-radius: 5px; white-space: nowrap; }
+.record-status-tabs { display: flex; gap: 24px; overflow: auto; min-width: 0; padding: 0 2px; border-bottom: 1px solid var(--line); }
+.record-status-tabs button { display: flex; flex-shrink: 0; align-items: center; gap: 8px; min-height: 43px; padding: 6px 1px 12px; border: 0; border-radius: 0; border-bottom: 2px solid transparent; color: var(--text-muted); background: transparent; font-size: .8125rem; }
+.record-status-tabs button:hover:not(:disabled) { background: transparent; color: var(--primary); }
+.record-status-tabs button[aria-pressed=true] { color: var(--primary); border-bottom-color: var(--primary); font-weight: 600; }
+.record-status-tabs button>span { min-width: 20px; padding: 1px 5px; border-radius: 4px; color: inherit; background: var(--surface-soft); font-size: .75rem; }
+.record-status-tabs button[aria-pressed=true]>span { background: var(--primary-soft); }
+.record-filterbar { display: flex; align-items: flex-end; gap: 16px; flex-wrap: wrap; padding: 20px 0; }
+.record-filterbar>div:first-child { width: min(340px,100%); }
+.record-filterbar>div:nth-child(2) { width: 175px; }
+.record-filterbar label { font-size: .75rem; margin-bottom: 6px; }
+.record-filterbar input,.record-filterbar select { min-height: 38px; padding-block: 8px; font-size: .8125rem; }
+.record-filterbar button { min-height: 38px; margin: 0; padding: 8px 14px; font-size: .8125rem; }
+.record-search-input { position: relative; }
+.record-search-input svg { position: absolute; top: 11px; left: 11px; color: var(--text-muted); }
+.record-search-input input { padding-left: 35px; }
+.record-table-scroll { overflow: auto; border: 1px solid var(--line); border-radius: 8px 8px 0 0; }
+.management-table { width: 100%; min-width: 690px; border-collapse: collapse; background: var(--surface); }
+.management-table th { padding: 5px 16px; border-bottom: 1px solid var(--line); text-align: left; color: var(--text-muted); background: var(--surface-soft); font-size: .75rem; font-weight: 500; white-space: nowrap; }
+.management-table th>button { display: flex; align-items: center; justify-content: flex-start; gap: 9px; min-height: 35px; padding: 5px 0; color: inherit; background: transparent; font-size: .75rem; font-weight: 500; text-align: left; }
+.management-table th>button:hover { color: var(--primary); background: transparent; }
+.management-table th[aria-sort=ascending],.management-table th[aria-sort=descending] { color: var(--primary); }
+.management-table td { padding: 17px 16px; border-bottom: 1px solid var(--line); color: var(--text-main); font-size: .875rem; line-height: 1.65; }
+.management-table tr:last-child td { border-bottom: 0; }
+.management-table tbody tr:hover { background: var(--surface-soft); }
+.management-table tbody tr.current { background: var(--primary-soft); }
+.management-table th:first-child { width: 74px; }
+.management-table th:last-child { width: 112px; }
+.management-table .record-number { font-variant-numeric: tabular-nums; color: var(--text-muted); font-size: .8125rem; }
+.resource-cell { display: flex; align-items: center; gap: 11px; min-width: 170px; }
+.resource-cell strong,.resource-cell small { display: block; }
+.resource-cell strong { font-size: .875rem; }
+.resource-cell small { font-size: .75rem; color: var(--text-muted); margin-top: 4px; }
+.record-cell { white-space: pre-line; }
+.system-workspace button.record-open { min-height: 35px; padding: 7px 10px; color: var(--primary); background: var(--primary-soft); font-size: .8125rem; border-radius: 5px; white-space: nowrap; }
+.system-workspace button.record-open:hover:not(:disabled) { background: #dceee5; color: var(--primary-hover); }
+.record-empty { min-height: 200px; height: 210px; text-align: center; color: var(--text-muted)!important; }
+.record-empty>p { margin: 10px 0 0; font-size: .875rem; }
+.record-empty>svg { color: var(--text-muted); }
+.record-pagination { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 15px 16px; border: 1px solid var(--line); border-top: 0; border-radius: 0 0 8px 8px; color: var(--text-muted); font-size: .75rem; }
+.record-pagination>div { display: flex; align-items: center; gap: 13px; }
+.record-pagination button { min-height: 32px; padding: 6px 11px; font-size: .75rem; }
+.record-detail-workspace { position: fixed; top: calc(var(--workspace-top,108px) + 16px); bottom: 16px; right: 18px; z-index: 40; width: min(680px,calc(100vw - 280px)); padding: 0 24px 26px; overflow: auto; scroll-padding: max(115px,7rem) 18px 24px; scrollbar-gutter: stable; border: 1px solid var(--line); border-top: 3px solid var(--primary); border-radius: 13px; background: var(--surface); box-shadow: var(--shadow-drawer); }
+.record-detail-title { position: sticky; top: 0; z-index: 4; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 20px 24px; margin: 0 -24px 22px; background: var(--surface); border-bottom: 1px solid var(--line); }
+.record-detail-title>div>span { font-size: .75rem; color: var(--text-muted); }
+.record-detail-title h3 { margin: 4px 0 0; font-size: 1.25rem; }
+.record-detail-title h3:focus { outline: none; }
+.record-detail-title>button { flex-shrink: 0; padding: 7px 10px; font-size: .75rem; min-height: 35px; }
+.record-detail-tools { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 7px; max-width: 220px; }
+.record-detail-tools>button { min-height: 35px; padding: 7px 10px; font-size: .75rem; }
+.record-detail-workspace :is(input,select,textarea,button) { scroll-margin-block: 115px 25px; }
+.record-detail-workspace .reservation-list,.record-detail-workspace .usage-list { margin: 0; padding: 0; list-style: none; }
+.record-detail-workspace :is(.reservation-list,.usage-list)>li { border: 0!important; background: var(--surface)!important; padding: 0!important; margin: 0 0 24px; }
+.record-detail-workspace :is(.reservation-list,.usage-list)>li>strong { display: block; margin-bottom: 12px; padding: 16px 18px; border: 1px solid var(--line); border-radius: 9px; background: var(--surface-soft); color: var(--primary-hover); font-size: 1rem; }
+.record-detail-workspace :is(.reservation-list,.usage-list)>li>p { margin: 10px 0; padding-inline: 3px; color: var(--text-secondary); font-size: .875rem; }
+.record-detail-workspace :is(.reservation-list,.usage-list)>li>dl { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 18px; padding: 17px; margin: 18px 0; background: var(--surface-soft); border: 1px solid var(--line); border-radius: 8px; }
+.record-detail-workspace :is(.reservation-change,.reservation-cancellation,.usage-editor) { border: 1px solid var(--line); border-radius: 10px; padding: 20px; margin: 22px 0 0; background: var(--surface-soft); }
+.record-detail-workspace :is(.reservation-change,.reservation-cancellation,.usage-editor) h3 { margin: 0 0 16px; font-size: 1rem; }
+.record-detail-workspace :is(.reservation-change,.reservation-cancellation,.usage-editor) form>fieldset { display: grid; gap: 8px; }
+.record-detail-workspace :is(.reservation-change,.reservation-cancellation,.usage-editor) label { margin-top: 7px; }
+.record-detail-workspace :is(.reservation-actions,.usage-actions) { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 18px; }
+.record-detail-workspace .reservation-cancel,.record-detail-workspace .close-button { color: var(--text-secondary); background: var(--surface); border: 1px solid var(--control-border); }
+.record-detail-workspace .reservation-cancel { color: var(--danger); border-color: var(--danger-line); }
+.record-detail-workspace .device-records-grid { display: block; }
+.record-detail-workspace .device-record { padding: 19px; border: 1px solid var(--line); border-radius: 9px; background: var(--surface-soft); }
+.record-detail-workspace .device-record h4 { margin: 0 0 20px; font-size: 1rem; }
+.record-detail-workspace .device-record dl { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 18px; }
+.record-resource-summary { display: flex; align-items: center; gap: 12px; padding: 17px; margin-bottom: 22px; border: 1px solid var(--line); border-radius: 9px; background: var(--surface-soft); }
+.record-resource-summary>div { min-width: 0; flex: 1; }
+.record-resource-summary strong { display: block; font-size: 1rem; }
+.record-resource-summary small { display: block; margin-top: 5px; font-size: .75rem; color: var(--text-muted); }
+.record-resource-summary>.record-state { flex-shrink: 0; }
+.record-section-heading { font-size: .875rem; margin: 23px 0 12px; }
+.record-detail-workspace :is(.reservation-list,.usage-list)>li>.record-facts { background: var(--surface); border: 0; border-radius: 0; padding: 0 0 20px; border-bottom: 1px solid var(--line); }
+.record-facts dd { font-size: .875rem; }
+.record-facts dd>small { display: block; margin-top: 3px; color: var(--text-muted); font-size: .75rem; }
+.record-audit { margin-top: 22px; padding: 14px 17px; border: 1px solid var(--line); border-radius: 7px; background: var(--surface-soft); color: var(--text-muted); }
+.record-audit summary { cursor: pointer; color: var(--text-secondary); font-size: .8125rem; }
+.record-audit article { font-size: .8125rem; }
+.selected-wait-record { border: 1px solid var(--line)!important; border-radius: 9px; padding: 20px!important; margin-top: 22px; background: var(--surface-soft); }

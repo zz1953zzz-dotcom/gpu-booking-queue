@@ -1,4 +1,5 @@
 <script setup>
+import SystemIcon from './SystemIcon.vue'
 import { computed, nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
 import ManagementTable from './ManagementTable.vue'
 import { useRecordWorkspace } from './useRecordWorkspace.js'
@@ -498,24 +499,21 @@ onUnmounted(() => {
 <template>
   <section ref="workspaceRoot" v-show="!sessionHidden" class="reservation-panel" aria-labelledby="reservation-title">
     <h2 id="reservation-title" ref="panelHeading" tabindex="-1">我的预约</h2>
-    <button type="button" class="reservation-refresh" :disabled="loading || submitting" @click="refresh">
+    <button v-show="selectedRecordId===null" type="button" class="reservation-refresh" :disabled="loading || submitting" @click="refresh">
       刷新预约
     </button>
     <p v-if="loading" role="status">正在读取预约…</p>
     <p v-if="listError" class="error" role="alert">{{ listError }}</p>
     <ManagementTable :inert="selectedRecordId!==null" name="预约记录" noun="预约" :rows="reservationRows" :columns="reservationColumns" :selected-id="selectedRecordId" :busy="loading" :selection-disabled="recordBusy" empty-text="暂无预约，请从设备查询与申请发起预约。" @select="selectedRecordId=$event" @filter-change="!recordBusy&&(selectedRecordId=null)" />
     <div v-show="selectedRecordId!==null" class="record-detail-workspace" aria-label="预约详情与办理" role="region">
-    <header class="record-detail-title"><div><span>预约办理</span><h3>预约 #{{ selectedRecordId }}</h3></div><button class="button-secondary" :disabled="recordBusy" @click="selectedRecordId=null">关闭预约详情</button></header>
+    <header class="record-detail-title"><div><span>预约办理</span><h3>预约 #{{ selectedRecordId }}</h3></div><div class="record-detail-tools"><button type="button" class="button-secondary" :disabled="loading || submitting" @click="refresh">刷新预约</button><button class="button-secondary" :disabled="recordBusy" @click="selectedRecordId=null">关闭预约详情</button></div></header>
     <ul v-if="reservations.length" class="reservation-list">
       <li v-for="reservation in reservations" v-show="selectedRecordId===reservation.id" :id="`reservation-record-${reservation.id}`" :key="reservation.id" tabindex="-1">
-        <strong>{{ reservation.server }} · {{ reservation.gpu_identifier }}</strong>
-        <p :role="reservation.start_pending ? 'status' : undefined">预约 #{{ reservation.id }} · {{ reservationStatus(reservation) }}</p>
-        <p>{{ formatPeriod(reservation) }}（北京时间）</p>
-        <p v-if="reservation.fault">故障 #{{ reservation.fault.id }} · {{ reservation.fault.reason || '原因待确认' }}</p>
+        <header class="record-resource-summary"><span class="resource-gpu-icon"><SystemIcon name="chip" :size="27"/></span><div><strong>{{ reservation.server }} · {{ reservation.gpu_identifier }}</strong><small>预约记录 #{{ reservation.id }}</small></div><span class="record-state" :data-tone="reservation.status==='CONFIRMED'?'positive':'quiet'" :role="reservation.start_pending?'status':undefined">{{ reservationStatus(reservation) }}</span></header>
+        <h4 class="record-section-heading">预约信息</h4>
+        <dl class="record-facts"><div><dt>预约开始</dt><dd>{{ timeFormat.format(new Date(reservation.start_at)) }}<small>北京时间</small></dd></div><div><dt>预约结束</dt><dd>{{ timeFormat.format(new Date(reservation.end_at)) }}<small>北京时间</small></dd></div><div v-if="reservation.registration_deadline"><dt>登记截止</dt><dd>{{ timeFormat.format(new Date(reservation.registration_deadline)) }}</dd></div><div><dt>最低总显存</dt><dd>{{ reservation.min_memory_gb==null?'未指定':reservation.min_memory_gb+' GB' }}</dd></div></dl>
+        <p v-if="reservation.fault" class="error">故障 #{{ reservation.fault.id }} · {{ reservation.fault.reason || '原因待确认' }}</p>
         <p v-if="reservation.cancelled_at">取消时间 {{ timeFormat.format(new Date(reservation.cancelled_at)) }}（北京时间）</p>
-        <p v-if="reservation.status === 'CONFIRMED' && reservation.registration_deadline">
-          登记截止 {{ timeFormat.format(new Date(reservation.registration_deadline)) }}（北京时间）
-        </p>
         <ul v-if="(reservation.start_blockers?.length || reservation.start_reasons?.length) && !reservation.usage">
           <li v-for="(reason, index) in (reservation.start_reasons?.length ? reservation.start_reasons : reservation.start_blockers)"
             :key="index">
@@ -536,6 +534,7 @@ onUnmounted(() => {
           </p>
           <p v-else>预计结束未填写</p>
         </template>
+        <h4 v-if="reservation.can_edit || reservation.can_cancel || reservation.can_start" class="record-section-heading">办理此预约</h4>
         <div v-if="reservation.can_edit || reservation.can_cancel || reservation.can_start" class="reservation-actions">
           <button v-if="reservation.can_start && !reservation.start_pending" type="button"
             :disabled="submitting || loading || !!draft || !!cancellation || !!starting

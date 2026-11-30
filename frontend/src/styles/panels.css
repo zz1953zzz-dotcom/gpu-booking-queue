@@ -1,0 +1,33 @@
+.system-workspace .module-page>section { position: relative; width: 100%; max-width: none; margin: 0; padding: 24px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); overflow-wrap: anywhere; }
+.system-workspace .module-page>.dashboard { padding: 0; border: 0; background: transparent; }
+.system-workspace .module-page>.search-panel { padding: 0; border: 0; background: transparent; }
+.system-workspace .module-page>section>h2 { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+.system-workspace .module-page button { font-size: .8125rem; }
+.system-workspace .module-page :where(input,select,textarea) { max-width: 100%; }
+.system-workspace .module-intro { margin: 0 0 20px; font-size: .875rem; color: var(--text-muted); }
+.system-workspace :is(.reservation-panel,.usage-panel,.wait-panel)>button { position: absolute; right: 24px; top: 24px; margin: 0; min-height: 36px; padding: 7px 12px; background: var(--surface); color: var(--text-secondary); border: 1px solid var(--control-border); }
+.system-workspace :is(.reservation-panel,.usage-panel,.wait-panel)>button:hover:not(:disabled) { background: var(--surface-soft); }
+.record-page-actions { display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 0 0 20px; margin-bottom: 0; }
+.record-page-actions p { margin: 0; color: var(--text-muted); font-size: .8125rem; }
+.system-workspace .device-panel>h3[tabindex] { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); }
+.device-panel .record-caption { padding-right: 0; }
+.device-panel .device-records-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px; }
+.system-workspace .device-panel .record-detail-workspace .device-records-grid { display: block; }
+.device-panel .device-details { margin-top: 24px; padding: 20px; background: var(--surface-soft); border: 1px solid var(--line); border-radius: 8px; }
+.device-panel .device-details fieldset { display: grid; gap: 9px; }
+.device-panel form[aria-labelledby=register-device-title] fieldset { display: grid; gap: 8px; }
+.device-panel form[aria-labelledby=register-device-title] button { justify-self: start; margin-top: 16px; }
+.device-details h4 { margin-top: 0; }
+.device-details label { margin-top: 7px; }
+.account-information { padding: 30px!important; }
+.profile-avatar { width: 58px; height: 58px; margin-bottom: 17px; font-size: 1.375rem; }
+.system-workspace .account-information>h2 { position: static; width: auto; height: auto; margin: 0 0 9px; clip: auto; font-size: 1.375rem; }
+.account-information>p { margin: 0 0 24px; color: var(--text-muted); font-size: .875rem; }
+.profile-details { max-width: 720px; border-top: 1px solid var(--line); margin-bottom: 25px; }
+.profile-details>div { display: grid; grid-template-columns: 150px minmax(0,1fr); gap: 15px; padding: 18px 0; border-bottom: 1px solid var(--line); }
+.profile-details dd { margin: 0; font-size: .875rem; }
+.system-workspace .module-page :where(ul,ol) { max-width: 100%; }
+.system-workspace .module-page :where(p,dd,li) { overflow-wrap: anywhere; }
+.system-workspace .module-page :where(details)>summary { cursor: pointer; }
+.system-workspace .module-page :where(.notices,.notice,.hint) { font-size: .875rem; }
+.system-workspace .module-page :where(.actions,.buttons) { display: flex; flex-wrap: wrap; gap: 10px; }
