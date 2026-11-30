@@ -1,0 +1,5 @@
+{
+  "escape_defect": "Native search input Escape cleared the query and reopened suggestions. Prevented the native cancellation and preserved keyboard focus.",
+  "refresh_defect": "Right-aligned background refresh was covered by the open record workspace. Moved refresh into the processing header while open.",
+  "final_browser": "../v23-ui/result.json"
+}

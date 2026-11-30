@@ -29,7 +29,7 @@
 # - Dev moves story to 'review', then runs code-review (fresh context, different LLM recommended)
 # - Retrospective appends its action items to action_items; the status view surfaces open ones
 generated: 11-15-2026 21:48
-last_updated: 11-30-2026 16:49
+last_updated: 11-30-2026 19:07
 project: bmad-course
 project_key: NOKEY
 tracking_system: file-system
@@ -81,8 +81,8 @@ development_status:
 handoff:
   prepared_on: "2026-11-30"
   timezone: "Asia/Shanghai"
-  scope: "management-system-v2.2-ui-ux-pro-max-polish"
-  validation_report: "docs/v22-validation.json"
+  scope: "management-system-v2.3-campus-console-redesign"
+  validation_report: "docs/v23-validation.json"
   course_submission_ready: false
   video_included: true
 
@@ -143,4 +143,20 @@ v22_iteration:
   current_validation_report: "docs/v22-validation.json"
   design_system: "design-system/gpu-resource-console/MASTER.md"
   installed_skill_verification: "docs/ui-ux-pro-max-installation.json"
+  human_takeover_and_course_experiments: pending-team-evidence
+
+v23_iteration:
+  user_request: "上一版界面没有实质变化，要求真正应用UI skill改善系统"
+  date: "2026-11-30"
+  v23-01-domain-design-plan-and-local-chinese-font: done
+  v23-02-personal-booking-schedule-and-grouped-inventory: done
+  v23-03-device-explorer-and-structured-record-processing: done
+  v23-04-role-feature-search-sort-filter-and-real-regression: done
+  v23-05-matching-video-and-desktop-delivery: done
+  current_ui_checkpoints: 95
+  quick_backend_cases: 56
+  backend_business_code_changed: false
+  current_validation_report: "docs/v23-validation.json"
+  design_system: "design-system/gpu-campus-console-v23/MASTER.md"
+  previous_videos_preserved: true
   human_takeover_and_course_experiments: pending-team-evidence

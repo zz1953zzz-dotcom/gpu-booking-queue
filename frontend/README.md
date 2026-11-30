@@ -11,3 +11,5 @@ npm run dev -- --host 127.0.0.1
 ```
 
 当前 UI 回归入口为 `../tests/system_e2e.py`，历史专项的复跑边界见 `../tests/README.md`。正式构建在 `dist/`，提交包包含本版构建，依赖目录不随包转发。
+
+V2.3增加ReservationSchedule.vue本人排程、ModuleFinder.vue角色功能搜索、styles/分层样式和public/fonts本地中文字体。ManagementTable提供排序与状态快捷筛选；查询保留同一申请组件切换列表/卡片。设计基准见../design-system/gpu-campus-console-v23/MASTER.md。

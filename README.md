@@ -1,12 +1,14 @@
-# 课题组 GPU 资源管理系统 V2.2
+# 课题组 GPU 资源管理系统 V2.3
 
 管理记录版：登录后进入工作台，侧栏和页面标签切换独立功能页；预约、用卡、等待和设备用表格查询、筛选、分页，选择记录后办理。组员办理查询、预约、用卡和排队；管理员维护设备、预览维护影响、协调安排及处理故障。页面通过真实 Django API 读写 PostgreSQL，工作台统计来自当前账号的实际记录。
 
-本版按用户指定的UI UX Pro Max技能完善统一颜色、中文字号、工作台、表格、空态及详情抽屉；新增密码显示切换、键盘焦点和小屏导航检查。技能已下载并导入本机Codex，见 [安装核对](docs/ui-ux-pro-max-installation.json)；后续界面修改遵循 [设计基准](design-system/gpu-resource-console/MASTER.md)。
+用户指定的UI UX Pro Max技能已安装并实际运行搜索；V2.2较保守的样式细调不足，本轮按数据密集后台方向重做结构与操作。技能已下载并导入本机Codex，见 [安装核对](docs/ui-ux-pro-max-installation.json)；后续界面修改遵循 [设计基准](design-system/gpu-campus-console-v23/MASTER.md)。
+
+V2.3重做了实际页面结构：浅色导航、本人预约时间轴、管理员服务器分组台账、左筛选/右结果的设备查询、列表/卡片切换、表格排序与功能搜索。详情中的关键事实和办理操作分区。界面见 [工作台](docs/screenshots/workbench.png)、[设备查询](docs/screenshots/v23-search-list.png)、[结构化详情](docs/screenshots/v23-reservation-detail.png)。[设计基准](design-system/gpu-campus-console-v23/MASTER.md)记录了技能搜索的采用与否决范围。
 
 **先看 [00-要求逐项验收.md](00-要求逐项验收.md)**：你提出的R01–R14分别对应实现、文件、操作和证据。
 
-本轮（2026-11-30）实跑：**56项核心后端、82个浏览器检查点通过；SQL在新库还原通过**。后端业务源码未变化，完整546项保留2026-11-27的原实跑日志，不冒称本轮重跑。新版600秒视频按V2.2界面正常速度重录，无解说/字幕、只录网页。界面见 [工作台](docs/screenshots/workbench.png)、[预约表格](docs/screenshots/reservations-table.png) 和 [设备台账](docs/screenshots/devices-table.png)，范围见 [本轮验证](docs/v22-validation.json)。
+本轮（2026-11-30）实跑：**56项核心后端、95个浏览器检查点通过；SQL新库还原通过**。后端业务源码未变化，完整546项保留2026-11-27原实跑时间。V2.3正常速度600秒视频展示新工作台、日期/列表切换、功能搜索、查询视图、预约改期、排队释放领取、设备登记与维护预览。见 [本轮验证](docs/v23-validation.json)。
 
 **先完整解压到较短路径（例如 `D:\GPU-System`），再双击下列入口。不要在 ZIP 预览内运行。**
 
@@ -57,7 +59,7 @@ python .\tools\course.py start --backend-port 8800 --frontend-port 5180
 | [decision-log.md](decision-log.md) | 原 33 条决策及本次系统重构决策，标明被否决方案和理由 |
 | [iteration-plan.md](iteration-plan.md) / [sprint-status.yaml](sprint-status.yaml) | 原 24 个故事和本次 V2 重构迭代、测试及交付状态 |
 | [retrospective.md](retrospective.md) | 前后对比、实测度量、实验 A/B 的现有结论及缺口、后续行动 |
-| [docs/v22-validation.json](docs/v22-validation.json) | 本版实跑结论，日志和截图见 `tests/evidence/` |
+| [docs/v23-validation.json](docs/v23-validation.json) | 本版实跑结论，日志和截图见 `tests/evidence/` |
 | [process/](process/README.md) | 本轮实际 Git 提交记录与可恢复的 Git bundle；历史材料来源说明 |
 
 前端、后端和数据库目录分别交付；开发启动仍由一个脚本协同启动，便于同学运行。数据库 SQL 是课程提交快照，正常启动使用迁移和动态演示数据，无需先手动导入。源码与依赖环境分离，不转发 `.venv/`、`node_modules/`、`.local/` 或本机随机密码。
@@ -78,6 +80,6 @@ python .\tools\course.py start --backend-port 8800 --frontend-port 5180
 
 旧 `frontend/tests/browser_*.py` 是原版页面的历史专项脚本，部分定位依赖原单页布局；本版主入口不声称这些旧 299 项浏览器专项全部重跑。NFR 性能/通知旧测量的证据口径及本版重跑范围见 [tests/README.md](tests/README.md)。
 
-本版包含V2.0、V2.1和V2.2的真实本地 Git 多次提交，可通过 bundle 恢复。这是本轮 AI 辅助实现过程，不代表原 24 故事完整开发历史或组员个人贡献。成员姓名学号、实际分工、真人接手测量和课程实验 A/B 原始对照仍须团队补齐，详见 [DELIVERY-MISSING.md](DELIVERY-MISSING.md)。
+本版包含V2.0、V2.1、V2.2和V2.3的真实本地 Git 多次提交，可通过 bundle 恢复。这是本轮 AI 辅助实现过程，不代表原 24 故事完整开发历史或组员个人贡献。成员姓名学号、实际分工、真人接手测量和课程实验 A/B 原始对照仍须团队补齐，详见 [DELIVERY-MISSING.md](DELIVERY-MISSING.md)。
 
 AI 使用声明：Codex 辅助 UI 重构、脚本、自动测试、文档及网页操作录制，使用 frontend-design 及用户指定的 [UI UX Pro Max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) 技能指导布局与本轮美化；不把自动操作写成真人实验或小组成员贡献。原业务规则和历史证据保留来源日期。
