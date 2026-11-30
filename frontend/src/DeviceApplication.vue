@@ -208,9 +208,9 @@ onMounted(() => heading.value.focus())
 .application {
   margin-top: 1rem;
   padding: 1rem;
-  border: 1px solid #d2dfda;
+  border: 1px solid var(--line);
   border-radius: 0.45rem;
-  background: #f6f9f8;
+  background: var(--surface-soft);
 }
 
 h5 {
@@ -223,16 +223,16 @@ h5 {
 .application-risk {
   margin-bottom: 1rem;
   padding: 0.65rem 0.75rem;
-  border: 1px solid #ebd6a4;
+  border: 1px solid var(--warning-line);
   border-radius: 0.45rem;
-  background: #fff6df;
-  color: #684b10;
+  background: var(--warning-soft);
+  color: var(--warning);
 }
 
 .application-risk span { display: block; margin-bottom: 0.2rem; font-size: 0.875rem; }
 .application-risk ul { margin: 0.25rem 0 0; padding-inline-start: 1.25rem; }
 
-.application-notice { margin: 0 0 0.5rem; color: #684b10; }
+.application-notice { margin: 0 0 0.5rem; color: var(--warning); }
 
 fieldset {
   display: grid;
@@ -247,10 +247,10 @@ fieldset {
 .application-actions button { width: auto; }
 
 .close-button {
-  border-color: #9aada6;
-  background: #fff;
-  color: #1d2f33;
+  border-color: var(--control-border);
+  background: var(--surface);
+  color: var(--text-main);
 }
 
-.close-button:hover:not(:disabled) { background: #edf3f1; }
+.close-button:hover:not(:disabled) { background: var(--surface-soft); }
 </style>

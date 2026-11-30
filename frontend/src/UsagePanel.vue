@@ -1,6 +1,7 @@
 <script setup>
 import { computed, nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
 import ManagementTable from './ManagementTable.vue'
+import { useRecordWorkspace } from './useRecordWorkspace.js'
 import { beijingStart, estimateUse, extendUse, listUses, releaseUse, savedUseExtensions } from './api.js'
 
 const props = defineProps({
@@ -12,6 +13,7 @@ const props = defineProps({
 const emit = defineEmits(['session-changed', 'usage-changed'])
 const uses = ref([])
 const selectedRecordId=ref(null)
+const workspaceRoot=ref(null)
 const useColumns=[{key:'device',label:'设备 / 服务器'},{key:'period',label:'确认用卡时段（北京时间）'},{key:'status',label:'状态'}]
 const useRows=computed(()=>uses.value.map(item=>({id:item.id,device:item.gpu_identifier+'\n'+item.server,period:formatTime(item.start_at)+'\n至 '+formatTime(item.end_at),status:item.display_status||(item.status==='RELEASED'?'已结束':'使用中')})))
 const recovery = ref({})
@@ -21,6 +23,7 @@ const saving = ref(false)
 const identityUnverified = ref(false)
 const hidden = computed(() => props.sessionPending || identityUnverified.value)
 const form = ref(null)
+useRecordWorkspace(workspaceRoot,selectedRecordId,()=>!saving.value&&!form.value,()=>{selectedRecordId.value=null})
 const heading = ref(null)
 const error = ref('')
 const notice = ref('')
@@ -210,12 +213,12 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <section v-show="!hidden" class="usage-panel" aria-labelledby="usage-title">
+  <section ref="workspaceRoot" v-show="!hidden" class="usage-panel" aria-labelledby="usage-title">
     <h2 id="usage-title">我的用卡</h2>
     <button type="button" :disabled="loading || saving" @click="refresh">刷新用卡</button>
     <p v-if="loading" role="status">正在读取用卡…</p>
     <p v-if="error" class="error" role="alert">{{ error }}</p>
-    <ManagementTable name="用卡记录" noun="用卡" :rows="useRows" :columns="useColumns" :selected-id="selectedRecordId" :busy="loading" :selection-disabled="saving||!!form" empty-text="暂无用卡记录，可从预约登记开始或申请立即使用。" @select="selectedRecordId=$event" @filter-change="!form&&!saving&&(selectedRecordId=null)" />
+    <ManagementTable :inert="selectedRecordId!==null" name="用卡记录" noun="用卡" :rows="useRows" :columns="useColumns" :selected-id="selectedRecordId" :busy="loading" :selection-disabled="saving||!!form" empty-text="暂无用卡记录，可从预约登记开始或申请立即使用。" @select="selectedRecordId=$event" @filter-change="!form&&!saving&&(selectedRecordId=null)" />
     <div v-show="selectedRecordId!==null" class="record-detail-workspace" aria-label="用卡详情与办理" role="region">
     <header class="record-detail-title"><div><span>用卡办理</span><h3>用卡 #{{ selectedRecordId }}</h3></div><button class="button-secondary" :disabled="saving||!!form" @click="selectedRecordId=null">关闭用卡详情</button></header>
     <ul v-if="uses.length" class="usage-list">
@@ -288,7 +291,7 @@ onUnmounted(() => {
 .usage-panel { margin-top: 1.2rem; }
 .usage-panel > button { width: auto; }
 .usage-list { list-style: none; padding: 0; display: grid; gap: 0.65rem; }
-.usage-list > li, .usage-editor { border: 1px solid #d7e5e1; border-radius: 0.6rem; padding: 0.85rem; }
+.usage-list > li, .usage-editor { border: 1px solid var(--line); border-radius: 0.6rem; padding: 0.85rem; }
 .usage-list dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: 0.55rem; }
 .usage-list dd { margin: 0.25rem 0 0; }
 .usage-actions { display: flex; flex-wrap: wrap; gap: 0.55rem; margin-top: 0.65rem; }

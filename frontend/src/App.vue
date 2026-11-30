@@ -21,6 +21,7 @@ const roleLabels = { member: '组员', admin: 'GPU 管理员' }
 const account = ref(null)
 const username = ref('')
 const password = ref('')
+const passwordVisible = ref(false)
 const error = ref('')
 const checked = ref(false)
 const pending = ref(null)
@@ -173,6 +174,23 @@ onUnmounted(() => document.removeEventListener('visibilitychange', checkVisibleS
 const activeView = ref('dashboard'), mobileNav = ref(false), routeWarning = ref('')
 const visitedViews=ref(['dashboard'])
 const contentArea = ref(null)
+const sidebar = ref(null), mobileToggle = ref(null)
+watch(mobileNav, async open => {
+  const restore = !open && sidebar.value?.contains(document.activeElement)
+  await nextTick()
+  if (open) sidebar.value?.querySelector('a[aria-current="page"]')?.focus()
+  else if (restore) mobileToggle.value?.focus()
+})
+function navigationKeydown(event) {
+  if (!mobileNav.value) return
+  if (event.key === 'Escape') {event.preventDefault();mobileNav.value=false;return}
+  if (event.key !== 'Tab') return
+  const links = [...sidebar.value.querySelectorAll('a[href]')]
+  const first = links[0], last = links.at(-1)
+  if (event.shiftKey && document.activeElement === first) {event.preventDefault();last?.focus()}
+  else if (!event.shiftKey && document.activeElement === last) {event.preventDefault();first?.focus()}
+}
+watch(account, () => {passwordVisible.value=false})
 const pageDefinitions = [
   { id:'dashboard', label:'工作台', icon:'home', group:'总览', description:'集中查看设备、个人安排和待处理事项。' },
   { id:'search', label:'设备查询与申请', icon:'search', group:'资源使用', description:'按时段、时长和总显存筛选设备，核对后发起申请。' },
@@ -232,14 +250,14 @@ onUnmounted(() => window.removeEventListener('hashchange',readRoute))
 <template>
   <main v-if="!account" class="login-screen">
     <header class="portal-header"><span class="brand-mark"><SystemIcon name="chip" :size="25" /></span><div><strong>课题组 GPU 资源管理系统</strong><small>设备预约、用卡与交接管理</small></div></header>
-    <section class="login-form-area"><section class="login-card" aria-labelledby="account-title"><template v-if="!checked"><span class="login-form-tag">身份验证</span><h2 id="account-title">账号状态</h2><p v-if="pending" role="status">正在读取登录状态…</p><template v-else><p v-if="error" class="error" role="alert">{{ error }}</p><button @click="checkSession">重新查询登录状态</button></template></template><template v-else><span class="login-form-tag">欢迎使用</span><h2 id="account-title">账号登录</h2><p class="description">使用负责人预配的课题组账号登录。</p><form novalidate @submit.prevent="login"><label for="username">账号</label><input id="username" v-model="username" name="username" autocomplete="username" placeholder="请输入课题组账号" required><label for="password">密码</label><input id="password" v-model="password" name="password" type="password" autocomplete="current-password" placeholder="请输入密码" required><p v-if="error" class="error" role="alert">{{ error }}</p><button class="login-submit" type="submit" :disabled="!!pending">{{ pending==='login'?'正在登录…':'登录' }}</button></form><p class="login-help"><SystemIcon name="info" :size="16" />如需开通账号，请联系课题组负责人。</p></template></section><p class="login-page-foot">预约、用卡、交接信息以系统确认记录为准。</p></section>
+    <section class="login-form-area"><section class="login-card" aria-labelledby="account-title"><template v-if="!checked"><span class="login-form-tag">身份验证</span><h2 id="account-title">账号状态</h2><p v-if="pending" role="status">正在读取登录状态…</p><template v-else><p v-if="error" class="error" role="alert">{{ error }}</p><button @click="checkSession">重新查询登录状态</button></template></template><template v-else><span class="login-form-tag">欢迎使用</span><h2 id="account-title">账号登录</h2><p class="description">使用负责人预配的课题组账号登录。</p><form novalidate @submit.prevent="login"><label for="username">账号</label><input id="username" v-model="username" name="username" autocomplete="username" placeholder="请输入课题组账号" required><label for="password">密码</label><div class="password-control"><input id="password" v-model="password" name="password" :type="passwordVisible?'text':'password'" autocomplete="current-password" placeholder="请输入密码" required><button type="button" class="password-toggle" :aria-label="passwordVisible?'隐藏密码':'显示密码'" :aria-pressed="passwordVisible" aria-controls="password" @click="passwordVisible=!passwordVisible"><SystemIcon :name="passwordVisible?'eyeOff':'eye'" :size="20" /></button></div><p v-if="error" class="error" role="alert">{{ error }}</p><button class="login-submit" type="submit" :disabled="!!pending">{{ pending==='login'?'正在登录…':'登录' }}</button></form><p class="login-help"><SystemIcon name="info" :size="16" />如需开通账号，请联系课题组负责人。</p></template></section><p class="login-page-foot">预约、用卡、交接信息以系统确认记录为准。</p></section>
   </main>
-  <div v-else class="system-layout">
+  <div v-else class="system-layout"><a class="skip-link" href="#main-content" @click.prevent="contentArea?.focus()">跳转到主要内容</a>
     <button v-if="mobileNav" class="nav-backdrop" aria-label="收起导航" @click="mobileNav=false"></button>
-    <aside class="system-sidebar" :class="{open:mobileNav}"><a class="sidebar-brand" href="#/dashboard" @click.prevent="navigate('dashboard')"><span class="brand-mark"><SystemIcon name="chip" :size="24" /></span><span><strong>GPU 资源管理</strong><small>课题组预约与排队系统</small></span></a><nav class="system-navigation" aria-label="系统主导航"><section v-for="group in groups" :key="group.name" class="nav-group"><h2>{{ group.name }}</h2><a v-for="page in group.pages" :key="page.id" :href="`#/${page.id}`" :class="{selected:activeView===page.id}" :aria-current="activeView===page.id?'page':undefined" @click.prevent="navigate(page.id)"><SystemIcon :name="page.icon" :size="19" /><span>{{ page.label }}</span></a></section></nav><div class="sidebar-footer"><SystemIcon name="shield" :size="17" /><span>{{ account.roles.map(role=>roleLabels[role]).join(' / ') }}</span></div></aside>
-    <div class="system-main"><header class="system-topbar"><div class="topbar-location"><button class="mobile-toggle icon-button" :aria-expanded="mobileNav" aria-label="展开导航" @click="mobileNav=!mobileNav"><SystemIcon name="menu" /></button><span class="topbar-product">资源管理平台</span><SystemIcon name="chevron" :size="15" /><span>{{ currentPage.label }}</span></div><section class="topbar-account" aria-labelledby="current-account-title"><h2 id="current-account-title" class="sr-only">当前账号</h2><span class="topbar-avatar">{{ account.username.slice(0,1).toUpperCase() }}</span><span class="topbar-user"><strong>{{ account.username }}</strong><small>{{ account.roles.map(role=>roleLabels[role]).join(' / ') }}</small></span><button class="topbar-logout" :disabled="!!pending" @click="logout"><SystemIcon name="logout" :size="17" />{{ pending==='logout'?'正在退出…':'退出登录' }}</button></section></header>
+    <aside ref="sidebar" class="system-sidebar" :class="{open:mobileNav}" :role="mobileNav?'dialog':undefined" :aria-modal="mobileNav?true:undefined" aria-label="主菜单" @keydown="navigationKeydown"><a class="sidebar-brand" href="#/dashboard" @click.prevent="navigate('dashboard')"><span class="brand-mark"><SystemIcon name="chip" :size="24" /></span><span><strong>GPU 资源管理</strong><small>课题组预约与排队系统</small></span></a><nav class="system-navigation" aria-label="系统主导航"><section v-for="group in groups" :key="group.name" class="nav-group"><h2>{{ group.name }}</h2><a v-for="page in group.pages" :key="page.id" :href="`#/${page.id}`" :class="{selected:activeView===page.id}" :aria-current="activeView===page.id?'page':undefined" @click.prevent="navigate(page.id)"><SystemIcon :name="page.icon" :size="19" /><span>{{ page.label }}</span></a></section></nav><div class="sidebar-footer"><SystemIcon name="shield" :size="17" /><span>{{ account.roles.map(role=>roleLabels[role]).join(' / ') }}</span></div></aside>
+    <div class="system-main" :inert="mobileNav"><header class="system-topbar"><div class="topbar-location"><button ref="mobileToggle" class="mobile-toggle icon-button" :aria-expanded="mobileNav" aria-label="展开导航" @click="mobileNav=!mobileNav"><SystemIcon name="menu" /></button><span class="topbar-product">资源管理平台</span><SystemIcon name="chevron" :size="15" /><span>{{ currentPage.label }}</span></div><section class="topbar-account" aria-labelledby="current-account-title"><h2 id="current-account-title" class="sr-only">当前账号</h2><span class="topbar-avatar">{{ account.username.slice(0,1).toUpperCase() }}</span><span class="topbar-user"><strong>{{ account.username }}</strong><small>{{ account.roles.map(role=>roleLabels[role]).join(' / ') }}</small></span><button class="topbar-logout" :disabled="!!pending" @click="logout"><SystemIcon name="logout" :size="17" />{{ pending==='logout'?'正在退出…':'退出登录' }}</button></section></header>
     <nav class="system-tabs" aria-label="已打开页面"><div v-for="page in openPages" :key="page.id" class="system-tab" :class="{active:activeView===page.id}"><a :href="`#/${page.id}`" :aria-current="activeView===page.id?'page':undefined" @click.prevent="navigate(page.id)">{{ page.label }}</a><button v-if="page.id!=='dashboard'" :aria-label="'关闭'+page.label+'标签'" @click="closePage(page.id)">×</button></div></nav>
-    <main ref="contentArea" class="system-workspace" id="main-content"><header class="page-heading"><div><h1>{{ currentPage.label }}</h1><p>{{ currentPage.description }}</p></div><time>{{ todayLabel }}</time></header>
+    <main ref="contentArea" class="system-workspace" id="main-content" tabindex="-1"><header class="page-heading"><div><h1>{{ currentPage.label }}</h1><p>{{ currentPage.description }}</p></div><time>{{ todayLabel }}</time></header>
       <p v-if="routeWarning" class="route-warning" role="alert">{{ routeWarning }}</p>
       <div v-if="!checked || error || retryLogoutFor===account.id" class="session-notice" role="status"><span>{{ error || (retryLogoutFor===account.id?'当前仍处于登录状态，请重试退出。':'正在核对登录状态，暂不能提交操作。') }}</span><button v-if="!pending" class="button-secondary" @click="checkSession">重新核对身份</button></div>
 

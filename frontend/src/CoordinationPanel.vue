@@ -291,8 +291,8 @@ onUnmounted(invalidate)
 </template>
 
 <style scoped>
-.coordination-panel { width: min(100%, 52rem); margin-top: 1.5rem; padding: 1.5rem; border: 1px solid #d2dfda; border-radius: 1rem; background: white; overflow-wrap: anywhere; }
-article, form, .pending { margin-block: 1rem; padding: 1rem; border: 1px solid #d2dfda; border-radius: .45rem; }
+.coordination-panel { width: min(100%, 52rem); margin-top: 1.5rem; padding: 1.5rem; border: 1px solid var(--line); border-radius: 1rem; background: var(--surface); overflow-wrap: anywhere; }
+article, form, .pending { margin-block: 1rem; padding: 1rem; border: 1px solid var(--line); border-radius: .45rem; }
 label { display: block; margin-block: .6rem; } label input, label select, label textarea { display: block; width: 100%; max-width: 32rem; }
 fieldset { min-width: 0; border: 0; padding: 0; } button { margin: .25rem; } pre { white-space: pre-wrap; }
 </style>

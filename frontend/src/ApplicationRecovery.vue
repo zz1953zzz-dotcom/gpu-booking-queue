@@ -178,8 +178,8 @@ onBeforeUnmount(() => {
 </template>
 
 <style scoped>
-.recovery-panel { padding: 1.25rem; margin-top: 1rem; border: 1px solid #d2dfda; border-radius: .5rem; background: white; }
-.recovery-request { padding-block: .75rem; border-top: 1px solid #d2dfda; overflow-wrap: anywhere; }
+.recovery-panel { padding: 1.25rem; margin-top: 1rem; border: 1px solid var(--line); border-radius: .5rem; background: var(--surface); }
+.recovery-request { padding-block: .75rem; border-top: 1px solid var(--line); overflow-wrap: anywhere; }
 .recovery-actions { display: flex; flex-wrap: wrap; gap: .5rem; }
 .recovery-actions button { width: auto; }
 </style>

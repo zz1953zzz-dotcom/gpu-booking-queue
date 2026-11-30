@@ -1,6 +1,7 @@
 <script setup>
 import { computed, nextTick, onMounted, reactive, ref } from 'vue'
 import ManagementTable from './ManagementTable.vue'
+import { useRecordWorkspace } from './useRecordWorkspace.js'
 import { isDeviceList, request, write } from './api.js'
 
 const props = defineProps({
@@ -13,6 +14,8 @@ const emit = defineEmits(['session-changed'])
 const servers = ref([])
 const devices = ref([])
 const selectedDeviceId=ref(null),registrationOpen=ref(false)
+const workspaceRoot=ref(null)
+const activeWorkspace=computed(()=>registrationOpen.value?'registration':selectedDeviceId.value)
 const deviceColumns=[{key:'device',label:'GPU / 服务器'},{key:'model',label:'型号'},{key:'memory',label:'总显存'},{key:'status',label:'资料状态'}]
 const deviceRows=computed(()=>devices.value.map(item=>({id:item.id,device:item.gpu_identifier+'\n'+item.server,model:item.model??'待补填',memory:item.memory_gb===null?'待补填':item.memory_gb+' GB',status:item.model===null||item.memory_gb===null?'待补填':'资料完整'})))
 const loading = ref(true)
@@ -32,6 +35,7 @@ const details = reactive({ model: '', memory_gb: '' })
 const fillError = ref('')
 const fillResult = ref(null)
 let editTrigger = null
+useRecordWorkspace(workspaceRoot,activeWorkspace,()=>!pending.value&&!unconfirmedMessage.value&&editingId.value===null,()=>{registrationOpen.value=false;selectedDeviceId.value=null})
 
 function handleError(failure) {
   if (['AUTH_REQUIRED', 'SESSION_EXPIRED', 'FORBIDDEN', 'SESSION_CHANGED'].includes(failure.code)) {
@@ -173,7 +177,7 @@ onMounted(loadDevices)
 </script>
 
 <template>
-  <section v-show="!sessionUnverified || !!unconfirmedMessage" class="device-panel" aria-labelledby="device-panel-title">
+  <section ref="workspaceRoot" v-show="!sessionUnverified || !!unconfirmedMessage" class="device-panel" aria-labelledby="device-panel-title">
     <h2 id="device-panel-title">设备管理</h2>
     <div v-if="unconfirmedMessage">
       <p class="error" role="alert">{{ unconfirmedMessage }}</p>
@@ -187,7 +191,7 @@ onMounted(loadDevices)
         <button type="button" :disabled="sessionPending" @click="loadDevices">重试读取设备</button>
       </template>
       <template v-else>
-        <div class="record-page-actions"><p>集中登记 GPU，并核对服务器、型号及显存资料。</p><button :disabled="pending||!!unconfirmedMessage" @click="registrationOpen=true;selectedDeviceId=null">新增设备</button></div>
+        <div class="record-page-actions" :inert="!!activeWorkspace"><p>集中登记 GPU，并核对服务器、型号及显存资料。</p><button :disabled="pending||!!unconfirmedMessage" @click="registrationOpen=true;selectedDeviceId=null">新增设备</button></div>
         <div v-show="registrationOpen" class="record-detail-workspace" role="region" aria-label="新增设备表单">
         <header class="record-detail-title"><div><span>设备台账</span><h3 id="register-device-title">登记设备</h3></div><button class="button-secondary" :disabled="pending||!!unconfirmedMessage" @click="registrationOpen=false">关闭新增设备</button></header>
         <form aria-labelledby="register-device-title" @submit.prevent="registerDevice">
@@ -214,7 +218,7 @@ onMounted(loadDevices)
         </p>
 
         <h3 ref="recordsHeading" tabindex="-1">已登记设备</h3>
-        <ManagementTable name="设备台账记录" noun="设备" :rows="deviceRows" :columns="deviceColumns" :selected-id="selectedDeviceId" :busy="loading" :selection-disabled="pending||editingId!==null||registrationOpen" empty-text="尚未登记设备，请点击新增设备。" @select="selectedDeviceId=$event" @filter-change="!pending&&editingId===null&&(selectedDeviceId=null)" />
+        <ManagementTable :inert="!!activeWorkspace" name="设备台账记录" noun="设备" :rows="deviceRows" :columns="deviceColumns" :selected-id="selectedDeviceId" :busy="loading" :selection-disabled="pending||editingId!==null||registrationOpen" empty-text="尚未登记设备，请点击新增设备。" @select="selectedDeviceId=$event" @filter-change="!pending&&editingId===null&&(selectedDeviceId=null)" />
         <div v-show="selectedDeviceId!==null&&!registrationOpen" class="record-detail-workspace" role="region" aria-label="设备详情与资料">
         <header class="record-detail-title"><div><span>设备台账</span><h3>设备 #{{ selectedDeviceId }}</h3></div><button class="button-secondary" :disabled="pending||editingId!==null" @click="selectedDeviceId=null">关闭设备详情</button></header>
         <div class="device-records-grid">
@@ -268,9 +272,9 @@ onMounted(loadDevices)
   width: min(100%, 42rem);
   margin-top: 1.5rem;
   padding: clamp(1.35rem, 5vw, 2.5rem);
-  border: 1px solid #d2dfda;
+  border: 1px solid var(--line);
   border-radius: 1rem;
-  background: #fff;
+  background: var(--surface);
 }
 
 h2, h4, h5 {
@@ -295,14 +299,14 @@ fieldset {
 .device-record {
   margin-block: 0.75rem;
   padding: 1rem;
-  border: 1px solid #d2dfda;
+  border: 1px solid var(--line);
   border-radius: 0.45rem;
   scroll-margin: 1rem;
 }
 
 .device-record:target {
-  border-color: #126153;
-  background: #f0f8f5;
+  border-color: var(--primary);
+  background: var(--primary-soft);
 }
 
 .device-details, .device-actions {
@@ -312,9 +316,9 @@ fieldset {
 }
 
 .device-actions button:last-child {
-  border-color: #9aada6;
-  background: #fff;
-  color: #1d2f33;
+  border-color: var(--control-border);
+  background: var(--surface);
+  color: var(--text-main);
 }
 
 a {

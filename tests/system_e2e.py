@@ -94,6 +94,16 @@ def main():
             expect(page.get_by_role('heading',name='账号登录',exact=True)).to_be_visible()
             fill(page.get_by_label('账号',exact=True),name)
             fill(page.get_by_label('密码',exact=True),ACCOUNTS[name])
+            if not args.record and name=='demo-member':
+                secret=page.get_by_label('密码',exact=True)
+                expect(secret).to_have_attribute('type','password')
+                click(page.get_by_role('button',name='显示密码',exact=True))
+                expect(secret).to_have_attribute('type','text')
+                expect(page.get_by_role('button',name='隐藏密码',exact=True)).to_have_attribute('aria-pressed','true')
+                click(page.get_by_role('button',name='隐藏密码',exact=True))
+                expect(secret).to_have_attribute('type','password')
+                expect(secret).to_have_value(ACCOUNTS[name])
+                passed('密码显示切换保持输入与自动填充标记')
             click(page.get_by_role('button',name='登录',exact=True))
             expect(page.get_by_role('heading',name='当前账号',exact=True)).to_be_visible()
             expect(page.get_by_role('region',name='当前账号',exact=True).get_by_text(name,exact=True)).to_be_visible()
@@ -305,12 +315,32 @@ def navigation_checks(page,go,passed,click,folder,select_record):
     expect(table.locator('tbody tr[data-record-id]')).to_have_count(3);passed('预约状态筛选')
     click(page.get_by_role('button',name='重置筛选',exact=True));select_record('预约',1)
     assert page.locator('.reservation-list > li:visible').count()==1;passed('选中一条预约后办理，其他详情保持收起')
+    expect(page.locator('.record-detail-title h3:visible')).to_be_focused()
+    assert page.locator('.management-records:visible').evaluate('el=>el.inert')
+    page.keyboard.press('Escape')
+    expect(page.get_by_role('button',name='查看预约 #1',exact=True)).to_be_focused()
+    passed('详情自动聚焦、底表不可交互、Escape关闭与焦点返回')
+    record=select_record('预约',1)
+    click(record.get_by_role('button',name='修改预约',exact=True))
+    page.get_by_label('开始时间（北京时间）',exact=True).last.focus()
+    page.keyboard.press('Escape')
+    expect(page.get_by_role('button',name='提交修改',exact=True)).to_be_visible()
+    passed('编辑中的详情不会被Escape丢弃')
+    click(page.get_by_role('button',name='关闭修改',exact=True))
     click(page.get_by_role('button',name='关闭预约详情',exact=True))
     page.screenshot(path=str(folder/'reservations-table.png'))
-    go('dashboard');page.screenshot(path=str(folder/'dashboard-desktop.png'))
+    go('dashboard');expect(page.get_by_role('button',name='刷新概览',exact=True)).to_be_enabled()
+    page.screenshot(path=str(folder/'dashboard-desktop.png'))
+    visual_checks(page,passed,folder)
     page.set_viewport_size({'width':390,'height':844})
     click(page.get_by_role('button',name='展开导航',exact=True))
     expect(page.get_by_role('navigation',name='系统主导航',exact=True)).to_be_visible()
+    expect(page.locator('.system-navigation a[aria-current="page"]')).to_be_focused()
+    assert page.locator('.system-main').evaluate('el=>el.inert')
+    page.keyboard.press('Escape')
+    expect(page.get_by_role('button',name='展开导航',exact=True)).to_be_focused()
+    passed('手机导航聚焦、Escape收起与焦点返回')
+    click(page.get_by_role('button',name='展开导航',exact=True))
     go('search')
     assert page.evaluate('document.documentElement.scrollWidth <= window.innerWidth+1')
     passed('手机导航与无横向溢出');page.screenshot(path=str(folder/'mobile-search.png'))
@@ -319,5 +349,44 @@ def navigation_checks(page,go,passed,click,folder,select_record):
     expect(page.get_by_role('table',name='预约记录',exact=True)).to_be_visible()
     passed('手机表格在内容区域内滚动，外层无横向溢出');page.screenshot(path=str(folder/'mobile-records.png'))
     page.set_viewport_size({'width':1440,'height':900})
+
+
+def visual_checks(page,passed,folder):
+    pairs=page.evaluate("""() => {
+        const style=getComputedStyle(document.documentElement);
+        const color=name=>style.getPropertyValue(name).trim();
+        const light=hex=>{const raw=hex.replace('#','');const v=[0,2,4].map(i=>parseInt(raw.slice(i,i+2),16)/255).map(c=>c<=.04045?c/12.92:((c+.055)/1.055)**2.4);return .2126*v[0]+.7152*v[1]+.0722*v[2]};
+        return [
+            ['--text-main','--surface',4.5],['--text-secondary','--surface-soft',4.5],
+            ['--text-muted','--page-bg',4.5],['--primary','--primary-soft',4.5],
+            ['--on-primary','--primary',4.5],['--positive','--positive-soft',4.5],
+            ['--warning','--warning-soft',4.5],['--danger','--danger-soft',4.5],
+            ['--nav-text','--nav-bg',4.5],['--nav-muted','--nav-bg',4.5],
+            ['--on-primary','--nav-selected',4.5],['--control-border','--surface',3],
+            ['--focus-ring','--surface',3]
+        ].map(([fg,bg,minimum])=>{const a=light(color(fg)),b=light(color(bg));return {fg,bg,minimum,ratio:(Math.max(a,b)+.05)/(Math.min(a,b)+.05)}})
+    }""")
+    assert all(pair['ratio']>=pair['minimum'] for pair in pairs),pairs
+    (folder/'contrast-pairs.json').write_text(json.dumps({'scope':'representative semantic token pairs; not a full accessibility certification','pairs':pairs},ensure_ascii=False,indent=2),encoding='utf-8')
+    passed('13组正文、状态、导航、输入边界及焦点色对比度达到所列阈值')
+    page.emulate_media(reduced_motion='reduce')
+    assert page.locator('.metric').first.evaluate('el=>getComputedStyle(el).transitionDuration')=='0s'
+    passed('减少动态效果偏好生效')
+    page.emulate_media(reduced_motion='no-preference')
+    for width in [375,768,1024,1440]:
+        page.set_viewport_size({'width':width,'height':900})
+        assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+1'),width
+        page.screenshot(path=str(folder/f'dashboard-{width}.png'))
+    passed('375、768、1024、1440宽度工作台无外层横向溢出')
+    page.set_viewport_size({'width':844,'height':390})
+    assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+1')
+    page.screenshot(path=str(folder/'dashboard-landscape.png'))
+    page.set_viewport_size({'width':1440,'height':900})
+    passed('横屏844×390工作台可在内容区滚动')
+    page.evaluate("document.documentElement.style.fontSize='32px'")
+    assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+1')
+    page.screenshot(path=str(folder/'dashboard-text-200.png'))
+    page.evaluate("document.documentElement.style.removeProperty('font-size')")
+    passed('200%文字放大后主导航和工作台仍可滚动访问')
 
 if __name__=='__main__':main()
