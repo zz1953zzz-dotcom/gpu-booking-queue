@@ -37,7 +37,7 @@
     "tools/seed_demo.py": "f23c5d184ab18d13381e339d017bb0919c44c08baccedcd6a9efb088a880fbda",
     "tools/private_cluster.py": "d856f7d93611eef31ed173ac87c9a66c9223ea0e5b14762f94aa6a56b69c9536",
     "tools/database.py": "a526e0f6e94f62447a57b38da33becce4dc60df8a2185216eeb86305a3d1ab72",
-    "tools/verify-delivery.ps1": "804af80918d43ee95a27747491072eb02fa917518a01812be9c85afd8c100d83",
+    "tools/verify-delivery.ps1": "444a7ccdd6e68ba1daa790c2e43fc2c1ec0c9aec7328ef74ea099c5907082559",
     "tests/system_e2e.py": "77f93bb871da31223ec8ea84ae45552547a30ea9b311d9170e11aaed35de5f7c"
   },
   "frontend": {
@@ -113,10 +113,10 @@
     "full_accessibility_certification": false
   },
   "decisions": {
-    "total": 54,
+    "total": 55,
     "original_user_rejections_or_modifications": 8,
     "original_count": 33,
-    "new_implementation_decisions": 21
+    "new_implementation_decisions": 22
   },
   "requested_items": "R01-R14 in 00-要求逐项验收.md",
   "artifact_audit_command": "00-verify-delivery.cmd",
@@ -129,6 +129,8 @@
   "desktop_archive_verification": "sibling .zip.verify.json generated after packaging",
   "artifact_audit": {
     "status": "PASS",
-    "report": "tests/evidence/v22-artifact-audit.log"
+    "report": "tests/evidence/v22-artifact-audit.log",
+    "implementation": "Built-in .NET SHA256; independent of Get-FileHash module availability.",
+    "native_windows_powershell_5_1": "PASS"
   }
 }
