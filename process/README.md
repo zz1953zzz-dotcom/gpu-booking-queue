@@ -9,7 +9,7 @@
 2026-11-27 实际建立 Git 仓库，保留V2.0、V2.1、V2.2及本轮V2.3界面重设计，先提交收到的基线，再分次提交系统 UI、隔离测试和 SQL、文档与交付验证。`git-log.txt` 是实际提交记录；`gpu-system-v2.bundle` 可恢复本轮代码历史：
 
 ```powershell
-git clone --config core.autocrlf=false .\process\gpu-system-v2.bundle GPU-System-V2
+git clone --config core.longpaths=true --config core.autocrlf=false .\process\gpu-system-v2.bundle GPU-System-V2
 ```
 
 提交身份为 `Codex <codex@local.invalid>`，不冒充任何小组成员。bundle包含源码、测试、SQL、过程文件、README及V2.3演示成片，提交物可一并恢复。生成的前端构建和大体积历史验收材料另外放在完整交付ZIP中，依赖环境和本机运行密码不入库。
