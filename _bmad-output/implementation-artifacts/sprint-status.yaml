@@ -133,6 +133,7 @@ v22_iteration:
   v22-02-semantic-colors-and-management-ui-polish: done
   v22-03-keyboard-and-responsive-regression: done
   v22-04-sql-restoration-and-updated-delivery-docs: done
+  v22-06-native-dotnet-artifact-hash-audit: done
   v22-05-matching-ten-minute-page-only-video: done
   current_ui_checkpoints: 82
   quick_backend_cases: 56
