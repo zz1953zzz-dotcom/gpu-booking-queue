@@ -1,0 +1,50 @@
+Traceback (most recent call last):
+  File "C:\Users\chenyuren\Documents\Codex\2026-11-21\new-chat\work\gpu-system-v2\tests\system_e2e.py", line 369, in <module>
+    if __name__=='__main__':main()
+                            ~~~~^^
+  File "C:\Users\chenyuren\Documents\Codex\2026-11-21\new-chat\work\gpu-system-v2\tests\system_e2e.py", line 179, in main
+    navigation_checks(page,go,passed,click,folder,select_record)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\chenyuren\Documents\Codex\2026-11-21\new-chat\work\gpu-system-v2\tests\system_e2e.py", line 329, in navigation_checks
+    click(page.get_by_role('button',name='关闭修改',exact=True))
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\chenyuren\Documents\Codex\2026-11-21\new-chat\work\gpu-system-v2\tests\system_e2e.py", line 80, in click
+    locator.scroll_into_view_if_needed()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\chenyuren\Documents\Codex\2026-11-21\new-chat\work\gpu-system-v2\backend\.venv\Lib\site-packages\playwright\sync_api\_generated.py", line 13120, in scroll_into_view_if_needed
+    self._sync(
+    ~~~~~~~~~~^
+        self._impl_obj.scroll_into_view_if_needed(timeout=to_milliseconds(timeout))
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\chenyuren\Documents\Codex\2026-11-21\new-chat\work\gpu-system-v2\backend\.venv\Lib\site-packages\playwright\_impl\_sync_base.py", line 124, in _sync
+    return task.result()
+           ~~~~~~~~~~~^^
+  File "C:\Users\chenyuren\Documents\Codex\2026-11-21\new-chat\work\gpu-system-v2\backend\.venv\Lib\site-packages\playwright\_impl\channel_owner.py", line 387, in finish
+    raise e from None
+  File "C:\Users\chenyuren\Documents\Codex\2026-11-21\new-chat\work\gpu-system-v2\backend\.venv\Lib\site-packages\playwright\_impl\channel_owner.py", line 352, in finish
+    result = await zone.run_async(lambda: awaitable)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\chenyuren\Documents\Codex\2026-11-21\new-chat\work\gpu-system-v2\backend\.venv\Lib\site-packages\playwright\_impl\utils\zones.py", line 58, in run_async
+    return await func()
+           ^^^^^^^^^^^^
+  File "C:\Users\chenyuren\Documents\Codex\2026-11-21\new-chat\work\gpu-system-v2\backend\.venv\Lib\site-packages\playwright\_impl\locator.py", line 763, in scroll_into_view_if_needed
+    return await self._with_element(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<2 lines>...
+    )
+    ^
+  File "C:\Users\chenyuren\Documents\Codex\2026-11-21\new-chat\work\gpu-system-v2\backend\.venv\Lib\site-packages\playwright\_impl\locator.py", line 162, in _with_element
+    result = await self._frame._channel.waitForSelector(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<5 lines>...
+    )
+    ^
+  File "C:\Users\chenyuren\Documents\Codex\2026-11-21\new-chat\work\gpu-system-v2\backend\.venv\Lib\site-packages\playwright\_impl\channel_owner.py", line 398, in _mapped
+    return mapper(await awaitable)
+                  ^^^^^^^^^^^^^^^
+playwright._impl._errors.TimeoutError: Locator.scroll_into_view_if_needed: Timeout 15000ms exceeded.
+Call log:
+  - waiting for get_by_role("button", name="取消修改", exact=True)
+

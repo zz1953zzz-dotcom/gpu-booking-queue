@@ -1,0 +1,83 @@
+{
+  "scope": "representative semantic token pairs; not a full accessibility certification",
+  "pairs": [
+    {
+      "fg": "--text-main",
+      "bg": "--surface",
+      "minimum": 4.5,
+      "ratio": 13.847743876882054
+    },
+    {
+      "fg": "--text-secondary",
+      "bg": "--surface-soft",
+      "minimum": 4.5,
+      "ratio": 6.633012226455675
+    },
+    {
+      "fg": "--text-muted",
+      "bg": "--page-bg",
+      "minimum": 4.5,
+      "ratio": 5.0618361906632865
+    },
+    {
+      "fg": "--primary",
+      "bg": "--primary-soft",
+      "minimum": 4.5,
+      "ratio": 4.643120647528235
+    },
+    {
+      "fg": "--on-primary",
+      "bg": "--primary",
+      "minimum": 4.5,
+      "ratio": 5.168555560022562
+    },
+    {
+      "fg": "--positive",
+      "bg": "--positive-soft",
+      "minimum": 4.5,
+      "ratio": 5.397100009043288
+    },
+    {
+      "fg": "--warning",
+      "bg": "--warning-soft",
+      "minimum": 4.5,
+      "ratio": 5.627860710217301
+    },
+    {
+      "fg": "--danger",
+      "bg": "--danger-soft",
+      "minimum": 4.5,
+      "ratio": 6.055361723528752
+    },
+    {
+      "fg": "--nav-text",
+      "bg": "--nav-bg",
+      "minimum": 4.5,
+      "ratio": 10.59708265321671
+    },
+    {
+      "fg": "--nav-muted",
+      "bg": "--nav-bg",
+      "minimum": 4.5,
+      "ratio": 7.879740132687182
+    },
+    {
+      "fg": "--on-primary",
+      "bg": "--nav-selected",
+      "minimum": 4.5,
+      "ratio": 9.9526822195291
+    },
+    {
+      "fg": "--control-border",
+      "bg": "--surface",
+      "minimum": 3,
+      "ratio": 3.2107049773839194
+    },
+    {
+      "fg": "--focus-ring",
+      "bg": "--surface",
+      "minimum": 3,
+      "ratio": 5.168555560022562
+    }
+  ]
+}
