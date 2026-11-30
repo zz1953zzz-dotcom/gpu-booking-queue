@@ -29,7 +29,7 @@
 # - Dev moves story to 'review', then runs code-review (fresh context, different LLM recommended)
 # - Retrospective appends its action items to action_items; the status view surfaces open ones
 generated: 11-15-2026 21:48
-last_updated: 11-30-2026 19:29
+last_updated: 11-30-2026 20:48
 project: bmad-course
 project_key: NOKEY
 tracking_system: file-system
@@ -69,7 +69,7 @@ development_status:
   4-3-设备故障-维护到点与保序恢复: done
   4-4-释放核实与管理员代登记: done
   4-5-调整他人安排与管理员回避: done
-  epic-4-retrospective: optional
+  epic-4-retrospective: done
 
 
 
@@ -176,3 +176,16 @@ latest_recording_delivery:
   delivery_report: "docs/latest-delivery-refresh.json"
   desktop_video: "GPU资源管理系统-V2.3-最新版录屏-20261130-191758.mp4"
   previous_videos_preserved: true
+action_items:
+  - id: "epic-4-retro-item-1-针对跨卡管理员确认测量并收窄必要锁范围"
+    epic: 4
+    action: "针对跨卡管理员确认测量并收窄必要锁范围"
+    owner: "后端负责人，待小组指定"
+    status: open
+    ref: "_bmad-output/implementation-artifacts/epic-4-retro-2026-11-30.md"
+  - id: "epic-4-retro-item-2-用代表性协调历史量测查询数与列表响应"
+    epic: 4
+    action: "用代表性协调历史量测查询数与列表响应"
+    owner: "查询负责人，待小组指定"
+    status: open
+    ref: "_bmad-output/implementation-artifacts/epic-4-retro-2026-11-30.md"

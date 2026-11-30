@@ -1,3 +1,7 @@
+# 课程提交历史
+
+当前 bundle 包含 main（可运行工程和十项材料）与 codex/team-planning-history（原小组 11 条规划提交）。两条历史分别保留。恢复后运行 git branch -a 和 git log --all --oneline 查看。其余内容为 V2.3 交付时的原记录。
+
 # 过程与历史
 
 最新交付20261130-191758新增真实重新录制与对应文档提交。随包bundle由该提交重新生成并克隆核对；没有改写既有历史或组员贡献。当前成片来源见 [交付更新](../docs/latest-delivery-refresh.json)。

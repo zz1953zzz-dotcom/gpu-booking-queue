@@ -1,0 +1,227 @@
+{
+  "story": "4.5",
+  "status": "PASS",
+  "sprint_status": "review",
+  "acceptance_status": "pending-user-acceptance",
+  "dates": {
+    "implementation_started_at": "2026/11/21 15:55:50",
+    "implementation_review_finished_at": "2026/11/21 18:15:17",
+    "timezone": "Asia/Shanghai"
+  },
+  "backend": {
+    "tests": 546,
+    "physical_executions": 547,
+    "targeted_reruns": 1,
+    "old_tests": 496,
+    "new_tests": 50,
+    "report": "root-final-backend.json"
+  },
+  "chromium": {
+    "wide_tests": 292,
+    "publication_tests": 6,
+    "verification_publication_tests": 1,
+    "total": 299,
+    "report": "root-final-browser-full.json",
+    "inventory": "root-final-browser-inventory.json"
+  },
+  "cross_story": {
+    "tests": 11,
+    "test_groups": {
+      "maintenance-join": 5,
+      "fault-join": 2,
+      "handoff-join": 2,
+      "migration": 2
+    },
+    "report": "root-final-focused.json"
+  },
+  "acceptance_criteria": {
+    "covered": 15,
+    "matrix_rows": 9,
+    "AUTH02_four_branches_three_rounds": true,
+    "report": "root-matrix-audit.json"
+  },
+  "nfr003": {
+    "requests": 600,
+    "rounds": [
+      {
+        "requests": 200,
+        "p95_ms": 818.1000000014901,
+        "max_ms": 1275.1000000014901,
+        "timeouts": 0,
+        "failed": 0,
+        "sampled_cards": 9,
+        "mismatches": 0,
+        "overlapping_batches": 20,
+        "max_dispatch_spread_ms": 4.599609375
+      },
+      {
+        "requests": 200,
+        "p95_ms": 567.8999999985099,
+        "max_ms": 749.3000000007451,
+        "timeouts": 0,
+        "failed": 0,
+        "sampled_cards": 9,
+        "mismatches": 0,
+        "overlapping_batches": 20,
+        "max_dispatch_spread_ms": 3.499755859375
+      },
+      {
+        "requests": 200,
+        "p95_ms": 655.6999999992549,
+        "max_ms": 825,
+        "timeouts": 0,
+        "failed": 0,
+        "sampled_cards": 9,
+        "mismatches": 0,
+        "overlapping_batches": 20,
+        "max_dispatch_spread_ms": 3.30029296875
+      }
+    ],
+    "raw": "root-final-risk-load/browser-load.json"
+  },
+  "nfr005": {
+    "default_daemon": {
+      "elapsed_seconds": 3.5144231999984186,
+      "passes": true,
+      "old_snapshot_in_flight_before_release": true,
+      "real_scan_matching_daemon_default_sleep_seconds": 1,
+      "includes_notification_failure_retry_and_two_second_get": true
+    },
+    "verification_final_barrier": {
+      "status": "PASS",
+      "elapsed_seconds": 1.451142300000356,
+      "passes": true,
+      "source": "qualified verification HTTP clears the final pending obstacle after actual owner release",
+      "measurement_starts_before_verification_post_and_commit": true,
+      "conservative_includes_post_transaction_callback_and_dom_poll": true,
+      "server_verified_at": "2026-12-31T08:12:00+00:00",
+      "allocation_id": 1,
+      "wait_id": 1,
+      "notification_id": 1,
+      "visible_at": "2026-12-31T08:12:00+00:00",
+      "expires_at": "2026-12-31T08:22:00+00:00",
+      "eligible_since": "2026-12-31T08:12:00+00:00",
+      "chromium": "159.0.8154.6",
+      "http_reply": {
+        "request_id": "78bceeb0-98dc-464d-97ca-741a21c96dd8",
+        "code": "RELEASE_VERIFIED",
+        "message": "已保存核实依据与结论",
+        "decided_at": "2026-12-31T08:12:00+00:00",
+        "device_id": 1,
+        "case": {
+          "usage": {
+            "id": 1,
+            "reservation_id": null,
+            "device_id": 1,
+            "server": "服务器 A",
+            "gpu_identifier": "GPU-A",
+            "status": "RELEASED",
+            "estimated_end_at": null,
+            "estimate_updated_at": null,
+            "start_at": "2026-12-31T07:00:00+00:00",
+            "end_at": "2026-12-31T08:00:00+00:00",
+            "released_at": "2026-12-31T08:08:00+00:00",
+            "release_pending_verification": false,
+            "release_verified_at": "2026-12-31T08:12:00+00:00",
+            "release_event_id": 1,
+            "release_ready_at": null,
+            "initial_confirmed_end_at": "2026-12-31T08:00:00+00:00",
+            "initial_confirmed_duration_minutes": 60.0,
+            "approved_extension_minutes": 0,
+            "confirmed_duration_minutes": 60.0,
+            "remaining_extension_minutes": 420
+          },
+          "owner_id": 1,
+          "version": 2,
+          "pending": false,
+          "contact": {
+            "user_id": 1,
+            "name": "story11-member",
+            "value": null
+          },
+          "verification": {
+            "id": 1,
+            "usage_id": 1,
+            "device_id": 1,
+            "version": 1,
+            "marked_by_id": 3,
+            "origin": "EXPLICIT_MARK",
+            "reason": "本人线下反馈已用完",
+            "reservation_ids": [],
+            "release_event_id": 1,
+            "verified_by_id": 3,
+            "evidence": "现场查看任务结束且GPU无进程",
+            "task_finished": true,
+            "gpu_free": true,
+            "marked_at": "2026-12-31T08:00:00+00:00",
+            "obstruction_from_at": "2026-12-31T08:00:00+00:00",
+            "original_released_at": null,
+            "completed_at": "2026-12-31T08:12:00+00:00",
+            "qualified": true
+          },
+          "history": [
+            {
+              "id": 1,
+              "usage_id": 1,
+              "device_id": 1,
+              "version": 1,
+              "marked_by_id": 3,
+              "origin": "EXPLICIT_MARK",
+              "reason": "本人线下反馈已用完",
+              "reservation_ids": [],
+              "release_event_id": 1,
+              "verified_by_id": 3,
+              "evidence": "现场查看任务结束且GPU无进程",
+              "task_finished": true,
+              "gpu_free": true,
+              "marked_at": "2026-12-31T08:00:00+00:00",
+              "obstruction_from_at": "2026-12-31T08:00:00+00:00",
+              "original_released_at": null,
+              "completed_at": "2026-12-31T08:12:00+00:00",
+              "qualified": true
+            }
+          ],
+          "proxy_release": null
+        },
+        "can_handoff": true
+      },
+      "complete_gpu_entry_deadline": true
+    },
+    "raw_default": "root-final-publication/test_daemon_retry_with_old_two_second_snapshot_in_flight_completes_dom_under_five_seconds.json",
+    "raw_verification": "root-final-verification-publication/nfr005-verification.json"
+  },
+  "checks": {
+    "django": true,
+    "migration_drift_clear": true,
+    "forward_migrations_with_historical_data": true,
+    "independent_vite_build_identical": true,
+    "owned_postgres_stopped": true,
+    "runtime_unchanged_during_final_checks": true,
+    "sprint_tracking_valid": true
+  },
+  "previous_evidence": {
+    "story": "4.4",
+    "verified_entries": 1391,
+    "acceptance_checksums_verified": 2,
+    "actual_completed_at": "2026/11/21 13:25:14"
+  },
+  "reviews": "review-resolution.json",
+  "runtime_sha256": "d0dd8d144ee4971c3ba17d31996ea3475f6c0a078feffe0c8f7111b336ea5416",
+  "environment": "runtime-metadata.json",
+  "deferred": "B8完整管理员锁预算、B9历史列表查询保留P3，历史其他待办不变；无未修复的验收阻塞。",
+  "version_control": "Git NO_HEAD; accepted4.4 source ZIP baseline; no staging/commit/push.",
+  "failure_evidence_notes": [
+    "NFR003首轮600次中1次发出后无响应（status/response时间为空，耗时10.5ms），599次成功，三轮P95均小于2s；原始记录不足以确定底层原因，不归咎于已证实的服务端缺陷。加入网络失败/页面错误/告警诊断后，相同10并发、3×200和原断言完整复跑600/600通过，network-diagnostics为空。诊断首次因DiscoverRunner双重导入重复声明而未发出请求，加入一次性guard后复跑，诊断失败原日志保留；生产代码和门槛均未修改。",
+    "完整首轮546项中545通过；一条旧迁移测试需排除新增派生字段后比较全部原字段，并显式校验新字段默认0。生产代码未变，定向1项复跑通过，最终546个不同测试均通过、合计执行547次。",
+    "首次后置浏览器运行在发现后端首轮失败后主动停止，22个本轮子进程停止、PG未触碰；未完成结果不算通过，全套重新运行到独立目录。",
+    "所有专项首轮失败和复跑均保留；详见verification-4-5.md和原始日志。",
+    "build回环1对KEEP逐项校验、回4.4功能基线并重建，文档/已验收证据未回滚。",
+    "实际时间为Asia/Shanghai；测试业务时钟使用各场景明确的隔离夹具时间。"
+  ],
+  "source_files": 231,
+  "build_files": 3,
+  "archives": {
+    "reviewed-source.zip": "025fdf68189662c830c7409da0d7acc7b505fce89d309ecac9bd399a48c856b4",
+    "reviewed-build.zip": "a5482cffa3665f43d2b72b37046e1a518febeb36d055ad7e1ff6686b9c533279"
+  }
+}

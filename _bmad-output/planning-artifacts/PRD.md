@@ -6,6 +6,10 @@ updated: 2026-11-14
 sourceBrief: product-brief.md
 ---
 
+## 交付版核对　2026 年 11 月 30 日
+
+下文保留规划时的口径。当前实现已验收 4 个史诗、24 个故事，后续 V2.3 补充界面和交付。最新证据见完整工程的 `docs/requirements-evidence.md`、`docs/v23-validation.json` 和 `tests/evidence/submission-config/result.json`。规划历史与实现历史已分别入 Git；真人接手、课程实验 A/B 和目标评审机实测仍待原始记录。
+
 # 课题组 GPU 预约与排队系统｜产品需求文档
 
 ## 1. 产品目标与范围

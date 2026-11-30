@@ -10,6 +10,10 @@ updated: 2026-11-14
 sources: [PRD.md, product-brief.md]
 ---
 
+## 交付版核对　2026 年 11 月 30 日
+
+下文保留规划时的口径。当前实现已验收 4 个史诗、24 个故事，后续 V2.3 补充界面和交付。最新证据见完整工程的 `docs/requirements-evidence.md`、`docs/v23-validation.json` 和 `tests/evidence/submission-config/result.json`。规划历史与实现历史已分别入 Git；真人接手、课程实验 A/B 和目标评审机实测仍待原始记录。
+
 # 课题组 GPU 预约与排队系统架构设计
 
 本架构以定稿的 [PRD](PRD.md) 和 [产品简报](product-brief.md) 为依据，规定三个模块如何共享设备状态、协调写入及处理并发。系统记录预约和用卡状态，组员在 GPU 服务器上自行启动计算任务。

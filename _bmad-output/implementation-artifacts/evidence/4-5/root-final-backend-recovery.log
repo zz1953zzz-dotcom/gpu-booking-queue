@@ -1,0 +1,81 @@
+Creating test database for alias 'default' ('story45_verified_recovery_43408a38ce')...
+Found 22 test(s).
+Operations to perform:
+  Synchronize unmigrated apps: accounts, rest_framework
+  Apply all migrations: auth, contenttypes, devices, sessions
+Synchronizing apps without migrations:
+  Creating tables...
+    Running deferred SQL...
+Running migrations:
+  Applying contenttypes.0001_initial... OK
+  Applying contenttypes.0002_remove_content_type_name... OK
+  Applying auth.0001_initial... OK
+  Applying auth.0002_alter_permission_name_max_length... OK
+  Applying auth.0003_alter_user_email_max_length... OK
+  Applying auth.0004_alter_user_username_opts... OK
+  Applying auth.0005_alter_user_last_login_null... OK
+  Applying auth.0006_require_contenttypes_0002... OK
+  Applying auth.0007_alter_validators_add_error_messages... OK
+  Applying auth.0008_alter_user_username_max_length... OK
+  Applying auth.0009_alter_user_last_name_max_length... OK
+  Applying auth.0010_alter_group_name_max_length... OK
+  Applying auth.0011_update_proxy_permissions... OK
+  Applying auth.0012_alter_user_first_name_max_length... OK
+  Applying devices.0001_initial... OK
+  Applying devices.0002_availability_facts... OK
+  Applying devices.0003_availability_integrity... OK
+  Applying devices.0004_scheduled_application... OK
+  Applying devices.0005_immediate_application... OK
+  Applying devices.0006_reservation_change... OK
+  Applying devices.0007_reservation_cancellation... OK
+  Applying devices.0008_reservation_start... OK
+  Applying devices.0009_start_contact_references... OK
+  Applying devices.0010_device_use_release_match... OK
+  Applying devices.0011_deviceuse_initial_confirmed_end_at_and_more... OK
+  Applying devices.0012_notification... OK
+  Applying devices.0013_pendingadminreminder... OK
+  Applying devices.0014_application_recovery... OK
+  Applying devices.0015_recovery_fence... OK
+  Applying devices.0016_durable_recovery_timeout... OK
+  Applying devices.0017_wait_registration... OK
+  Applying devices.0018_gap_match_handoff... OK
+  Applying devices.0019_claim_publication... OK
+  Applying devices.0020_claim_confirmation... OK
+  Applying devices.0021_wait_cancellation... OK
+  Applying devices.0022_intakeentry_maintenanceplan_maintenanceversion_and_more... OK
+  Applying devices.0023_fault_recovery... OK
+  Applying devices.0024_release_verification... OK
+  Applying devices.0025_release_verification_release_link... OK
+  Applying devices.0026_verification_origin... OK
+  Applying devices.0027_arrangement_coordination... OK
+  Applying devices.0028_queue_projection... OK
+  Applying sessions.0001_initial...test_active_worker_is_not_adopted_by_scanner_and_queries_do_not_send_again (devices.test_recovery.ApplicationRecoveryTests.test_active_worker_is_not_adopted_by_scanner_and_queries_do_not_send_again) ... ok
+test_bounded_backlog_establishes_all_first_fences_and_makes_progress (devices.test_recovery.ApplicationRecoveryTests.test_bounded_backlog_establishes_all_first_fences_and_makes_progress) ... ok
+test_busy_overlap_queue_does_not_starve_other_gpu_recovery (devices.test_recovery.ApplicationRecoveryTests.test_busy_overlap_queue_does_not_starve_other_gpu_recovery) ... ok
+test_combined_gpu_then_insert_wait_keeps_original_overall_deadline (devices.test_recovery.ApplicationRecoveryTests.test_combined_gpu_then_insert_wait_keeps_original_overall_deadline) ... ok
+test_database_insert_wait_crossing_deadline_rolls_back_business_and_receipt (devices.test_recovery.ApplicationRecoveryTests.test_database_insert_wait_crossing_deadline_rolls_back_business_and_receipt) ... ok
+test_dispatch_failure_does_not_stop_the_following_recovery_loop_scan (devices.test_recovery.ApplicationRecoveryTests.test_dispatch_failure_does_not_stop_the_following_recovery_loop_scan) ... ok
+test_failed_worker_dispatch_releases_lease_and_capacity (devices.test_recovery.ApplicationRecoveryTests.test_failed_worker_dispatch_releases_lease_and_capacity) ... ok
+test_four_locked_now_recoveries_do_not_starve_timed_scheduled_recovery (devices.test_recovery.ApplicationRecoveryTests.test_four_locked_now_recoveries_do_not_starve_timed_scheduled_recovery) ... ok
+test_generation_fences_late_worker_even_before_deadline (devices.test_recovery.ApplicationRecoveryTests.test_generation_fences_late_worker_even_before_deadline) ... ok
+test_historical_contact_reads_current_visibility (devices.test_recovery.ApplicationRecoveryTests.test_historical_contact_reads_current_visibility) ... ok
+test_lease_connection_failure_is_bounded_releases_capacity_and_retries (devices.test_recovery.ApplicationRecoveryTests.test_lease_connection_failure_is_bounded_releases_capacity_and_retries) ... ok
+test_live_wait_outlasts_recovery_window_without_new_live_timeout (devices.test_recovery.ApplicationRecoveryTests.test_live_wait_outlasts_recovery_window_without_new_live_timeout) ... ok
+test_locked_orphan_gets_durable_start_boundary_before_row_is_writable (devices.test_recovery.ApplicationRecoveryTests.test_locked_orphan_gets_durable_start_boundary_before_row_is_writable) ... ok
+test_migration_0013_processing_request_recovers_same_original_once (devices.test_recovery.ApplicationRecoveryTests.test_migration_0013_processing_request_recovers_same_original_once) ... ok
+test_now_orphan_uses_original_period_without_new_timeout_policy (devices.test_recovery.ApplicationRecoveryTests.test_now_orphan_uses_original_period_without_new_timeout_policy) ... ok
+test_now_receipt_retains_original_period_after_release_and_repeat_release (devices.test_recovery.ApplicationRecoveryTests.test_now_receipt_retains_original_period_after_release_and_repeat_release) ... ok
+test_orphan_change_rechecks_original_version_and_unblocks_new_request (devices.test_recovery.ApplicationRecoveryTests.test_orphan_change_rechecks_original_version_and_unblocks_new_request) ... ok
+test_read_is_readonly_retry_requires_owner_csrf_binding_and_exact_parameters (devices.test_recovery.ApplicationRecoveryTests.test_read_is_readonly_retry_requires_owner_csrf_binding_and_exact_parameters) ... ok
+test_recovery_rechecks_current_member_and_active_eligibility (devices.test_recovery.ApplicationRecoveryTests.test_recovery_rechecks_current_member_and_active_eligibility) ... ok
+test_scheduled_original_receipt_survives_cancel_and_past_start (devices.test_recovery.ApplicationRecoveryTests.test_scheduled_original_receipt_survives_cancel_and_past_start) ... ok
+test_timeout_old_request_releases_later_new_application (devices.test_recovery.ApplicationRecoveryTests.test_timeout_old_request_releases_later_new_application) ... ok
+test_two_orphans_recover_in_original_order_and_keep_fixed_clock (devices.test_recovery.ApplicationRecoveryTests.test_two_orphans_recover_in_original_order_and_keep_fixed_clock) ... ok
+
+----------------------------------------------------------------------
+Ran 22 tests in 55.307s
+
+OK
+Destroying test database for alias 'default' ('story45_verified_recovery_43408a38ce')...
+ OK
+System check identified no issues (0 silenced).
