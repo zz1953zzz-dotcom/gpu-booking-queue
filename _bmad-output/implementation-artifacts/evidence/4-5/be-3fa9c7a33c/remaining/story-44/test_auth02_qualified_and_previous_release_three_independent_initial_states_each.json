@@ -1,0 +1,4882 @@
+{
+  "observations": [
+    {
+      "at": "2026-12-31 08:00:00+00:00",
+      "user": 441,
+      "path": "/api/maintenance/release-verifications/94/mark/",
+      "body": {
+        "request_id": "2ead47ce-2fc2-4f44-8b96-3dc07fabc90a",
+        "expected_version": 0,
+        "expected_released_at": null,
+        "reason": "\u4f7f\u7528\u8005\u7ebf\u4e0b\u53cd\u9988\u5df2\u7ed3\u675f"
+      },
+      "status": 200,
+      "response": {
+        "request_id": "2ead47ce-2fc2-4f44-8b96-3dc07fabc90a",
+        "code": "RELEASE_MARKED",
+        "message": "\u5df2\u6807\u8bb0\u91ca\u653e\u5f85\u6838\u5b9e",
+        "decided_at": "2026-12-31T08:00:00+00:00",
+        "device_id": 261,
+        "case": {
+          "usage": {
+            "id": 94,
+            "reservation_id": null,
+            "device_id": 261,
+            "server": "\u5b9e\u9a8c\u5ba4",
+            "gpu_identifier": "qualified-0",
+            "status": "IN_USE",
+            "estimated_end_at": null,
+            "estimate_updated_at": null,
+            "start_at": "2026-12-31T07:00:00+00:00",
+            "end_at": "2026-12-31T08:00:00+00:00",
+            "released_at": null,
+            "release_pending_verification": true,
+            "release_verified_at": null,
+            "release_event_id": null,
+            "release_ready_at": null,
+            "initial_confirmed_end_at": "2026-12-31T08:00:00+00:00",
+            "initial_confirmed_duration_minutes": 60.0,
+            "approved_extension_minutes": 0,
+            "confirmed_duration_minutes": 60.0,
+            "remaining_extension_minutes": 420
+          },
+          "owner_id": 442,
+          "version": 1,
+          "pending": true,
+          "contact": {
+            "user_id": 442,
+            "name": "verify-1",
+            "value": null
+          },
+          "verification": {
+            "id": 7,
+            "usage_id": 94,
+            "device_id": 261,
+            "version": 1,
+            "marked_by_id": 441,
+            "origin": "EXPLICIT_MARK",
+            "reason": "\u4f7f\u7528\u8005\u7ebf\u4e0b\u53cd\u9988\u5df2\u7ed3\u675f",
+            "reservation_ids": [
+              117
+            ],
+            "release_event_id": null,
+            "verified_by_id": null,
+            "evidence": "",
+            "task_finished": null,
+            "gpu_free": null,
+            "marked_at": "2026-12-31T08:00:00+00:00",
+            "obstruction_from_at": "2026-12-31T08:00:00+00:00",
+            "original_released_at": null,
+            "completed_at": null,
+            "qualified": false
+          },
+          "history": [
+            {
+              "id": 7,
+              "usage_id": 94,
+              "device_id": 261,
+              "version": 1,
+              "marked_by_id": 441,
+              "origin": "EXPLICIT_MARK",
+              "reason": "\u4f7f\u7528\u8005\u7ebf\u4e0b\u53cd\u9988\u5df2\u7ed3\u675f",
+              "reservation_ids": [
+                117
+              ],
+              "release_event_id": null,
+              "verified_by_id": null,
+              "evidence": "",
+              "task_finished": null,
+              "gpu_free": null,
+              "marked_at": "2026-12-31T08:00:00+00:00",
+              "obstruction_from_at": "2026-12-31T08:00:00+00:00",
+              "original_released_at": null,
+              "completed_at": null,
+              "qualified": false
+            }
+          ],
+          "proxy_release": null
+        },
+        "can_handoff": false
+      }
+    },
+    {
+      "at": "2026-12-31 08:12:00+00:00",
+      "user": 441,
+      "path": "/api/maintenance/release-verifications/94/verify/",
+      "body": {
+        "request_id": "9ee27a14-a9ec-43a5-a8b4-4757cb9a023f",
+        "expected_version": 1,
+        "expected_released_at": null,
+        "evidence": "\u6838\u5bf9\u4efb\u52a1\u5217\u8868\u5e76\u73b0\u573a\u786e\u8ba4GPU\u7a7a\u95f2",
+        "task_finished": true,
+        "gpu_free": true
+      },
+      "status": 200,
+      "response": {
+        "request_id": "9ee27a14-a9ec-43a5-a8b4-4757cb9a023f",
+        "code": "RELEASE_VERIFIED",
+        "message": "\u5df2\u4fdd\u5b58\u6838\u5b9e\u4f9d\u636e\u4e0e\u7ed3\u8bba",
+        "decided_at": "2026-12-31T08:12:00+00:00",
+        "device_id": 261,
+        "case": {
+          "usage": {
+            "id": 94,
+            "reservation_id": null,
+            "device_id": 261,
+            "server": "\u5b9e\u9a8c\u5ba4",
+            "gpu_identifier": "qualified-0",
+            "status": "IN_USE",
+            "estimated_end_at": null,
+            "estimate_updated_at": null,
+            "start_at": "2026-12-31T07:00:00+00:00",
+            "end_at": "2026-12-31T08:00:00+00:00",
+            "released_at": null,
+            "release_pending_verification": false,
+            "release_verified_at": "2026-12-31T08:12:00+00:00",
+            "release_event_id": null,
+            "release_ready_at": null,
+            "initial_confirmed_end_at": "2026-12-31T08:00:00+00:00",
+            "initial_confirmed_duration_minutes": 60.0,
+            "approved_extension_minutes": 0,
+            "confirmed_duration_minutes": 60.0,
+            "remaining_extension_minutes": 420
+          },
+          "owner_id": 442,
+          "version": 2,
+          "pending": false,
+          "contact": {
+            "user_id": 442,
+            "name": "verify-1",
+            "value": null
+          },
+          "verification": {
+            "id": 7,
+            "usage_id": 94,
+            "device_id": 261,
+            "version": 1,
+            "marked_by_id": 441,
+            "origin": "EXPLICIT_MARK",
+            "reason": "\u4f7f\u7528\u8005\u7ebf\u4e0b\u53cd\u9988\u5df2\u7ed3\u675f",
+            "reservation_ids": [
+              117
+            ],
+            "release_event_id": null,
+            "verified_by_id": 441,
+            "evidence": "\u6838\u5bf9\u4efb\u52a1\u5217\u8868\u5e76\u73b0\u573a\u786e\u8ba4GPU\u7a7a\u95f2",
+            "task_finished": true,
+            "gpu_free": true,
+            "marked_at": "2026-12-31T08:00:00+00:00",
+            "obstruction_from_at": "2026-12-31T08:00:00+00:00",
+            "original_released_at": null,
+            "completed_at": "2026-12-31T08:12:00+00:00",
+            "qualified": true
+          },
+          "history": [
+            {
+              "id": 7,
+              "usage_id": 94,
+              "device_id": 261,
+              "version": 1,
+              "marked_by_id": 441,
+              "origin": "EXPLICIT_MARK",
+              "reason": "\u4f7f\u7528\u8005\u7ebf\u4e0b\u53cd\u9988\u5df2\u7ed3\u675f",
+              "reservation_ids": [
+                117
+              ],
+              "release_event_id": null,
+              "verified_by_id": 441,
+              "evidence": "\u6838\u5bf9\u4efb\u52a1\u5217\u8868\u5e76\u73b0\u573a\u786e\u8ba4GPU\u7a7a\u95f2",
+              "task_finished": true,
+              "gpu_free": true,
+              "marked_at": "2026-12-31T08:00:00+00:00",
+              "obstruction_from_at": "2026-12-31T08:00:00+00:00",
+              "original_released_at": null,
+              "completed_at": "2026-12-31T08:12:00+00:00",
+              "qualified": true
+            }
+          ],
+          "proxy_release": null
+        },
+        "can_handoff": false
+      }
+    },
+    {
+      "at": "2026-12-31 08:12:00+00:00",
+      "user": 441,
+      "path": "/api/maintenance/release-verifications/94/proxy/",
+      "body": {
+        "request_id": "5b0ad7c9-42e7-437c-80cc-39da429d2a83",
+        "expected_version": 2,
+        "expected_released_at": null
+      },
+      "status": 200,
+      "response": {
+        "request_id": "5b0ad7c9-42e7-437c-80cc-39da429d2a83",
+        "code": "PROXY_RELEASED",
+        "message": "\u5df2\u4ee3\u767b\u8bb0\u91ca\u653e",
+        "decided_at": "2026-12-31T08:12:00+00:00",
+        "device_id": 261,
+        "case": {
+          "usage": {
+            "id": 94,
+            "reservation_id": null,
+            "device_id": 261,
+            "server": "\u5b9e\u9a8c\u5ba4",
+            "gpu_identifier": "qualified-0",
+            "status": "RELEASED",
+            "estimated_end_at": null,
+            "estimate_updated_at": null,
+            "start_at": "2026-12-31T07:00:00+00:00",
+            "end_at": "2026-12-31T08:00:00+00:00",
+            "released_at": "2026-12-31T08:12:00+00:00",
+            "release_pending_verification": false,
+            "release_verified_at": "2026-12-31T08:12:00+00:00",
+            "release_event_id": 13,
+            "release_ready_at": "2026-12-31T08:12:00+00:00",
+            "initial_confirmed_end_at": "2026-12-31T08:00:00+00:00",
+            "initial_confirmed_duration_minutes": 60.0,
+            "approved_extension_minutes": 0,
+            "confirmed_duration_minutes": 60.0,
+            "remaining_extension_minutes": 420
+          },
+          "owner_id": 442,
+          "version": 3,
+          "pending": false,
+          "contact": {
+            "user_id": 442,
+            "name": "verify-1",
+            "value": null
+          },
+          "verification": {
+            "id": 7,
+            "usage_id": 94,
+            "device_id": 261,
+            "version": 1,
+            "marked_by_id": 441,
+            "origin": "EXPLICIT_MARK",
+            "reason": "\u4f7f\u7528\u8005\u7ebf\u4e0b\u53cd\u9988\u5df2\u7ed3\u675f",
+            "reservation_ids": [
+              117
+            ],
+            "release_event_id": null,
+            "verified_by_id": 441,
+            "evidence": "\u6838\u5bf9\u4efb\u52a1\u5217\u8868\u5e76\u73b0\u573a\u786e\u8ba4GPU\u7a7a\u95f2",
+            "task_finished": true,
+            "gpu_free": true,
+            "marked_at": "2026-12-31T08:00:00+00:00",
+            "obstruction_from_at": "2026-12-31T08:00:00+00:00",
+            "original_released_at": null,
+            "completed_at": "2026-12-31T08:12:00+00:00",
+            "qualified": true
+          },
+          "history": [
+            {
+              "id": 7,
+              "usage_id": 94,
+              "device_id": 261,
+              "version": 1,
+              "marked_by_id": 441,
+              "origin": "EXPLICIT_MARK",
+              "reason": "\u4f7f\u7528\u8005\u7ebf\u4e0b\u53cd\u9988\u5df2\u7ed3\u675f",
+              "reservation_ids": [
+                117
+              ],
+              "release_event_id": null,
+              "verified_by_id": 441,
+              "evidence": "\u6838\u5bf9\u4efb\u52a1\u5217\u8868\u5e76\u73b0\u573a\u786e\u8ba4GPU\u7a7a\u95f2",
+              "task_finished": true,
+              "gpu_free": true,
+              "marked_at": "2026-12-31T08:00:00+00:00",
+              "obstruction_from_at": "2026-12-31T08:00:00+00:00",
+              "original_released_at": null,
+              "completed_at": "2026-12-31T08:12:00+00:00",
+              "qualified": true
+            }
+          ],
+          "proxy_release": {
+            "id": 3,
+            "usage_id": 94,
+            "verification_id": 7,
+            "original_user_id": 442,
+            "actor_id": 441,
+            "evidence": "\u6838\u5bf9\u4efb\u52a1\u5217\u8868\u5e76\u73b0\u573a\u786e\u8ba4GPU\u7a7a\u95f2",
+            "released_at": "2026-12-31T08:12:00+00:00"
+          }
+        },
+        "can_handoff": true
+      }
+    },
+    {
+      "auth02_branch": "qualified",
+      "round": 1,
+      "audit": [
+        {
+          "id": 3,
+          "usage_id": 94,
+          "verification_id": 7,
+          "original_user_id": 442,
+          "actor_id": 441,
+          "evidence": "\u6838\u5bf9\u4efb\u52a1\u5217\u8868\u5e76\u73b0\u573a\u786e\u8ba4GPU\u7a7a\u95f2",
+          "released_at": "2026-12-31 08:12:00+00:00"
+        }
+      ],
+      "release": [
+        {
+          "id": 13,
+          "usage_id": 94,
+          "created_at": "2026-12-31 08:12:00+00:00",
+          "ready_at": "2026-12-31 08:12:00+00:00"
+        }
+      ],
+      "notifications": [
+        {
+          "id": 135,
+          "recipient_id": 442,
+          "device_id": 261,
+          "usage_id": 94,
+          "issue_id": null,
+          "proxy_release_id": null,
+          "reservation_id": null,
+          "kind": "USE_OVERDUE",
+          "trigger_at": "2026-12-31 08:00:00+00:00",
+          "created_at": "2026-12-31 08:00:00+00:00",
+          "event_key": "USE_OVERDUE:94:-:2026-12-31T08:00:00+00:00"
+        },
+        {
+          "id": 136,
+          "recipient_id": 443,
+          "device_id": 261,
+          "usage_id": 94,
+          "issue_id": null,
+          "proxy_release_id": null,
+          "reservation_id": 117,
+          "kind": "RESERVATION_BLOCKED",
+          "trigger_at": "2026-12-31 08:00:00+00:00",
+          "created_at": "2026-12-31 08:00:00+00:00",
+          "event_key": "RESERVATION_BLOCKED:94:117:2026-12-31T08:00:00+00:00"
+        },
+        {
+          "id": 137,
+          "recipient_id": 441,
+          "device_id": 261,
+          "usage_id": 94,
+          "issue_id": null,
+          "proxy_release_id": null,
+          "reservation_id": 117,
+          "kind": "ADMIN_BLOCKED",
+          "trigger_at": "2026-12-31 08:00:00+00:00",
+          "created_at": "2026-12-31 08:00:00+00:00",
+          "event_key": "ADMIN_BLOCKED:94:117:2026-12-31T08:00:00+00:00"
+        },
+        {
+          "id": 138,
+          "recipient_id": 442,
+          "device_id": 261,
+          "usage_id": 94,
+          "issue_id": null,
+          "proxy_release_id": 3,
+          "reservation_id": null,
+          "kind": "PROXY_RELEASE",
+          "trigger_at": "2026-12-31 08:12:00+00:00",
+          "created_at": "2026-12-31 08:12:00+00:00",
+          "event_key": "PROXY_RELEASE:3"
+        },
+        {
+          "id": 139,
+          "recipient_id": 443,
+          "device_id": 261,
+          "usage_id": 94,
+          "issue_id": null,
+          "proxy_release_id": 3,
+          "reservation_id": null,
+          "kind": "PROXY_RELEASE",
+          "trigger_at": "2026-12-31 08:12:00+00:00",
+          "created_at": "2026-12-31 08:12:00+00:00",
+          "event_key": "PROXY_RELEASE:3"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-31 08:00:00+00:00",
+      "user": 441,
+      "path": "/api/maintenance/release-verifications/95/mark/",
+      "body": {
+        "request_id": "f0a83e39-bd50-478a-b9a4-e29653338356",
+        "expected_version": 0,
+        "expected_released_at": null,
+        "reason": "\u4f7f\u7528\u8005\u7ebf\u4e0b\u53cd\u9988\u5df2\u7ed3\u675f"
+      },
+      "status": 200,
+      "response": {
+        "request_id": "f0a83e39-bd50-478a-b9a4-e29653338356",
+        "code": "RELEASE_MARKED",
+        "message": "\u5df2\u6807\u8bb0\u91ca\u653e\u5f85\u6838\u5b9e",
+        "decided_at": "2026-12-31T08:00:00+00:00",
+        "device_id": 262,
+        "case": {
+          "usage": {
+            "id": 95,
+            "reservation_id": null,
+            "device_id": 262,
+            "server": "\u5b9e\u9a8c\u5ba4",
+            "gpu_identifier": "qualified-1",
+            "status": "IN_USE",
+            "estimated_end_at": null,
+            "estimate_updated_at": null,
+            "start_at": "2026-12-31T07:00:00+00:00",
+            "end_at": "2026-12-31T08:00:00+00:00",
+            "released_at": null,
+            "release_pending_verification": true,
+            "release_verified_at": null,
+            "release_event_id": null,
+            "release_ready_at": null,
+            "initial_confirmed_end_at": "2026-12-31T08:00:00+00:00",
+            "initial_confirmed_duration_minutes": 60.0,
+            "approved_extension_minutes": 0,
+            "confirmed_duration_minutes": 60.0,
+            "remaining_extension_minutes": 420
+          },
+          "owner_id": 442,
+          "version": 1,
+          "pending": true,
+          "contact": {
+            "user_id": 442,
+            "name": "verify-1",
+            "value": null
+          },
+          "verification": {
+            "id": 8,
+            "usage_id": 95,
+            "device_id": 262,
+            "version": 1,
+            "marked_by_id": 441,
+            "origin": "EXPLICIT_MARK",
+            "reason": "\u4f7f\u7528\u8005\u7ebf\u4e0b\u53cd\u9988\u5df2\u7ed3\u675f",
+            "reservation_ids": [
+              118
+            ],
+            "release_event_id": null,
+            "verified_by_id": null,
+            "evidence": "",
+            "task_finished": null,
+            "gpu_free": null,
+            "marked_at": "2026-12-31T08:00:00+00:00",
+            "obstruction_from_at": "2026-12-31T08:00:00+00:00",
+            "original_released_at": null,
+            "completed_at": null,
+            "qualified": false
+          },
+          "history": [
+            {
+              "id": 8,
+              "usage_id": 95,
+              "device_id": 262,
+              "version": 1,
+              "marked_by_id": 441,
+              "origin": "EXPLICIT_MARK",
+              "reason": "\u4f7f\u7528\u8005\u7ebf\u4e0b\u53cd\u9988\u5df2\u7ed3\u675f",
+              "reservation_ids": [
+                118
+              ],
+              "release_event_id": null,
+              "verified_by_id": null,
+              "evidence": "",
+              "task_finished": null,
+              "gpu_free": null,
+              "marked_at": "2026-12-31T08:00:00+00:00",
+              "obstruction_from_at": "2026-12-31T08:00:00+00:00",
+              "original_released_at": null,
+              "completed_at": null,
+              "qualified": false
+            }
+          ],
+          "proxy_release": null
+        },
+        "can_handoff": false
+      }
+    },
+    {
+      "at": "2026-12-31 08:12:00+00:00",
+      "user": 441,
+      "path": "/api/maintenance/release-verifications/95/verify/",
+      "body": {
+        "request_id": "8a107a9d-97e7-49b9-9539-26593594698e",
+        "expected_version": 1,
+        "expected_released_at": null,
+        "evidence": "\u6838\u5bf9\u4efb\u52a1\u5217\u8868\u5e76\u73b0\u573a\u786e\u8ba4GPU\u7a7a\u95f2",
+        "task_finished": true,
+        "gpu_free": true
+      },
+      "status": 200,
+      "response": {
+        "request_id": "8a107a9d-97e7-49b9-9539-26593594698e",
+        "code": "RELEASE_VERIFIED",
+        "message": "\u5df2\u4fdd\u5b58\u6838\u5b9e\u4f9d\u636e\u4e0e\u7ed3\u8bba",
+        "decided_at": "2026-12-31T08:12:00+00:00",
+        "device_id": 262,
+        "case": {
+          "usage": {
+            "id": 95,
+            "reservation_id": null,
+            "device_id": 262,
+            "server": "\u5b9e\u9a8c\u5ba4",
+            "gpu_identifier": "qualified-1",
+            "status": "IN_USE",
+            "estimated_end_at": null,
+            "estimate_updated_at": null,
+            "start_at": "2026-12-31T07:00:00+00:00",
+            "end_at": "2026-12-31T08:00:00+00:00",
+            "released_at": null,
+            "release_pending_verification": false,
+            "release_verified_at": "2026-12-31T08:12:00+00:00",
+            "release_event_id": null,
+            "release_ready_at": null,
+            "initial_confirmed_end_at": "2026-12-31T08:00:00+00:00",
+            "initial_confirmed_duration_minutes": 60.0,
+            "approved_extension_minutes": 0,
+            "confirmed_duration_minutes": 60.0,
+            "remaining_extension_minutes": 420
+          },
+          "owner_id": 442,
+          "version": 2,
+          "pending": false,
+          "contact": {
+            "user_id": 442,
+            "name": "verify-1",
+            "value": null
+          },
+          "verification": {
+            "id": 8,
+            "usage_id": 95,
+            "device_id": 262,
+            "version": 1,
+            "marked_by_id": 441,
+            "origin": "EXPLICIT_MARK",
+            "reason": "\u4f7f\u7528\u8005\u7ebf\u4e0b\u53cd\u9988\u5df2\u7ed3\u675f",
+            "reservation_ids": [
+              118
+            ],
+            "release_event_id": null,
+            "verified_by_id": 441,
+            "evidence": "\u6838\u5bf9\u4efb\u52a1\u5217\u8868\u5e76\u73b0\u573a\u786e\u8ba4GPU\u7a7a\u95f2",
+            "task_finished": true,
+            "gpu_free": true,
+            "marked_at": "2026-12-31T08:00:00+00:00",
+            "obstruction_from_at": "2026-12-31T08:00:00+00:00",
+            "original_released_at": null,
+            "completed_at": "2026-12-31T08:12:00+00:00",
+            "qualified": true
+          },
+          "history": [
+            {
+              "id": 8,
+              "usage_id": 95,
+              "device_id": 262,
+              "version": 1,
+              "marked_by_id": 441,
+              "origin": "EXPLICIT_MARK",
+              "reason": "\u4f7f\u7528\u8005\u7ebf\u4e0b\u53cd\u9988\u5df2\u7ed3\u675f",
+              "reservation_ids": [
+                118
+              ],
+              "release_event_id": null,
+              "verified_by_id": 441,
+              "evidence": "\u6838\u5bf9\u4efb\u52a1\u5217\u8868\u5e76\u73b0\u573a\u786e\u8ba4GPU\u7a7a\u95f2",
+              "task_finished": true,
+              "gpu_free": true,
+              "marked_at": "2026-12-31T08:00:00+00:00",
+              "obstruction_from_at": "2026-12-31T08:00:00+00:00",
+              "original_released_at": null,
+              "completed_at": "2026-12-31T08:12:00+00:00",
+              "qualified": true
+            }
+          ],
+          "proxy_release": null
+        },
+        "can_handoff": false
+      }
+    },
+    {
+      "at": "2026-12-31 08:12:00+00:00",
+      "user": 441,
+      "path": "/api/maintenance/release-verifications/95/proxy/",
+      "body": {
+        "request_id": "a6400454-28fb-4c2d-a934-1ea05072d66f",
+        "expected_version": 2,
+        "expected_released_at": null
+      },
+      "status": 200,
+      "response": {
+        "request_id": "a6400454-28fb-4c2d-a934-1ea05072d66f",
+        "code": "PROXY_RELEASED",
+        "message": "\u5df2\u4ee3\u767b\u8bb0\u91ca\u653e",
+        "decided_at": "2026-12-31T08:12:00+00:00",
+        "device_id": 262,
+        "case": {
+          "usage": {
+            "id": 95,
+            "reservation_id": null,
+            "device_id": 262,
+            "server": "\u5b9e\u9a8c\u5ba4",
+            "gpu_identifier": "qualified-1",
+            "status": "RELEASED",
+            "estimated_end_at": null,
+            "estimate_updated_at": null,
+            "start_at": "2026-12-31T07:00:00+00:00",
+            "end_at": "2026-12-31T08:00:00+00:00",
+            "released_at": "2026-12-31T08:12:00+00:00",
+            "release_pending_verification": false,
+            "release_verified_at": "2026-12-31T08:12:00+00:00",
+            "release_event_id": 14,
+            "release_ready_at": "2026-12-31T08:12:00+00:00",
+            "initial_confirmed_end_at": "2026-12-31T08:00:00+00:00",
+            "initial_confirmed_duration_minutes": 60.0,
+            "approved_extension_minutes": 0,
+            "confirmed_duration_minutes": 60.0,
+            "remaining_extension_minutes": 420
+          },
+          "owner_id": 442,
+          "version": 3,
+          "pending": false,
+          "contact": {
+            "user_id": 442,
+            "name": "verify-1",
+            "value": null
+          },
+          "verification": {
+            "id": 8,
+            "usage_id": 95,
+            "device_id": 262,
+            "version": 1,
+            "marked_by_id": 441,
+            "origin": "EXPLICIT_MARK",
+            "reason": "\u4f7f\u7528\u8005\u7ebf\u4e0b\u53cd\u9988\u5df2\u7ed3\u675f",
+            "reservation_ids": [
+              118
+            ],
+            "release_event_id": null,
+            "verified_by_id": 441,
+            "evidence": "\u6838\u5bf9\u4efb\u52a1\u5217\u8868\u5e76\u73b0\u573a\u786e\u8ba4GPU\u7a7a\u95f2",
+            "task_finished": true,
+            "gpu_free": true,
+            "marked_at": "2026-12-31T08:00:00+00:00",
+            "obstruction_from_at": "2026-12-31T08:00:00+00:00",
+            "original_released_at": null,
+            "completed_at": "2026-12-31T08:12:00+00:00",
+            "qualified": true
+          },
+          "history": [
+            {
+              "id": 8,
+              "usage_id": 95,
+              "device_id": 262,
+              "version": 1,
+              "marked_by_id": 441,
+              "origin": "EXPLICIT_MARK",
+              "reason": "\u4f7f\u7528\u8005\u7ebf\u4e0b\u53cd\u9988\u5df2\u7ed3\u675f",
+              "reservation_ids": [
+                118
+              ],
+              "release_event_id": null,
+              "verified_by_id": 441,
+              "evidence": "\u6838\u5bf9\u4efb\u52a1\u5217\u8868\u5e76\u73b0\u573a\u786e\u8ba4GPU\u7a7a\u95f2",
+              "task_finished": true,
+              "gpu_free": true,
+              "marked_at": "2026-12-31T08:00:00+00:00",
+              "obstruction_from_at": "2026-12-31T08:00:00+00:00",
+              "original_released_at": null,
+              "completed_at": "2026-12-31T08:12:00+00:00",
+              "qualified": true
+            }
+          ],
+          "proxy_release": {
+            "id": 4,
+            "usage_id": 95,
+            "verification_id": 8,
+            "original_user_id": 442,
+            "actor_id": 441,
+            "evidence": "\u6838\u5bf9\u4efb\u52a1\u5217\u8868\u5e76\u73b0\u573a\u786e\u8ba4GPU\u7a7a\u95f2",
+            "released_at": "2026-12-31T08:12:00+00:00"
+          }
+        },
+        "can_handoff": true
+      }
+    },
+    {
+      "auth02_branch": "qualified",
+      "round": 2,
+      "audit": [
+        {
+          "id": 4,
+          "usage_id": 95,
+          "verification_id": 8,
+          "original_user_id": 442,
+          "actor_id": 441,
+          "evidence": "\u6838\u5bf9\u4efb\u52a1\u5217\u8868\u5e76\u73b0\u573a\u786e\u8ba4GPU\u7a7a\u95f2",
+          "released_at": "2026-12-31 08:12:00+00:00"
+        }
+      ],
+      "release": [
+        {
+          "id": 14,
+          "usage_id": 95,
+          "created_at": "2026-12-31 08:12:00+00:00",
+          "ready_at": "2026-12-31 08:12:00+00:00"
+        }
+      ],
+      "notifications": [
+        {
+          "id": 140,
+          "recipient_id": 442,
+          "device_id": 262,
+          "usage_id": 95,
+          "issue_id": null,
+          "proxy_release_id": null,
+          "reservation_id": null,
+          "kind": "USE_OVERDUE",
+          "trigger_at": "2026-12-31 08:00:00+00:00",
+          "created_at": "2026-12-31 08:00:00+00:00",
+          "event_key": "USE_OVERDUE:95:-:2026-12-31T08:00:00+00:00"
+        },
+        {
+          "id": 141,
+          "recipient_id": 443,
+          "device_id": 262,
+          "usage_id": 95,
+          "issue_id": null,
+          "proxy_release_id": null,
+          "reservation_id": 118,
+          "kind": "RESERVATION_BLOCKED",
+          "trigger_at": "2026-12-31 08:00:00+00:00",
+          "created_at": "2026-12-31 08:00:00+00:00",
+          "event_key": "RESERVATION_BLOCKED:95:118:2026-12-31T08:00:00+00:00"
+        },
+        {
+          "id": 142,
+          "recipient_id": 441,
+          "device_id": 262,
+          "usage_id": 95,
+          "issue_id": null,
+          "proxy_release_id": null,
+          "reservation_id": 118,
+          "kind": "ADMIN_BLOCKED",
+          "trigger_at": "2026-12-31 08:00:00+00:00",
+          "created_at": "2026-12-31 08:00:00+00:00",
+          "event_key": "ADMIN_BLOCKED:95:118:2026-12-31T08:00:00+00:00"
+        },
+        {
+          "id": 143,
+          "recipient_id": 442,
+          "device_id": 262,
+          "usage_id": 95,
+          "issue_id": null,
+          "proxy_release_id": 4,
+          "reservation_id": null,
+          "kind": "PROXY_RELEASE",
+          "trigger_at": "2026-12-31 08:12:00+00:00",
+          "created_at": "2026-12-31 08:12:00+00:00",
+          "event_key": "PROXY_RELEASE:4"
+        },
+        {
+          "id": 144,
+          "recipient_id": 443,
+          "device_id": 262,
+          "usage_id": 95,
+          "issue_id": null,
+          "proxy_release_id": 4,
+          "reservation_id": null,
+          "kind": "PROXY_RELEASE",
+          "trigger_at": "2026-12-31 08:12:00+00:00",
+          "created_at": "2026-12-31 08:12:00+00:00",
+          "event_key": "PROXY_RELEASE:4"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-31 08:00:00+00:00",
+      "user": 441,
+      "path": "/api/maintenance/release-verifications/96/mark/",
+      "body": {
+        "request_id": "1ba6dd30-511b-4f64-af73-bdcc30dc19ad",
+        "expected_version": 0,
+        "expected_released_at": null,
+        "reason": "\u4f7f\u7528\u8005\u7ebf\u4e0b\u53cd\u9988\u5df2\u7ed3\u675f"
+      },
+      "status": 200,
+      "response": {
+        "request_id": "1ba6dd30-511b-4f64-af73-bdcc30dc19ad",
+        "code": "RELEASE_MARKED",
+        "message": "\u5df2\u6807\u8bb0\u91ca\u653e\u5f85\u6838\u5b9e",
+        "decided_at": "2026-12-31T08:00:00+00:00",
+        "device_id": 263,
+        "case": {
+          "usage": {
+            "id": 96,
+            "reservation_id": null,
+            "device_id": 263,
+            "server": "\u5b9e\u9a8c\u5ba4",
+            "gpu_identifier": "qualified-2",
+            "status": "IN_USE",
+            "estimated_end_at": null,
+            "estimate_updated_at": null,
+            "start_at": "2026-12-31T07:00:00+00:00",
+            "end_at": "2026-12-31T08:00:00+00:00",
+            "released_at": null,
+            "release_pending_verification": true,
+            "release_verified_at": null,
+            "release_event_id": null,
+            "release_ready_at": null,
+            "initial_confirmed_end_at": "2026-12-31T08:00:00+00:00",
+            "initial_confirmed_duration_minutes": 60.0,
+            "approved_extension_minutes": 0,
+            "confirmed_duration_minutes": 60.0,
+            "remaining_extension_minutes": 420
+          },
+          "owner_id": 442,
+          "version": 1,
+          "pending": true,
+          "contact": {
+            "user_id": 442,
+            "name": "verify-1",
+            "value": null
+          },
+          "verification": {
+            "id": 9,
+            "usage_id": 96,
+            "device_id": 263,
+            "version": 1,
+            "marked_by_id": 441,
+            "origin": "EXPLICIT_MARK",
+            "reason": "\u4f7f\u7528\u8005\u7ebf\u4e0b\u53cd\u9988\u5df2\u7ed3\u675f",
+            "reservation_ids": [
+              119
+            ],
+            "release_event_id": null,
+            "verified_by_id": null,
+            "evidence": "",
+            "task_finished": null,
+            "gpu_free": null,
+            "marked_at": "2026-12-31T08:00:00+00:00",
+            "obstruction_from_at": "2026-12-31T08:00:00+00:00",
+            "original_released_at": null,
+            "completed_at": null,
+            "qualified": false
+          },
+          "history": [
+            {
+              "id": 9,
+              "usage_id": 96,
+              "device_id": 263,
+              "version": 1,
+              "marked_by_id": 441,
+              "origin": "EXPLICIT_MARK",
+              "reason": "\u4f7f\u7528\u8005\u7ebf\u4e0b\u53cd\u9988\u5df2\u7ed3\u675f",
+              "reservation_ids": [
+                119
+              ],
+              "release_event_id": null,
+              "verified_by_id": null,
+              "evidence": "",
+              "task_finished": null,
+              "gpu_free": null,
+              "marked_at": "2026-12-31T08:00:00+00:00",
+              "obstruction_from_at": "2026-12-31T08:00:00+00:00",
+              "original_released_at": null,
+              "completed_at": null,
+              "qualified": false
+            }
+          ],
+          "proxy_release": null
+        },
+        "can_handoff": false
+      }
+    },
+    {
+      "at": "2026-12-31 08:12:00+00:00",
+      "user": 441,
+      "path": "/api/maintenance/release-verifications/96/verify/",
+      "body": {
+        "request_id": "31161019-44df-4bfa-9889-3ffd59b9eaf3",
+        "expected_version": 1,
+        "expected_released_at": null,
+        "evidence": "\u6838\u5bf9\u4efb\u52a1\u5217\u8868\u5e76\u73b0\u573a\u786e\u8ba4GPU\u7a7a\u95f2",
+        "task_finished": true,
+        "gpu_free": true
+      },
+      "status": 200,
+      "response": {
+        "request_id": "31161019-44df-4bfa-9889-3ffd59b9eaf3",
+        "code": "RELEASE_VERIFIED",
+        "message": "\u5df2\u4fdd\u5b58\u6838\u5b9e\u4f9d\u636e\u4e0e\u7ed3\u8bba",
+        "decided_at": "2026-12-31T08:12:00+00:00",
+        "device_id": 263,
+        "case": {
+          "usage": {
+            "id": 96,
+            "reservation_id": null,
+            "device_id": 263,
+            "server": "\u5b9e\u9a8c\u5ba4",
+            "gpu_identifier": "qualified-2",
+            "status": "IN_USE",
+            "estimated_end_at": null,
+            "estimate_updated_at": null,
+            "start_at": "2026-12-31T07:00:00+00:00",
+            "end_at": "2026-12-31T08:00:00+00:00",
+            "released_at": null,
+            "release_pending_verification": false,
+            "release_verified_at": "2026-12-31T08:12:00+00:00",
+            "release_event_id": null,
+            "release_ready_at": null,
+            "initial_confirmed_end_at": "2026-12-31T08:00:00+00:00",
+            "initial_confirmed_duration_minutes": 60.0,
+            "approved_extension_minutes": 0,
+            "confirmed_duration_minutes": 60.0,
+            "remaining_extension_minutes": 420
+          },
+          "owner_id": 442,
+          "version": 2,
+          "pending": false,
+          "contact": {
+            "user_id": 442,
+            "name": "verify-1",
+            "value": null
+          },
+          "verification": {
+            "id": 9,
+            "usage_id": 96,
+            "device_id": 263,
+            "version": 1,
+            "marked_by_id": 441,
+            "origin": "EXPLICIT_MARK",
+            "reason": "\u4f7f\u7528\u8005\u7ebf\u4e0b\u53cd\u9988\u5df2\u7ed3\u675f",
+            "reservation_ids": [
+              119
+            ],
+            "release_event_id": null,
+            "verified_by_id": 441,
+            "evidence": "\u6838\u5bf9\u4efb\u52a1\u5217\u8868\u5e76\u73b0\u573a\u786e\u8ba4GPU\u7a7a\u95f2",
+            "task_finished": true,
+            "gpu_free": true,
+            "marked_at": "2026-12-31T08:00:00+00:00",
+            "obstruction_from_at": "2026-12-31T08:00:00+00:00",
+            "original_released_at": null,
+            "completed_at": "2026-12-31T08:12:00+00:00",
+            "qualified": true
+          },
+          "history": [
+            {
+              "id": 9,
+              "usage_id": 96,
+              "device_id": 263,
+              "version": 1,
+              "marked_by_id": 441,
+              "origin": "EXPLICIT_MARK",
+              "reason": "\u4f7f\u7528\u8005\u7ebf\u4e0b\u53cd\u9988\u5df2\u7ed3\u675f",
+              "reservation_ids": [
+                119
+              ],
+              "release_event_id": null,
+              "verified_by_id": 441,
+              "evidence": "\u6838\u5bf9\u4efb\u52a1\u5217\u8868\u5e76\u73b0\u573a\u786e\u8ba4GPU\u7a7a\u95f2",
+              "task_finished": true,
+              "gpu_free": true,
+              "marked_at": "2026-12-31T08:00:00+00:00",
+              "obstruction_from_at": "2026-12-31T08:00:00+00:00",
+              "original_released_at": null,
+              "completed_at": "2026-12-31T08:12:00+00:00",
+              "qualified": true
+            }
+          ],
+          "proxy_release": null
+        },
+        "can_handoff": false
+      }
+    },
+    {
+      "at": "2026-12-31 08:12:00+00:00",
+      "user": 441,
+      "path": "/api/maintenance/release-verifications/96/proxy/",
+      "body": {
+        "request_id": "6ff68a53-fce0-4338-b411-9de2578678b8",
+        "expected_version": 2,
+        "expected_released_at": null
+      },
+      "status": 200,
+      "response": {
+        "request_id": "6ff68a53-fce0-4338-b411-9de2578678b8",
+        "code": "PROXY_RELEASED",
+        "message": "\u5df2\u4ee3\u767b\u8bb0\u91ca\u653e",
+        "decided_at": "2026-12-31T08:12:00+00:00",
+        "device_id": 263,
+        "case": {
+          "usage": {
+            "id": 96,
+            "reservation_id": null,
+            "device_id": 263,
+            "server": "\u5b9e\u9a8c\u5ba4",
+            "gpu_identifier": "qualified-2",
+            "status": "RELEASED",
+            "estimated_end_at": null,
+            "estimate_updated_at": null,
+            "start_at": "2026-12-31T07:00:00+00:00",
+            "end_at": "2026-12-31T08:00:00+00:00",
+            "released_at": "2026-12-31T08:12:00+00:00",
+            "release_pending_verification": false,
+            "release_verified_at": "2026-12-31T08:12:00+00:00",
+            "release_event_id": 15,
+            "release_ready_at": "2026-12-31T08:12:00+00:00",
+            "initial_confirmed_end_at": "2026-12-31T08:00:00+00:00",
+            "initial_confirmed_duration_minutes": 60.0,
+            "approved_extension_minutes": 0,
+            "confirmed_duration_minutes": 60.0,
+            "remaining_extension_minutes": 420
+          },
+          "owner_id": 442,
+          "version": 3,
+          "pending": false,
+          "contact": {
+            "user_id": 442,
+            "name": "verify-1",
+            "value": null
+          },
+          "verification": {
+            "id": 9,
+            "usage_id": 96,
+            "device_id": 263,
+            "version": 1,
+            "marked_by_id": 441,
+            "origin": "EXPLICIT_MARK",
+            "reason": "\u4f7f\u7528\u8005\u7ebf\u4e0b\u53cd\u9988\u5df2\u7ed3\u675f",
+            "reservation_ids": [
+              119
+            ],
+            "release_event_id": null,
+            "verified_by_id": 441,
+            "evidence": "\u6838\u5bf9\u4efb\u52a1\u5217\u8868\u5e76\u73b0\u573a\u786e\u8ba4GPU\u7a7a\u95f2",
+            "task_finished": true,
+            "gpu_free": true,
+            "marked_at": "2026-12-31T08:00:00+00:00",
+            "obstruction_from_at": "2026-12-31T08:00:00+00:00",
+            "original_released_at": null,
+            "completed_at": "2026-12-31T08:12:00+00:00",
+            "qualified": true
+          },
+          "history": [
+            {
+              "id": 9,
+              "usage_id": 96,
+              "device_id": 263,
+              "version": 1,
+              "marked_by_id": 441,
+              "origin": "EXPLICIT_MARK",
+              "reason": "\u4f7f\u7528\u8005\u7ebf\u4e0b\u53cd\u9988\u5df2\u7ed3\u675f",
+              "reservation_ids": [
+                119
+              ],
+              "release_event_id": null,
+              "verified_by_id": 441,
+              "evidence": "\u6838\u5bf9\u4efb\u52a1\u5217\u8868\u5e76\u73b0\u573a\u786e\u8ba4GPU\u7a7a\u95f2",
+              "task_finished": true,
+              "gpu_free": true,
+              "marked_at": "2026-12-31T08:00:00+00:00",
+              "obstruction_from_at": "2026-12-31T08:00:00+00:00",
+              "original_released_at": null,
+              "completed_at": "2026-12-31T08:12:00+00:00",
+              "qualified": true
+            }
+          ],
+          "proxy_release": {
+            "id": 5,
+            "usage_id": 96,
+            "verification_id": 9,
+            "original_user_id": 442,
+            "actor_id": 441,
+            "evidence": "\u6838\u5bf9\u4efb\u52a1\u5217\u8868\u5e76\u73b0\u573a\u786e\u8ba4GPU\u7a7a\u95f2",
+            "released_at": "2026-12-31T08:12:00+00:00"
+          }
+        },
+        "can_handoff": true
+      }
+    },
+    {
+      "auth02_branch": "qualified",
+      "round": 3,
+      "audit": [
+        {
+          "id": 5,
+          "usage_id": 96,
+          "verification_id": 9,
+          "original_user_id": 442,
+          "actor_id": 441,
+          "evidence": "\u6838\u5bf9\u4efb\u52a1\u5217\u8868\u5e76\u73b0\u573a\u786e\u8ba4GPU\u7a7a\u95f2",
+          "released_at": "2026-12-31 08:12:00+00:00"
+        }
+      ],
+      "release": [
+        {
+          "id": 15,
+          "usage_id": 96,
+          "created_at": "2026-12-31 08:12:00+00:00",
+          "ready_at": "2026-12-31 08:12:00+00:00"
+        }
+      ],
+      "notifications": [
+        {
+          "id": 145,
+          "recipient_id": 442,
+          "device_id": 263,
+          "usage_id": 96,
+          "issue_id": null,
+          "proxy_release_id": null,
+          "reservation_id": null,
+          "kind": "USE_OVERDUE",
+          "trigger_at": "2026-12-31 08:00:00+00:00",
+          "created_at": "2026-12-31 08:00:00+00:00",
+          "event_key": "USE_OVERDUE:96:-:2026-12-31T08:00:00+00:00"
+        },
+        {
+          "id": 146,
+          "recipient_id": 443,
+          "device_id": 263,
+          "usage_id": 96,
+          "issue_id": null,
+          "proxy_release_id": null,
+          "reservation_id": 119,
+          "kind": "RESERVATION_BLOCKED",
+          "trigger_at": "2026-12-31 08:00:00+00:00",
+          "created_at": "2026-12-31 08:00:00+00:00",
+          "event_key": "RESERVATION_BLOCKED:96:119:2026-12-31T08:00:00+00:00"
+        },
+        {
+          "id": 147,
+          "recipient_id": 441,
+          "device_id": 263,
+          "usage_id": 96,
+          "issue_id": null,
+          "proxy_release_id": null,
+          "reservation_id": 119,
+          "kind": "ADMIN_BLOCKED",
+          "trigger_at": "2026-12-31 08:00:00+00:00",
+          "created_at": "2026-12-31 08:00:00+00:00",
+          "event_key": "ADMIN_BLOCKED:96:119:2026-12-31T08:00:00+00:00"
+        },
+        {
+          "id": 148,
+          "recipient_id": 442,
+          "device_id": 263,
+          "usage_id": 96,
+          "issue_id": null,
+          "proxy_release_id": 5,
+          "reservation_id": null,
+          "kind": "PROXY_RELEASE",
+          "trigger_at": "2026-12-31 08:12:00+00:00",
+          "created_at": "2026-12-31 08:12:00+00:00",
+          "event_key": "PROXY_RELEASE:5"
+        },
+        {
+          "id": 149,
+          "recipient_id": 443,
+          "device_id": 263,
+          "usage_id": 96,
+          "issue_id": null,
+          "proxy_release_id": 5,
+          "reservation_id": null,
+          "kind": "PROXY_RELEASE",
+          "trigger_at": "2026-12-31 08:12:00+00:00",
+          "created_at": "2026-12-31 08:12:00+00:00",
+          "event_key": "PROXY_RELEASE:5"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-31 08:00:00+00:00",
+      "user": 441,
+      "path": "/api/maintenance/release-verifications/97/mark/",
+      "body": {
+        "request_id": "baf7a943-d1a1-4697-9fb9-068bc6289d0d",
+        "expected_version": 0,
+        "expected_released_at": null,
+        "reason": "\u4f7f\u7528\u8005\u7ebf\u4e0b\u53cd\u9988\u5df2\u7ed3\u675f"
+      },
+      "status": 200,
+      "response": {
+        "request_id": "baf7a943-d1a1-4697-9fb9-068bc6289d0d",
+        "code": "RELEASE_MARKED",
+        "message": "\u5df2\u6807\u8bb0\u91ca\u653e\u5f85\u6838\u5b9e",
+        "decided_at": "2026-12-31T08:00:00+00:00",
+        "device_id": 264,
+        "case": {
+          "usage": {
+            "id": 97,
+            "reservation_id": null,
+            "device_id": 264,
+            "server": "\u5b9e\u9a8c\u5ba4",
+            "gpu_identifier": "previously_released-0",
+            "status": "IN_USE",
+            "estimated_end_at": null,
+            "estimate_updated_at": null,
+            "start_at": "2026-12-31T07:00:00+00:00",
+            "end_at": "2026-12-31T08:00:00+00:00",
+            "released_at": null,
+            "release_pending_verification": true,
+            "release_verified_at": null,
+            "release_event_id": null,
+            "release_ready_at": null,
+            "initial_confirmed_end_at": "2026-12-31T08:00:00+00:00",
+            "initial_confirmed_duration_minutes": 60.0,
+            "approved_extension_minutes": 0,
+            "confirmed_duration_minutes": 60.0,
+            "remaining_extension_minutes": 420
+          },
+          "owner_id": 442,
+          "version": 1,
+          "pending": true,
+          "contact": {
+            "user_id": 442,
+            "name": "verify-1",
+            "value": null
+          },
+          "verification": {
+            "id": 10,
+            "usage_id": 97,
+            "device_id": 264,
+            "version": 1,
+            "marked_by_id": 441,
+            "origin": "EXPLICIT_MARK",
+            "reason": "\u4f7f\u7528\u8005\u7ebf\u4e0b\u53cd\u9988\u5df2\u7ed3\u675f",
+            "reservation_ids": [
+              120
+            ],
+            "release_event_id": null,
+            "verified_by_id": null,
+            "evidence": "",
+            "task_finished": null,
+            "gpu_free": null,
+            "marked_at": "2026-12-31T08:00:00+00:00",
+            "obstruction_from_at": "2026-12-31T08:00:00+00:00",
+            "original_released_at": null,
+            "completed_at": null,
+            "qualified": false
+          },
+          "history": [
+            {
+              "id": 10,
+              "usage_id": 97,
+              "device_id": 264,
+              "version": 1,
+              "marked_by_id": 441,
+              "origin": "EXPLICIT_MARK",
+              "reason": "\u4f7f\u7528\u8005\u7ebf\u4e0b\u53cd\u9988\u5df2\u7ed3\u675f",
+              "reservation_ids": [
+                120
+              ],
+              "release_event_id": null,
+              "verified_by_id": null,
+              "evidence": "",
+              "task_finished": null,
+              "gpu_free": null,
+              "marked_at": "2026-12-31T08:00:00+00:00",
+              "obstruction_from_at": "2026-12-31T08:00:00+00:00",
+              "original_released_at": null,
+              "completed_at": null,
+              "qualified": false
+            }
+          ],
+          "proxy_release": null
+        },
+        "can_handoff": false
+      }
+    },
+    {
+      "at": "2026-12-31 08:08:00+00:00",
+      "user": 442,
+      "path": "/api/uses/97/release/",
+      "body": {},
+      "status": 200,
+      "response": {
+        "code": "USE_RELEASED",
+        "message": "\u5df2\u767b\u8bb0\u91ca\u653e",
+        "usage": {
+          "id": 97,
+          "reservation_id": null,
+          "device_id": 264,
+          "server": "\u5b9e\u9a8c\u5ba4",
+          "gpu_identifier": "previously_released-0",
+          "status": "RELEASED",
+          "estimated_end_at": null,
+          "estimate_updated_at": null,
+          "start_at": "2026-12-31T07:00:00+00:00",
+          "end_at": "2026-12-31T08:00:00+00:00",
+          "released_at": "2026-12-31T08:08:00+00:00",
+          "release_pending_verification": true,
+          "release_verified_at": null,
+          "release_event_id": 16,
+          "release_ready_at": null,
+          "initial_confirmed_end_at": "2026-12-31T08:00:00+00:00",
+          "initial_confirmed_duration_minutes": 60.0,
+          "approved_extension_minutes": 0,
+          "confirmed_duration_minutes": 60.0,
+          "remaining_extension_minutes": 420
+        }
+      }
+    },
+    {
+      "at": "2026-12-31 08:12:00+00:00",
+      "user": 441,
+      "path": "/api/maintenance/release-verifications/97/verify/",
+      "body": {
+        "request_id": "2cf960fc-ded0-4ae0-a2c2-26aa19cfb555",
+        "expected_version": 1,
+        "expected_released_at": "2026-12-31T08:08:00+00:00",
+        "evidence": "\u6838\u5bf9\u4efb\u52a1\u5217\u8868\u5e76\u73b0\u573a\u786e\u8ba4GPU\u7a7a\u95f2",
+        "task_finished": true,
+        "gpu_free": true
+      },
+      "status": 200,
+      "response": {
+        "request_id": "2cf960fc-ded0-4ae0-a2c2-26aa19cfb555",
+        "code": "RELEASE_VERIFIED",
+        "message": "\u5df2\u4fdd\u5b58\u6838\u5b9e\u4f9d\u636e\u4e0e\u7ed3\u8bba",
+        "decided_at": "2026-12-31T08:12:00+00:00",
+        "device_id": 264,
+        "case": {
+          "usage": {
+            "id": 97,
+            "reservation_id": null,
+            "device_id": 264,
+            "server": "\u5b9e\u9a8c\u5ba4",
+            "gpu_identifier": "previously_released-0",
+            "status": "RELEASED",
+            "estimated_end_at": null,
+            "estimate_updated_at": null,
+            "start_at": "2026-12-31T07:00:00+00:00",
+            "end_at": "2026-12-31T08:00:00+00:00",
+            "released_at": "2026-12-31T08:08:00+00:00",
+            "release_pending_verification": false,
+            "release_verified_at": "2026-12-31T08:12:00+00:00",
+            "release_event_id": 16,
+            "release_ready_at": null,
+            "initial_confirmed_end_at": "2026-12-31T08:00:00+00:00",
+            "initial_confirmed_duration_minutes": 60.0,
+            "approved_extension_minutes": 0,
+            "confirmed_duration_minutes": 60.0,
+            "remaining_extension_minutes": 420
+          },
+          "owner_id": 442,
+          "version": 2,
+          "pending": false,
+          "contact": {
+            "user_id": 442,
+            "name": "verify-1",
+            "value": null
+          },
+          "verification": {
+            "id": 10,
+            "usage_id": 97,
+            "device_id": 264,
+            "version": 1,
+            "marked_by_id": 441,
+            "origin": "EXPLICIT_MARK",
+            "reason": "\u4f7f\u7528\u8005\u7ebf\u4e0b\u53cd\u9988\u5df2\u7ed3\u675f",
+            "reservation_ids": [
+              120
+            ],
+            "release_event_id": 16,
+            "verified_by_id": 441,
+            "evidence": "\u6838\u5bf9\u4efb\u52a1\u5217\u8868\u5e76\u73b0\u573a\u786e\u8ba4GPU\u7a7a\u95f2",
+            "task_finished": true,
+            "gpu_free": true,
+            "marked_at": "2026-12-31T08:00:00+00:00",
+            "obstruction_from_at": "2026-12-31T08:00:00+00:00",
+            "original_released_at": null,
+            "completed_at": "2026-12-31T08:12:00+00:00",
+            "qualified": true
+          },
+          "history": [
+            {
+              "id": 10,
+              "usage_id": 97,
+              "device_id": 264,
+              "version": 1,
+              "marked_by_id": 441,
+              "origin": "EXPLICIT_MARK",
+              "reason": "\u4f7f\u7528\u8005\u7ebf\u4e0b\u53cd\u9988\u5df2\u7ed3\u675f",
+              "reservation_ids": [
+                120
+              ],
+              "release_event_id": 16,
+              "verified_by_id": 441,
+              "evidence": "\u6838\u5bf9\u4efb\u52a1\u5217\u8868\u5e76\u73b0\u573a\u786e\u8ba4GPU\u7a7a\u95f2",
+              "task_finished": true,
+              "gpu_free": true,
+              "marked_at": "2026-12-31T08:00:00+00:00",
+              "obstruction_from_at": "2026-12-31T08:00:00+00:00",
+              "original_released_at": null,
+              "completed_at": "2026-12-31T08:12:00+00:00",
+              "qualified": true
+            }
+          ],
+          "proxy_release": null
+        },
+        "can_handoff": true
+      }
+    },
+    {
+      "at": "2026-12-31 08:12:00+00:00",
+      "user": 441,
+      "path": "/api/maintenance/release-verifications/97/proxy/",
+      "body": {
+        "request_id": "87bf987d-59df-4186-a253-1cfc98ba2757",
+        "expected_version": 2,
+        "expected_released_at": "2026-12-31T08:08:00+00:00"
+      },
+      "status": 200,
+      "response": {
+        "request_id": "87bf987d-59df-4186-a253-1cfc98ba2757",
+        "code": "RELEASE_ALREADY_RECORDED",
+        "message": "\u539f\u4f7f\u7528\u8005\u5df2\u767b\u8bb0\u91ca\u653e\uff0c\u4fdd\u7559\u539f\u65f6\u523b",
+        "decided_at": "2026-12-31T08:12:00+00:00",
+        "device_id": 264,
+        "case": {
+          "usage": {
+            "id": 97,
+            "reservation_id": null,
+            "device_id": 264,
+            "server": "\u5b9e\u9a8c\u5ba4",
+            "gpu_identifier": "previously_released-0",
+            "status": "RELEASED",
+            "estimated_end_at": null,
+            "estimate_updated_at": null,
+            "start_at": "2026-12-31T07:00:00+00:00",
+            "end_at": "2026-12-31T08:00:00+00:00",
+            "released_at": "2026-12-31T08:08:00+00:00",
+            "release_pending_verification": false,
+            "release_verified_at": "2026-12-31T08:12:00+00:00",
+            "release_event_id": 16,
+            "release_ready_at": null,
+            "initial_confirmed_end_at": "2026-12-31T08:00:00+00:00",
+            "initial_confirmed_duration_minutes": 60.0,
+            "approved_extension_minutes": 0,
+            "confirmed_duration_minutes": 60.0,
+            "remaining_extension_minutes": 420
+          },
+          "owner_id": 442,
+          "version": 2,
+          "pending": false,
+          "contact": {
+            "user_id": 442,
+            "name": "verify-1",
+            "value": null
+          },
+          "verification": {
+            "id": 10,
+            "usage_id": 97,
+            "device_id": 264,
+            "version": 1,
+            "marked_by_id": 441,
+            "origin": "EXPLICIT_MARK",
+            "reason": "\u4f7f\u7528\u8005\u7ebf\u4e0b\u53cd\u9988\u5df2\u7ed3\u675f",
+            "reservation_ids": [
+              120
+            ],
+            "release_event_id": 16,
+            "verified_by_id": 441,
+            "evidence": "\u6838\u5bf9\u4efb\u52a1\u5217\u8868\u5e76\u73b0\u573a\u786e\u8ba4GPU\u7a7a\u95f2",
+            "task_finished": true,
+            "gpu_free": true,
+            "marked_at": "2026-12-31T08:00:00+00:00",
+            "obstruction_from_at": "2026-12-31T08:00:00+00:00",
+            "original_released_at": null,
+            "completed_at": "2026-12-31T08:12:00+00:00",
+            "qualified": true
+          },
+          "history": [
+            {
+              "id": 10,
+              "usage_id": 97,
+              "device_id": 264,
+              "version": 1,
+              "marked_by_id": 441,
+              "origin": "EXPLICIT_MARK",
+              "reason": "\u4f7f\u7528\u8005\u7ebf\u4e0b\u53cd\u9988\u5df2\u7ed3\u675f",
+              "reservation_ids": [
+                120
+              ],
+              "release_event_id": 16,
+              "verified_by_id": 441,
+              "evidence": "\u6838\u5bf9\u4efb\u52a1\u5217\u8868\u5e76\u73b0\u573a\u786e\u8ba4GPU\u7a7a\u95f2",
+              "task_finished": true,
+              "gpu_free": true,
+              "marked_at": "2026-12-31T08:00:00+00:00",
+              "obstruction_from_at": "2026-12-31T08:00:00+00:00",
+              "original_released_at": null,
+              "completed_at": "2026-12-31T08:12:00+00:00",
+              "qualified": true
+            }
+          ],
+          "proxy_release": null
+        },
+        "can_handoff": true
+      }
+    },
+    {
+      "auth02_branch": "previously_released",
+      "round": 1,
+      "audit": [],
+      "release": [
+        {
+          "id": 16,
+          "usage_id": 97,
+          "created_at": "2026-12-31 08:08:00+00:00",
+          "ready_at": null
+        }
+      ],
+      "notifications": [
+        {
+          "id": 150,
+          "recipient_id": 442,
+          "device_id": 264,
+          "usage_id": 97,
+          "issue_id": null,
+          "proxy_release_id": null,
+          "reservation_id": null,
+          "kind": "USE_OVERDUE",
+          "trigger_at": "2026-12-31 08:00:00+00:00",
+          "created_at": "2026-12-31 08:00:00+00:00",
+          "event_key": "USE_OVERDUE:97:-:2026-12-31T08:00:00+00:00"
+        },
+        {
+          "id": 151,
+          "recipient_id": 443,
+          "device_id": 264,
+          "usage_id": 97,
+          "issue_id": null,
+          "proxy_release_id": null,
+          "reservation_id": 120,
+          "kind": "RESERVATION_BLOCKED",
+          "trigger_at": "2026-12-31 08:00:00+00:00",
+          "created_at": "2026-12-31 08:00:00+00:00",
+          "event_key": "RESERVATION_BLOCKED:97:120:2026-12-31T08:00:00+00:00"
+        },
+        {
+          "id": 152,
+          "recipient_id": 441,
+          "device_id": 264,
+          "usage_id": 97,
+          "issue_id": null,
+          "proxy_release_id": null,
+          "reservation_id": 120,
+          "kind": "ADMIN_BLOCKED",
+          "trigger_at": "2026-12-31 08:00:00+00:00",
+          "created_at": "2026-12-31 08:00:00+00:00",
+          "event_key": "ADMIN_BLOCKED:97:120:2026-12-31T08:00:00+00:00"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-31 08:00:00+00:00",
+      "user": 441,
+      "path": "/api/maintenance/release-verifications/98/mark/",
+      "body": {
+        "request_id": "a8173945-974a-4ce2-b51c-8dc0284d9011",
+        "expected_version": 0,
+        "expected_released_at": null,
+        "reason": "\u4f7f\u7528\u8005\u7ebf\u4e0b\u53cd\u9988\u5df2\u7ed3\u675f"
+      },
+      "status": 200,
+      "response": {
+        "request_id": "a8173945-974a-4ce2-b51c-8dc0284d9011",
+        "code": "RELEASE_MARKED",
+        "message": "\u5df2\u6807\u8bb0\u91ca\u653e\u5f85\u6838\u5b9e",
+        "decided_at": "2026-12-31T08:00:00+00:00",
+        "device_id": 265,
+        "case": {
+          "usage": {
+            "id": 98,
+            "reservation_id": null,
+            "device_id": 265,
+            "server": "\u5b9e\u9a8c\u5ba4",
+            "gpu_identifier": "previously_released-1",
+            "status": "IN_USE",
+            "estimated_end_at": null,
+            "estimate_updated_at": null,
+            "start_at": "2026-12-31T07:00:00+00:00",
+            "end_at": "2026-12-31T08:00:00+00:00",
+            "released_at": null,
+            "release_pending_verification": true,
+            "release_verified_at": null,
+            "release_event_id": null,
+            "release_ready_at": null,
+            "initial_confirmed_end_at": "2026-12-31T08:00:00+00:00",
+            "initial_confirmed_duration_minutes": 60.0,
+            "approved_extension_minutes": 0,
+            "confirmed_duration_minutes": 60.0,
+            "remaining_extension_minutes": 420
+          },
+          "owner_id": 442,
+          "version": 1,
+          "pending": true,
+          "contact": {
+            "user_id": 442,
+            "name": "verify-1",
+            "value": null
+          },
+          "verification": {
+            "id": 11,
+            "usage_id": 98,
+            "device_id": 265,
+            "version": 1,
+            "marked_by_id": 441,
+            "origin": "EXPLICIT_MARK",
+            "reason": "\u4f7f\u7528\u8005\u7ebf\u4e0b\u53cd\u9988\u5df2\u7ed3\u675f",
+            "reservation_ids": [
+              121
+            ],
+            "release_event_id": null,
+            "verified_by_id": null,
+            "evidence": "",
+            "task_finished": null,
+            "gpu_free": null,
+            "marked_at": "2026-12-31T08:00:00+00:00",
+            "obstruction_from_at": "2026-12-31T08:00:00+00:00",
+            "original_released_at": null,
+            "completed_at": null,
+            "qualified": false
+          },
+          "history": [
+            {
+              "id": 11,
+              "usage_id": 98,
+              "device_id": 265,
+              "version": 1,
+              "marked_by_id": 441,
+              "origin": "EXPLICIT_MARK",
+              "reason": "\u4f7f\u7528\u8005\u7ebf\u4e0b\u53cd\u9988\u5df2\u7ed3\u675f",
+              "reservation_ids": [
+                121
+              ],
+              "release_event_id": null,
+              "verified_by_id": null,
+              "evidence": "",
+              "task_finished": null,
+              "gpu_free": null,
+              "marked_at": "2026-12-31T08:00:00+00:00",
+              "obstruction_from_at": "2026-12-31T08:00:00+00:00",
+              "original_released_at": null,
+              "completed_at": null,
+              "qualified": false
+            }
+          ],
+          "proxy_release": null
+        },
+        "can_handoff": false
+      }
+    },
+    {
+      "at": "2026-12-31 08:08:00+00:00",
+      "user": 442,
+      "path": "/api/uses/98/release/",
+      "body": {},
+      "status": 200,
+      "response": {
+        "code": "USE_RELEASED",
+        "message": "\u5df2\u767b\u8bb0\u91ca\u653e",
+        "usage": {
+          "id": 98,
+          "reservation_id": null,
+          "device_id": 265,
+          "server": "\u5b9e\u9a8c\u5ba4",
+          "gpu_identifier": "previously_released-1",
+          "status": "RELEASED",
+          "estimated_end_at": null,
+          "estimate_updated_at": null,
+          "start_at": "2026-12-31T07:00:00+00:00",
+          "end_at": "2026-12-31T08:00:00+00:00",
+          "released_at": "2026-12-31T08:08:00+00:00",
+          "release_pending_verification": true,
+          "release_verified_at": null,
+          "release_event_id": 17,
+          "release_ready_at": null,
+          "initial_confirmed_end_at": "2026-12-31T08:00:00+00:00",
+          "initial_confirmed_duration_minutes": 60.0,
+          "approved_extension_minutes": 0,
+          "confirmed_duration_minutes": 60.0,
+          "remaining_extension_minutes": 420
+        }
+      }
+    },
+    {
+      "at": "2026-12-31 08:12:00+00:00",
+      "user": 441,
+      "path": "/api/maintenance/release-verifications/98/verify/",
+      "body": {
+        "request_id": "60016e44-d259-46d9-9414-5f4a67bc2f70",
+        "expected_version": 1,
+        "expected_released_at": "2026-12-31T08:08:00+00:00",
+        "evidence": "\u6838\u5bf9\u4efb\u52a1\u5217\u8868\u5e76\u73b0\u573a\u786e\u8ba4GPU\u7a7a\u95f2",
+        "task_finished": true,
+        "gpu_free": true
+      },
+      "status": 200,
+      "response": {
+        "request_id": "60016e44-d259-46d9-9414-5f4a67bc2f70",
+        "code": "RELEASE_VERIFIED",
+        "message": "\u5df2\u4fdd\u5b58\u6838\u5b9e\u4f9d\u636e\u4e0e\u7ed3\u8bba",
+        "decided_at": "2026-12-31T08:12:00+00:00",
+        "device_id": 265,
+        "case": {
+          "usage": {
+            "id": 98,
+            "reservation_id": null,
+            "device_id": 265,
+            "server": "\u5b9e\u9a8c\u5ba4",
+            "gpu_identifier": "previously_released-1",
+            "status": "RELEASED",
+            "estimated_end_at": null,
+            "estimate_updated_at": null,
+            "start_at": "2026-12-31T07:00:00+00:00",
+            "end_at": "2026-12-31T08:00:00+00:00",
+            "released_at": "2026-12-31T08:08:00+00:00",
+            "release_pending_verification": false,
+            "release_verified_at": "2026-12-31T08:12:00+00:00",
+            "release_event_id": 17,
+            "release_ready_at": null,
+            "initial_confirmed_end_at": "2026-12-31T08:00:00+00:00",
+            "initial_confirmed_duration_minutes": 60.0,
+            "approved_extension_minutes": 0,
+            "confirmed_duration_minutes": 60.0,
+            "remaining_extension_minutes": 420
+          },
+          "owner_id": 442,
+          "version": 2,
+          "pending": false,
+          "contact": {
+            "user_id": 442,
+            "name": "verify-1",
+            "value": null
+          },
+          "verification": {
+            "id": 11,
+            "usage_id": 98,
+            "device_id": 265,
+            "version": 1,
+            "marked_by_id": 441,
+            "origin": "EXPLICIT_MARK",
+            "reason": "\u4f7f\u7528\u8005\u7ebf\u4e0b\u53cd\u9988\u5df2\u7ed3\u675f",
+            "reservation_ids": [
+              121
+            ],
+            "release_event_id": 17,
+            "verified_by_id": 441,
+            "evidence": "\u6838\u5bf9\u4efb\u52a1\u5217\u8868\u5e76\u73b0\u573a\u786e\u8ba4GPU\u7a7a\u95f2",
+            "task_finished": true,
+            "gpu_free": true,
+            "marked_at": "2026-12-31T08:00:00+00:00",
+            "obstruction_from_at": "2026-12-31T08:00:00+00:00",
+            "original_released_at": null,
+            "completed_at": "2026-12-31T08:12:00+00:00",
+            "qualified": true
+          },
+          "history": [
+            {
+              "id": 11,
+              "usage_id": 98,
+              "device_id": 265,
+              "version": 1,
+              "marked_by_id": 441,
+              "origin": "EXPLICIT_MARK",
+              "reason": "\u4f7f\u7528\u8005\u7ebf\u4e0b\u53cd\u9988\u5df2\u7ed3\u675f",
+              "reservation_ids": [
+                121
+              ],
+              "release_event_id": 17,
+              "verified_by_id": 441,
+              "evidence": "\u6838\u5bf9\u4efb\u52a1\u5217\u8868\u5e76\u73b0\u573a\u786e\u8ba4GPU\u7a7a\u95f2",
+              "task_finished": true,
+              "gpu_free": true,
+              "marked_at": "2026-12-31T08:00:00+00:00",
+              "obstruction_from_at": "2026-12-31T08:00:00+00:00",
+              "original_released_at": null,
+              "completed_at": "2026-12-31T08:12:00+00:00",
+              "qualified": true
+            }
+          ],
+          "proxy_release": null
+        },
+        "can_handoff": true
+      }
+    },
+    {
+      "at": "2026-12-31 08:12:00+00:00",
+      "user": 441,
+      "path": "/api/maintenance/release-verifications/98/proxy/",
+      "body": {
+        "request_id": "9db3a960-da44-4101-ae6b-8b466af68ca0",
+        "expected_version": 2,
+        "expected_released_at": "2026-12-31T08:08:00+00:00"
+      },
+      "status": 200,
+      "response": {
+        "request_id": "9db3a960-da44-4101-ae6b-8b466af68ca0",
+        "code": "RELEASE_ALREADY_RECORDED",
+        "message": "\u539f\u4f7f\u7528\u8005\u5df2\u767b\u8bb0\u91ca\u653e\uff0c\u4fdd\u7559\u539f\u65f6\u523b",
+        "decided_at": "2026-12-31T08:12:00+00:00",
+        "device_id": 265,
+        "case": {
+          "usage": {
+            "id": 98,
+            "reservation_id": null,
+            "device_id": 265,
+            "server": "\u5b9e\u9a8c\u5ba4",
+            "gpu_identifier": "previously_released-1",
+            "status": "RELEASED",
+            "estimated_end_at": null,
+            "estimate_updated_at": null,
+            "start_at": "2026-12-31T07:00:00+00:00",
+            "end_at": "2026-12-31T08:00:00+00:00",
+            "released_at": "2026-12-31T08:08:00+00:00",
+            "release_pending_verification": false,
+            "release_verified_at": "2026-12-31T08:12:00+00:00",
+            "release_event_id": 17,
+            "release_ready_at": null,
+            "initial_confirmed_end_at": "2026-12-31T08:00:00+00:00",
+            "initial_confirmed_duration_minutes": 60.0,
+            "approved_extension_minutes": 0,
+            "confirmed_duration_minutes": 60.0,
+            "remaining_extension_minutes": 420
+          },
+          "owner_id": 442,
+          "version": 2,
+          "pending": false,
+          "contact": {
+            "user_id": 442,
+            "name": "verify-1",
+            "value": null
+          },
+          "verification": {
+            "id": 11,
+            "usage_id": 98,
+            "device_id": 265,
+            "version": 1,
+            "marked_by_id": 441,
+            "origin": "EXPLICIT_MARK",
+            "reason": "\u4f7f\u7528\u8005\u7ebf\u4e0b\u53cd\u9988\u5df2\u7ed3\u675f",
+            "reservation_ids": [
+              121
+            ],
+            "release_event_id": 17,
+            "verified_by_id": 441,
+            "evidence": "\u6838\u5bf9\u4efb\u52a1\u5217\u8868\u5e76\u73b0\u573a\u786e\u8ba4GPU\u7a7a\u95f2",
+            "task_finished": true,
+            "gpu_free": true,
+            "marked_at": "2026-12-31T08:00:00+00:00",
+            "obstruction_from_at": "2026-12-31T08:00:00+00:00",
+            "original_released_at": null,
+            "completed_at": "2026-12-31T08:12:00+00:00",
+            "qualified": true
+          },
+          "history": [
+            {
+              "id": 11,
+              "usage_id": 98,
+              "device_id": 265,
+              "version": 1,
+              "marked_by_id": 441,
+              "origin": "EXPLICIT_MARK",
+              "reason": "\u4f7f\u7528\u8005\u7ebf\u4e0b\u53cd\u9988\u5df2\u7ed3\u675f",
+              "reservation_ids": [
+                121
+              ],
+              "release_event_id": 17,
+              "verified_by_id": 441,
+              "evidence": "\u6838\u5bf9\u4efb\u52a1\u5217\u8868\u5e76\u73b0\u573a\u786e\u8ba4GPU\u7a7a\u95f2",
+              "task_finished": true,
+              "gpu_free": true,
+              "marked_at": "2026-12-31T08:00:00+00:00",
+              "obstruction_from_at": "2026-12-31T08:00:00+00:00",
+              "original_released_at": null,
+              "completed_at": "2026-12-31T08:12:00+00:00",
+              "qualified": true
+            }
+          ],
+          "proxy_release": null
+        },
+        "can_handoff": true
+      }
+    },
+    {
+      "auth02_branch": "previously_released",
+      "round": 2,
+      "audit": [],
+      "release": [
+        {
+          "id": 17,
+          "usage_id": 98,
+          "created_at": "2026-12-31 08:08:00+00:00",
+          "ready_at": null
+        }
+      ],
+      "notifications": [
+        {
+          "id": 153,
+          "recipient_id": 442,
+          "device_id": 265,
+          "usage_id": 98,
+          "issue_id": null,
+          "proxy_release_id": null,
+          "reservation_id": null,
+          "kind": "USE_OVERDUE",
+          "trigger_at": "2026-12-31 08:00:00+00:00",
+          "created_at": "2026-12-31 08:00:00+00:00",
+          "event_key": "USE_OVERDUE:98:-:2026-12-31T08:00:00+00:00"
+        },
+        {
+          "id": 154,
+          "recipient_id": 443,
+          "device_id": 265,
+          "usage_id": 98,
+          "issue_id": null,
+          "proxy_release_id": null,
+          "reservation_id": 121,
+          "kind": "RESERVATION_BLOCKED",
+          "trigger_at": "2026-12-31 08:00:00+00:00",
+          "created_at": "2026-12-31 08:00:00+00:00",
+          "event_key": "RESERVATION_BLOCKED:98:121:2026-12-31T08:00:00+00:00"
+        },
+        {
+          "id": 155,
+          "recipient_id": 441,
+          "device_id": 265,
+          "usage_id": 98,
+          "issue_id": null,
+          "proxy_release_id": null,
+          "reservation_id": 121,
+          "kind": "ADMIN_BLOCKED",
+          "trigger_at": "2026-12-31 08:00:00+00:00",
+          "created_at": "2026-12-31 08:00:00+00:00",
+          "event_key": "ADMIN_BLOCKED:98:121:2026-12-31T08:00:00+00:00"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-31 08:00:00+00:00",
+      "user": 441,
+      "path": "/api/maintenance/release-verifications/99/mark/",
+      "body": {
+        "request_id": "842d74e5-5cef-427f-83fa-a0896756b99b",
+        "expected_version": 0,
+        "expected_released_at": null,
+        "reason": "\u4f7f\u7528\u8005\u7ebf\u4e0b\u53cd\u9988\u5df2\u7ed3\u675f"
+      },
+      "status": 200,
+      "response": {
+        "request_id": "842d74e5-5cef-427f-83fa-a0896756b99b",
+        "code": "RELEASE_MARKED",
+        "message": "\u5df2\u6807\u8bb0\u91ca\u653e\u5f85\u6838\u5b9e",
+        "decided_at": "2026-12-31T08:00:00+00:00",
+        "device_id": 266,
+        "case": {
+          "usage": {
+            "id": 99,
+            "reservation_id": null,
+            "device_id": 266,
+            "server": "\u5b9e\u9a8c\u5ba4",
+            "gpu_identifier": "previously_released-2",
+            "status": "IN_USE",
+            "estimated_end_at": null,
+            "estimate_updated_at": null,
+            "start_at": "2026-12-31T07:00:00+00:00",
+            "end_at": "2026-12-31T08:00:00+00:00",
+            "released_at": null,
+            "release_pending_verification": true,
+            "release_verified_at": null,
+            "release_event_id": null,
+            "release_ready_at": null,
+            "initial_confirmed_end_at": "2026-12-31T08:00:00+00:00",
+            "initial_confirmed_duration_minutes": 60.0,
+            "approved_extension_minutes": 0,
+            "confirmed_duration_minutes": 60.0,
+            "remaining_extension_minutes": 420
+          },
+          "owner_id": 442,
+          "version": 1,
+          "pending": true,
+          "contact": {
+            "user_id": 442,
+            "name": "verify-1",
+            "value": null
+          },
+          "verification": {
+            "id": 12,
+            "usage_id": 99,
+            "device_id": 266,
+            "version": 1,
+            "marked_by_id": 441,
+            "origin": "EXPLICIT_MARK",
+            "reason": "\u4f7f\u7528\u8005\u7ebf\u4e0b\u53cd\u9988\u5df2\u7ed3\u675f",
+            "reservation_ids": [
+              122
+            ],
+            "release_event_id": null,
+            "verified_by_id": null,
+            "evidence": "",
+            "task_finished": null,
+            "gpu_free": null,
+            "marked_at": "2026-12-31T08:00:00+00:00",
+            "obstruction_from_at": "2026-12-31T08:00:00+00:00",
+            "original_released_at": null,
+            "completed_at": null,
+            "qualified": false
+          },
+          "history": [
+            {
+              "id": 12,
+              "usage_id": 99,
+              "device_id": 266,
+              "version": 1,
+              "marked_by_id": 441,
+              "origin": "EXPLICIT_MARK",
+              "reason": "\u4f7f\u7528\u8005\u7ebf\u4e0b\u53cd\u9988\u5df2\u7ed3\u675f",
+              "reservation_ids": [
+                122
+              ],
+              "release_event_id": null,
+              "verified_by_id": null,
+              "evidence": "",
+              "task_finished": null,
+              "gpu_free": null,
+              "marked_at": "2026-12-31T08:00:00+00:00",
+              "obstruction_from_at": "2026-12-31T08:00:00+00:00",
+              "original_released_at": null,
+              "completed_at": null,
+              "qualified": false
+            }
+          ],
+          "proxy_release": null
+        },
+        "can_handoff": false
+      }
+    },
+    {
+      "at": "2026-12-31 08:08:00+00:00",
+      "user": 442,
+      "path": "/api/uses/99/release/",
+      "body": {},
+      "status": 200,
+      "response": {
+        "code": "USE_RELEASED",
+        "message": "\u5df2\u767b\u8bb0\u91ca\u653e",
+        "usage": {
+          "id": 99,
+          "reservation_id": null,
+          "device_id": 266,
+          "server": "\u5b9e\u9a8c\u5ba4",
+          "gpu_identifier": "previously_released-2",
+          "status": "RELEASED",
+          "estimated_end_at": null,
+          "estimate_updated_at": null,
+          "start_at": "2026-12-31T07:00:00+00:00",
+          "end_at": "2026-12-31T08:00:00+00:00",
+          "released_at": "2026-12-31T08:08:00+00:00",
+          "release_pending_verification": true,
+          "release_verified_at": null,
+          "release_event_id": 18,
+          "release_ready_at": null,
+          "initial_confirmed_end_at": "2026-12-31T08:00:00+00:00",
+          "initial_confirmed_duration_minutes": 60.0,
+          "approved_extension_minutes": 0,
+          "confirmed_duration_minutes": 60.0,
+          "remaining_extension_minutes": 420
+        }
+      }
+    },
+    {
+      "at": "2026-12-31 08:12:00+00:00",
+      "user": 441,
+      "path": "/api/maintenance/release-verifications/99/verify/",
+      "body": {
+        "request_id": "c5aa258c-a77d-4975-a3b6-425f14df79fa",
+        "expected_version": 1,
+        "expected_released_at": "2026-12-31T08:08:00+00:00",
+        "evidence": "\u6838\u5bf9\u4efb\u52a1\u5217\u8868\u5e76\u73b0\u573a\u786e\u8ba4GPU\u7a7a\u95f2",
+        "task_finished": true,
+        "gpu_free": true
+      },
+      "status": 200,
+      "response": {
+        "request_id": "c5aa258c-a77d-4975-a3b6-425f14df79fa",
+        "code": "RELEASE_VERIFIED",
+        "message": "\u5df2\u4fdd\u5b58\u6838\u5b9e\u4f9d\u636e\u4e0e\u7ed3\u8bba",
+        "decided_at": "2026-12-31T08:12:00+00:00",
+        "device_id": 266,
+        "case": {
+          "usage": {
+            "id": 99,
+            "reservation_id": null,
+            "device_id": 266,
+            "server": "\u5b9e\u9a8c\u5ba4",
+            "gpu_identifier": "previously_released-2",
+            "status": "RELEASED",
+            "estimated_end_at": null,
+            "estimate_updated_at": null,
+            "start_at": "2026-12-31T07:00:00+00:00",
+            "end_at": "2026-12-31T08:00:00+00:00",
+            "released_at": "2026-12-31T08:08:00+00:00",
+            "release_pending_verification": false,
+            "release_verified_at": "2026-12-31T08:12:00+00:00",
+            "release_event_id": 18,
+            "release_ready_at": null,
+            "initial_confirmed_end_at": "2026-12-31T08:00:00+00:00",
+            "initial_confirmed_duration_minutes": 60.0,
+            "approved_extension_minutes": 0,
+            "confirmed_duration_minutes": 60.0,
+            "remaining_extension_minutes": 420
+          },
+          "owner_id": 442,
+          "version": 2,
+          "pending": false,
+          "contact": {
+            "user_id": 442,
+            "name": "verify-1",
+            "value": null
+          },
+          "verification": {
+            "id": 12,
+            "usage_id": 99,
+            "device_id": 266,
+            "version": 1,
+            "marked_by_id": 441,
+            "origin": "EXPLICIT_MARK",
+            "reason": "\u4f7f\u7528\u8005\u7ebf\u4e0b\u53cd\u9988\u5df2\u7ed3\u675f",
+            "reservation_ids": [
+              122
+            ],
+            "release_event_id": 18,
+            "verified_by_id": 441,
+            "evidence": "\u6838\u5bf9\u4efb\u52a1\u5217\u8868\u5e76\u73b0\u573a\u786e\u8ba4GPU\u7a7a\u95f2",
+            "task_finished": true,
+            "gpu_free": true,
+            "marked_at": "2026-12-31T08:00:00+00:00",
+            "obstruction_from_at": "2026-12-31T08:00:00+00:00",
+            "original_released_at": null,
+            "completed_at": "2026-12-31T08:12:00+00:00",
+            "qualified": true
+          },
+          "history": [
+            {
+              "id": 12,
+              "usage_id": 99,
+              "device_id": 266,
+              "version": 1,
+              "marked_by_id": 441,
+              "origin": "EXPLICIT_MARK",
+              "reason": "\u4f7f\u7528\u8005\u7ebf\u4e0b\u53cd\u9988\u5df2\u7ed3\u675f",
+              "reservation_ids": [
+                122
+              ],
+              "release_event_id": 18,
+              "verified_by_id": 441,
+              "evidence": "\u6838\u5bf9\u4efb\u52a1\u5217\u8868\u5e76\u73b0\u573a\u786e\u8ba4GPU\u7a7a\u95f2",
+              "task_finished": true,
+              "gpu_free": true,
+              "marked_at": "2026-12-31T08:00:00+00:00",
+              "obstruction_from_at": "2026-12-31T08:00:00+00:00",
+              "original_released_at": null,
+              "completed_at": "2026-12-31T08:12:00+00:00",
+              "qualified": true
+            }
+          ],
+          "proxy_release": null
+        },
+        "can_handoff": true
+      }
+    },
+    {
+      "at": "2026-12-31 08:12:00+00:00",
+      "user": 441,
+      "path": "/api/maintenance/release-verifications/99/proxy/",
+      "body": {
+        "request_id": "92ecf010-e887-49e2-9407-c8c546cc79f1",
+        "expected_version": 2,
+        "expected_released_at": "2026-12-31T08:08:00+00:00"
+      },
+      "status": 200,
+      "response": {
+        "request_id": "92ecf010-e887-49e2-9407-c8c546cc79f1",
+        "code": "RELEASE_ALREADY_RECORDED",
+        "message": "\u539f\u4f7f\u7528\u8005\u5df2\u767b\u8bb0\u91ca\u653e\uff0c\u4fdd\u7559\u539f\u65f6\u523b",
+        "decided_at": "2026-12-31T08:12:00+00:00",
+        "device_id": 266,
+        "case": {
+          "usage": {
+            "id": 99,
+            "reservation_id": null,
+            "device_id": 266,
+            "server": "\u5b9e\u9a8c\u5ba4",
+            "gpu_identifier": "previously_released-2",
+            "status": "RELEASED",
+            "estimated_end_at": null,
+            "estimate_updated_at": null,
+            "start_at": "2026-12-31T07:00:00+00:00",
+            "end_at": "2026-12-31T08:00:00+00:00",
+            "released_at": "2026-12-31T08:08:00+00:00",
+            "release_pending_verification": false,
+            "release_verified_at": "2026-12-31T08:12:00+00:00",
+            "release_event_id": 18,
+            "release_ready_at": null,
+            "initial_confirmed_end_at": "2026-12-31T08:00:00+00:00",
+            "initial_confirmed_duration_minutes": 60.0,
+            "approved_extension_minutes": 0,
+            "confirmed_duration_minutes": 60.0,
+            "remaining_extension_minutes": 420
+          },
+          "owner_id": 442,
+          "version": 2,
+          "pending": false,
+          "contact": {
+            "user_id": 442,
+            "name": "verify-1",
+            "value": null
+          },
+          "verification": {
+            "id": 12,
+            "usage_id": 99,
+            "device_id": 266,
+            "version": 1,
+            "marked_by_id": 441,
+            "origin": "EXPLICIT_MARK",
+            "reason": "\u4f7f\u7528\u8005\u7ebf\u4e0b\u53cd\u9988\u5df2\u7ed3\u675f",
+            "reservation_ids": [
+              122
+            ],
+            "release_event_id": 18,
+            "verified_by_id": 441,
+            "evidence": "\u6838\u5bf9\u4efb\u52a1\u5217\u8868\u5e76\u73b0\u573a\u786e\u8ba4GPU\u7a7a\u95f2",
+            "task_finished": true,
+            "gpu_free": true,
+            "marked_at": "2026-12-31T08:00:00+00:00",
+            "obstruction_from_at": "2026-12-31T08:00:00+00:00",
+            "original_released_at": null,
+            "completed_at": "2026-12-31T08:12:00+00:00",
+            "qualified": true
+          },
+          "history": [
+            {
+              "id": 12,
+              "usage_id": 99,
+              "device_id": 266,
+              "version": 1,
+              "marked_by_id": 441,
+              "origin": "EXPLICIT_MARK",
+              "reason": "\u4f7f\u7528\u8005\u7ebf\u4e0b\u53cd\u9988\u5df2\u7ed3\u675f",
+              "reservation_ids": [
+                122
+              ],
+              "release_event_id": 18,
+              "verified_by_id": 441,
+              "evidence": "\u6838\u5bf9\u4efb\u52a1\u5217\u8868\u5e76\u73b0\u573a\u786e\u8ba4GPU\u7a7a\u95f2",
+              "task_finished": true,
+              "gpu_free": true,
+              "marked_at": "2026-12-31T08:00:00+00:00",
+              "obstruction_from_at": "2026-12-31T08:00:00+00:00",
+              "original_released_at": null,
+              "completed_at": "2026-12-31T08:12:00+00:00",
+              "qualified": true
+            }
+          ],
+          "proxy_release": null
+        },
+        "can_handoff": true
+      }
+    },
+    {
+      "auth02_branch": "previously_released",
+      "round": 3,
+      "audit": [],
+      "release": [
+        {
+          "id": 18,
+          "usage_id": 99,
+          "created_at": "2026-12-31 08:08:00+00:00",
+          "ready_at": null
+        }
+      ],
+      "notifications": [
+        {
+          "id": 156,
+          "recipient_id": 442,
+          "device_id": 266,
+          "usage_id": 99,
+          "issue_id": null,
+          "proxy_release_id": null,
+          "reservation_id": null,
+          "kind": "USE_OVERDUE",
+          "trigger_at": "2026-12-31 08:00:00+00:00",
+          "created_at": "2026-12-31 08:00:00+00:00",
+          "event_key": "USE_OVERDUE:99:-:2026-12-31T08:00:00+00:00"
+        },
+        {
+          "id": 157,
+          "recipient_id": 443,
+          "device_id": 266,
+          "usage_id": 99,
+          "issue_id": null,
+          "proxy_release_id": null,
+          "reservation_id": 122,
+          "kind": "RESERVATION_BLOCKED",
+          "trigger_at": "2026-12-31 08:00:00+00:00",
+          "created_at": "2026-12-31 08:00:00+00:00",
+          "event_key": "RESERVATION_BLOCKED:99:122:2026-12-31T08:00:00+00:00"
+        },
+        {
+          "id": 158,
+          "recipient_id": 441,
+          "device_id": 266,
+          "usage_id": 99,
+          "issue_id": null,
+          "proxy_release_id": null,
+          "reservation_id": 122,
+          "kind": "ADMIN_BLOCKED",
+          "trigger_at": "2026-12-31 08:00:00+00:00",
+          "created_at": "2026-12-31 08:00:00+00:00",
+          "event_key": "ADMIN_BLOCKED:99:122:2026-12-31T08:00:00+00:00"
+        }
+      ]
+    }
+  ],
+  "committed": {
+    "DeviceUse": [
+      {
+        "id": 93,
+        "allocation_id": null,
+        "device_id": 260,
+        "user_id": 442,
+        "start_at": "2026-12-31 07:00:00+00:00",
+        "end_at": "2026-12-31 08:00:00+00:00",
+        "initial_confirmed_end_at": null,
+        "estimated_end_at": null,
+        "estimate_updated_at": null,
+        "released_at": null,
+        "release_pending_verification": false,
+        "verification_version": 0,
+        "release_verified_at": null,
+        "reservation_id": null
+      },
+      {
+        "id": 94,
+        "allocation_id": null,
+        "device_id": 261,
+        "user_id": 442,
+        "start_at": "2026-12-31 07:00:00+00:00",
+        "end_at": "2026-12-31 08:00:00+00:00",
+        "initial_confirmed_end_at": null,
+        "estimated_end_at": null,
+        "estimate_updated_at": null,
+        "released_at": "2026-12-31 08:12:00+00:00",
+        "release_pending_verification": false,
+        "verification_version": 3,
+        "release_verified_at": "2026-12-31 08:12:00+00:00",
+        "reservation_id": null
+      },
+      {
+        "id": 95,
+        "allocation_id": null,
+        "device_id": 262,
+        "user_id": 442,
+        "start_at": "2026-12-31 07:00:00+00:00",
+        "end_at": "2026-12-31 08:00:00+00:00",
+        "initial_confirmed_end_at": null,
+        "estimated_end_at": null,
+        "estimate_updated_at": null,
+        "released_at": "2026-12-31 08:12:00+00:00",
+        "release_pending_verification": false,
+        "verification_version": 3,
+        "release_verified_at": "2026-12-31 08:12:00+00:00",
+        "reservation_id": null
+      },
+      {
+        "id": 96,
+        "allocation_id": null,
+        "device_id": 263,
+        "user_id": 442,
+        "start_at": "2026-12-31 07:00:00+00:00",
+        "end_at": "2026-12-31 08:00:00+00:00",
+        "initial_confirmed_end_at": null,
+        "estimated_end_at": null,
+        "estimate_updated_at": null,
+        "released_at": "2026-12-31 08:12:00+00:00",
+        "release_pending_verification": false,
+        "verification_version": 3,
+        "release_verified_at": "2026-12-31 08:12:00+00:00",
+        "reservation_id": null
+      },
+      {
+        "id": 97,
+        "allocation_id": null,
+        "device_id": 264,
+        "user_id": 442,
+        "start_at": "2026-12-31 07:00:00+00:00",
+        "end_at": "2026-12-31 08:00:00+00:00",
+        "initial_confirmed_end_at": null,
+        "estimated_end_at": null,
+        "estimate_updated_at": null,
+        "released_at": "2026-12-31 08:08:00+00:00",
+        "release_pending_verification": false,
+        "verification_version": 2,
+        "release_verified_at": "2026-12-31 08:12:00+00:00",
+        "reservation_id": null
+      },
+      {
+        "id": 98,
+        "allocation_id": null,
+        "device_id": 265,
+        "user_id": 442,
+        "start_at": "2026-12-31 07:00:00+00:00",
+        "end_at": "2026-12-31 08:00:00+00:00",
+        "initial_confirmed_end_at": null,
+        "estimated_end_at": null,
+        "estimate_updated_at": null,
+        "released_at": "2026-12-31 08:08:00+00:00",
+        "release_pending_verification": false,
+        "verification_version": 2,
+        "release_verified_at": "2026-12-31 08:12:00+00:00",
+        "reservation_id": null
+      },
+      {
+        "id": 99,
+        "allocation_id": null,
+        "device_id": 266,
+        "user_id": 442,
+        "start_at": "2026-12-31 07:00:00+00:00",
+        "end_at": "2026-12-31 08:00:00+00:00",
+        "initial_confirmed_end_at": null,
+        "estimated_end_at": null,
+        "estimate_updated_at": null,
+        "released_at": "2026-12-31 08:08:00+00:00",
+        "release_pending_verification": false,
+        "verification_version": 2,
+        "release_verified_at": "2026-12-31 08:12:00+00:00",
+        "reservation_id": null
+      }
+    ],
+    "ReleaseVerification": [
+      {
+        "id": 7,
+        "origin": "EXPLICIT_MARK",
+        "obstruction_from_at": "2026-12-31 08:00:00+00:00",
+        "release_event_id": null,
+        "usage_id": 94,
+        "device_id": 261,
+        "version": 1,
+        "marked_at": "2026-12-31 08:00:00+00:00",
+        "marked_by_id": 441,
+        "reason": "\u4f7f\u7528\u8005\u7ebf\u4e0b\u53cd\u9988\u5df2\u7ed3\u675f",
+        "reservation_ids": [
+          117
+        ],
+        "original_released_at": null,
+        "completed_at": "2026-12-31 08:12:00+00:00",
+        "verified_by_id": 441,
+        "evidence": "\u6838\u5bf9\u4efb\u52a1\u5217\u8868\u5e76\u73b0\u573a\u786e\u8ba4GPU\u7a7a\u95f2",
+        "task_finished": true,
+        "gpu_free": true
+      },
+      {
+        "id": 8,
+        "origin": "EXPLICIT_MARK",
+        "obstruction_from_at": "2026-12-31 08:00:00+00:00",
+        "release_event_id": null,
+        "usage_id": 95,
+        "device_id": 262,
+        "version": 1,
+        "marked_at": "2026-12-31 08:00:00+00:00",
+        "marked_by_id": 441,
+        "reason": "\u4f7f\u7528\u8005\u7ebf\u4e0b\u53cd\u9988\u5df2\u7ed3\u675f",
+        "reservation_ids": [
+          118
+        ],
+        "original_released_at": null,
+        "completed_at": "2026-12-31 08:12:00+00:00",
+        "verified_by_id": 441,
+        "evidence": "\u6838\u5bf9\u4efb\u52a1\u5217\u8868\u5e76\u73b0\u573a\u786e\u8ba4GPU\u7a7a\u95f2",
+        "task_finished": true,
+        "gpu_free": true
+      },
+      {
+        "id": 9,
+        "origin": "EXPLICIT_MARK",
+        "obstruction_from_at": "2026-12-31 08:00:00+00:00",
+        "release_event_id": null,
+        "usage_id": 96,
+        "device_id": 263,
+        "version": 1,
+        "marked_at": "2026-12-31 08:00:00+00:00",
+        "marked_by_id": 441,
+        "reason": "\u4f7f\u7528\u8005\u7ebf\u4e0b\u53cd\u9988\u5df2\u7ed3\u675f",
+        "reservation_ids": [
+          119
+        ],
+        "original_released_at": null,
+        "completed_at": "2026-12-31 08:12:00+00:00",
+        "verified_by_id": 441,
+        "evidence": "\u6838\u5bf9\u4efb\u52a1\u5217\u8868\u5e76\u73b0\u573a\u786e\u8ba4GPU\u7a7a\u95f2",
+        "task_finished": true,
+        "gpu_free": true
+      },
+      {
+        "id": 10,
+        "origin": "EXPLICIT_MARK",
+        "obstruction_from_at": "2026-12-31 08:00:00+00:00",
+        "release_event_id": 16,
+        "usage_id": 97,
+        "device_id": 264,
+        "version": 1,
+        "marked_at": "2026-12-31 08:00:00+00:00",
+        "marked_by_id": 441,
+        "reason": "\u4f7f\u7528\u8005\u7ebf\u4e0b\u53cd\u9988\u5df2\u7ed3\u675f",
+        "reservation_ids": [
+          120
+        ],
+        "original_released_at": null,
+        "completed_at": "2026-12-31 08:12:00+00:00",
+        "verified_by_id": 441,
+        "evidence": "\u6838\u5bf9\u4efb\u52a1\u5217\u8868\u5e76\u73b0\u573a\u786e\u8ba4GPU\u7a7a\u95f2",
+        "task_finished": true,
+        "gpu_free": true
+      },
+      {
+        "id": 11,
+        "origin": "EXPLICIT_MARK",
+        "obstruction_from_at": "2026-12-31 08:00:00+00:00",
+        "release_event_id": 17,
+        "usage_id": 98,
+        "device_id": 265,
+        "version": 1,
+        "marked_at": "2026-12-31 08:00:00+00:00",
+        "marked_by_id": 441,
+        "reason": "\u4f7f\u7528\u8005\u7ebf\u4e0b\u53cd\u9988\u5df2\u7ed3\u675f",
+        "reservation_ids": [
+          121
+        ],
+        "original_released_at": null,
+        "completed_at": "2026-12-31 08:12:00+00:00",
+        "verified_by_id": 441,
+        "evidence": "\u6838\u5bf9\u4efb\u52a1\u5217\u8868\u5e76\u73b0\u573a\u786e\u8ba4GPU\u7a7a\u95f2",
+        "task_finished": true,
+        "gpu_free": true
+      },
+      {
+        "id": 12,
+        "origin": "EXPLICIT_MARK",
+        "obstruction_from_at": "2026-12-31 08:00:00+00:00",
+        "release_event_id": 18,
+        "usage_id": 99,
+        "device_id": 266,
+        "version": 1,
+        "marked_at": "2026-12-31 08:00:00+00:00",
+        "marked_by_id": 441,
+        "reason": "\u4f7f\u7528\u8005\u7ebf\u4e0b\u53cd\u9988\u5df2\u7ed3\u675f",
+        "reservation_ids": [
+          122
+        ],
+        "original_released_at": null,
+        "completed_at": "2026-12-31 08:12:00+00:00",
+        "verified_by_id": 441,
+        "evidence": "\u6838\u5bf9\u4efb\u52a1\u5217\u8868\u5e76\u73b0\u573a\u786e\u8ba4GPU\u7a7a\u95f2",
+        "task_finished": true,
+        "gpu_free": true
+      }
+    ],
+    "ProxyRelease": [
+      {
+        "id": 3,
+        "usage_id": 94,
+        "verification_id": 7,
+        "original_user_id": 442,
+        "actor_id": 441,
+        "evidence": "\u6838\u5bf9\u4efb\u52a1\u5217\u8868\u5e76\u73b0\u573a\u786e\u8ba4GPU\u7a7a\u95f2",
+        "released_at": "2026-12-31 08:12:00+00:00"
+      },
+      {
+        "id": 4,
+        "usage_id": 95,
+        "verification_id": 8,
+        "original_user_id": 442,
+        "actor_id": 441,
+        "evidence": "\u6838\u5bf9\u4efb\u52a1\u5217\u8868\u5e76\u73b0\u573a\u786e\u8ba4GPU\u7a7a\u95f2",
+        "released_at": "2026-12-31 08:12:00+00:00"
+      },
+      {
+        "id": 5,
+        "usage_id": 96,
+        "verification_id": 9,
+        "original_user_id": 442,
+        "actor_id": 441,
+        "evidence": "\u6838\u5bf9\u4efb\u52a1\u5217\u8868\u5e76\u73b0\u573a\u786e\u8ba4GPU\u7a7a\u95f2",
+        "released_at": "2026-12-31 08:12:00+00:00"
+      }
+    ],
+    "ReleaseVerificationRequest": [
+      {
+        "id": 17,
+        "actor_id": 441,
+        "request_id": "2ead47ce-2fc2-4f44-8b96-3dc07fabc90a",
+        "usage_id": 94,
+        "operation": "mark",
+        "original_payload": {
+          "reason": "\u4f7f\u7528\u8005\u7ebf\u4e0b\u53cd\u9988\u5df2\u7ed3\u675f",
+          "request_id": "2ead47ce-2fc2-4f44-8b96-3dc07fabc90a",
+          "expected_version": 0,
+          "expected_released_at": null
+        },
+        "http_status": 200,
+        "result": {
+          "case": {
+            "usage": {
+              "id": 94,
+              "end_at": "2026-12-31T08:00:00+00:00",
+              "server": "\u5b9e\u9a8c\u5ba4",
+              "status": "IN_USE",
+              "start_at": "2026-12-31T07:00:00+00:00",
+              "device_id": 261,
+              "released_at": null,
+              "gpu_identifier": "qualified-0",
+              "reservation_id": null,
+              "estimated_end_at": null,
+              "release_event_id": null,
+              "release_ready_at": null,
+              "estimate_updated_at": null,
+              "release_verified_at": null,
+              "initial_confirmed_end_at": "2026-12-31T08:00:00+00:00",
+              "approved_extension_minutes": 0,
+              "confirmed_duration_minutes": 60.0,
+              "remaining_extension_minutes": 420,
+              "release_pending_verification": true,
+              "initial_confirmed_duration_minutes": 60.0
+            },
+            "contact": null,
+            "history": [
+              {
+                "id": 7,
+                "origin": "EXPLICIT_MARK",
+                "reason": "\u4f7f\u7528\u8005\u7ebf\u4e0b\u53cd\u9988\u5df2\u7ed3\u675f",
+                "version": 1,
+                "evidence": "",
+                "gpu_free": null,
+                "usage_id": 94,
+                "device_id": 261,
+                "marked_at": "2026-12-31T08:00:00+00:00",
+                "qualified": false,
+                "completed_at": null,
+                "marked_by_id": 441,
+                "task_finished": null,
+                "verified_by_id": null,
+                "reservation_ids": [
+                  117
+                ],
+                "release_event_id": null,
+                "obstruction_from_at": "2026-12-31T08:00:00+00:00",
+                "original_released_at": null
+              }
+            ],
+            "pending": true,
+            "version": 1,
+            "owner_id": 442,
+            "verification": {
+              "id": 7,
+              "origin": "EXPLICIT_MARK",
+              "reason": "\u4f7f\u7528\u8005\u7ebf\u4e0b\u53cd\u9988\u5df2\u7ed3\u675f",
+              "version": 1,
+              "evidence": "",
+              "gpu_free": null,
+              "usage_id": 94,
+              "device_id": 261,
+              "marked_at": "2026-12-31T08:00:00+00:00",
+              "qualified": false,
+              "completed_at": null,
+              "marked_by_id": 441,
+              "task_finished": null,
+              "verified_by_id": null,
+              "reservation_ids": [
+                117
+              ],
+              "release_event_id": null,
+              "obstruction_from_at": "2026-12-31T08:00:00+00:00",
+              "original_released_at": null
+            },
+            "proxy_release": null
+          },
+          "code": "RELEASE_MARKED",
+          "message": "\u5df2\u6807\u8bb0\u91ca\u653e\u5f85\u6838\u5b9e",
+          "device_id": 261,
+          "decided_at": "2026-12-31T08:00:00+00:00",
+          "request_id": "2ead47ce-2fc2-4f44-8b96-3dc07fabc90a",
+          "can_handoff": false
+        }
+      },
+      {
+        "id": 18,
+        "actor_id": 441,
+        "request_id": "9ee27a14-a9ec-43a5-a8b4-4757cb9a023f",
+        "usage_id": 94,
+        "operation": "verify",
+        "original_payload": {
+          "evidence": "\u6838\u5bf9\u4efb\u52a1\u5217\u8868\u5e76\u73b0\u573a\u786e\u8ba4GPU\u7a7a\u95f2",
+          "gpu_free": true,
+          "request_id": "9ee27a14-a9ec-43a5-a8b4-4757cb9a023f",
+          "task_finished": true,
+          "expected_version": 1,
+          "expected_released_at": null
+        },
+        "http_status": 200,
+        "result": {
+          "case": {
+            "usage": {
+              "id": 94,
+              "end_at": "2026-12-31T08:00:00+00:00",
+              "server": "\u5b9e\u9a8c\u5ba4",
+              "status": "IN_USE",
+              "start_at": "2026-12-31T07:00:00+00:00",
+              "device_id": 261,
+              "released_at": null,
+              "gpu_identifier": "qualified-0",
+              "reservation_id": null,
+              "estimated_end_at": null,
+              "release_event_id": null,
+              "release_ready_at": null,
+              "estimate_updated_at": null,
+              "release_verified_at": "2026-12-31T08:12:00+00:00",
+              "initial_confirmed_end_at": "2026-12-31T08:00:00+00:00",
+              "approved_extension_minutes": 0,
+              "confirmed_duration_minutes": 60.0,
+              "remaining_extension_minutes": 420,
+              "release_pending_verification": false,
+              "initial_confirmed_duration_minutes": 60.0
+            },
+            "contact": null,
+            "history": [
+              {
+                "id": 7,
+                "origin": "EXPLICIT_MARK",
+                "reason": "\u4f7f\u7528\u8005\u7ebf\u4e0b\u53cd\u9988\u5df2\u7ed3\u675f",
+                "version": 1,
+                "evidence": "\u6838\u5bf9\u4efb\u52a1\u5217\u8868\u5e76\u73b0\u573a\u786e\u8ba4GPU\u7a7a\u95f2",
+                "gpu_free": true,
+                "usage_id": 94,
+                "device_id": 261,
+                "marked_at": "2026-12-31T08:00:00+00:00",
+                "qualified": true,
+                "completed_at": "2026-12-31T08:12:00+00:00",
+                "marked_by_id": 441,
+                "task_finished": true,
+                "verified_by_id": 441,
+                "reservation_ids": [
+                  117
+                ],
+                "release_event_id": null,
+                "obstruction_from_at": "2026-12-31T08:00:00+00:00",
+                "original_released_at": null
+              }
+            ],
+            "pending": false,
+            "version": 2,
+            "owner_id": 442,
+            "verification": {
+              "id": 7,
+              "origin": "EXPLICIT_MARK",
+              "reason": "\u4f7f\u7528\u8005\u7ebf\u4e0b\u53cd\u9988\u5df2\u7ed3\u675f",
+              "version": 1,
+              "evidence": "\u6838\u5bf9\u4efb\u52a1\u5217\u8868\u5e76\u73b0\u573a\u786e\u8ba4GPU\u7a7a\u95f2",
+              "gpu_free": true,
+              "usage_id": 94,
+              "device_id": 261,
+              "marked_at": "2026-12-31T08:00:00+00:00",
+              "qualified": true,
+              "completed_at": "2026-12-31T08:12:00+00:00",
+              "marked_by_id": 441,
+              "task_finished": true,
+              "verified_by_id": 441,
+              "reservation_ids": [
+                117
+              ],
+              "release_event_id": null,
+              "obstruction_from_at": "2026-12-31T08:00:00+00:00",
+              "original_released_at": null
+            },
+            "proxy_release": null
+          },
+          "code": "RELEASE_VERIFIED",
+          "message": "\u5df2\u4fdd\u5b58\u6838\u5b9e\u4f9d\u636e\u4e0e\u7ed3\u8bba",
+          "device_id": 261,
+          "decided_at": "2026-12-31T08:12:00+00:00",
+          "request_id": "9ee27a14-a9ec-43a5-a8b4-4757cb9a023f",
+          "can_handoff": false
+        }
+      },
+      {
+        "id": 19,
+        "actor_id": 441,
+        "request_id": "5b0ad7c9-42e7-437c-80cc-39da429d2a83",
+        "usage_id": 94,
+        "operation": "proxy",
+        "original_payload": {
+          "request_id": "5b0ad7c9-42e7-437c-80cc-39da429d2a83",
+          "expected_version": 2,
+          "expected_released_at": null
+        },
+        "http_status": 200,
+        "result": {
+          "case": {
+            "usage": {
+              "id": 94,
+              "end_at": "2026-12-31T08:00:00+00:00",
+              "server": "\u5b9e\u9a8c\u5ba4",
+              "status": "RELEASED",
+              "start_at": "2026-12-31T07:00:00+00:00",
+              "device_id": 261,
+              "released_at": "2026-12-31T08:12:00+00:00",
+              "gpu_identifier": "qualified-0",
+              "reservation_id": null,
+              "estimated_end_at": null,
+              "release_event_id": 13,
+              "release_ready_at": "2026-12-31T08:12:00+00:00",
+              "estimate_updated_at": null,
+              "release_verified_at": "2026-12-31T08:12:00+00:00",
+              "initial_confirmed_end_at": "2026-12-31T08:00:00+00:00",
+              "approved_extension_minutes": 0,
+              "confirmed_duration_minutes": 60.0,
+              "remaining_extension_minutes": 420,
+              "release_pending_verification": false,
+              "initial_confirmed_duration_minutes": 60.0
+            },
+            "contact": null,
+            "history": [
+              {
+                "id": 7,
+                "origin": "EXPLICIT_MARK",
+                "reason": "\u4f7f\u7528\u8005\u7ebf\u4e0b\u53cd\u9988\u5df2\u7ed3\u675f",
+                "version": 1,
+                "evidence": "\u6838\u5bf9\u4efb\u52a1\u5217\u8868\u5e76\u73b0\u573a\u786e\u8ba4GPU\u7a7a\u95f2",
+                "gpu_free": true,
+                "usage_id": 94,
+                "device_id": 261,
+                "marked_at": "2026-12-31T08:00:00+00:00",
+                "qualified": true,
+                "completed_at": "2026-12-31T08:12:00+00:00",
+                "marked_by_id": 441,
+                "task_finished": true,
+                "verified_by_id": 441,
+                "reservation_ids": [
+                  117
+                ],
+                "release_event_id": null,
+                "obstruction_from_at": "2026-12-31T08:00:00+00:00",
+                "original_released_at": null
+              }
+            ],
+            "pending": false,
+            "version": 3,
+            "owner_id": 442,
+            "verification": {
+              "id": 7,
+              "origin": "EXPLICIT_MARK",
+              "reason": "\u4f7f\u7528\u8005\u7ebf\u4e0b\u53cd\u9988\u5df2\u7ed3\u675f",
+              "version": 1,
+              "evidence": "\u6838\u5bf9\u4efb\u52a1\u5217\u8868\u5e76\u73b0\u573a\u786e\u8ba4GPU\u7a7a\u95f2",
+              "gpu_free": true,
+              "usage_id": 94,
+              "device_id": 261,
+              "marked_at": "2026-12-31T08:00:00+00:00",
+              "qualified": true,
+              "completed_at": "2026-12-31T08:12:00+00:00",
+              "marked_by_id": 441,
+              "task_finished": true,
+              "verified_by_id": 441,
+              "reservation_ids": [
+                117
+              ],
+              "release_event_id": null,
+              "obstruction_from_at": "2026-12-31T08:00:00+00:00",
+              "original_released_at": null
+            },
+            "proxy_release": {
+              "id": 3,
+              "actor_id": 441,
+              "evidence": "\u6838\u5bf9\u4efb\u52a1\u5217\u8868\u5e76\u73b0\u573a\u786e\u8ba4GPU\u7a7a\u95f2",
+              "usage_id": 94,
+              "released_at": "2026-12-31T08:12:00+00:00",
+              "verification_id": 7,
+              "original_user_id": 442
+            }
+          },
+          "code": "PROXY_RELEASED",
+          "message": "\u5df2\u4ee3\u767b\u8bb0\u91ca\u653e",
+          "device_id": 261,
+          "decided_at": "2026-12-31T08:12:00+00:00",
+          "request_id": "5b0ad7c9-42e7-437c-80cc-39da429d2a83",
+          "can_handoff": true
+        }
+      },
+      {
+        "id": 20,
+        "actor_id": 441,
+        "request_id": "f0a83e39-bd50-478a-b9a4-e29653338356",
+        "usage_id": 95,
+        "operation": "mark",
+        "original_payload": {
+          "reason": "\u4f7f\u7528\u8005\u7ebf\u4e0b\u53cd\u9988\u5df2\u7ed3\u675f",
+          "request_id": "f0a83e39-bd50-478a-b9a4-e29653338356",
+          "expected_version": 0,
+          "expected_released_at": null
+        },
+        "http_status": 200,
+        "result": {
+          "case": {
+            "usage": {
+              "id": 95,
+              "end_at": "2026-12-31T08:00:00+00:00",
+              "server": "\u5b9e\u9a8c\u5ba4",
+              "status": "IN_USE",
+              "start_at": "2026-12-31T07:00:00+00:00",
+              "device_id": 262,
+              "released_at": null,
+              "gpu_identifier": "qualified-1",
+              "reservation_id": null,
+              "estimated_end_at": null,
+              "release_event_id": null,
+              "release_ready_at": null,
+              "estimate_updated_at": null,
+              "release_verified_at": null,
+              "initial_confirmed_end_at": "2026-12-31T08:00:00+00:00",
+              "approved_extension_minutes": 0,
+              "confirmed_duration_minutes": 60.0,
+              "remaining_extension_minutes": 420,
+              "release_pending_verification": true,
+              "initial_confirmed_duration_minutes": 60.0
+            },
+            "contact": null,
+            "history": [
+              {
+                "id": 8,
+                "origin": "EXPLICIT_MARK",
+                "reason": "\u4f7f\u7528\u8005\u7ebf\u4e0b\u53cd\u9988\u5df2\u7ed3\u675f",
+                "version": 1,
+                "evidence": "",
+                "gpu_free": null,
+                "usage_id": 95,
+                "device_id": 262,
+                "marked_at": "2026-12-31T08:00:00+00:00",
+                "qualified": false,
+                "completed_at": null,
+                "marked_by_id": 441,
+                "task_finished": null,
+                "verified_by_id": null,
+                "reservation_ids": [
+                  118
+                ],
+                "release_event_id": null,
+                "obstruction_from_at": "2026-12-31T08:00:00+00:00",
+                "original_released_at": null
+              }
+            ],
+            "pending": true,
+            "version": 1,
+            "owner_id": 442,
+            "verification": {
+              "id": 8,
+              "origin": "EXPLICIT_MARK",
+              "reason": "\u4f7f\u7528\u8005\u7ebf\u4e0b\u53cd\u9988\u5df2\u7ed3\u675f",
+              "version": 1,
+              "evidence": "",
+              "gpu_free": null,
+              "usage_id": 95,
+              "device_id": 262,
+              "marked_at": "2026-12-31T08:00:00+00:00",
+              "qualified": false,
+              "completed_at": null,
+              "marked_by_id": 441,
+              "task_finished": null,
+              "verified_by_id": null,
+              "reservation_ids": [
+                118
+              ],
+              "release_event_id": null,
+              "obstruction_from_at": "2026-12-31T08:00:00+00:00",
+              "original_released_at": null
+            },
+            "proxy_release": null
+          },
+          "code": "RELEASE_MARKED",
+          "message": "\u5df2\u6807\u8bb0\u91ca\u653e\u5f85\u6838\u5b9e",
+          "device_id": 262,
+          "decided_at": "2026-12-31T08:00:00+00:00",
+          "request_id": "f0a83e39-bd50-478a-b9a4-e29653338356",
+          "can_handoff": false
+        }
+      },
+      {
+        "id": 21,
+        "actor_id": 441,
+        "request_id": "8a107a9d-97e7-49b9-9539-26593594698e",
+        "usage_id": 95,
+        "operation": "verify",
+        "original_payload": {
+          "evidence": "\u6838\u5bf9\u4efb\u52a1\u5217\u8868\u5e76\u73b0\u573a\u786e\u8ba4GPU\u7a7a\u95f2",
+          "gpu_free": true,
+          "request_id": "8a107a9d-97e7-49b9-9539-26593594698e",
+          "task_finished": true,
+          "expected_version": 1,
+          "expected_released_at": null
+        },
+        "http_status": 200,
+        "result": {
+          "case": {
+            "usage": {
+              "id": 95,
+              "end_at": "2026-12-31T08:00:00+00:00",
+              "server": "\u5b9e\u9a8c\u5ba4",
+              "status": "IN_USE",
+              "start_at": "2026-12-31T07:00:00+00:00",
+              "device_id": 262,
+              "released_at": null,
+              "gpu_identifier": "qualified-1",
+              "reservation_id": null,
+              "estimated_end_at": null,
+              "release_event_id": null,
+              "release_ready_at": null,
+              "estimate_updated_at": null,
+              "release_verified_at": "2026-12-31T08:12:00+00:00",
+              "initial_confirmed_end_at": "2026-12-31T08:00:00+00:00",
+              "approved_extension_minutes": 0,
+              "confirmed_duration_minutes": 60.0,
+              "remaining_extension_minutes": 420,
+              "release_pending_verification": false,
+              "initial_confirmed_duration_minutes": 60.0
+            },
+            "contact": null,
+            "history": [
+              {
+                "id": 8,
+                "origin": "EXPLICIT_MARK",
+                "reason": "\u4f7f\u7528\u8005\u7ebf\u4e0b\u53cd\u9988\u5df2\u7ed3\u675f",
+                "version": 1,
+                "evidence": "\u6838\u5bf9\u4efb\u52a1\u5217\u8868\u5e76\u73b0\u573a\u786e\u8ba4GPU\u7a7a\u95f2",
+                "gpu_free": true,
+                "usage_id": 95,
+                "device_id": 262,
+                "marked_at": "2026-12-31T08:00:00+00:00",
+                "qualified": true,
+                "completed_at": "2026-12-31T08:12:00+00:00",
+                "marked_by_id": 441,
+                "task_finished": true,
+                "verified_by_id": 441,
+                "reservation_ids": [
+                  118
+                ],
+                "release_event_id": null,
+                "obstruction_from_at": "2026-12-31T08:00:00+00:00",
+                "original_released_at": null
+              }
+            ],
+            "pending": false,
+            "version": 2,
+            "owner_id": 442,
+            "verification": {
+              "id": 8,
+              "origin": "EXPLICIT_MARK",
+              "reason": "\u4f7f\u7528\u8005\u7ebf\u4e0b\u53cd\u9988\u5df2\u7ed3\u675f",
+              "version": 1,
+              "evidence": "\u6838\u5bf9\u4efb\u52a1\u5217\u8868\u5e76\u73b0\u573a\u786e\u8ba4GPU\u7a7a\u95f2",
+              "gpu_free": true,
+              "usage_id": 95,
+              "device_id": 262,
+              "marked_at": "2026-12-31T08:00:00+00:00",
+              "qualified": true,
+              "completed_at": "2026-12-31T08:12:00+00:00",
+              "marked_by_id": 441,
+              "task_finished": true,
+              "verified_by_id": 441,
+              "reservation_ids": [
+                118
+              ],
+              "release_event_id": null,
+              "obstruction_from_at": "2026-12-31T08:00:00+00:00",
+              "original_released_at": null
+            },
+            "proxy_release": null
+          },
+          "code": "RELEASE_VERIFIED",
+          "message": "\u5df2\u4fdd\u5b58\u6838\u5b9e\u4f9d\u636e\u4e0e\u7ed3\u8bba",
+          "device_id": 262,
+          "decided_at": "2026-12-31T08:12:00+00:00",
+          "request_id": "8a107a9d-97e7-49b9-9539-26593594698e",
+          "can_handoff": false
+        }
+      },
+      {
+        "id": 22,
+        "actor_id": 441,
+        "request_id": "a6400454-28fb-4c2d-a934-1ea05072d66f",
+        "usage_id": 95,
+        "operation": "proxy",
+        "original_payload": {
+          "request_id": "a6400454-28fb-4c2d-a934-1ea05072d66f",
+          "expected_version": 2,
+          "expected_released_at": null
+        },
+        "http_status": 200,
+        "result": {
+          "case": {
+            "usage": {
+              "id": 95,
+              "end_at": "2026-12-31T08:00:00+00:00",
+              "server": "\u5b9e\u9a8c\u5ba4",
+              "status": "RELEASED",
+              "start_at": "2026-12-31T07:00:00+00:00",
+              "device_id": 262,
+              "released_at": "2026-12-31T08:12:00+00:00",
+              "gpu_identifier": "qualified-1",
+              "reservation_id": null,
+              "estimated_end_at": null,
+              "release_event_id": 14,
+              "release_ready_at": "2026-12-31T08:12:00+00:00",
+              "estimate_updated_at": null,
+              "release_verified_at": "2026-12-31T08:12:00+00:00",
+              "initial_confirmed_end_at": "2026-12-31T08:00:00+00:00",
+              "approved_extension_minutes": 0,
+              "confirmed_duration_minutes": 60.0,
+              "remaining_extension_minutes": 420,
+              "release_pending_verification": false,
+              "initial_confirmed_duration_minutes": 60.0
+            },
+            "contact": null,
+            "history": [
+              {
+                "id": 8,
+                "origin": "EXPLICIT_MARK",
+                "reason": "\u4f7f\u7528\u8005\u7ebf\u4e0b\u53cd\u9988\u5df2\u7ed3\u675f",
+                "version": 1,
+                "evidence": "\u6838\u5bf9\u4efb\u52a1\u5217\u8868\u5e76\u73b0\u573a\u786e\u8ba4GPU\u7a7a\u95f2",
+                "gpu_free": true,
+                "usage_id": 95,
+                "device_id": 262,
+                "marked_at": "2026-12-31T08:00:00+00:00",
+                "qualified": true,
+                "completed_at": "2026-12-31T08:12:00+00:00",
+                "marked_by_id": 441,
+                "task_finished": true,
+                "verified_by_id": 441,
+                "reservation_ids": [
+                  118
+                ],
+                "release_event_id": null,
+                "obstruction_from_at": "2026-12-31T08:00:00+00:00",
+                "original_released_at": null
+              }
+            ],
+            "pending": false,
+            "version": 3,
+            "owner_id": 442,
+            "verification": {
+              "id": 8,
+              "origin": "EXPLICIT_MARK",
+              "reason": "\u4f7f\u7528\u8005\u7ebf\u4e0b\u53cd\u9988\u5df2\u7ed3\u675f",
+              "version": 1,
+              "evidence": "\u6838\u5bf9\u4efb\u52a1\u5217\u8868\u5e76\u73b0\u573a\u786e\u8ba4GPU\u7a7a\u95f2",
+              "gpu_free": true,
+              "usage_id": 95,
+              "device_id": 262,
+              "marked_at": "2026-12-31T08:00:00+00:00",
+              "qualified": true,
+              "completed_at": "2026-12-31T08:12:00+00:00",
+              "marked_by_id": 441,
+              "task_finished": true,
+              "verified_by_id": 441,
+              "reservation_ids": [
+                118
+              ],
+              "release_event_id": null,
+              "obstruction_from_at": "2026-12-31T08:00:00+00:00",
+              "original_released_at": null
+            },
+            "proxy_release": {
+              "id": 4,
+              "actor_id": 441,
+              "evidence": "\u6838\u5bf9\u4efb\u52a1\u5217\u8868\u5e76\u73b0\u573a\u786e\u8ba4GPU\u7a7a\u95f2",
+              "usage_id": 95,
+              "released_at": "2026-12-31T08:12:00+00:00",
+              "verification_id": 8,
+              "original_user_id": 442
+            }
+          },
+          "code": "PROXY_RELEASED",
+          "message": "\u5df2\u4ee3\u767b\u8bb0\u91ca\u653e",
+          "device_id": 262,
+          "decided_at": "2026-12-31T08:12:00+00:00",
+          "request_id": "a6400454-28fb-4c2d-a934-1ea05072d66f",
+          "can_handoff": true
+        }
+      },
+      {
+        "id": 23,
+        "actor_id": 441,
+        "request_id": "1ba6dd30-511b-4f64-af73-bdcc30dc19ad",
+        "usage_id": 96,
+        "operation": "mark",
+        "original_payload": {
+          "reason": "\u4f7f\u7528\u8005\u7ebf\u4e0b\u53cd\u9988\u5df2\u7ed3\u675f",
+          "request_id": "1ba6dd30-511b-4f64-af73-bdcc30dc19ad",
+          "expected_version": 0,
+          "expected_released_at": null
+        },
+        "http_status": 200,
+        "result": {
+          "case": {
+            "usage": {
+              "id": 96,
+              "end_at": "2026-12-31T08:00:00+00:00",
+              "server": "\u5b9e\u9a8c\u5ba4",
+              "status": "IN_USE",
+              "start_at": "2026-12-31T07:00:00+00:00",
+              "device_id": 263,
+              "released_at": null,
+              "gpu_identifier": "qualified-2",
+              "reservation_id": null,
+              "estimated_end_at": null,
+              "release_event_id": null,
+              "release_ready_at": null,
+              "estimate_updated_at": null,
+              "release_verified_at": null,
+              "initial_confirmed_end_at": "2026-12-31T08:00:00+00:00",
+              "approved_extension_minutes": 0,
+              "confirmed_duration_minutes": 60.0,
+              "remaining_extension_minutes": 420,
+              "release_pending_verification": true,
+              "initial_confirmed_duration_minutes": 60.0
+            },
+            "contact": null,
+            "history": [
+              {
+                "id": 9,
+                "origin": "EXPLICIT_MARK",
+                "reason": "\u4f7f\u7528\u8005\u7ebf\u4e0b\u53cd\u9988\u5df2\u7ed3\u675f",
+                "version": 1,
+                "evidence": "",
+                "gpu_free": null,
+                "usage_id": 96,
+                "device_id": 263,
+                "marked_at": "2026-12-31T08:00:00+00:00",
+                "qualified": false,
+                "completed_at": null,
+                "marked_by_id": 441,
+                "task_finished": null,
+                "verified_by_id": null,
+                "reservation_ids": [
+                  119
+                ],
+                "release_event_id": null,
+                "obstruction_from_at": "2026-12-31T08:00:00+00:00",
+                "original_released_at": null
+              }
+            ],
+            "pending": true,
+            "version": 1,
+            "owner_id": 442,
+            "verification": {
+              "id": 9,
+              "origin": "EXPLICIT_MARK",
+              "reason": "\u4f7f\u7528\u8005\u7ebf\u4e0b\u53cd\u9988\u5df2\u7ed3\u675f",
+              "version": 1,
+              "evidence": "",
+              "gpu_free": null,
+              "usage_id": 96,
+              "device_id": 263,
+              "marked_at": "2026-12-31T08:00:00+00:00",
+              "qualified": false,
+              "completed_at": null,
+              "marked_by_id": 441,
+              "task_finished": null,
+              "verified_by_id": null,
+              "reservation_ids": [
+                119
+              ],
+              "release_event_id": null,
+              "obstruction_from_at": "2026-12-31T08:00:00+00:00",
+              "original_released_at": null
+            },
+            "proxy_release": null
+          },
+          "code": "RELEASE_MARKED",
+          "message": "\u5df2\u6807\u8bb0\u91ca\u653e\u5f85\u6838\u5b9e",
+          "device_id": 263,
+          "decided_at": "2026-12-31T08:00:00+00:00",
+          "request_id": "1ba6dd30-511b-4f64-af73-bdcc30dc19ad",
+          "can_handoff": false
+        }
+      },
+      {
+        "id": 24,
+        "actor_id": 441,
+        "request_id": "31161019-44df-4bfa-9889-3ffd59b9eaf3",
+        "usage_id": 96,
+        "operation": "verify",
+        "original_payload": {
+          "evidence": "\u6838\u5bf9\u4efb\u52a1\u5217\u8868\u5e76\u73b0\u573a\u786e\u8ba4GPU\u7a7a\u95f2",
+          "gpu_free": true,
+          "request_id": "31161019-44df-4bfa-9889-3ffd59b9eaf3",
+          "task_finished": true,
+          "expected_version": 1,
+          "expected_released_at": null
+        },
+        "http_status": 200,
+        "result": {
+          "case": {
+            "usage": {
+              "id": 96,
+              "end_at": "2026-12-31T08:00:00+00:00",
+              "server": "\u5b9e\u9a8c\u5ba4",
+              "status": "IN_USE",
+              "start_at": "2026-12-31T07:00:00+00:00",
+              "device_id": 263,
+              "released_at": null,
+              "gpu_identifier": "qualified-2",
+              "reservation_id": null,
+              "estimated_end_at": null,
+              "release_event_id": null,
+              "release_ready_at": null,
+              "estimate_updated_at": null,
+              "release_verified_at": "2026-12-31T08:12:00+00:00",
+              "initial_confirmed_end_at": "2026-12-31T08:00:00+00:00",
+              "approved_extension_minutes": 0,
+              "confirmed_duration_minutes": 60.0,
+              "remaining_extension_minutes": 420,
+              "release_pending_verification": false,
+              "initial_confirmed_duration_minutes": 60.0
+            },
+            "contact": null,
+            "history": [
+              {
+                "id": 9,
+                "origin": "EXPLICIT_MARK",
+                "reason": "\u4f7f\u7528\u8005\u7ebf\u4e0b\u53cd\u9988\u5df2\u7ed3\u675f",
+                "version": 1,
+                "evidence": "\u6838\u5bf9\u4efb\u52a1\u5217\u8868\u5e76\u73b0\u573a\u786e\u8ba4GPU\u7a7a\u95f2",
+                "gpu_free": true,
+                "usage_id": 96,
+                "device_id": 263,
+                "marked_at": "2026-12-31T08:00:00+00:00",
+                "qualified": true,
+                "completed_at": "2026-12-31T08:12:00+00:00",
+                "marked_by_id": 441,
+                "task_finished": true,
+                "verified_by_id": 441,
+                "reservation_ids": [
+                  119
+                ],
+                "release_event_id": null,
+                "obstruction_from_at": "2026-12-31T08:00:00+00:00",
+                "original_released_at": null
+              }
+            ],
+            "pending": false,
+            "version": 2,
+            "owner_id": 442,
+            "verification": {
+              "id": 9,
+              "origin": "EXPLICIT_MARK",
+              "reason": "\u4f7f\u7528\u8005\u7ebf\u4e0b\u53cd\u9988\u5df2\u7ed3\u675f",
+              "version": 1,
+              "evidence": "\u6838\u5bf9\u4efb\u52a1\u5217\u8868\u5e76\u73b0\u573a\u786e\u8ba4GPU\u7a7a\u95f2",
+              "gpu_free": true,
+              "usage_id": 96,
+              "device_id": 263,
+              "marked_at": "2026-12-31T08:00:00+00:00",
+              "qualified": true,
+              "completed_at": "2026-12-31T08:12:00+00:00",
+              "marked_by_id": 441,
+              "task_finished": true,
+              "verified_by_id": 441,
+              "reservation_ids": [
+                119
+              ],
+              "release_event_id": null,
+              "obstruction_from_at": "2026-12-31T08:00:00+00:00",
+              "original_released_at": null
+            },
+            "proxy_release": null
+          },
+          "code": "RELEASE_VERIFIED",
+          "message": "\u5df2\u4fdd\u5b58\u6838\u5b9e\u4f9d\u636e\u4e0e\u7ed3\u8bba",
+          "device_id": 263,
+          "decided_at": "2026-12-31T08:12:00+00:00",
+          "request_id": "31161019-44df-4bfa-9889-3ffd59b9eaf3",
+          "can_handoff": false
+        }
+      },
+      {
+        "id": 25,
+        "actor_id": 441,
+        "request_id": "6ff68a53-fce0-4338-b411-9de2578678b8",
+        "usage_id": 96,
+        "operation": "proxy",
+        "original_payload": {
+          "request_id": "6ff68a53-fce0-4338-b411-9de2578678b8",
+          "expected_version": 2,
+          "expected_released_at": null
+        },
+        "http_status": 200,
+        "result": {
+          "case": {
+            "usage": {
+              "id": 96,
+              "end_at": "2026-12-31T08:00:00+00:00",
+              "server": "\u5b9e\u9a8c\u5ba4",
+              "status": "RELEASED",
+              "start_at": "2026-12-31T07:00:00+00:00",
+              "device_id": 263,
+              "released_at": "2026-12-31T08:12:00+00:00",
+              "gpu_identifier": "qualified-2",
+              "reservation_id": null,
+              "estimated_end_at": null,
+              "release_event_id": 15,
+              "release_ready_at": "2026-12-31T08:12:00+00:00",
+              "estimate_updated_at": null,
+              "release_verified_at": "2026-12-31T08:12:00+00:00",
+              "initial_confirmed_end_at": "2026-12-31T08:00:00+00:00",
+              "approved_extension_minutes": 0,
+              "confirmed_duration_minutes": 60.0,
+              "remaining_extension_minutes": 420,
+              "release_pending_verification": false,
+              "initial_confirmed_duration_minutes": 60.0
+            },
+            "contact": null,
+            "history": [
+              {
+                "id": 9,
+                "origin": "EXPLICIT_MARK",
+                "reason": "\u4f7f\u7528\u8005\u7ebf\u4e0b\u53cd\u9988\u5df2\u7ed3\u675f",
+                "version": 1,
+                "evidence": "\u6838\u5bf9\u4efb\u52a1\u5217\u8868\u5e76\u73b0\u573a\u786e\u8ba4GPU\u7a7a\u95f2",
+                "gpu_free": true,
+                "usage_id": 96,
+                "device_id": 263,
+                "marked_at": "2026-12-31T08:00:00+00:00",
+                "qualified": true,
+                "completed_at": "2026-12-31T08:12:00+00:00",
+                "marked_by_id": 441,
+                "task_finished": true,
+                "verified_by_id": 441,
+                "reservation_ids": [
+                  119
+                ],
+                "release_event_id": null,
+                "obstruction_from_at": "2026-12-31T08:00:00+00:00",
+                "original_released_at": null
+              }
+            ],
+            "pending": false,
+            "version": 3,
+            "owner_id": 442,
+            "verification": {
+              "id": 9,
+              "origin": "EXPLICIT_MARK",
+              "reason": "\u4f7f\u7528\u8005\u7ebf\u4e0b\u53cd\u9988\u5df2\u7ed3\u675f",
+              "version": 1,
+              "evidence": "\u6838\u5bf9\u4efb\u52a1\u5217\u8868\u5e76\u73b0\u573a\u786e\u8ba4GPU\u7a7a\u95f2",
+              "gpu_free": true,
+              "usage_id": 96,
+              "device_id": 263,
+              "marked_at": "2026-12-31T08:00:00+00:00",
+              "qualified": true,
+              "completed_at": "2026-12-31T08:12:00+00:00",
+              "marked_by_id": 441,
+              "task_finished": true,
+              "verified_by_id": 441,
+              "reservation_ids": [
+                119
+              ],
+              "release_event_id": null,
+              "obstruction_from_at": "2026-12-31T08:00:00+00:00",
+              "original_released_at": null
+            },
+            "proxy_release": {
+              "id": 5,
+              "actor_id": 441,
+              "evidence": "\u6838\u5bf9\u4efb\u52a1\u5217\u8868\u5e76\u73b0\u573a\u786e\u8ba4GPU\u7a7a\u95f2",
+              "usage_id": 96,
+              "released_at": "2026-12-31T08:12:00+00:00",
+              "verification_id": 9,
+              "original_user_id": 442
+            }
+          },
+          "code": "PROXY_RELEASED",
+          "message": "\u5df2\u4ee3\u767b\u8bb0\u91ca\u653e",
+          "device_id": 263,
+          "decided_at": "2026-12-31T08:12:00+00:00",
+          "request_id": "6ff68a53-fce0-4338-b411-9de2578678b8",
+          "can_handoff": true
+        }
+      },
+      {
+        "id": 26,
+        "actor_id": 441,
+        "request_id": "baf7a943-d1a1-4697-9fb9-068bc6289d0d",
+        "usage_id": 97,
+        "operation": "mark",
+        "original_payload": {
+          "reason": "\u4f7f\u7528\u8005\u7ebf\u4e0b\u53cd\u9988\u5df2\u7ed3\u675f",
+          "request_id": "baf7a943-d1a1-4697-9fb9-068bc6289d0d",
+          "expected_version": 0,
+          "expected_released_at": null
+        },
+        "http_status": 200,
+        "result": {
+          "case": {
+            "usage": {
+              "id": 97,
+              "end_at": "2026-12-31T08:00:00+00:00",
+              "server": "\u5b9e\u9a8c\u5ba4",
+              "status": "IN_USE",
+              "start_at": "2026-12-31T07:00:00+00:00",
+              "device_id": 264,
+              "released_at": null,
+              "gpu_identifier": "previously_released-0",
+              "reservation_id": null,
+              "estimated_end_at": null,
+              "release_event_id": null,
+              "release_ready_at": null,
+              "estimate_updated_at": null,
+              "release_verified_at": null,
+              "initial_confirmed_end_at": "2026-12-31T08:00:00+00:00",
+              "approved_extension_minutes": 0,
+              "confirmed_duration_minutes": 60.0,
+              "remaining_extension_minutes": 420,
+              "release_pending_verification": true,
+              "initial_confirmed_duration_minutes": 60.0
+            },
+            "contact": null,
+            "history": [
+              {
+                "id": 10,
+                "origin": "EXPLICIT_MARK",
+                "reason": "\u4f7f\u7528\u8005\u7ebf\u4e0b\u53cd\u9988\u5df2\u7ed3\u675f",
+                "version": 1,
+                "evidence": "",
+                "gpu_free": null,
+                "usage_id": 97,
+                "device_id": 264,
+                "marked_at": "2026-12-31T08:00:00+00:00",
+                "qualified": false,
+                "completed_at": null,
+                "marked_by_id": 441,
+                "task_finished": null,
+                "verified_by_id": null,
+                "reservation_ids": [
+                  120
+                ],
+                "release_event_id": null,
+                "obstruction_from_at": "2026-12-31T08:00:00+00:00",
+                "original_released_at": null
+              }
+            ],
+            "pending": true,
+            "version": 1,
+            "owner_id": 442,
+            "verification": {
+              "id": 10,
+              "origin": "EXPLICIT_MARK",
+              "reason": "\u4f7f\u7528\u8005\u7ebf\u4e0b\u53cd\u9988\u5df2\u7ed3\u675f",
+              "version": 1,
+              "evidence": "",
+              "gpu_free": null,
+              "usage_id": 97,
+              "device_id": 264,
+              "marked_at": "2026-12-31T08:00:00+00:00",
+              "qualified": false,
+              "completed_at": null,
+              "marked_by_id": 441,
+              "task_finished": null,
+              "verified_by_id": null,
+              "reservation_ids": [
+                120
+              ],
+              "release_event_id": null,
+              "obstruction_from_at": "2026-12-31T08:00:00+00:00",
+              "original_released_at": null
+            },
+            "proxy_release": null
+          },
+          "code": "RELEASE_MARKED",
+          "message": "\u5df2\u6807\u8bb0\u91ca\u653e\u5f85\u6838\u5b9e",
+          "device_id": 264,
+          "decided_at": "2026-12-31T08:00:00+00:00",
+          "request_id": "baf7a943-d1a1-4697-9fb9-068bc6289d0d",
+          "can_handoff": false
+        }
+      },
+      {
+        "id": 27,
+        "actor_id": 441,
+        "request_id": "2cf960fc-ded0-4ae0-a2c2-26aa19cfb555",
+        "usage_id": 97,
+        "operation": "verify",
+        "original_payload": {
+          "evidence": "\u6838\u5bf9\u4efb\u52a1\u5217\u8868\u5e76\u73b0\u573a\u786e\u8ba4GPU\u7a7a\u95f2",
+          "gpu_free": true,
+          "request_id": "2cf960fc-ded0-4ae0-a2c2-26aa19cfb555",
+          "task_finished": true,
+          "expected_version": 1,
+          "expected_released_at": "2026-12-31T08:08:00+00:00"
+        },
+        "http_status": 200,
+        "result": {
+          "case": {
+            "usage": {
+              "id": 97,
+              "end_at": "2026-12-31T08:00:00+00:00",
+              "server": "\u5b9e\u9a8c\u5ba4",
+              "status": "RELEASED",
+              "start_at": "2026-12-31T07:00:00+00:00",
+              "device_id": 264,
+              "released_at": "2026-12-31T08:08:00+00:00",
+              "gpu_identifier": "previously_released-0",
+              "reservation_id": null,
+              "estimated_end_at": null,
+              "release_event_id": 16,
+              "release_ready_at": null,
+              "estimate_updated_at": null,
+              "release_verified_at": "2026-12-31T08:12:00+00:00",
+              "initial_confirmed_end_at": "2026-12-31T08:00:00+00:00",
+              "approved_extension_minutes": 0,
+              "confirmed_duration_minutes": 60.0,
+              "remaining_extension_minutes": 420,
+              "release_pending_verification": false,
+              "initial_confirmed_duration_minutes": 60.0
+            },
+            "contact": null,
+            "history": [
+              {
+                "id": 10,
+                "origin": "EXPLICIT_MARK",
+                "reason": "\u4f7f\u7528\u8005\u7ebf\u4e0b\u53cd\u9988\u5df2\u7ed3\u675f",
+                "version": 1,
+                "evidence": "\u6838\u5bf9\u4efb\u52a1\u5217\u8868\u5e76\u73b0\u573a\u786e\u8ba4GPU\u7a7a\u95f2",
+                "gpu_free": true,
+                "usage_id": 97,
+                "device_id": 264,
+                "marked_at": "2026-12-31T08:00:00+00:00",
+                "qualified": true,
+                "completed_at": "2026-12-31T08:12:00+00:00",
+                "marked_by_id": 441,
+                "task_finished": true,
+                "verified_by_id": 441,
+                "reservation_ids": [
+                  120
+                ],
+                "release_event_id": 16,
+                "obstruction_from_at": "2026-12-31T08:00:00+00:00",
+                "original_released_at": null
+              }
+            ],
+            "pending": false,
+            "version": 2,
+            "owner_id": 442,
+            "verification": {
+              "id": 10,
+              "origin": "EXPLICIT_MARK",
+              "reason": "\u4f7f\u7528\u8005\u7ebf\u4e0b\u53cd\u9988\u5df2\u7ed3\u675f",
+              "version": 1,
+              "evidence": "\u6838\u5bf9\u4efb\u52a1\u5217\u8868\u5e76\u73b0\u573a\u786e\u8ba4GPU\u7a7a\u95f2",
+              "gpu_free": true,
+              "usage_id": 97,
+              "device_id": 264,
+              "marked_at": "2026-12-31T08:00:00+00:00",
+              "qualified": true,
+              "completed_at": "2026-12-31T08:12:00+00:00",
+              "marked_by_id": 441,
+              "task_finished": true,
+              "verified_by_id": 441,
+              "reservation_ids": [
+                120
+              ],
+              "release_event_id": 16,
+              "obstruction_from_at": "2026-12-31T08:00:00+00:00",
+              "original_released_at": null
+            },
+            "proxy_release": null
+          },
+          "code": "RELEASE_VERIFIED",
+          "message": "\u5df2\u4fdd\u5b58\u6838\u5b9e\u4f9d\u636e\u4e0e\u7ed3\u8bba",
+          "device_id": 264,
+          "decided_at": "2026-12-31T08:12:00+00:00",
+          "request_id": "2cf960fc-ded0-4ae0-a2c2-26aa19cfb555",
+          "can_handoff": true
+        }
+      },
+      {
+        "id": 28,
+        "actor_id": 441,
+        "request_id": "87bf987d-59df-4186-a253-1cfc98ba2757",
+        "usage_id": 97,
+        "operation": "proxy",
+        "original_payload": {
+          "request_id": "87bf987d-59df-4186-a253-1cfc98ba2757",
+          "expected_version": 2,
+          "expected_released_at": "2026-12-31T08:08:00+00:00"
+        },
+        "http_status": 200,
+        "result": {
+          "case": {
+            "usage": {
+              "id": 97,
+              "end_at": "2026-12-31T08:00:00+00:00",
+              "server": "\u5b9e\u9a8c\u5ba4",
+              "status": "RELEASED",
+              "start_at": "2026-12-31T07:00:00+00:00",
+              "device_id": 264,
+              "released_at": "2026-12-31T08:08:00+00:00",
+              "gpu_identifier": "previously_released-0",
+              "reservation_id": null,
+              "estimated_end_at": null,
+              "release_event_id": 16,
+              "release_ready_at": null,
+              "estimate_updated_at": null,
+              "release_verified_at": "2026-12-31T08:12:00+00:00",
+              "initial_confirmed_end_at": "2026-12-31T08:00:00+00:00",
+              "approved_extension_minutes": 0,
+              "confirmed_duration_minutes": 60.0,
+              "remaining_extension_minutes": 420,
+              "release_pending_verification": false,
+              "initial_confirmed_duration_minutes": 60.0
+            },
+            "contact": null,
+            "history": [
+              {
+                "id": 10,
+                "origin": "EXPLICIT_MARK",
+                "reason": "\u4f7f\u7528\u8005\u7ebf\u4e0b\u53cd\u9988\u5df2\u7ed3\u675f",
+                "version": 1,
+                "evidence": "\u6838\u5bf9\u4efb\u52a1\u5217\u8868\u5e76\u73b0\u573a\u786e\u8ba4GPU\u7a7a\u95f2",
+                "gpu_free": true,
+                "usage_id": 97,
+                "device_id": 264,
+                "marked_at": "2026-12-31T08:00:00+00:00",
+                "qualified": true,
+                "completed_at": "2026-12-31T08:12:00+00:00",
+                "marked_by_id": 441,
+                "task_finished": true,
+                "verified_by_id": 441,
+                "reservation_ids": [
+                  120
+                ],
+                "release_event_id": 16,
+                "obstruction_from_at": "2026-12-31T08:00:00+00:00",
+                "original_released_at": null
+              }
+            ],
+            "pending": false,
+            "version": 2,
+            "owner_id": 442,
+            "verification": {
+              "id": 10,
+              "origin": "EXPLICIT_MARK",
+              "reason": "\u4f7f\u7528\u8005\u7ebf\u4e0b\u53cd\u9988\u5df2\u7ed3\u675f",
+              "version": 1,
+              "evidence": "\u6838\u5bf9\u4efb\u52a1\u5217\u8868\u5e76\u73b0\u573a\u786e\u8ba4GPU\u7a7a\u95f2",
+              "gpu_free": true,
+              "usage_id": 97,
+              "device_id": 264,
+              "marked_at": "2026-12-31T08:00:00+00:00",
+              "qualified": true,
+              "completed_at": "2026-12-31T08:12:00+00:00",
+              "marked_by_id": 441,
+              "task_finished": true,
+              "verified_by_id": 441,
+              "reservation_ids": [
+                120
+              ],
+              "release_event_id": 16,
+              "obstruction_from_at": "2026-12-31T08:00:00+00:00",
+              "original_released_at": null
+            },
+            "proxy_release": null
+          },
+          "code": "RELEASE_ALREADY_RECORDED",
+          "message": "\u539f\u4f7f\u7528\u8005\u5df2\u767b\u8bb0\u91ca\u653e\uff0c\u4fdd\u7559\u539f\u65f6\u523b",
+          "device_id": 264,
+          "decided_at": "2026-12-31T08:12:00+00:00",
+          "request_id": "87bf987d-59df-4186-a253-1cfc98ba2757",
+          "can_handoff": true
+        }
+      },
+      {
+        "id": 29,
+        "actor_id": 441,
+        "request_id": "a8173945-974a-4ce2-b51c-8dc0284d9011",
+        "usage_id": 98,
+        "operation": "mark",
+        "original_payload": {
+          "reason": "\u4f7f\u7528\u8005\u7ebf\u4e0b\u53cd\u9988\u5df2\u7ed3\u675f",
+          "request_id": "a8173945-974a-4ce2-b51c-8dc0284d9011",
+          "expected_version": 0,
+          "expected_released_at": null
+        },
+        "http_status": 200,
+        "result": {
+          "case": {
+            "usage": {
+              "id": 98,
+              "end_at": "2026-12-31T08:00:00+00:00",
+              "server": "\u5b9e\u9a8c\u5ba4",
+              "status": "IN_USE",
+              "start_at": "2026-12-31T07:00:00+00:00",
+              "device_id": 265,
+              "released_at": null,
+              "gpu_identifier": "previously_released-1",
+              "reservation_id": null,
+              "estimated_end_at": null,
+              "release_event_id": null,
+              "release_ready_at": null,
+              "estimate_updated_at": null,
+              "release_verified_at": null,
+              "initial_confirmed_end_at": "2026-12-31T08:00:00+00:00",
+              "approved_extension_minutes": 0,
+              "confirmed_duration_minutes": 60.0,
+              "remaining_extension_minutes": 420,
+              "release_pending_verification": true,
+              "initial_confirmed_duration_minutes": 60.0
+            },
+            "contact": null,
+            "history": [
+              {
+                "id": 11,
+                "origin": "EXPLICIT_MARK",
+                "reason": "\u4f7f\u7528\u8005\u7ebf\u4e0b\u53cd\u9988\u5df2\u7ed3\u675f",
+                "version": 1,
+                "evidence": "",
+                "gpu_free": null,
+                "usage_id": 98,
+                "device_id": 265,
+                "marked_at": "2026-12-31T08:00:00+00:00",
+                "qualified": false,
+                "completed_at": null,
+                "marked_by_id": 441,
+                "task_finished": null,
+                "verified_by_id": null,
+                "reservation_ids": [
+                  121
+                ],
+                "release_event_id": null,
+                "obstruction_from_at": "2026-12-31T08:00:00+00:00",
+                "original_released_at": null
+              }
+            ],
+            "pending": true,
+            "version": 1,
+            "owner_id": 442,
+            "verification": {
+              "id": 11,
+              "origin": "EXPLICIT_MARK",
+              "reason": "\u4f7f\u7528\u8005\u7ebf\u4e0b\u53cd\u9988\u5df2\u7ed3\u675f",
+              "version": 1,
+              "evidence": "",
+              "gpu_free": null,
+              "usage_id": 98,
+              "device_id": 265,
+              "marked_at": "2026-12-31T08:00:00+00:00",
+              "qualified": false,
+              "completed_at": null,
+              "marked_by_id": 441,
+              "task_finished": null,
+              "verified_by_id": null,
+              "reservation_ids": [
+                121
+              ],
+              "release_event_id": null,
+              "obstruction_from_at": "2026-12-31T08:00:00+00:00",
+              "original_released_at": null
+            },
+            "proxy_release": null
+          },
+          "code": "RELEASE_MARKED",
+          "message": "\u5df2\u6807\u8bb0\u91ca\u653e\u5f85\u6838\u5b9e",
+          "device_id": 265,
+          "decided_at": "2026-12-31T08:00:00+00:00",
+          "request_id": "a8173945-974a-4ce2-b51c-8dc0284d9011",
+          "can_handoff": false
+        }
+      },
+      {
+        "id": 30,
+        "actor_id": 441,
+        "request_id": "60016e44-d259-46d9-9414-5f4a67bc2f70",
+        "usage_id": 98,
+        "operation": "verify",
+        "original_payload": {
+          "evidence": "\u6838\u5bf9\u4efb\u52a1\u5217\u8868\u5e76\u73b0\u573a\u786e\u8ba4GPU\u7a7a\u95f2",
+          "gpu_free": true,
+          "request_id": "60016e44-d259-46d9-9414-5f4a67bc2f70",
+          "task_finished": true,
+          "expected_version": 1,
+          "expected_released_at": "2026-12-31T08:08:00+00:00"
+        },
+        "http_status": 200,
+        "result": {
+          "case": {
+            "usage": {
+              "id": 98,
+              "end_at": "2026-12-31T08:00:00+00:00",
+              "server": "\u5b9e\u9a8c\u5ba4",
+              "status": "RELEASED",
+              "start_at": "2026-12-31T07:00:00+00:00",
+              "device_id": 265,
+              "released_at": "2026-12-31T08:08:00+00:00",
+              "gpu_identifier": "previously_released-1",
+              "reservation_id": null,
+              "estimated_end_at": null,
+              "release_event_id": 17,
+              "release_ready_at": null,
+              "estimate_updated_at": null,
+              "release_verified_at": "2026-12-31T08:12:00+00:00",
+              "initial_confirmed_end_at": "2026-12-31T08:00:00+00:00",
+              "approved_extension_minutes": 0,
+              "confirmed_duration_minutes": 60.0,
+              "remaining_extension_minutes": 420,
+              "release_pending_verification": false,
+              "initial_confirmed_duration_minutes": 60.0
+            },
+            "contact": null,
+            "history": [
+              {
+                "id": 11,
+                "origin": "EXPLICIT_MARK",
+                "reason": "\u4f7f\u7528\u8005\u7ebf\u4e0b\u53cd\u9988\u5df2\u7ed3\u675f",
+                "version": 1,
+                "evidence": "\u6838\u5bf9\u4efb\u52a1\u5217\u8868\u5e76\u73b0\u573a\u786e\u8ba4GPU\u7a7a\u95f2",
+                "gpu_free": true,
+                "usage_id": 98,
+                "device_id": 265,
+                "marked_at": "2026-12-31T08:00:00+00:00",
+                "qualified": true,
+                "completed_at": "2026-12-31T08:12:00+00:00",
+                "marked_by_id": 441,
+                "task_finished": true,
+                "verified_by_id": 441,
+                "reservation_ids": [
+                  121
+                ],
+                "release_event_id": 17,
+                "obstruction_from_at": "2026-12-31T08:00:00+00:00",
+                "original_released_at": null
+              }
+            ],
+            "pending": false,
+            "version": 2,
+            "owner_id": 442,
+            "verification": {
+              "id": 11,
+              "origin": "EXPLICIT_MARK",
+              "reason": "\u4f7f\u7528\u8005\u7ebf\u4e0b\u53cd\u9988\u5df2\u7ed3\u675f",
+              "version": 1,
+              "evidence": "\u6838\u5bf9\u4efb\u52a1\u5217\u8868\u5e76\u73b0\u573a\u786e\u8ba4GPU\u7a7a\u95f2",
+              "gpu_free": true,
+              "usage_id": 98,
+              "device_id": 265,
+              "marked_at": "2026-12-31T08:00:00+00:00",
+              "qualified": true,
+              "completed_at": "2026-12-31T08:12:00+00:00",
+              "marked_by_id": 441,
+              "task_finished": true,
+              "verified_by_id": 441,
+              "reservation_ids": [
+                121
+              ],
+              "release_event_id": 17,
+              "obstruction_from_at": "2026-12-31T08:00:00+00:00",
+              "original_released_at": null
+            },
+            "proxy_release": null
+          },
+          "code": "RELEASE_VERIFIED",
+          "message": "\u5df2\u4fdd\u5b58\u6838\u5b9e\u4f9d\u636e\u4e0e\u7ed3\u8bba",
+          "device_id": 265,
+          "decided_at": "2026-12-31T08:12:00+00:00",
+          "request_id": "60016e44-d259-46d9-9414-5f4a67bc2f70",
+          "can_handoff": true
+        }
+      },
+      {
+        "id": 31,
+        "actor_id": 441,
+        "request_id": "9db3a960-da44-4101-ae6b-8b466af68ca0",
+        "usage_id": 98,
+        "operation": "proxy",
+        "original_payload": {
+          "request_id": "9db3a960-da44-4101-ae6b-8b466af68ca0",
+          "expected_version": 2,
+          "expected_released_at": "2026-12-31T08:08:00+00:00"
+        },
+        "http_status": 200,
+        "result": {
+          "case": {
+            "usage": {
+              "id": 98,
+              "end_at": "2026-12-31T08:00:00+00:00",
+              "server": "\u5b9e\u9a8c\u5ba4",
+              "status": "RELEASED",
+              "start_at": "2026-12-31T07:00:00+00:00",
+              "device_id": 265,
+              "released_at": "2026-12-31T08:08:00+00:00",
+              "gpu_identifier": "previously_released-1",
+              "reservation_id": null,
+              "estimated_end_at": null,
+              "release_event_id": 17,
+              "release_ready_at": null,
+              "estimate_updated_at": null,
+              "release_verified_at": "2026-12-31T08:12:00+00:00",
+              "initial_confirmed_end_at": "2026-12-31T08:00:00+00:00",
+              "approved_extension_minutes": 0,
+              "confirmed_duration_minutes": 60.0,
+              "remaining_extension_minutes": 420,
+              "release_pending_verification": false,
+              "initial_confirmed_duration_minutes": 60.0
+            },
+            "contact": null,
+            "history": [
+              {
+                "id": 11,
+                "origin": "EXPLICIT_MARK",
+                "reason": "\u4f7f\u7528\u8005\u7ebf\u4e0b\u53cd\u9988\u5df2\u7ed3\u675f",
+                "version": 1,
+                "evidence": "\u6838\u5bf9\u4efb\u52a1\u5217\u8868\u5e76\u73b0\u573a\u786e\u8ba4GPU\u7a7a\u95f2",
+                "gpu_free": true,
+                "usage_id": 98,
+                "device_id": 265,
+                "marked_at": "2026-12-31T08:00:00+00:00",
+                "qualified": true,
+                "completed_at": "2026-12-31T08:12:00+00:00",
+                "marked_by_id": 441,
+                "task_finished": true,
+                "verified_by_id": 441,
+                "reservation_ids": [
+                  121
+                ],
+                "release_event_id": 17,
+                "obstruction_from_at": "2026-12-31T08:00:00+00:00",
+                "original_released_at": null
+              }
+            ],
+            "pending": false,
+            "version": 2,
+            "owner_id": 442,
+            "verification": {
+              "id": 11,
+              "origin": "EXPLICIT_MARK",
+              "reason": "\u4f7f\u7528\u8005\u7ebf\u4e0b\u53cd\u9988\u5df2\u7ed3\u675f",
+              "version": 1,
+              "evidence": "\u6838\u5bf9\u4efb\u52a1\u5217\u8868\u5e76\u73b0\u573a\u786e\u8ba4GPU\u7a7a\u95f2",
+              "gpu_free": true,
+              "usage_id": 98,
+              "device_id": 265,
+              "marked_at": "2026-12-31T08:00:00+00:00",
+              "qualified": true,
+              "completed_at": "2026-12-31T08:12:00+00:00",
+              "marked_by_id": 441,
+              "task_finished": true,
+              "verified_by_id": 441,
+              "reservation_ids": [
+                121
+              ],
+              "release_event_id": 17,
+              "obstruction_from_at": "2026-12-31T08:00:00+00:00",
+              "original_released_at": null
+            },
+            "proxy_release": null
+          },
+          "code": "RELEASE_ALREADY_RECORDED",
+          "message": "\u539f\u4f7f\u7528\u8005\u5df2\u767b\u8bb0\u91ca\u653e\uff0c\u4fdd\u7559\u539f\u65f6\u523b",
+          "device_id": 265,
+          "decided_at": "2026-12-31T08:12:00+00:00",
+          "request_id": "9db3a960-da44-4101-ae6b-8b466af68ca0",
+          "can_handoff": true
+        }
+      },
+      {
+        "id": 32,
+        "actor_id": 441,
+        "request_id": "842d74e5-5cef-427f-83fa-a0896756b99b",
+        "usage_id": 99,
+        "operation": "mark",
+        "original_payload": {
+          "reason": "\u4f7f\u7528\u8005\u7ebf\u4e0b\u53cd\u9988\u5df2\u7ed3\u675f",
+          "request_id": "842d74e5-5cef-427f-83fa-a0896756b99b",
+          "expected_version": 0,
+          "expected_released_at": null
+        },
+        "http_status": 200,
+        "result": {
+          "case": {
+            "usage": {
+              "id": 99,
+              "end_at": "2026-12-31T08:00:00+00:00",
+              "server": "\u5b9e\u9a8c\u5ba4",
+              "status": "IN_USE",
+              "start_at": "2026-12-31T07:00:00+00:00",
+              "device_id": 266,
+              "released_at": null,
+              "gpu_identifier": "previously_released-2",
+              "reservation_id": null,
+              "estimated_end_at": null,
+              "release_event_id": null,
+              "release_ready_at": null,
+              "estimate_updated_at": null,
+              "release_verified_at": null,
+              "initial_confirmed_end_at": "2026-12-31T08:00:00+00:00",
+              "approved_extension_minutes": 0,
+              "confirmed_duration_minutes": 60.0,
+              "remaining_extension_minutes": 420,
+              "release_pending_verification": true,
+              "initial_confirmed_duration_minutes": 60.0
+            },
+            "contact": null,
+            "history": [
+              {
+                "id": 12,
+                "origin": "EXPLICIT_MARK",
+                "reason": "\u4f7f\u7528\u8005\u7ebf\u4e0b\u53cd\u9988\u5df2\u7ed3\u675f",
+                "version": 1,
+                "evidence": "",
+                "gpu_free": null,
+                "usage_id": 99,
+                "device_id": 266,
+                "marked_at": "2026-12-31T08:00:00+00:00",
+                "qualified": false,
+                "completed_at": null,
+                "marked_by_id": 441,
+                "task_finished": null,
+                "verified_by_id": null,
+                "reservation_ids": [
+                  122
+                ],
+                "release_event_id": null,
+                "obstruction_from_at": "2026-12-31T08:00:00+00:00",
+                "original_released_at": null
+              }
+            ],
+            "pending": true,
+            "version": 1,
+            "owner_id": 442,
+            "verification": {
+              "id": 12,
+              "origin": "EXPLICIT_MARK",
+              "reason": "\u4f7f\u7528\u8005\u7ebf\u4e0b\u53cd\u9988\u5df2\u7ed3\u675f",
+              "version": 1,
+              "evidence": "",
+              "gpu_free": null,
+              "usage_id": 99,
+              "device_id": 266,
+              "marked_at": "2026-12-31T08:00:00+00:00",
+              "qualified": false,
+              "completed_at": null,
+              "marked_by_id": 441,
+              "task_finished": null,
+              "verified_by_id": null,
+              "reservation_ids": [
+                122
+              ],
+              "release_event_id": null,
+              "obstruction_from_at": "2026-12-31T08:00:00+00:00",
+              "original_released_at": null
+            },
+            "proxy_release": null
+          },
+          "code": "RELEASE_MARKED",
+          "message": "\u5df2\u6807\u8bb0\u91ca\u653e\u5f85\u6838\u5b9e",
+          "device_id": 266,
+          "decided_at": "2026-12-31T08:00:00+00:00",
+          "request_id": "842d74e5-5cef-427f-83fa-a0896756b99b",
+          "can_handoff": false
+        }
+      },
+      {
+        "id": 33,
+        "actor_id": 441,
+        "request_id": "c5aa258c-a77d-4975-a3b6-425f14df79fa",
+        "usage_id": 99,
+        "operation": "verify",
+        "original_payload": {
+          "evidence": "\u6838\u5bf9\u4efb\u52a1\u5217\u8868\u5e76\u73b0\u573a\u786e\u8ba4GPU\u7a7a\u95f2",
+          "gpu_free": true,
+          "request_id": "c5aa258c-a77d-4975-a3b6-425f14df79fa",
+          "task_finished": true,
+          "expected_version": 1,
+          "expected_released_at": "2026-12-31T08:08:00+00:00"
+        },
+        "http_status": 200,
+        "result": {
+          "case": {
+            "usage": {
+              "id": 99,
+              "end_at": "2026-12-31T08:00:00+00:00",
+              "server": "\u5b9e\u9a8c\u5ba4",
+              "status": "RELEASED",
+              "start_at": "2026-12-31T07:00:00+00:00",
+              "device_id": 266,
+              "released_at": "2026-12-31T08:08:00+00:00",
+              "gpu_identifier": "previously_released-2",
+              "reservation_id": null,
+              "estimated_end_at": null,
+              "release_event_id": 18,
+              "release_ready_at": null,
+              "estimate_updated_at": null,
+              "release_verified_at": "2026-12-31T08:12:00+00:00",
+              "initial_confirmed_end_at": "2026-12-31T08:00:00+00:00",
+              "approved_extension_minutes": 0,
+              "confirmed_duration_minutes": 60.0,
+              "remaining_extension_minutes": 420,
+              "release_pending_verification": false,
+              "initial_confirmed_duration_minutes": 60.0
+            },
+            "contact": null,
+            "history": [
+              {
+                "id": 12,
+                "origin": "EXPLICIT_MARK",
+                "reason": "\u4f7f\u7528\u8005\u7ebf\u4e0b\u53cd\u9988\u5df2\u7ed3\u675f",
+                "version": 1,
+                "evidence": "\u6838\u5bf9\u4efb\u52a1\u5217\u8868\u5e76\u73b0\u573a\u786e\u8ba4GPU\u7a7a\u95f2",
+                "gpu_free": true,
+                "usage_id": 99,
+                "device_id": 266,
+                "marked_at": "2026-12-31T08:00:00+00:00",
+                "qualified": true,
+                "completed_at": "2026-12-31T08:12:00+00:00",
+                "marked_by_id": 441,
+                "task_finished": true,
+                "verified_by_id": 441,
+                "reservation_ids": [
+                  122
+                ],
+                "release_event_id": 18,
+                "obstruction_from_at": "2026-12-31T08:00:00+00:00",
+                "original_released_at": null
+              }
+            ],
+            "pending": false,
+            "version": 2,
+            "owner_id": 442,
+            "verification": {
+              "id": 12,
+              "origin": "EXPLICIT_MARK",
+              "reason": "\u4f7f\u7528\u8005\u7ebf\u4e0b\u53cd\u9988\u5df2\u7ed3\u675f",
+              "version": 1,
+              "evidence": "\u6838\u5bf9\u4efb\u52a1\u5217\u8868\u5e76\u73b0\u573a\u786e\u8ba4GPU\u7a7a\u95f2",
+              "gpu_free": true,
+              "usage_id": 99,
+              "device_id": 266,
+              "marked_at": "2026-12-31T08:00:00+00:00",
+              "qualified": true,
+              "completed_at": "2026-12-31T08:12:00+00:00",
+              "marked_by_id": 441,
+              "task_finished": true,
+              "verified_by_id": 441,
+              "reservation_ids": [
+                122
+              ],
+              "release_event_id": 18,
+              "obstruction_from_at": "2026-12-31T08:00:00+00:00",
+              "original_released_at": null
+            },
+            "proxy_release": null
+          },
+          "code": "RELEASE_VERIFIED",
+          "message": "\u5df2\u4fdd\u5b58\u6838\u5b9e\u4f9d\u636e\u4e0e\u7ed3\u8bba",
+          "device_id": 266,
+          "decided_at": "2026-12-31T08:12:00+00:00",
+          "request_id": "c5aa258c-a77d-4975-a3b6-425f14df79fa",
+          "can_handoff": true
+        }
+      },
+      {
+        "id": 34,
+        "actor_id": 441,
+        "request_id": "92ecf010-e887-49e2-9407-c8c546cc79f1",
+        "usage_id": 99,
+        "operation": "proxy",
+        "original_payload": {
+          "request_id": "92ecf010-e887-49e2-9407-c8c546cc79f1",
+          "expected_version": 2,
+          "expected_released_at": "2026-12-31T08:08:00+00:00"
+        },
+        "http_status": 200,
+        "result": {
+          "case": {
+            "usage": {
+              "id": 99,
+              "end_at": "2026-12-31T08:00:00+00:00",
+              "server": "\u5b9e\u9a8c\u5ba4",
+              "status": "RELEASED",
+              "start_at": "2026-12-31T07:00:00+00:00",
+              "device_id": 266,
+              "released_at": "2026-12-31T08:08:00+00:00",
+              "gpu_identifier": "previously_released-2",
+              "reservation_id": null,
+              "estimated_end_at": null,
+              "release_event_id": 18,
+              "release_ready_at": null,
+              "estimate_updated_at": null,
+              "release_verified_at": "2026-12-31T08:12:00+00:00",
+              "initial_confirmed_end_at": "2026-12-31T08:00:00+00:00",
+              "approved_extension_minutes": 0,
+              "confirmed_duration_minutes": 60.0,
+              "remaining_extension_minutes": 420,
+              "release_pending_verification": false,
+              "initial_confirmed_duration_minutes": 60.0
+            },
+            "contact": null,
+            "history": [
+              {
+                "id": 12,
+                "origin": "EXPLICIT_MARK",
+                "reason": "\u4f7f\u7528\u8005\u7ebf\u4e0b\u53cd\u9988\u5df2\u7ed3\u675f",
+                "version": 1,
+                "evidence": "\u6838\u5bf9\u4efb\u52a1\u5217\u8868\u5e76\u73b0\u573a\u786e\u8ba4GPU\u7a7a\u95f2",
+                "gpu_free": true,
+                "usage_id": 99,
+                "device_id": 266,
+                "marked_at": "2026-12-31T08:00:00+00:00",
+                "qualified": true,
+                "completed_at": "2026-12-31T08:12:00+00:00",
+                "marked_by_id": 441,
+                "task_finished": true,
+                "verified_by_id": 441,
+                "reservation_ids": [
+                  122
+                ],
+                "release_event_id": 18,
+                "obstruction_from_at": "2026-12-31T08:00:00+00:00",
+                "original_released_at": null
+              }
+            ],
+            "pending": false,
+            "version": 2,
+            "owner_id": 442,
+            "verification": {
+              "id": 12,
+              "origin": "EXPLICIT_MARK",
+              "reason": "\u4f7f\u7528\u8005\u7ebf\u4e0b\u53cd\u9988\u5df2\u7ed3\u675f",
+              "version": 1,
+              "evidence": "\u6838\u5bf9\u4efb\u52a1\u5217\u8868\u5e76\u73b0\u573a\u786e\u8ba4GPU\u7a7a\u95f2",
+              "gpu_free": true,
+              "usage_id": 99,
+              "device_id": 266,
+              "marked_at": "2026-12-31T08:00:00+00:00",
+              "qualified": true,
+              "completed_at": "2026-12-31T08:12:00+00:00",
+              "marked_by_id": 441,
+              "task_finished": true,
+              "verified_by_id": 441,
+              "reservation_ids": [
+                122
+              ],
+              "release_event_id": 18,
+              "obstruction_from_at": "2026-12-31T08:00:00+00:00",
+              "original_released_at": null
+            },
+            "proxy_release": null
+          },
+          "code": "RELEASE_ALREADY_RECORDED",
+          "message": "\u539f\u4f7f\u7528\u8005\u5df2\u767b\u8bb0\u91ca\u653e\uff0c\u4fdd\u7559\u539f\u65f6\u523b",
+          "device_id": 266,
+          "decided_at": "2026-12-31T08:12:00+00:00",
+          "request_id": "92ecf010-e887-49e2-9407-c8c546cc79f1",
+          "can_handoff": true
+        }
+      }
+    ],
+    "DeviceUseReleaseMatch": [
+      {
+        "id": 13,
+        "usage_id": 94,
+        "created_at": "2026-12-31 08:12:00+00:00",
+        "ready_at": "2026-12-31 08:12:00+00:00"
+      },
+      {
+        "id": 14,
+        "usage_id": 95,
+        "created_at": "2026-12-31 08:12:00+00:00",
+        "ready_at": "2026-12-31 08:12:00+00:00"
+      },
+      {
+        "id": 15,
+        "usage_id": 96,
+        "created_at": "2026-12-31 08:12:00+00:00",
+        "ready_at": "2026-12-31 08:12:00+00:00"
+      },
+      {
+        "id": 16,
+        "usage_id": 97,
+        "created_at": "2026-12-31 08:08:00+00:00",
+        "ready_at": null
+      },
+      {
+        "id": 17,
+        "usage_id": 98,
+        "created_at": "2026-12-31 08:08:00+00:00",
+        "ready_at": null
+      },
+      {
+        "id": 18,
+        "usage_id": 99,
+        "created_at": "2026-12-31 08:08:00+00:00",
+        "ready_at": null
+      }
+    ],
+    "Reservation": [
+      {
+        "id": 116,
+        "device_id": 260,
+        "user_id": 443,
+        "start_at": "2026-12-31 08:00:00+00:00",
+        "end_at": "2026-12-31 09:00:00+00:00",
+        "status": "CONFIRMED",
+        "person_visible_to_group": false,
+        "version": 1,
+        "started_at": null,
+        "min_memory_gb": null,
+        "cancelled_at": null,
+        "cancellation_result": null,
+        "registration_deadline": null,
+        "recovery_at": null,
+        "start_decided_at": null,
+        "start_reasons": []
+      },
+      {
+        "id": 117,
+        "device_id": 261,
+        "user_id": 443,
+        "start_at": "2026-12-31 08:00:00+00:00",
+        "end_at": "2026-12-31 09:00:00+00:00",
+        "status": "CONFIRMED",
+        "person_visible_to_group": false,
+        "version": 1,
+        "started_at": null,
+        "min_memory_gb": null,
+        "cancelled_at": null,
+        "cancellation_result": null,
+        "registration_deadline": "2026-12-31 08:27:00+00:00",
+        "recovery_at": "2026-12-31 08:12:00+00:00",
+        "start_decided_at": null,
+        "start_reasons": []
+      },
+      {
+        "id": 118,
+        "device_id": 262,
+        "user_id": 443,
+        "start_at": "2026-12-31 08:00:00+00:00",
+        "end_at": "2026-12-31 09:00:00+00:00",
+        "status": "CONFIRMED",
+        "person_visible_to_group": false,
+        "version": 1,
+        "started_at": null,
+        "min_memory_gb": null,
+        "cancelled_at": null,
+        "cancellation_result": null,
+        "registration_deadline": "2026-12-31 08:27:00+00:00",
+        "recovery_at": "2026-12-31 08:12:00+00:00",
+        "start_decided_at": null,
+        "start_reasons": []
+      },
+      {
+        "id": 119,
+        "device_id": 263,
+        "user_id": 443,
+        "start_at": "2026-12-31 08:00:00+00:00",
+        "end_at": "2026-12-31 09:00:00+00:00",
+        "status": "CONFIRMED",
+        "person_visible_to_group": false,
+        "version": 1,
+        "started_at": null,
+        "min_memory_gb": null,
+        "cancelled_at": null,
+        "cancellation_result": null,
+        "registration_deadline": "2026-12-31 08:27:00+00:00",
+        "recovery_at": "2026-12-31 08:12:00+00:00",
+        "start_decided_at": null,
+        "start_reasons": []
+      },
+      {
+        "id": 120,
+        "device_id": 264,
+        "user_id": 443,
+        "start_at": "2026-12-31 08:00:00+00:00",
+        "end_at": "2026-12-31 09:00:00+00:00",
+        "status": "CONFIRMED",
+        "person_visible_to_group": false,
+        "version": 1,
+        "started_at": null,
+        "min_memory_gb": null,
+        "cancelled_at": null,
+        "cancellation_result": null,
+        "registration_deadline": "2026-12-31 08:27:00+00:00",
+        "recovery_at": "2026-12-31 08:12:00+00:00",
+        "start_decided_at": null,
+        "start_reasons": []
+      },
+      {
+        "id": 121,
+        "device_id": 265,
+        "user_id": 443,
+        "start_at": "2026-12-31 08:00:00+00:00",
+        "end_at": "2026-12-31 09:00:00+00:00",
+        "status": "CONFIRMED",
+        "person_visible_to_group": false,
+        "version": 1,
+        "started_at": null,
+        "min_memory_gb": null,
+        "cancelled_at": null,
+        "cancellation_result": null,
+        "registration_deadline": "2026-12-31 08:27:00+00:00",
+        "recovery_at": "2026-12-31 08:12:00+00:00",
+        "start_decided_at": null,
+        "start_reasons": []
+      },
+      {
+        "id": 122,
+        "device_id": 266,
+        "user_id": 443,
+        "start_at": "2026-12-31 08:00:00+00:00",
+        "end_at": "2026-12-31 09:00:00+00:00",
+        "status": "CONFIRMED",
+        "person_visible_to_group": false,
+        "version": 1,
+        "started_at": null,
+        "min_memory_gb": null,
+        "cancelled_at": null,
+        "cancellation_result": null,
+        "registration_deadline": "2026-12-31 08:27:00+00:00",
+        "recovery_at": "2026-12-31 08:12:00+00:00",
+        "start_decided_at": null,
+        "start_reasons": []
+      }
+    ],
+    "Notification": [
+      {
+        "id": 135,
+        "recipient_id": 442,
+        "device_id": 261,
+        "usage_id": 94,
+        "issue_id": null,
+        "proxy_release_id": null,
+        "reservation_id": null,
+        "kind": "USE_OVERDUE",
+        "trigger_at": "2026-12-31 08:00:00+00:00",
+        "created_at": "2026-12-31 08:00:00+00:00",
+        "event_key": "USE_OVERDUE:94:-:2026-12-31T08:00:00+00:00"
+      },
+      {
+        "id": 136,
+        "recipient_id": 443,
+        "device_id": 261,
+        "usage_id": 94,
+        "issue_id": null,
+        "proxy_release_id": null,
+        "reservation_id": 117,
+        "kind": "RESERVATION_BLOCKED",
+        "trigger_at": "2026-12-31 08:00:00+00:00",
+        "created_at": "2026-12-31 08:00:00+00:00",
+        "event_key": "RESERVATION_BLOCKED:94:117:2026-12-31T08:00:00+00:00"
+      },
+      {
+        "id": 137,
+        "recipient_id": 441,
+        "device_id": 261,
+        "usage_id": 94,
+        "issue_id": null,
+        "proxy_release_id": null,
+        "reservation_id": 117,
+        "kind": "ADMIN_BLOCKED",
+        "trigger_at": "2026-12-31 08:00:00+00:00",
+        "created_at": "2026-12-31 08:00:00+00:00",
+        "event_key": "ADMIN_BLOCKED:94:117:2026-12-31T08:00:00+00:00"
+      },
+      {
+        "id": 138,
+        "recipient_id": 442,
+        "device_id": 261,
+        "usage_id": 94,
+        "issue_id": null,
+        "proxy_release_id": 3,
+        "reservation_id": null,
+        "kind": "PROXY_RELEASE",
+        "trigger_at": "2026-12-31 08:12:00+00:00",
+        "created_at": "2026-12-31 08:12:00+00:00",
+        "event_key": "PROXY_RELEASE:3"
+      },
+      {
+        "id": 139,
+        "recipient_id": 443,
+        "device_id": 261,
+        "usage_id": 94,
+        "issue_id": null,
+        "proxy_release_id": 3,
+        "reservation_id": null,
+        "kind": "PROXY_RELEASE",
+        "trigger_at": "2026-12-31 08:12:00+00:00",
+        "created_at": "2026-12-31 08:12:00+00:00",
+        "event_key": "PROXY_RELEASE:3"
+      },
+      {
+        "id": 140,
+        "recipient_id": 442,
+        "device_id": 262,
+        "usage_id": 95,
+        "issue_id": null,
+        "proxy_release_id": null,
+        "reservation_id": null,
+        "kind": "USE_OVERDUE",
+        "trigger_at": "2026-12-31 08:00:00+00:00",
+        "created_at": "2026-12-31 08:00:00+00:00",
+        "event_key": "USE_OVERDUE:95:-:2026-12-31T08:00:00+00:00"
+      },
+      {
+        "id": 141,
+        "recipient_id": 443,
+        "device_id": 262,
+        "usage_id": 95,
+        "issue_id": null,
+        "proxy_release_id": null,
+        "reservation_id": 118,
+        "kind": "RESERVATION_BLOCKED",
+        "trigger_at": "2026-12-31 08:00:00+00:00",
+        "created_at": "2026-12-31 08:00:00+00:00",
+        "event_key": "RESERVATION_BLOCKED:95:118:2026-12-31T08:00:00+00:00"
+      },
+      {
+        "id": 142,
+        "recipient_id": 441,
+        "device_id": 262,
+        "usage_id": 95,
+        "issue_id": null,
+        "proxy_release_id": null,
+        "reservation_id": 118,
+        "kind": "ADMIN_BLOCKED",
+        "trigger_at": "2026-12-31 08:00:00+00:00",
+        "created_at": "2026-12-31 08:00:00+00:00",
+        "event_key": "ADMIN_BLOCKED:95:118:2026-12-31T08:00:00+00:00"
+      },
+      {
+        "id": 143,
+        "recipient_id": 442,
+        "device_id": 262,
+        "usage_id": 95,
+        "issue_id": null,
+        "proxy_release_id": 4,
+        "reservation_id": null,
+        "kind": "PROXY_RELEASE",
+        "trigger_at": "2026-12-31 08:12:00+00:00",
+        "created_at": "2026-12-31 08:12:00+00:00",
+        "event_key": "PROXY_RELEASE:4"
+      },
+      {
+        "id": 144,
+        "recipient_id": 443,
+        "device_id": 262,
+        "usage_id": 95,
+        "issue_id": null,
+        "proxy_release_id": 4,
+        "reservation_id": null,
+        "kind": "PROXY_RELEASE",
+        "trigger_at": "2026-12-31 08:12:00+00:00",
+        "created_at": "2026-12-31 08:12:00+00:00",
+        "event_key": "PROXY_RELEASE:4"
+      },
+      {
+        "id": 145,
+        "recipient_id": 442,
+        "device_id": 263,
+        "usage_id": 96,
+        "issue_id": null,
+        "proxy_release_id": null,
+        "reservation_id": null,
+        "kind": "USE_OVERDUE",
+        "trigger_at": "2026-12-31 08:00:00+00:00",
+        "created_at": "2026-12-31 08:00:00+00:00",
+        "event_key": "USE_OVERDUE:96:-:2026-12-31T08:00:00+00:00"
+      },
+      {
+        "id": 146,
+        "recipient_id": 443,
+        "device_id": 263,
+        "usage_id": 96,
+        "issue_id": null,
+        "proxy_release_id": null,
+        "reservation_id": 119,
+        "kind": "RESERVATION_BLOCKED",
+        "trigger_at": "2026-12-31 08:00:00+00:00",
+        "created_at": "2026-12-31 08:00:00+00:00",
+        "event_key": "RESERVATION_BLOCKED:96:119:2026-12-31T08:00:00+00:00"
+      },
+      {
+        "id": 147,
+        "recipient_id": 441,
+        "device_id": 263,
+        "usage_id": 96,
+        "issue_id": null,
+        "proxy_release_id": null,
+        "reservation_id": 119,
+        "kind": "ADMIN_BLOCKED",
+        "trigger_at": "2026-12-31 08:00:00+00:00",
+        "created_at": "2026-12-31 08:00:00+00:00",
+        "event_key": "ADMIN_BLOCKED:96:119:2026-12-31T08:00:00+00:00"
+      },
+      {
+        "id": 148,
+        "recipient_id": 442,
+        "device_id": 263,
+        "usage_id": 96,
+        "issue_id": null,
+        "proxy_release_id": 5,
+        "reservation_id": null,
+        "kind": "PROXY_RELEASE",
+        "trigger_at": "2026-12-31 08:12:00+00:00",
+        "created_at": "2026-12-31 08:12:00+00:00",
+        "event_key": "PROXY_RELEASE:5"
+      },
+      {
+        "id": 149,
+        "recipient_id": 443,
+        "device_id": 263,
+        "usage_id": 96,
+        "issue_id": null,
+        "proxy_release_id": 5,
+        "reservation_id": null,
+        "kind": "PROXY_RELEASE",
+        "trigger_at": "2026-12-31 08:12:00+00:00",
+        "created_at": "2026-12-31 08:12:00+00:00",
+        "event_key": "PROXY_RELEASE:5"
+      },
+      {
+        "id": 150,
+        "recipient_id": 442,
+        "device_id": 264,
+        "usage_id": 97,
+        "issue_id": null,
+        "proxy_release_id": null,
+        "reservation_id": null,
+        "kind": "USE_OVERDUE",
+        "trigger_at": "2026-12-31 08:00:00+00:00",
+        "created_at": "2026-12-31 08:00:00+00:00",
+        "event_key": "USE_OVERDUE:97:-:2026-12-31T08:00:00+00:00"
+      },
+      {
+        "id": 151,
+        "recipient_id": 443,
+        "device_id": 264,
+        "usage_id": 97,
+        "issue_id": null,
+        "proxy_release_id": null,
+        "reservation_id": 120,
+        "kind": "RESERVATION_BLOCKED",
+        "trigger_at": "2026-12-31 08:00:00+00:00",
+        "created_at": "2026-12-31 08:00:00+00:00",
+        "event_key": "RESERVATION_BLOCKED:97:120:2026-12-31T08:00:00+00:00"
+      },
+      {
+        "id": 152,
+        "recipient_id": 441,
+        "device_id": 264,
+        "usage_id": 97,
+        "issue_id": null,
+        "proxy_release_id": null,
+        "reservation_id": 120,
+        "kind": "ADMIN_BLOCKED",
+        "trigger_at": "2026-12-31 08:00:00+00:00",
+        "created_at": "2026-12-31 08:00:00+00:00",
+        "event_key": "ADMIN_BLOCKED:97:120:2026-12-31T08:00:00+00:00"
+      },
+      {
+        "id": 153,
+        "recipient_id": 442,
+        "device_id": 265,
+        "usage_id": 98,
+        "issue_id": null,
+        "proxy_release_id": null,
+        "reservation_id": null,
+        "kind": "USE_OVERDUE",
+        "trigger_at": "2026-12-31 08:00:00+00:00",
+        "created_at": "2026-12-31 08:00:00+00:00",
+        "event_key": "USE_OVERDUE:98:-:2026-12-31T08:00:00+00:00"
+      },
+      {
+        "id": 154,
+        "recipient_id": 443,
+        "device_id": 265,
+        "usage_id": 98,
+        "issue_id": null,
+        "proxy_release_id": null,
+        "reservation_id": 121,
+        "kind": "RESERVATION_BLOCKED",
+        "trigger_at": "2026-12-31 08:00:00+00:00",
+        "created_at": "2026-12-31 08:00:00+00:00",
+        "event_key": "RESERVATION_BLOCKED:98:121:2026-12-31T08:00:00+00:00"
+      },
+      {
+        "id": 155,
+        "recipient_id": 441,
+        "device_id": 265,
+        "usage_id": 98,
+        "issue_id": null,
+        "proxy_release_id": null,
+        "reservation_id": 121,
+        "kind": "ADMIN_BLOCKED",
+        "trigger_at": "2026-12-31 08:00:00+00:00",
+        "created_at": "2026-12-31 08:00:00+00:00",
+        "event_key": "ADMIN_BLOCKED:98:121:2026-12-31T08:00:00+00:00"
+      },
+      {
+        "id": 156,
+        "recipient_id": 442,
+        "device_id": 266,
+        "usage_id": 99,
+        "issue_id": null,
+        "proxy_release_id": null,
+        "reservation_id": null,
+        "kind": "USE_OVERDUE",
+        "trigger_at": "2026-12-31 08:00:00+00:00",
+        "created_at": "2026-12-31 08:00:00+00:00",
+        "event_key": "USE_OVERDUE:99:-:2026-12-31T08:00:00+00:00"
+      },
+      {
+        "id": 157,
+        "recipient_id": 443,
+        "device_id": 266,
+        "usage_id": 99,
+        "issue_id": null,
+        "proxy_release_id": null,
+        "reservation_id": 122,
+        "kind": "RESERVATION_BLOCKED",
+        "trigger_at": "2026-12-31 08:00:00+00:00",
+        "created_at": "2026-12-31 08:00:00+00:00",
+        "event_key": "RESERVATION_BLOCKED:99:122:2026-12-31T08:00:00+00:00"
+      },
+      {
+        "id": 158,
+        "recipient_id": 441,
+        "device_id": 266,
+        "usage_id": 99,
+        "issue_id": null,
+        "proxy_release_id": null,
+        "reservation_id": 122,
+        "kind": "ADMIN_BLOCKED",
+        "trigger_at": "2026-12-31 08:00:00+00:00",
+        "created_at": "2026-12-31 08:00:00+00:00",
+        "event_key": "ADMIN_BLOCKED:99:122:2026-12-31T08:00:00+00:00"
+      }
+    ],
+    "PendingAdminReminder": [],
+    "DeviceWait": [],
+    "ClaimAllocation": [],
+    "ClaimNotification": []
+  }
+}

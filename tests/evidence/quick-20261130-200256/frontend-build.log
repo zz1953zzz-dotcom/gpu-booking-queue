@@ -1,0 +1,14 @@
+
+> gpu-reservation-frontend@0.2.0 build
+> vite build
+
+vite v8.3.8 building client environment for production...
+transforming...
+✓ 48 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.42 kB │ gzip:   0.31 kB
+dist/assets/index-CVjaXmFa.css   60.44 kB │ gzip:  11.04 kB
+dist/assets/index-D_cuUXq7.js   348.00 kB │ gzip: 103.33 kB
+
+✓ built in 606ms
