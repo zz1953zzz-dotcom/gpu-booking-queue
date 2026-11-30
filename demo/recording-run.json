@@ -1,6 +1,6 @@
 {
   "status": "PASS",
-  "recorded_at": "2026-11-30T18:52:17",
+  "recorded_at": "2026-11-30T19:18:13",
   "checks": [
     {
       "name": "登录与身份：demo-member",
@@ -158,101 +158,101 @@
       "title": "工作台",
       "planned_start": 0,
       "actual_start": 0.0,
-      "actions_finished_at": 28.65,
-      "actual_end": 35.116
+      "actions_finished_at": 28.403,
+      "actual_end": 35.133
     },
     {
       "index": 1,
       "title": "导航与查询",
       "planned_start": 35,
-      "actual_start": 35.118,
-      "actions_finished_at": 78.237,
-      "actual_end": 90.123
+      "actual_start": 35.135,
+      "actions_finished_at": 78.199,
+      "actual_end": 90.093
     },
     {
       "index": 2,
       "title": "预约申请",
       "planned_start": 90,
-      "actual_start": 90.125,
-      "actions_finished_at": 105.458,
-      "actual_end": 140.053
+      "actual_start": 90.094,
+      "actions_finished_at": 105.295,
+      "actual_end": 140.134
     },
     {
       "index": 3,
       "title": "预约修改",
       "planned_start": 140,
-      "actual_start": 140.054,
-      "actions_finished_at": 146.527,
-      "actual_end": 185.109
+      "actual_start": 140.135,
+      "actions_finished_at": 146.641,
+      "actual_end": 185.111
     },
     {
       "index": 4,
       "title": "立即使用",
       "planned_start": 185,
-      "actual_start": 185.111,
-      "actions_finished_at": 202.099,
-      "actual_end": 230.088
+      "actual_start": 185.113,
+      "actions_finished_at": 202.016,
+      "actual_end": 230.132
     },
     {
       "index": 5,
       "title": "冲突排队",
       "planned_start": 230,
-      "actual_start": 230.089,
-      "actions_finished_at": 261.762,
-      "actual_end": 290.121
+      "actual_start": 230.134,
+      "actions_finished_at": 261.56,
+      "actual_end": 290.101
     },
     {
       "index": 6,
       "title": "登记释放",
       "planned_start": 290,
-      "actual_start": 290.123,
-      "actions_finished_at": 306.864,
-      "actual_end": 315.107
+      "actual_start": 290.103,
+      "actions_finished_at": 306.796,
+      "actual_end": 315.127
     },
     {
       "index": 7,
       "title": "领取",
       "planned_start": 315,
-      "actual_start": 315.109,
-      "actions_finished_at": 338.717,
-      "actual_end": 360.13
+      "actual_start": 315.129,
+      "actions_finished_at": 338.857,
+      "actual_end": 360.111
     },
     {
       "index": 8,
       "title": "刷新与释放",
       "planned_start": 360,
-      "actual_start": 360.131,
-      "actions_finished_at": 375.449,
-      "actual_end": 400.133
+      "actual_start": 360.112,
+      "actions_finished_at": 375.274,
+      "actual_end": 400.119
     },
     {
       "index": 9,
       "title": "设备登记",
       "planned_start": 400,
-      "actual_start": 400.136,
-      "actions_finished_at": 439.938,
-      "actual_end": 480.091
+      "actual_start": 400.12,
+      "actions_finished_at": 439.946,
+      "actual_end": 480.088
     },
     {
       "index": 10,
       "title": "维护预览",
       "planned_start": 480,
-      "actual_start": 480.092,
-      "actions_finished_at": 491.379,
-      "actual_end": 540.102
+      "actual_start": 480.089,
+      "actions_finished_at": 491.449,
+      "actual_end": 540.094
     },
     {
       "index": 11,
       "title": "管理员各功能",
       "planned_start": 540,
-      "actual_start": 540.106,
-      "actions_finished_at": 587.472,
-      "actual_end": 600.113
+      "actual_start": 540.097,
+      "actions_finished_at": 587.401,
+      "actual_end": 600.118
     }
   ],
   "receipts": {
     "reservation": {
-      "request_id": "88551e09-32d5-4196-bc29-fe758b1609e9",
+      "request_id": "2c9d308d-ff09-443b-934c-f31bb2484b6f",
       "sequence": 1,
       "code": "RESERVATION_CONFIRMED",
       "message": "预约已确认",
@@ -266,7 +266,7 @@
       }
     },
     "reservation_change": {
-      "request_id": "a267e227-c633-4498-b442-a8b254fd0549",
+      "request_id": "d73e589a-24b4-4044-9c3a-3377a55c3cac",
       "sequence": 2,
       "code": "RESERVATION_CHANGED",
       "message": "预约已修改",
@@ -295,7 +295,7 @@
       }
     },
     "immediate": {
-      "request_id": "d0a5bd70-5a3b-4ce7-9e80-d53cc3488a09",
+      "request_id": "239ec166-9c40-4691-8ce7-1fc1cff04598",
       "sequence": 1,
       "code": "USE_CONFIRMED",
       "message": "已登记开始",
@@ -305,12 +305,12 @@
         "server": "计算节点 A",
         "gpu_identifier": "GPU-01",
         "status": "IN_USE",
-        "start_at": "2026-11-30T10:55:32.619781+00:00",
-        "end_at": "2026-11-30T11:25:32.619781+00:00"
+        "start_at": "2026-11-30T11:21:28.887793+00:00",
+        "end_at": "2026-11-30T11:51:28.887793+00:00"
       }
     },
     "conflict": {
-      "request_id": "0c116010-1f07-461a-9cc9-c4199fd6f77b",
+      "request_id": "5a477b75-9b8c-4a94-af85-b85f14cc705c",
       "sequence": 2,
       "code": "USE_REJECTED",
       "reason_code": "USE_NOT_RELEASED",
@@ -320,8 +320,8 @@
           "code": "USE_OVERLAP",
           "message": "与当前用卡的确认时段重叠",
           "overlap": {
-            "start_at": "2026-11-30T10:56:25.469727+00:00",
-            "end_at": "2026-11-30T11:16:25.469727+00:00"
+            "start_at": "2026-11-30T11:22:21.650223+00:00",
+            "end_at": "2026-11-30T11:42:21.650223+00:00"
           },
           "source": {
             "type": "deviceuse",
@@ -331,8 +331,8 @@
         }
       ],
       "requested_period": {
-        "start_at": "2026-11-30T10:56:25.469727+00:00",
-        "end_at": "2026-11-30T11:16:25.469727+00:00"
+        "start_at": "2026-11-30T11:22:21.650223+00:00",
+        "end_at": "2026-11-30T11:42:21.650223+00:00"
       },
       "waiting_option": true,
       "contact": {
@@ -344,7 +344,7 @@
     "wait_join": {
       "code": "WAIT_JOINED",
       "message": "已加入等待",
-      "request_id": "e7bd8cd6-66a3-4080-9692-d42ef41764e5",
+      "request_id": "70e2ab4a-c01b-4012-ace2-e79a812d41d0",
       "wait": {
         "id": 1,
         "device_id": 1,
@@ -352,9 +352,9 @@
         "gpu_identifier": "GPU-01",
         "duration_minutes": 20,
         "status": "WAITING",
-        "registered_at": "2026-11-30T10:56:32.908391+00:00",
+        "registered_at": "2026-11-30T11:22:29.079302+00:00",
         "sequence": 1,
-        "request_id": "e7bd8cd6-66a3-4080-9692-d42ef41764e5",
+        "request_id": "70e2ab4a-c01b-4012-ace2-e79a812d41d0",
         "allocation": null
       }
     },
@@ -370,14 +370,14 @@
         "status": "RELEASED",
         "estimated_end_at": null,
         "estimate_updated_at": null,
-        "start_at": "2026-11-30T10:55:32.619781+00:00",
-        "end_at": "2026-11-30T11:25:32.619781+00:00",
-        "released_at": "2026-11-30T10:57:23.955465+00:00",
+        "start_at": "2026-11-30T11:21:28.887793+00:00",
+        "end_at": "2026-11-30T11:51:28.887793+00:00",
+        "released_at": "2026-11-30T11:23:20.184511+00:00",
         "release_pending_verification": false,
         "release_verified_at": null,
         "release_event_id": 1,
-        "release_ready_at": "2026-11-30T10:57:23.955465+00:00",
-        "initial_confirmed_end_at": "2026-11-30T11:25:32.619781+00:00",
+        "release_ready_at": "2026-11-30T11:23:20.184511+00:00",
+        "initial_confirmed_end_at": "2026-11-30T11:51:28.887793+00:00",
         "initial_confirmed_duration_minutes": 30.0,
         "approved_extension_minutes": 0,
         "confirmed_duration_minutes": 30.0,
@@ -389,7 +389,7 @@
       "allocation_id": 1,
       "outcome": "CLAIMED",
       "message": "已领取并登记开始，请自行启动服务器任务；通过『结束使用』登记释放",
-      "decided_at": "2026-11-30T10:57:51.823993+00:00",
+      "decided_at": "2026-11-30T11:23:48.311986+00:00",
       "wait_id": 1,
       "wait_status": "CLAIMED",
       "usage": {
@@ -401,8 +401,8 @@
         "status": "IN_USE",
         "estimated_end_at": null,
         "estimate_updated_at": null,
-        "start_at": "2026-11-30T10:57:51.823993+00:00",
-        "end_at": "2026-11-30T11:17:51.823993+00:00"
+        "start_at": "2026-11-30T11:23:48.311986+00:00",
+        "end_at": "2026-11-30T11:43:48.311986+00:00"
       }
     },
     "release_b": {
@@ -417,14 +417,14 @@
         "status": "RELEASED",
         "estimated_end_at": null,
         "estimate_updated_at": null,
-        "start_at": "2026-11-30T10:57:51.823993+00:00",
-        "end_at": "2026-11-30T11:17:51.823993+00:00",
-        "released_at": "2026-11-30T10:58:32.551880+00:00",
+        "start_at": "2026-11-30T11:23:48.311986+00:00",
+        "end_at": "2026-11-30T11:43:48.311986+00:00",
+        "released_at": "2026-11-30T11:24:28.657072+00:00",
         "release_pending_verification": false,
         "release_verified_at": null,
         "release_event_id": 2,
-        "release_ready_at": "2026-11-30T10:58:32.551880+00:00",
-        "initial_confirmed_end_at": "2026-11-30T11:17:51.823993+00:00",
+        "release_ready_at": "2026-11-30T11:24:28.657072+00:00",
+        "initial_confirmed_end_at": "2026-11-30T11:43:48.311986+00:00",
         "initial_confirmed_duration_minutes": 20.0,
         "approved_extension_minutes": 0,
         "confirmed_duration_minutes": 20.0,
@@ -456,7 +456,7 @@
       "message": "已补填设备资料"
     },
     "maintenance_preview": {
-      "server_time": "2026-11-30T11:00:28.464685+00:00",
+      "server_time": "2026-11-30T11:26:24.801948+00:00",
       "preview_only": true,
       "device": {
         "id": 3,
@@ -495,7 +495,7 @@
       "handoff_blockers": []
     }
   },
-  "duration_seconds": 600.22,
+  "duration_seconds": 600.199,
   "reservation_id": 4,
   "first_usage_id": 1,
   "wait_id": 1,
