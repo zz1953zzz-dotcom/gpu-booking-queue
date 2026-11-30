@@ -15,11 +15,11 @@ function Check-Artifact([string]$Name,[bool]$Pass) {
     if($Pass) {Write-Host ('PASS  '+$Name) -ForegroundColor Green}
     else {$script:gpuFailures++;Write-Host ('FAIL  '+$Name) -ForegroundColor Red}
 }
-$gpuRequired=@('frontend/src/App.vue','frontend/src/ManagementTable.vue','frontend/dist/index.html','backend/manage.py','database/schema.sql','database/gpu_reservation_demo.sql','README.md','01-test.cmd','02-start-demo.cmd','03-export-database.cmd','04-full-test.cmd','sprint-status.yaml','iteration-plan.md','decision-log.md','retrospective.md','00-要求逐项验收.md','demo/10分钟系统演示.mp4','demo/video-verification.json','docs/v22-validation.json','process/gpu-system-v2.bundle')
+$gpuRequired=@('frontend/src/App.vue','frontend/src/ReservationSchedule.vue','frontend/src/ModuleFinder.vue','frontend/public/fonts/NotoSansSC-Variable.ttf','frontend/src/ManagementTable.vue','frontend/dist/index.html','backend/manage.py','database/schema.sql','database/gpu_reservation_demo.sql','README.md','01-test.cmd','02-start-demo.cmd','03-export-database.cmd','04-full-test.cmd','sprint-status.yaml','iteration-plan.md','decision-log.md','retrospective.md','00-要求逐项验收.md','demo/10分钟系统演示.mp4','demo/video-verification.json','docs/v23-validation.json','process/gpu-system-v2.bundle')
 foreach($gpuName in $gpuRequired) {Check-Artifact $gpuName (Test-Path -LiteralPath (Join-Path $gpuRoot $gpuName) -PathType Leaf)}
 if($gpuFailures -eq 0) {
-    $gpuValidation=Get-Content -LiteralPath (Join-Path $gpuRoot 'docs/v22-validation.json') -Raw -Encoding UTF8 | ConvertFrom-Json
-    Check-Artifact 'V2.2 actual validation report' ($gpuValidation.status -eq 'PASS' -and $gpuValidation.version -eq '2.2.0')
+    $gpuValidation=Get-Content -LiteralPath (Join-Path $gpuRoot 'docs/v23-validation.json') -Raw -Encoding UTF8 | ConvertFrom-Json
+    Check-Artifact 'V2.3 actual validation report' ($gpuValidation.status -eq 'PASS' -and $gpuValidation.version -eq '2.3.0')
     $gpuVideo=Get-Content -LiteralPath (Join-Path $gpuRoot 'demo/video-verification.json') -Raw -Encoding UTF8 | ConvertFrom-Json
     Check-Artifact '600-second normal-speed video; zero audio/subtitle tracks' ($gpuVideo.status -eq 'PASS' -and $gpuVideo.duration_seconds -eq 600 -and $gpuVideo.audio_tracks -eq 0 -and $gpuVideo.subtitle_tracks -eq 0 -and $gpuVideo.speed_multiplier -eq 1)
     $gpuActualVideo=(Get-DeliveryFileHash -LiteralPath (Join-Path $gpuRoot $gpuVideo.file) -Algorithm SHA256).Hash.ToLowerInvariant()
