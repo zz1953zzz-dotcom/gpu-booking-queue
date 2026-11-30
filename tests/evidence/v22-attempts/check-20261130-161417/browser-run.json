@@ -1,0 +1,151 @@
+{
+  "status": "FAIL",
+  "recorded_at": "2026-11-30T16:15:01",
+  "checks": [
+    {
+      "name": "密码显示切换保持输入与自动填充标记",
+      "status": "PASS"
+    },
+    {
+      "name": "登录与身份：demo-member",
+      "status": "PASS"
+    },
+    {
+      "name": "组员无管理员导航",
+      "status": "PASS"
+    },
+    {
+      "name": "组员直达管理URL被拒绝",
+      "status": "PASS"
+    },
+    {
+      "name": "未知路由回到工作台",
+      "status": "PASS"
+    },
+    {
+      "name": "独立页面：search",
+      "status": "PASS"
+    },
+    {
+      "name": "独立页面：reservations",
+      "status": "PASS"
+    },
+    {
+      "name": "独立页面：usage",
+      "status": "PASS"
+    },
+    {
+      "name": "独立页面：waiting",
+      "status": "PASS"
+    },
+    {
+      "name": "独立页面：notifications",
+      "status": "PASS"
+    },
+    {
+      "name": "独立页面：coordination",
+      "status": "PASS"
+    },
+    {
+      "name": "独立页面：confirmations",
+      "status": "PASS"
+    },
+    {
+      "name": "独立页面：recovery",
+      "status": "PASS"
+    },
+    {
+      "name": "独立页面：account",
+      "status": "PASS"
+    },
+    {
+      "name": "独立页面：dashboard",
+      "status": "PASS"
+    },
+    {
+      "name": "独立页面：search",
+      "status": "PASS"
+    },
+    {
+      "name": "独立页面：reservations",
+      "status": "PASS"
+    },
+    {
+      "name": "独立页面：search",
+      "status": "PASS"
+    },
+    {
+      "name": "切换页面保留查询草稿",
+      "status": "PASS"
+    },
+    {
+      "name": "浏览器返回同步导航",
+      "status": "PASS"
+    },
+    {
+      "name": "桌面外层页面没有长滚动",
+      "status": "PASS"
+    },
+    {
+      "name": "独立页面：search",
+      "status": "PASS"
+    },
+    {
+      "name": "独立页面：search",
+      "status": "PASS"
+    },
+    {
+      "name": "页面标签关闭后可从导航重开且保留草稿",
+      "status": "PASS"
+    },
+    {
+      "name": "独立页面：reservations",
+      "status": "PASS"
+    },
+    {
+      "name": "预约关键词筛选",
+      "status": "PASS"
+    },
+    {
+      "name": "独立页面：usage",
+      "status": "PASS"
+    },
+    {
+      "name": "独立页面：reservations",
+      "status": "PASS"
+    },
+    {
+      "name": "表格筛选跨页面保留",
+      "status": "PASS"
+    },
+    {
+      "name": "表格无匹配结果提示",
+      "status": "PASS"
+    },
+    {
+      "name": "预约状态筛选",
+      "status": "PASS"
+    },
+    {
+      "name": "选中一条预约后办理，其他详情保持收起",
+      "status": "PASS"
+    },
+    {
+      "name": "详情自动聚焦、底表不可交互、Escape关闭与焦点返回",
+      "status": "PASS"
+    },
+    {
+      "name": "编辑中的详情不会被Escape丢弃",
+      "status": "PASS"
+    }
+  ],
+  "mode": "private local Chromium browser test recording",
+  "external_network_allowed": false,
+  "desktop_chrome_controlled": false,
+  "mocked_business_responses": false,
+  "business_clock": "real local clock",
+  "scenes": [],
+  "receipts": {},
+  "error": "Locator.scroll_into_view_if_needed: Timeout 15000ms exceeded.\nCall log:\n  - waiting for get_by_role(\"button\", name=\"取消修改\", exact=True)\n",
+  "failed_scene": null
+}

@@ -1,0 +1,6 @@
+{
+  "first_failure": "New keyboard test used a nonexistent cancellation label; corrected to the actual close-modification button.",
+  "second_failure": "Source newline normalization during a live Vite test reloaded the search component and reset its unsaved draft. Source was frozen before the final clean rerun.",
+  "final_browser": "../v22-ui/result.json",
+  "business_backend_changed": false
+}

@@ -29,7 +29,7 @@
 # - Dev moves story to 'review', then runs code-review (fresh context, different LLM recommended)
 # - Retrospective appends its action items to action_items; the status view surfaces open ones
 generated: 11-15-2026 21:48
-last_updated: 11-27-2026 22:12
+last_updated: 11-30-2026 16:49
 project: bmad-course
 project_key: NOKEY
 tracking_system: file-system
@@ -79,10 +79,10 @@ development_status:
 # 真人接手、实验A/B和团队贡献不在故事done的声明范围内。
 
 handoff:
-  prepared_on: "2026-11-27"
+  prepared_on: "2026-11-30"
   timezone: "Asia/Shanghai"
-  scope: "management-system-v2.1-tabbed-records-sql-tests-video-documents"
-  validation_report: "docs/v21-validation.json"
+  scope: "management-system-v2.2-ui-ux-pro-max-polish"
+  validation_report: "docs/v22-validation.json"
   course_submission_ready: false
   video_included: true
 
@@ -125,3 +125,21 @@ v21_iteration:
   full_backend_evidence: "tests/evidence/backend-full/result.json"
   current_validation_report: "docs/v21-validation.json"
   requirements_audit: "00-要求逐项验收.md"
+
+v22_iteration:
+  user_request: "下载并导入指定UI UX Pro Max技能，用于美化当前管理系统"
+  date: "2026-11-30"
+  v22-01-pinned-skill-install-and-fit-audit: done
+  v22-02-semantic-colors-and-management-ui-polish: done
+  v22-03-keyboard-and-responsive-regression: done
+  v22-04-sql-restoration-and-updated-delivery-docs: done
+  v22-05-matching-ten-minute-page-only-video: done
+  current_ui_checkpoints: 82
+  quick_backend_cases: 56
+  backend_business_code_changed: false
+  full_backend_rerun_in_v22: false
+  full_backend_evidence: "tests/evidence/backend-full/result.json"
+  current_validation_report: "docs/v22-validation.json"
+  design_system: "design-system/gpu-resource-console/MASTER.md"
+  installed_skill_verification: "docs/ui-ux-pro-max-installation.json"
+  human_takeover_and_course_experiments: pending-team-evidence

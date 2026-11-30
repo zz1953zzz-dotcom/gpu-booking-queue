@@ -1,0 +1,43 @@
+{
+  "status": "PASS",
+  "verified_at": "2026-11-27T22:10:17",
+  "timezone": "Asia/Shanghai",
+  "file": "demo/10分钟系统演示.mp4",
+  "duration_seconds": 600.0,
+  "recording_wall_clock_seconds": 600.199,
+  "speed_multiplier": 1,
+  "final_frame_hold_seconds": 0.28,
+  "trimmed_final_hold_seconds": 0,
+  "source_video_duration_seconds": 599.72,
+  "codec": "H.264",
+  "pixel_format": "yuv420p",
+  "dimensions": [
+    1440,
+    900
+  ],
+  "audio_tracks": 0,
+  "subtitle_tracks": 0,
+  "desktop_or_codex_captured": false,
+  "capture_scope": "private Chromium webpage viewport",
+  "full_decode_exit_code": 0,
+  "sampled_frame_seconds": [
+    5,
+    35,
+    75,
+    115,
+    170,
+    220,
+    270,
+    315,
+    350,
+    390,
+    445,
+    510,
+    575,
+    599.0
+  ],
+  "bytes": 11775306,
+  "sha256": "a5193ce46a91dfceb88955701584b042f01b4d2e384cd1ce15f3505ab65c1b08",
+  "mocked_business_responses": false,
+  "isolated_synthetic_database": true
+}

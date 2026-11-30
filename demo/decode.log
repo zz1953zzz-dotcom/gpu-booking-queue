@@ -4,8 +4,8 @@ Input #0, mov,mp4,m4a,3gp,3g2,mj2, from 'C:\Users\chenyuren\Documents\Codex\2026
     minor_version   : 512
     compatible_brands: isomiso2avc1mp41
     encoder         : Lavf63.1.102
-  Duration: 00:10:00.00, start: 0.000000, bitrate: 157 kb/s
-  Stream #0:0[0x1](eng): Video: h264 (High) (avc1 / 0x31637661), yuv420p(progressive), 1440x900 [SAR 1:1 DAR 8:5], 154 kb/s, 25 fps, 25 tbr, 12800 tbn (default)
+  Duration: 00:10:00.00, start: 0.000000, bitrate: 202 kb/s
+  Stream #0:0[0x1](eng): Video: h264 (High) (avc1 / 0x31637661), yuv420p(progressive), 1440x900 [SAR 1:1 DAR 8:5], 199 kb/s, 25 fps, 25 tbr, 12800 tbn (default)
     Metadata:
       handler_name    : VideoHandler
       encoder         : Lavc63.1.102 libx264
@@ -22,11 +22,10 @@ Output #0, null, to 'NUL':
     Metadata:
       encoder         : Lavc63.1.102 wrapped_avframe
       handler_name    : VideoHandler
-frame= 1899 fps=0.0 q=-0.0 size=N/A time=00:01:15.96 bitrate=N/A speed= 151x elapsed=0:00:00.50    
-frame= 4204 fps=4135 q=-0.0 size=N/A time=00:02:48.16 bitrate=N/A speed= 165x elapsed=0:00:01.01    
-frame= 6470 fps=4214 q=-0.0 size=N/A time=00:04:18.80 bitrate=N/A speed= 169x elapsed=0:00:01.53    
-frame= 8855 fps=4294 q=-0.0 size=N/A time=00:05:54.20 bitrate=N/A speed= 172x elapsed=0:00:02.06    
-frame=11120 fps=4318 q=-0.0 size=N/A time=00:07:24.80 bitrate=N/A speed= 173x elapsed=0:00:02.57    
-frame=13288 fps=4301 q=-0.0 size=N/A time=00:08:51.52 bitrate=N/A speed= 172x elapsed=0:00:03.08    
-[out#0/null @ 0000021174e36900] video:6211KiB audio:0KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown
-frame=15000 fps=4161 q=-0.0 Lsize=N/A time=00:10:00.00 bitrate=N/A speed= 166x elapsed=0:00:03.60    
+frame= 2201 fps=0.0 q=-0.0 size=N/A time=00:01:28.00 bitrate=N/A speed= 174x elapsed=0:00:00.50    
+frame= 4796 fps=4647 q=-0.0 size=N/A time=00:03:11.72 bitrate=N/A speed= 186x elapsed=0:00:01.03    
+frame= 7336 fps=4751 q=-0.0 size=N/A time=00:04:53.44 bitrate=N/A speed= 190x elapsed=0:00:01.54    
+frame= 9932 fps=4826 q=-0.0 size=N/A time=00:06:37.28 bitrate=N/A speed= 193x elapsed=0:00:02.05    
+frame=12509 fps=4870 q=-0.0 size=N/A time=00:08:20.36 bitrate=N/A speed= 195x elapsed=0:00:02.56    
+[out#0/null @ 000001dc54b94700] video:6211KiB audio:0KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown
+frame=15000 fps=4855 q=-0.0 Lsize=N/A time=00:10:00.00 bitrate=N/A speed= 194x elapsed=0:00:03.08    

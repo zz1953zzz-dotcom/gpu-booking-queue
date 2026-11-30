@@ -1,0 +1,107 @@
+{
+  "status": "FAIL",
+  "recorded_at": "2026-11-30T16:35:21",
+  "checks": [
+    {
+      "name": "密码显示切换保持输入与自动填充标记",
+      "status": "PASS"
+    },
+    {
+      "name": "登录与身份：demo-member",
+      "status": "PASS"
+    },
+    {
+      "name": "组员无管理员导航",
+      "status": "PASS"
+    },
+    {
+      "name": "组员直达管理URL被拒绝",
+      "status": "PASS"
+    },
+    {
+      "name": "未知路由回到工作台",
+      "status": "PASS"
+    },
+    {
+      "name": "独立页面：search",
+      "status": "PASS"
+    },
+    {
+      "name": "独立页面：reservations",
+      "status": "PASS"
+    },
+    {
+      "name": "独立页面：usage",
+      "status": "PASS"
+    },
+    {
+      "name": "独立页面：waiting",
+      "status": "PASS"
+    },
+    {
+      "name": "独立页面：notifications",
+      "status": "PASS"
+    },
+    {
+      "name": "独立页面：coordination",
+      "status": "PASS"
+    },
+    {
+      "name": "独立页面：confirmations",
+      "status": "PASS"
+    },
+    {
+      "name": "独立页面：recovery",
+      "status": "PASS"
+    },
+    {
+      "name": "独立页面：account",
+      "status": "PASS"
+    },
+    {
+      "name": "独立页面：dashboard",
+      "status": "PASS"
+    },
+    {
+      "name": "独立页面：search",
+      "status": "PASS"
+    },
+    {
+      "name": "独立页面：reservations",
+      "status": "PASS"
+    },
+    {
+      "name": "独立页面：search",
+      "status": "PASS"
+    },
+    {
+      "name": "切换页面保留查询草稿",
+      "status": "PASS"
+    },
+    {
+      "name": "浏览器返回同步导航",
+      "status": "PASS"
+    },
+    {
+      "name": "桌面外层页面没有长滚动",
+      "status": "PASS"
+    },
+    {
+      "name": "独立页面：search",
+      "status": "PASS"
+    },
+    {
+      "name": "独立页面：search",
+      "status": "PASS"
+    }
+  ],
+  "mode": "private local Chromium browser test recording",
+  "external_network_allowed": false,
+  "desktop_chrome_controlled": false,
+  "mocked_business_responses": false,
+  "business_clock": "real local clock",
+  "scenes": [],
+  "receipts": {},
+  "error": "Locator expected to have Value '32'\nActual value:  \nCall log:\n  - Expect \"to_have_value\" get_by_label(\"最低总显存（GB）\", exact=True) with timeout 5000ms\n  - waiting for get_by_label(\"最低总显存（GB）\", exact=True)\n    14 × locator resolved to <input required=\"\" data-v-da9f83b2=\"\" id=\"search-memory\" inputmode=\"decimal\" placeholder=\"例如 16\"/>\n       - unexpected value \"\"\n\nAria snapshot:\n- textbox \"最低总显存（GB）\":\n  - /placeholder: 例如 16",
+  "failed_scene": null
+}
