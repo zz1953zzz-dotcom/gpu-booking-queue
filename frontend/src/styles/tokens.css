@@ -1,0 +1,46 @@
+@font-face {
+  font-family: "Campus Sans";
+  src: url("/fonts/NotoSansSC-Variable.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+:root {
+  font: 16px/1.6 "Campus Sans", "Noto Sans SC", "Microsoft YaHei UI", "Microsoft YaHei", sans-serif;
+  color: var(--text-main);
+  background: var(--page-bg);
+  --primary: #0f766e;
+  --primary-hover: #115e59;
+  --on-primary: #ffffff;
+  --primary-soft: #e8f5f0;
+  --page-bg: #f3f6f4;
+  --surface: #ffffff;
+  --surface-soft: #f7faf8;
+  --text-main: #18352e;
+  --text-secondary: #4b6259;
+  --text-muted: #566d63;
+  --muted: var(--text-muted);
+  --line: #dee7e1;
+  --control-border: #81958c;
+  --positive: #08765e;
+  --positive-soft: #e9f7f0;
+  --warning: #965a11;
+  --warning-soft: #fff5df;
+  --warning-line: #dec391;
+  --danger: #b42318;
+  --danger-soft: #fff2f1;
+  --danger-line: #e2b3ae;
+  --nav-bg: #ffffff;
+  --nav-selected: #e5f1ed;
+  --nav-selected-text: #0c5a51;
+  --nav-text: #425951;
+  --nav-muted: #62766b;
+  --nav-line: #e7ede9;
+  --nav-accent: #0f766e;
+  --focus-ring: #0f766e;
+  --radius-sm: 6px;
+  --radius-panel: 12px;
+  --shadow-panel: 0 2px 5px #223d3003;
+  --shadow-drawer: -14px 8px 44px #163c3226;
+  --motion-fast: 140ms;
+}

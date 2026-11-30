@@ -15,7 +15,7 @@ APP=ROOT
 BASE='http://127.0.0.1:5173'
 SCENES=[{'title':name,'duration':duration} for name,duration in zip(
     ['工作台','导航与查询','预约申请','预约修改','立即使用','冲突排队','登记释放','领取','刷新与释放','设备登记','维护预览','管理员各功能'],
-    [35,45,60,45,45,60,25,45,40,80,60,60])]
+    [35,55,50,45,45,60,25,45,40,80,60,60])]
 ACCOUNTS={}
 
 def main():
@@ -163,20 +163,28 @@ def main():
             login('demo-member')
             if args.record:
                 expect(page.locator('.dashboard .metric strong').first).to_have_text('6')
-                wait(6000)
-                page.locator('.system-workspace').evaluate('el=>el.scrollBy({top:300,behavior:"smooth"})');wait(6000)
-                page.locator('.system-workspace').evaluate('el=>el.scrollTo({top:0,behavior:"smooth"})')
+                schedule=page.get_by_role('region',name='我的预约排程',exact=True)
+                wait(3000);click(schedule.get_by_role('button',name='今天',exact=True));wait(3000)
+                click(schedule.get_by_role('button',name='后一天',exact=True));wait(3000)
+                click(schedule.get_by_role('button',name='列表',exact=True));wait(3000)
+                click(schedule.get_by_role('button',name='时间轴',exact=True));wait(3000)
                 end(0);begin(1)
-                go('reservations');wait(2500)
+                fill(page.get_by_label('查找功能',exact=True),'我的预约')
+                click(page.get_by_role('region',name='功能搜索结果',exact=True).get_by_role('button',name=re.compile('我的预约')));wait(2000)
                 fill(page.get_by_label('预约关键词',exact=True),'GPU-02');wait(2500)
                 click(page.get_by_role('button',name='重置筛选',exact=True))
+                click(page.get_by_role('button',name='按编号排序',exact=True));wait(1500)
                 select_record('预约',1);wait(2500);click(page.get_by_role('button',name='关闭预约详情',exact=True))
                 go('account');wait(3000)
-                search(30);wait(5000)
+                search(30);wait(2500)
+                controls=page.locator('.search-results-header .view-switch')
+                click(controls.get_by_role('button',name='卡片',exact=True));wait(2500)
+                click(controls.get_by_role('button',name='列表',exact=True));wait(2000)
                 cards=page.locator('.search-devices > li')
-                show(cards.nth(2));wait(5000);show(cards.first);end(1)
+                show(cards.nth(2));wait(2500);show(cards.first);end(1)
             else:
                 navigation_checks(page,go,passed,click,folder,select_record)
+                redesign_checks(page,go,passed,click,folder)
             begin(2);search(60,tomorrow+'T18:00')
             _,reservation=apply('GPU-03');rid=reservation['reservation']['id']
             report['receipts']['reservation']=reservation
@@ -216,6 +224,12 @@ def main():
             begin(8);page.reload();record_b=select_record('用卡',uid_b);show(record_b);wait(5000)
             report['receipts']['release_b']=release(uid_b);end(8)
             begin(9);login('demo-admin');wait(4000);go('devices');panel=page.get_by_role('region',name='设备管理',exact=True);show(panel)
+            if not args.record:
+                go('dashboard');expect(page.get_by_role('button',name='刷新概览',exact=True)).to_be_enabled()
+                expect(page.locator('.server-group')).to_have_count(2)
+                expect(page.locator('.inventory-device')).to_have_count(6)
+                passed('管理员按两台真实服务器分组展示六张GPU台账')
+                go('devices')
             click(panel.get_by_role('button',name='新增设备',exact=True))
             register=panel.get_by_role('form',name='登记设备',exact=True)
             gpu='GPU-DEMO-07' if args.record else 'GPU-UI-'+str(int(time.time()))
@@ -362,7 +376,7 @@ def visual_checks(page,passed,folder):
             ['--on-primary','--primary',4.5],['--positive','--positive-soft',4.5],
             ['--warning','--warning-soft',4.5],['--danger','--danger-soft',4.5],
             ['--nav-text','--nav-bg',4.5],['--nav-muted','--nav-bg',4.5],
-            ['--on-primary','--nav-selected',4.5],['--control-border','--surface',3],
+            ['--nav-selected-text','--nav-selected',4.5],['--control-border','--surface',3],
             ['--focus-ring','--surface',3]
         ].map(([fg,bg,minimum])=>{const a=light(color(fg)),b=light(color(bg));return {fg,bg,minimum,ratio:(Math.max(a,b)+.05)/(Math.min(a,b)+.05)}})
     }""")
@@ -388,5 +402,75 @@ def visual_checks(page,passed,folder):
     page.screenshot(path=str(folder/'dashboard-text-200.png'))
     page.evaluate("document.documentElement.style.removeProperty('font-size')")
     passed('200%文字放大后主导航和工作台仍可滚动访问')
+
+
+def redesign_checks(page,go,passed,click,folder):
+    go('dashboard');expect(page.get_by_role('button',name='刷新概览',exact=True)).to_be_enabled()
+    page.evaluate('document.fonts.ready')
+    assert page.evaluate('document.fonts.check(\'16px "Campus Sans"\',"课题组预约管理")')
+    cdp=page.context.new_cdp_session(page)
+    cdp.send('DOM.enable');cdp.send('CSS.enable')
+    doc=cdp.send('DOM.getDocument')
+    node=cdp.send('DOM.querySelector',{'nodeId':doc['root']['nodeId'],'selector':'.page-heading h1'})
+    fonts=cdp.send('CSS.getPlatformFontsForNode',{'nodeId':node['nodeId']})
+    (folder/'typography.json').write_text(json.dumps(fonts,ensure_ascii=False,indent=2),encoding='utf-8')
+    assert any('Noto' in font['familyName'] and font['isCustomFont'] for font in fonts['fonts']),fonts
+    cdp.detach();passed('本地中文字体已加载，实际渲染使用随包的Noto字体')
+    schedule=page.get_by_role('region',name='我的预约排程',exact=True)
+    expect(schedule.locator('.schedule-row')).to_have_count(6)
+    original_date=schedule.get_by_label('查看预约日期',exact=True).input_value()
+    expect(schedule.locator('.schedule-count')).to_have_text('已确认 2 条')
+    click(schedule.get_by_role('button',name='列表',exact=True))
+    expect(schedule.get_by_role('table',name='选定日期的预约',exact=True).locator('tbody tr')).to_have_count(2)
+    click(schedule.get_by_role('button',name='打开预约 #1',exact=True))
+    expect(page.locator('#reservation-record-1')).to_be_visible()
+    expect(page.get_by_role('heading',name='预约信息',exact=True)).to_be_visible()
+    click(page.get_by_role('button',name='关闭预约详情',exact=True))
+    passed('工作台预约列表来自实际记录，并能进入对应预约办理')
+    go('dashboard');click(schedule.get_by_role('button',name='时间轴',exact=True))
+    click(schedule.get_by_role('button',name='今天',exact=True))
+    expect(schedule.locator('.schedule-count')).to_have_text('已确认 0 条')
+    click(schedule.get_by_role('button',name='后一天',exact=True))
+    expect(schedule.get_by_label('查看预约日期',exact=True)).to_have_value(original_date)
+    expect(schedule.locator('.schedule-booking')).to_have_count(2)
+    click(schedule.get_by_role('button',name=re.compile('^打开预约 #2：')))
+    expect(page.locator('#reservation-record-2')).to_be_visible()
+    click(page.get_by_role('button',name='关闭预约详情',exact=True))
+    passed('时间轴日期切换、实际时段和点击预约均可用')
+    go('reservations');table=page.get_by_role('table',name='预约记录',exact=True)
+    click(table.get_by_role('button',name='按编号排序',exact=True))
+    expect(table.locator('tbody tr[data-record-id]').first).to_have_attribute('data-record-id','3')
+    expect(table.locator('thead th').first).to_have_attribute('aria-sort','descending')
+    click(table.get_by_role('button',name='按编号排序',exact=True))
+    expect(table.locator('tbody tr[data-record-id]').first).to_have_attribute('data-record-id','1')
+    click(page.locator('.record-status-tabs:visible button').filter(has_text='已确认'))
+    expect(page.get_by_label('预约状态筛选',exact=True)).to_have_value('已确认')
+    click(page.get_by_role('button',name='重置筛选',exact=True))
+    passed('表格真实升降序及状态快捷筛选与原筛选器同步')
+    finder=page.get_by_label('查找功能',exact=True);finder.fill('我的用卡')
+    results=page.get_by_role('region',name='功能搜索结果',exact=True)
+    click(results.get_by_role('button',name=re.compile('我的用卡')))
+    expect(page.locator('.module-page[data-view="usage"]')).to_be_visible()
+    finder.fill('不存在的功能')
+    expect(results.get_by_text('没有匹配的功能，请换一个关键词。',exact=True)).to_be_visible()
+    finder.press('Escape');expect(results).not_to_be_visible()
+    passed('功能搜索可跳转角色可见页面并处理无匹配结果')
+    go('search')
+    form=page.get_by_role('form',name='按时段和显存查卡',exact=True)
+    form.get_by_label('最低总显存（GB）',exact=True).fill('16')
+    form.get_by_label('预计使用时长（分钟）',exact=True).fill('30')
+    with page.expect_response(lambda r:urlsplit(r.url).path=='/api/devices/search/' and r.request.method=='GET') as response:
+        click(form.get_by_role('button',name='查卡',exact=True))
+    assert response.value.status==200
+    expect(page.locator('.device-list-view > li')).to_have_count(6)
+    controls=page.locator('.search-results-header .view-switch')
+    page.screenshot(path=str(folder/'search-list.png'))
+    click(controls.get_by_role('button',name='卡片',exact=True))
+    expect(page.locator('.device-card-view > li')).to_have_count(6)
+    page.screenshot(path=str(folder/'search-cards.png'))
+    click(controls.get_by_role('button',name='列表',exact=True))
+    expect(page.locator('.device-list-view > li')).to_have_count(6)
+    expect(form.get_by_label('预计使用时长（分钟）',exact=True)).to_have_value('30')
+    passed('设备列表与卡片切换使用同一真实查询且保持条件')
 
 if __name__=='__main__':main()

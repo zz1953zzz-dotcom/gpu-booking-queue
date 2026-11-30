@@ -2,12 +2,14 @@
 import { computed, nextTick, onBeforeUnmount, reactive, ref, shallowRef, watch } from 'vue'
 import { applyForDevice, searchDevices, searchFieldErrors } from './api.js'
 import DeviceApplication from './DeviceApplication.vue'
+import SystemIcon from './SystemIcon.vue'
 
 const props = defineProps({ account: { type: Object, required: true }, sessionPending: Boolean, recoveredApplication: Object,
   waitRevision: Number })
 const emit = defineEmits(['session-changed', 'reservation-confirmed', 'usage-confirmed'])
 
-const filters = reactive({ min_memory_gb: '', start_mode: 'now', start_at: '', duration_minutes: '' })
+const filters = reactive({ min_memory_gb: '16', start_mode: 'now', start_at: '', duration_minutes: '60' })
+const viewMode=ref('list')
 const fieldErrors = ref({})
 const loadError = ref('')
 const successfulSearch = ref(null)
@@ -158,7 +160,7 @@ watch(() => props.waitRevision, async () => {
 <template>
   <section v-show="!sessionPending" class="search-panel" aria-labelledby="search-title">
     <h2 id="search-title">按时段和显存查卡</h2>
-    <p class="module-intro">先选择所需时段和显存，再核对设备状态。查询结果不代表已占用时段。</p>
+    <div class="search-layout"><aside class="search-filter-panel surface"><header class="surface-header"><div class="panel-title"><span class="panel-icon"><SystemIcon name="search" :size="20"/></span><div><h3>查询条件</h3><p>设置时段与硬件需求</p></div></div></header>
     <form aria-labelledby="search-title" novalidate @submit.prevent="submit">
       <fieldset :disabled="searching || sessionPending || applicationSubmitting" class="search-filters">
         <div class="filter-field"><label for="search-memory">最低总显存（GB）</label><input id="search-memory" v-model="filters.min_memory_gb" inputmode="decimal" placeholder="例如 16" required :aria-invalid="fieldErrors.min_memory_gb ? 'true' : undefined" :aria-describedby="fieldErrors.min_memory_gb ? 'search-memory-error' : undefined"><p v-if="fieldErrors.min_memory_gb" id="search-memory-error" class="error" role="alert">{{ fieldErrors.min_memory_gb }}</p></div>
@@ -167,7 +169,7 @@ watch(() => props.waitRevision, async () => {
         <div class="filter-field"><label for="search-duration">预计使用时长（分钟）</label><input id="search-duration" v-model="filters.duration_minutes" inputmode="numeric" placeholder="例如 60" required :aria-invalid="fieldErrors.duration_minutes ? 'true' : undefined" :aria-describedby="fieldErrors.duration_minutes ? 'search-duration-error' : undefined"><p v-if="fieldErrors.duration_minutes" id="search-duration-error" class="error" role="alert">{{ fieldErrors.duration_minutes }}</p></div>
         <div class="filter-actions"><button type="submit">{{ searching?'正在查询…':loadError?'重试查卡':'查卡' }}</button></div>
       </fieldset><p v-if="loadError" class="error" role="alert">{{ loadError }}</p>
-    </form>
+    </form><div class="search-filter-note"><SystemIcon name="info" :size="17"/><p>查询展示指定时段的已知状态；申请时会再次核对冲突。</p></div></aside><div class="search-results"><header class="search-results-header"><div><h3>GPU 资源</h3><p>{{ result?`本次查询返回 ${result.matches.length+result.missing_memory.length} 张设备`:'按所需时段查询并申请设备' }}</p></div><div class="view-switch" aria-label="设备结果显示方式"><button :aria-pressed="viewMode==='list'" @click="viewMode='list'"><SystemIcon name="queue" :size="16"/>列表</button><button :aria-pressed="viewMode==='cards'" @click="viewMode='cards'"><SystemIcon name="grid" :size="16"/>卡片</button></div></header>
     <div v-if="!result && !searching && !loadError" class="search-empty"><svg width="64" height="56" viewBox="0 0 64 56" fill="none" aria-hidden="true"><rect x="9" y="5" width="46" height="19" rx="4" stroke="currentColor" stroke-width="2"/><rect x="9" y="32" width="46" height="19" rx="4" stroke="currentColor" stroke-width="2"/><circle cx="18" cy="14.5" r="2" fill="currentColor"/><circle cx="18" cy="41.5" r="2" fill="currentColor"/><path d="M30 14h16M30 42h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><h3>查找适合你的 GPU</h3><p>填写查询条件后，设备资料、冲突原因和申请入口将在这里展示。</p></div>
 
     <p v-if="searching" role="status">正在查卡…</p>
@@ -189,17 +191,17 @@ watch(() => props.waitRevision, async () => {
       ]" :key="group">
         <section v-if="devices.length" :aria-labelledby="`search-${group}`">
           <h3 :id="`search-${group}`">{{ title }}</h3>
-          <ul class="search-devices">
+          <ul class="search-devices" :class="viewMode==='list'?'device-list-view':'device-card-view'">
             <li v-for="device in devices" :key="device.id" :data-device-id="device.id">
-              <h4>{{ device.server }} · {{ device.gpu_identifier }}</h4>
+              <div class="resource-card-header"><span class="resource-gpu-icon"><SystemIcon name="chip" :size="25"/></span><div><h4>{{ device.server }} · {{ device.gpu_identifier }}</h4>
               <p v-if="device.availability" class="availability-status" :data-status="device.availability.status">
                 {{ device.availability.label }}
-              </p>
+              </p></div></div>
               <dl>
                 <div><dt>型号</dt><dd>{{ device.model ?? '待补填' }}</dd></div>
                 <div><dt>总显存（GB）</dt><dd>{{ device.memory_gb ?? '待补填' }}</dd></div>
                 <div v-if="device.availability"><dt>等待中</dt><dd>{{ device.availability.waiting_count }} 人</dd></div>
-                <div v-if="device.availability?.handoff_window"><dt>可交接空档（北京时间）</dt><dd>{{ formatPeriod(device.availability.handoff_window) }}</dd></div>
+                
               </dl>
               <details v-if="device.availability?.reasons.length" class="availability-details">
                 <summary>查看原因与时段（北京时间）</summary>
@@ -230,11 +232,11 @@ watch(() => props.waitRevision, async () => {
                   </li>
                 </ul>
               </details>
-              <button v-if="group === 'matches' && canApply" type="button" class="apply-button"
+              <div class="resource-actions"><button v-if="group === 'matches' && canApply" type="button" class="apply-button"
                 :disabled="sessionPending || applicationSubmitting" :aria-expanded="selectedDeviceId === device.id"
                 @click="openApplication(device, $event)">
                 {{ device.availability.status === 'NO_KNOWN_CONFLICT' ? '发起用卡申请' : '核对用卡申请' }}
-              </button>
+              </button><details v-if="device.availability?.handoff_window" class="resource-window"><summary>查看交接空档</summary><p>可交接空档（北京时间）</p><p>{{ formatPeriod(device.availability.handoff_window) }}</p></details></div>
               <DeviceApplication v-if="group === 'matches' && canApply && selectedDeviceId === device.id"
                 :key="device.id" :device="device" :filters="successfulSearch.filters" :notices="result.notices"
                 :submit-application="submitApplication" :session-pending="sessionPending"
@@ -248,7 +250,7 @@ watch(() => props.waitRevision, async () => {
           </ul>
         </section>
       </template>
-    </template>
+    </template></div></div>
   </section>
 </template>
 
