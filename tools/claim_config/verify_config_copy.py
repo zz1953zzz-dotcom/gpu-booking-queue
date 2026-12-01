@@ -48,14 +48,20 @@ try:
         report = json.loads(phase.stdout.strip().splitlines()[-1])
         report['config_sha256'] = hashlib.sha256(config.read_bytes()).hexdigest()
         reports.append(report)
+    config.write_bytes(original)
     assert config.read_bytes() == original
+    (run/'course.final.toml').write_bytes(config.read_bytes())
     assert hashlib.sha256((root/'backend/config/course.toml').read_bytes()).hexdigest() == workspace_hash
     result = {'status': 'PASS', 'phases': reports, 'seconds': time.monotonic()-start,
         'configuration_restored': True, 'workspace_config_unchanged': True,
+        'initial_workspace_minutes': tomllib.loads(original.decode('utf-8-sig'))['claim_window_minutes'],
+        'restored_copy_sha256': hashlib.sha256(config.read_bytes()).hexdigest(),
+        'workspace_sha256': workspace_hash,
         'scope': '独立源码副本和新Python进程的真实配置/迁移/API分配读取；非真人60分钟接手演练。'}
     (run/'result.json').write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding='utf-8')
     print(json.dumps({'status': 'PASS', 'evidence': str(run), 'seconds': result['seconds']}, ensure_ascii=False))
 finally:
+    config.write_bytes(original)
     if created:
         with psycopg.connect(**connection_args) as conn:
             conn.execute(sql.SQL('DROP DATABASE {} WITH (FORCE)').format(sql.Identifier(probe_db)))

@@ -26,6 +26,10 @@
 本次另在实际配置副本运行 10→12→10，三个新进程对应新分配的窗口分别为 600、720、600 秒。12 分钟时 41 分钟空档跳过、42 分钟可容纳 30 分钟申请，恢复后原始配置一致。[配置往返回执](evidence/submission-config/result.json) · [真人接手与使用者测量单](../docs/真人接手与使用者记录.md)
 
 
+## 从实际工程接手
+
+要验证自己改过的配置，双击根目录 `05-独立接手.cmd`，按提示在工程文件中保存 10→12→10。05 分别核对真实登录和查卡、窗口与边界、旧分配截止及配置恢复，并在新场次目录里保存未完成和已完成的状态。详细步骤见 [现场任务单](../docs/真人接手与使用者记录.md)，可与 [本次 Codex 技术实测](evidence/handoff-rehearsal/result.json) 对照。
+
 ## 专项复现（工程根目录 PowerShell）
 
 ```powershell
@@ -35,4 +39,13 @@
 .\backend\.venv\Scripts\python.exe .\tools\check_offline_demo.py --caddy C:\Tools\Caddy\caddy.exe
 ```
 
-先运行 `01-test.cmd` 准备已锁定的依赖。最后一行把路径替换为本机的 Caddy 2.11.9 Windows x64 可执行文件；工程中 `ops/Caddyfile` 将同源静态资源和 `/api/` 分别交给构建产物与 Uvicorn。官方压缩包校验值见 [下载核对](evidence/course-quality/caddy-release-checksums.json)，发布实测见 [回执](evidence/course-quality/offline-caddy.json)。首次依赖下载需联网。
+以上专项命令使用已准备好的依赖。首次可运行 `01-test.cmd` 准备依赖；要测从零接手，另取干净目录先打开 05。最后一行把路径替换为本机的 Caddy 2.11.9 Windows x64 可执行文件；工程中 `ops/Caddyfile` 将同源静态资源和 `/api/` 分别交给构建产物与 Uvicorn。官方压缩包校验值见 [下载核对](evidence/course-quality/caddy-release-checksums.json)，发布实测见 [回执](evidence/course-quality/offline-caddy.json)。首次依赖下载需联网。
+
+
+**从自定义配置跑自动测试。** `tools/check_claim_config.py` 会复制当前源码并在临时副本里固定验证 10、12、10 三个阶段，完成或异常退出都恢复副本的起始值。工程原先是 12 时，正常结束后工程和副本仍是 12。[从 12 开始的回执](evidence/handoff-rehearsal/controlled-from-12.json)
+
+## PRD 两项课堂场景的功能复测
+
+在具备依赖的工程根目录运行 `.\backend\.venv\Scripts\python.exe .\tests\course_scenarios.py`。测试建立独立 PostgreSQL 测试库，以固定的北京时间准备案例。SM-01 对照 GPU-A 的已登记预约与 GPU-B 缺少预计结束时间的情况。SM-02 用管理员接口登记、补填和启用维护，再以组员身份查询重叠与首尾相接。结束后移除测试库。[SM-01 原始结果](evidence/handoff-rehearsal/SM-01.json) · [SM-02 原始结果](evidence/handoff-rehearsal/SM-02.json)
+
+12 月 2 日 00:48:10–00:50:33 另从全新解压目录运行快速入口，56 项后端、95 个浏览器检查点通过。[本次快速回执](evidence/handoff-rehearsal/quick/result.json) · [本次工具版本和范围](evidence/handoff-rehearsal/provenance.json)
