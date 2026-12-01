@@ -49,3 +49,9 @@
 在具备依赖的工程根目录运行 `.\backend\.venv\Scripts\python.exe .\tests\course_scenarios.py`。测试建立独立 PostgreSQL 测试库，以固定的北京时间准备案例。SM-01 对照 GPU-A 的已登记预约与 GPU-B 缺少预计结束时间的情况。SM-02 用管理员接口登记、补填和启用维护，再以组员身份查询重叠与首尾相接。结束后移除测试库。[SM-01 原始结果](evidence/handoff-rehearsal/SM-01.json) · [SM-02 原始结果](evidence/handoff-rehearsal/SM-02.json)
 
 12 月 2 日 00:48:10–00:50:33 另从全新解压目录运行快速入口，56 项后端、95 个浏览器检查点通过。[本次快速回执](evidence/handoff-rehearsal/quick/result.json) · [本次工具版本和范围](evidence/handoff-rehearsal/provenance.json)
+
+## 模拟同学如何演示
+
+从源码包解压后的工程根目录运行 `python tests/student_roles.py`（使用已准备的 Python 3.14 环境）。六个组员角色分别查询两张卡，管理员登记 GPU-C 后，在维护计划点击“刷新方案列表”，选择新卡、启用维护，并以组员账号核对重叠与边界。每次生成新回执。现成逐账号结果、截图和两组实验在 `tests/evidence/student-simulation/README.md`。
+
+[打开本次课堂演练记录](evidence/student-simulation/README.md)

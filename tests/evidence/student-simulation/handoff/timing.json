@@ -1,0 +1,8 @@
+{
+  "operator": "Codex 代演接手同学",
+  "timer_start": "开始解压可运行组件和使用文档",
+  "through_capture_seconds": 87.53,
+  "stage_entry_seconds": 86.0,
+  "package_commit": "e5a76b0f2db0f48e401f676b3de232030cbe6bc5",
+  "package_components_sha256_verified": true
+}

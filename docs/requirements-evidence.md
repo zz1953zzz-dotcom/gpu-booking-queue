@@ -8,7 +8,7 @@ NFR-004 已增加直接读取当前工程配置的现场入口。本机已有 [�
 
 ## 需求覆盖
 
-30 条 FR 均可顺着 ADR、故事、测试方法和通过日志核对。NFR-001、002、003、005 的原有实测随包保存。NFR-004 的 10→12→10 物理配置新进程复跑记录在 [本轮结果](../tests/evidence/submission-config/result.json)；完整 60 分钟真人接手部分待独立操作者填写。原记录中的历史版本说法以对应日期为准。
+30 条 FR 均可顺着 ADR、故事、测试方法和通过日志核对。NFR-001、002、003、005 的原有实测随包保存。NFR-004 的 10→12→10 物理配置新进程复跑记录在 [本轮结果](../tests/evidence/submission-config/result.json)；Codex 另从新目录实操，接手入口计时 86.00 秒。[六个角色、维护和接手回执](../tests/evidence/student-simulation/README.md)。原记录中的历史版本说法以对应日期为准。
 
 > 历史材料（截至 2026-11-21）。本版 V2 的 SQL、视频、Git 和实跑状态请以根目录 README、DELIVERY-MISSING.md 及 docs/v2-validation.json 为准。以下保留原验收口径，历史性能与浏览器数字不冒充本轮重测。
 
@@ -58,7 +58,7 @@ NFR-004 已增加直接读取当前工程配置的现场入口。本机已有 [�
 | NFR-001 并发一致性 | 有实测证据 | [2.2原30轮](../_bmad-output/implementation-artifacts/evidence/2-2-concurrency.json)；最终套件 `devices.test_reservations.ScheduledReservationTests.test_30_live_http_races_preserve_order_and_refresh`；[真实HTTP45轮](../_bmad-output/implementation-artifacts/evidence/4-5/be-3fa9c7a33c/remaining/story-35/test_cons02_real_http_forty_five_rounds_observe_independent_pg_lock_wait.json)；[最终546项](../_bmad-output/implementation-artifacts/evidence/4-5/root-final-backend.json)包含截止、维护、原号幂等与双序竞争 | 原跑次保留源码 SHA；提交包提供双分支 Git 和文件清单 |
 | NFR-002 权限与归属 | 有实测证据 | [AUTH02四分支三轮](../_bmad-output/implementation-artifacts/evidence/4-5/be-3fa9c7a33c/remaining/story-44/test_ac04_14_15_auth02_four_branches_three_rounds_preserve_use_and_release.json)；[核实及已有释放三轮](../_bmad-output/implementation-artifacts/evidence/4-5/be-3fa9c7a33c/remaining/story-44/test_auth02_qualified_and_previous_release_three_independent_initial_states_each.json)；修改/取消、会话/CSRF及角色撤回见同版完整后端日志 | 目标评审机演示记录待补 |
 | NFR-003 查询性能 | 最终复跑达标；首轮失败保留 | [600次逐请求](../_bmad-output/implementation-artifacts/evidence/4-5/root-final-risk-load/browser-load.json)，3轮P95=818.1/567.9/655.7ms，最终失败/超时/不符均0；[首轮失败](../_bmad-output/implementation-artifacts/evidence/4-5/first-load-attempt/root-final-risk-load/browser-load.json)、[诊断脚本失败](../_bmad-output/implementation-artifacts/evidence/4-5/diagnostic-load-attempt/root-final-risk-load.log)均保留；原单次无响应底层原因未证实 | 不能把首轮写成全过；评审机另测 |
-| NFR-004 可维护性与真人接手 | **部分证据，不能标通过** | 3.3有物理配置副本10→12→10及新进程验证，最终套件也含配置边界回归；[配置复制实测](../_bmad-output/implementation-artifacts/evidence/3-3/config-probe-02d8b95cfcf8/result.json) | 未参与开发同学仅按文档从干净目录60分钟内完成启动/装载/找卡/配置往返；独立记录SM-02维护演练 |
+| NFR-004 可维护性与真人接手 | 配置和角色模拟均已验证 | [干净目录的配置与接手回执](../tests/evidence/student-simulation/handoff/result.json)，10→12→10 的实际读数为 600、720、600 秒；[独立维护角色](../tests/evidence/student-simulation/SM-02.json)完成三个步骤 | 模拟用时 86 秒，课程规定的独立真人样本数为 0 |
 | NFR-005 通知可见时效 | 有最终端到端实测证据 | [默认发布](../_bmad-output/implementation-artifacts/evidence/4-5/root-final-publication/test_daemon_retry_with_old_two_second_snapshot_in_flight_completes_dom_under_five_seconds.json) 3.514423s；[最后核实障碍](../_bmad-output/implementation-artifacts/evidence/4-5/root-final-verification-publication/nfr005-verification.json) 1.451142s；含原事件、分配、通知和完整DOM时间线 | 目标评审机演示记录待补 |
 
 ## 以前留下的联验

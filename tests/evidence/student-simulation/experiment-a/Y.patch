@@ -1,0 +1,40 @@
+diff --git a/frontend/src/UsagePanel.vue b/frontend/src/UsagePanel.vue
+index b2772ad..f3aa232 100644
+--- a/frontend/src/UsagePanel.vue
++++ b/frontend/src/UsagePanel.vue
+@@ -10,6 +10,11 @@ const props = defineProps({
+ })
+ const emit = defineEmits(['session-changed', 'usage-changed'])
+ const uses = ref([])
++const gpuQuery = ref('')
++const visibleUses = computed(() => {
++  const text = gpuQuery.value.trim().toLowerCase()
++  return text ? uses.value.filter(use => use.gpu_identifier.toLowerCase().includes(text)) : uses.value
++})
+ const recovery = ref({})
+ const loaded = ref(false)
+ const loading = ref(false)
+@@ -188,6 +193,7 @@ watch([() => props.notificationTarget, uses, loading, saving, hidden], async ()
+     || hidden.value || loading.value || saving.value || successfulReadRevision !== props.revision) return
+   const use = uses.value.find((item) => item.id === target.id)
+   if (!use) return
++  if (!visibleUses.value.includes(use)) gpuQuery.value = ''
+   handledNotification = target.nonce
+   form.value = null
+   if (use.status === 'IN_USE') open(use, 'release')
+@@ -210,8 +216,13 @@ onUnmounted(() => {
+     <button type="button" :disabled="loading || saving" @click="refresh">刷新用卡</button>
+     <p v-if="loading" role="status">正在读取用卡…</p>
+     <p v-if="loaded && !uses.length">暂无用卡记录</p>
+-    <ul v-if="uses.length" class="usage-list">
+-      <li v-for="use in uses" :id="`use-record-${use.id}`" :key="use.id" tabindex="-1">
++    <div v-if="uses.length">
++      <label>按 GPU 标识筛选 <input v-model="gpuQuery" type="search" @keydown.esc="gpuQuery = ''"></label>
++      <button type="button" :disabled="!gpuQuery" @click="gpuQuery = ''">清空筛选</button>
++    </div>
++    <p v-if="uses.length && !visibleUses.length" role="status">没有匹配的用卡记录。</p>
++    <ul v-if="visibleUses.length" class="usage-list">
++      <li v-for="use in visibleUses" :id="`use-record-${use.id}`" :key="use.id" tabindex="-1">
+         <strong>{{ use.server }} · {{ use.gpu_identifier }}</strong>
+         <p>用卡 #{{ use.id }} · {{ use.display_status || (use.status === 'RELEASED' ? '已结束' : '使用中') }}</p>
+         <p v-if="use.fault">故障 #{{ use.fault.id }} · {{ use.fault.reason || '原因待确认' }}</p>
