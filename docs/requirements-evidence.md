@@ -4,6 +4,8 @@
 
 本机已预装依赖。使用全新浏览器配置、禁用缓存并只允许同一回环地址，分别通过 Vite 预览和 Caddy 2.11.9 / Uvicorn 0.54.0 发布真实登录和查卡，均返回 6 张 GPU 和本地字体，外部请求为 0。 [本机发布](../tests/evidence/course-quality/offline-caddy.json) · [配置复跑](../tests/evidence/course-quality/claim-config.json)
 
+NFR-004 已增加直接读取当前工程配置的现场入口。本机已有 [技术实测回执](../tests/evidence/handoff-rehearsal/result.json)，包含错误值拦截、三次实际分配、旧通知不变及用时。现场资格及独立性仍需真人核对。
+
 ## 需求覆盖
 
 30 条 FR 均可顺着 ADR、故事、测试方法和通过日志核对。NFR-001、002、003、005 的原有实测随包保存。NFR-004 的 10→12→10 物理配置新进程复跑记录在 [本轮结果](../tests/evidence/submission-config/result.json)；完整 60 分钟真人接手部分待独立操作者填写。原记录中的历史版本说法以对应日期为准。
