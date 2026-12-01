@@ -1,3 +1,7 @@
+## 本轮可还原的三个分支
+
+从随包 gpu-system-v2.bundle 可还原 main（本次交付）、codex/team-planning-history（原规划）和 codex/classroom-b-simulation（组内模拟变更）。模拟分支含分析、取舍、实现及验收的四个顺序提交。本次正式实验 B 暂缓。恢复命令及本轮回执见[课堂角色演练](../tests/evidence/student-simulation/README.md)。以下为此前交付的说明。
+
 # 课程提交历史
 
 当前 bundle 包含 main（可运行工程和十项材料）与 codex/team-planning-history（原小组 11 条规划提交）。两条历史分别保留。恢复后运行 git branch -a 和 git log --all --oneline 查看。其余内容为 V2.3 交付时的原记录。
