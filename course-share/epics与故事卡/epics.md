@@ -7,6 +7,10 @@ inputDocuments:
   - architecture.md
 ---
 
+## 按故事核对验收标准
+
+四个史诗分为 4、10、5、5 个故事，共 24 张卡。每条验收标准都在索引中列出给定条件、操作和预期断言，合计 338 条。独立发送的故事包内，先打开 `验收断言索引.md`，按故事编号可点到 `stories/` 中的卡。完整工程在 `course-share/epics与故事卡/` 保留同一份副本。
+
 # 课题组 GPU 预约与排队系统史诗与用户故事
 
 ## 故事卡与断言入口
@@ -43,7 +47,7 @@ inputDocuments:
 
 ## 交付与输入
 
-依据定稿 PRD（工程内 `_bmad-output/planning-artifacts/PRD.md`）确定本期需求，复用产品简报（工程内 `_bmad-output/planning-artifacts/product-brief.md`）的业务场景和原始用例，按架构定稿（工程内 `_bmad-output/planning-artifacts/architecture.md`）继承工程约束。成稿包含至少 3 个史诗、12 个用户故事。每条验收标准以给定、当、则描述，且对应一条可直接检查的测试断言。
+依据定稿 PRD（工程内 `_bmad-output/planning-artifacts/PRD.md`）确定本期需求，复用产品简报（工程内 `_bmad-output/planning-artifacts/product-brief.md`）的业务场景和原始用例，按架构定稿（工程内 `_bmad-output/planning-artifacts/architecture.md`）继承工程约束。成稿包含 4 个史诗、24 个用户故事。每条验收标准以给定、当、则描述，且对应一条可直接检查的测试断言。
 
 ## 需求清单
 

@@ -29,7 +29,7 @@
 # - Dev moves story to 'review', then runs code-review (fresh context, different LLM recommended)
 # - Retrospective appends its action items to action_items; the status view surfaces open ones
 generated: 11-15-2026 21:48
-last_updated: 11-30-2026 20:48
+last_updated: "12-02-2026 00:01"
 project: bmad-course
 project_key: NOKEY
 tracking_system: file-system
@@ -189,3 +189,15 @@ action_items:
     owner: "查询负责人，待小组指定"
     status: open
     ref: "_bmad-output/implementation-artifacts/epic-4-retro-2026-11-30.md"
+
+delivery_recheck:
+  full_run_started_at: "2026-12-01T23:33:41+08:00"
+  full_run_finished_at: "2026-12-02T00:01:27+08:00"
+  backend_cases_passed: 546
+  browser_checkpoints_passed: 95
+  record: tests/evidence/course-quality/full/result.json
+  offline_release_check: tests/evidence/course-quality/offline-caddy.json
+  experiment_a_engineering: tests/evidence/course-quality/experiment-a/result.json
+  experiment_a_same_human_operator: awaiting_independent_execution
+  experiment_b_instructor_prompt: awaiting_instructor
+  nfr004_human_handoff: awaiting_independent_execution

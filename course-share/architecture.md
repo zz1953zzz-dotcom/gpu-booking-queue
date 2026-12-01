@@ -10,9 +10,14 @@ updated: 2026-11-14
 sources: [PRD.md, product-brief.md]
 ---
 
-## 交付版核对　2026 年 11 月 30 日
+## 从架构决定核对测试
 
-下文保留规划时的口径。当前实现已验收 4 个史诗、24 个故事，后续 V2.3 补充界面和交付。最新证据见完整工程的 `docs/requirements-evidence.md`、`docs/v23-validation.json` 和 `tests/evidence/submission-config/result.json`。规划历史与实现历史已分别入 Git；真人接手、课程实验 A/B 和目标评审机实测仍待原始记录。
+五项架构决定均在正文写明采用方案、备选和否决理由。下表可供答辩时从一个需求追到实现测试。其余 28 条的测试类、文件和成功日志行号在 `tests/evidence/course-quality/requirements.json`。
+
+| 需求 | 架构决定 | 故事 | 可直接定位的测试 |
+|---|---|---|---|
+| FR-002 | ADR-001 | 1.3 | `devices.test_search.DeviceSearchTests.test_decimal_minimum_and_missing_memory` |
+| FR-027 | ADR-002 | 4.5 | `devices.test_coordination.ArrangementCoordinationTests.test_ac07_actual_transfer_and_lock_time_recusal` |
 
 # 课题组 GPU 预约与排队系统架构设计
 

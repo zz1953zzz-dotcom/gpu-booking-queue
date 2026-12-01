@@ -176,3 +176,8 @@ V2.2 到 V2.3 的界面实现（`1a0bb6c` 至 `f5eb282`）新增 23 个文件，
 - `tests/system_e2e.py`
 - `tools/verify-delivery.ps1`
 
+
+
+## 12 月 2 日交付资料的增补
+
+在上述 V2.3 界面差异之后，完善了课程十项中的 PRD 与设计说明、故事索引说明、冲刺状态、决策依据和复盘，更新交付 README、测试 README 与 AI 使用说明。新增在源码包内部的可复现证据包括 `tools/audit_coursework.py`、`tools/check_claim_config.py`、`tools/check_offline_demo.py`、`ops/Caddyfile` 与 `tests/evidence/course-quality/`。两份实验补丁仅在实验对照目录。38 秒测试/UI 与 10 分钟系统录屏仍对应 V2.3 实际业务路径。

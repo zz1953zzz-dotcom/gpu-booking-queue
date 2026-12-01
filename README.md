@@ -32,4 +32,8 @@
 
 规划规范位于 `_bmad-output/planning-artifacts`，故事卡、冲刺流转及复盘在 `_bmad-output/implementation-artifacts`。两个课程根文件为 `decision-log.md` 和 `retrospective.md`。Vue 前端、Django/DRF 后端和 PostgreSQL SQL 分别在 `frontend`、`backend` 与 `database`。完整工程内的 `process/gpu-system-v2.bundle` 可恢复本次提交和独立的原小组规划分支，恢复命令见 [小组贡献记录](docs/小组贡献记录.md)。
 
-56 项后端快速用例与 95 个浏览器检查点已有同次通过记录，完整 546 项后端沿用 11 月 27 日同业务代码实测。NFR-004 已有物理配置往返记录，独立同学 60 分钟接手、两项真实用户测量和目标评审机结果另补。实验 A 未找到成对的原始对照。老师尚未说明实验 B 的变更题目，已保存本组实际 UI Steer 影响分析。[按原表勾选的十项清单](docs/课程十项核对.md)
+12 月 1 日 23:33:41 至 12 月 2 日 00:01:27（北京时间），从发布的源码包解压后运行完整入口，546 项后端用例全部通过（1,534.021 秒），真实 Chromium 的 95 个检查点全部通过（53.448 秒）。前端构建和请求恢复检查通过，临时测试库已移除。 [完整结果](tests/evidence/course-quality/full/result.json) · [浏览器回执](tests/evidence/course-quality/full/browser/run.json)
+
+本机已预装依赖。使用全新浏览器配置、禁用缓存并只允许同一回环地址，分别通过 Vite 预览和 Caddy 2.11.9 / Uvicorn 0.54.0 发布真实登录和查卡，均返回 6 张 GPU 和本地字体，外部请求为 0。 [正式同源实测](tests/evidence/course-quality/offline-caddy.json)
+
+本机配置副本在三个新进程实测 10→12→10 分钟，读数 600、720、600 秒。NFR-004 的 60 分钟真人接手、SM-01 六人判断、SM-02 维护演练及目标评审机记录另行实测。 实验 A 的两条工程对照故事已完成同一评审，正式同学操作条件与实验 B 的教师题目待补。[按原表勾选的十项清单](docs/课程十项核对.md) · [课程实验记录](docs/课程实验采集.md)

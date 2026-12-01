@@ -1,4 +1,10 @@
-## 本次提交核对
+## 12 月 2 日交付复核
+
+12 月 1 日 23:33:41 至 12 月 2 日 00:01:27（北京时间），从发布的源码包解压后运行完整入口，546 项后端用例全部通过（1,534.021 秒），真实 Chromium 的 95 个检查点全部通过（53.448 秒）。前端构建和请求恢复检查通过，临时测试库已移除。 [完整结果](../tests/evidence/course-quality/full/result.json) · [浏览器回执](../tests/evidence/course-quality/full/browser/run.json)
+
+本机已预装依赖。使用全新浏览器配置、禁用缓存并只允许同一回环地址，分别通过 Vite 预览和 Caddy 2.11.9 / Uvicorn 0.54.0 发布真实登录和查卡，均返回 6 张 GPU 和本地字体，外部请求为 0。 [本机发布](../tests/evidence/course-quality/offline-caddy.json) · [配置复跑](../tests/evidence/course-quality/claim-config.json)
+
+## 需求覆盖
 
 30 条 FR 均可顺着 ADR、故事、测试方法和通过日志核对。NFR-001、002、003、005 的原有实测随包保存。NFR-004 的 10→12→10 物理配置新进程复跑记录在 [本轮结果](../tests/evidence/submission-config/result.json)；完整 60 分钟真人接手部分待独立操作者填写。原记录中的历史版本说法以对应日期为准。
 
@@ -47,7 +53,7 @@
 
 | 项目 | 当前结论 | 可核对证据 | 尚缺 |
 |---|---|---|---|
-| NFR-001 并发一致性 | 有实测证据 | [2.2原30轮](../_bmad-output/implementation-artifacts/evidence/2-2-concurrency.json)；最终套件 `devices.test_reservations.ScheduledReservationTests.test_30_live_http_races_preserve_order_and_refresh`；[真实HTTP45轮](../_bmad-output/implementation-artifacts/evidence/4-5/be-3fa9c7a33c/remaining/story-35/test_cons02_real_http_forty_five_rounds_observe_independent_pg_lock_wait.json)；[最终546项](../_bmad-output/implementation-artifacts/evidence/4-5/root-final-backend.json)包含截止、维护、原号幂等与双序竞争 | Git版本绑定待建，当前按源码SHA绑定 |
+| NFR-001 并发一致性 | 有实测证据 | [2.2原30轮](../_bmad-output/implementation-artifacts/evidence/2-2-concurrency.json)；最终套件 `devices.test_reservations.ScheduledReservationTests.test_30_live_http_races_preserve_order_and_refresh`；[真实HTTP45轮](../_bmad-output/implementation-artifacts/evidence/4-5/be-3fa9c7a33c/remaining/story-35/test_cons02_real_http_forty_five_rounds_observe_independent_pg_lock_wait.json)；[最终546项](../_bmad-output/implementation-artifacts/evidence/4-5/root-final-backend.json)包含截止、维护、原号幂等与双序竞争 | 原跑次保留源码 SHA；提交包提供双分支 Git 和文件清单 |
 | NFR-002 权限与归属 | 有实测证据 | [AUTH02四分支三轮](../_bmad-output/implementation-artifacts/evidence/4-5/be-3fa9c7a33c/remaining/story-44/test_ac04_14_15_auth02_four_branches_three_rounds_preserve_use_and_release.json)；[核实及已有释放三轮](../_bmad-output/implementation-artifacts/evidence/4-5/be-3fa9c7a33c/remaining/story-44/test_auth02_qualified_and_previous_release_three_independent_initial_states_each.json)；修改/取消、会话/CSRF及角色撤回见同版完整后端日志 | 目标评审机演示记录待补 |
 | NFR-003 查询性能 | 最终复跑达标；首轮失败保留 | [600次逐请求](../_bmad-output/implementation-artifacts/evidence/4-5/root-final-risk-load/browser-load.json)，3轮P95=818.1/567.9/655.7ms，最终失败/超时/不符均0；[首轮失败](../_bmad-output/implementation-artifacts/evidence/4-5/first-load-attempt/root-final-risk-load/browser-load.json)、[诊断脚本失败](../_bmad-output/implementation-artifacts/evidence/4-5/diagnostic-load-attempt/root-final-risk-load.log)均保留；原单次无响应底层原因未证实 | 不能把首轮写成全过；评审机另测 |
 | NFR-004 可维护性与真人接手 | **部分证据，不能标通过** | 3.3有物理配置副本10→12→10及新进程验证，最终套件也含配置边界回归；[配置复制实测](../_bmad-output/implementation-artifacts/evidence/3-3/config-probe-02d8b95cfcf8/result.json) | 未参与开发同学仅按文档从干净目录60分钟内完成启动/装载/找卡/配置往返；独立记录SM-02维护演练 |
