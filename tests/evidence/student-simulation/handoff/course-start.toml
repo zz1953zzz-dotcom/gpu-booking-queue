@@ -1,0 +1,10 @@
+estimate_stale_minutes = 120
+application_advance_window_days = 7
+application_max_duration_minutes = 480
+claim_window_minutes = 10
+claim_processing_seconds = 30
+reservation_start_grace_minutes = 15
+reservation_start_processing_seconds = 30
+reservation_start_scan_seconds = 1
+unreleased_admin_reminder_minutes = 15
+application_recovery_seconds = 30

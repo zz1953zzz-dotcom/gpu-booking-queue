@@ -1,0 +1,14 @@
+{
+  "base": "e5a76b0f2db0f48e401f676b3de232030cbe6bc5",
+  "proposal": "c468cf4ca07a59637942be604286c8908496a498",
+  "decision": "a571e10f6cc94ca4e240fa1bc65450b6b32c183e",
+  "proposal_at": "2026-12-02T01:13:50+08:00",
+  "implementation": "911affb9c1bee100e87eaa5b1454c82a0fb1abfd",
+  "verified": "49e82521956b85f0d3921de9cd1552ac94522963",
+  "scope": "Codex 组内自拟；教师正式命题按本次交付口径暂缓",
+  "branch": "codex/classroom-b-simulation",
+  "rules": 8,
+  "ui_observations": 12,
+  "decided_before_code": true,
+  "verified_at": "2026-12-02T01:54:14+08:00"
+}
