@@ -1,0 +1,5 @@
+scope: classroom-simulation
+operator: Codex
+iteration: 2
+story: search-next-step
+status: ready-for-dev
