@@ -3,6 +3,7 @@ import { computed, nextTick, onBeforeUnmount, reactive, ref, shallowRef, watch }
 import { applyForDevice, searchDevices, searchFieldErrors } from './api.js'
 import DeviceApplication from './DeviceApplication.vue'
 import SystemIcon from './SystemIcon.vue'
+import { searchNextStep } from './searchNextStep.js'
 
 const props = defineProps({ account: { type: Object, required: true }, sessionPending: Boolean, recoveredApplication: Object,
   waitRevision: Number })
@@ -196,7 +197,8 @@ watch(() => props.waitRevision, async () => {
               <div class="resource-card-header"><span class="resource-gpu-icon"><SystemIcon name="chip" :size="25"/></span><div><h4>{{ device.server }} · {{ device.gpu_identifier }}</h4>
               <p v-if="device.availability" class="availability-status" :data-status="device.availability.status">
                 {{ device.availability.label }}
-              </p></div></div>
+              </p>
+              <p v-if="device.availability" class="availability-next-step">{{ searchNextStep(device.availability) }}</p></div></div>
               <dl>
                 <div><dt>型号</dt><dd>{{ device.model ?? '待补填' }}</dd></div>
                 <div><dt>总显存（GB）</dt><dd>{{ device.memory_gb ?? '待补填' }}</dd></div>
@@ -336,6 +338,8 @@ select {
 .availability-status[data-status="UNAVAILABLE"] { color: var(--danger); }
 .availability-status[data-status="CONFLICT"] { color: var(--warning); }
 .availability-status[data-status="NEEDS_CONFIRMATION"] { color: var(--warning); }
+
+.availability-next-step:empty { display: none; }
 
 .availability-details {
   margin-top: 1rem;
