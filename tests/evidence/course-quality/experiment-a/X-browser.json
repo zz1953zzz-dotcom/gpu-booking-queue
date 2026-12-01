@@ -1,0 +1,53 @@
+{
+  "status": "PASS",
+  "panel": "reservation",
+  "fixture": "two deterministic rows per identity, component mounted with synthetic read adapter",
+  "tested_at": "2026-12-01T23:51:25+08:00",
+  "checks": {
+    "initial_order_and_row_actions": {
+      "pass": true,
+      "actual": [
+        "reservation-record-101",
+        "reservation-record-102"
+      ],
+      "actions": [
+        " 修改预约 ",
+        " 取消预约 "
+      ]
+    },
+    "accessible_partial_case_and_spaces": {
+      "pass": true,
+      "accessible": "按 GPU 标识筛选",
+      "case_spaces": [
+        "reservation-record-102"
+      ],
+      "partial": [
+        "reservation-record-101"
+      ]
+    },
+    "explicit_empty_state": {
+      "pass": true,
+      "rendered": "我的预约\n刷新预约\n按 GPU 标识筛选\n清空筛选\n\n没有与此 GPU 标识匹配的预约"
+    },
+    "keyboard_clear_restores_order_actions": {
+      "pass": true,
+      "rows": [
+        "reservation-record-101",
+        "reservation-record-102"
+      ]
+    },
+    "derived_view_no_extra_api_or_write": {
+      "pass": true,
+      "requested_again": 0,
+      "api_requests": []
+    },
+    "identity_pending_and_account_switch": {
+      "pass": true,
+      "pending_hidden": true,
+      "new_rows": [
+        "reservation-record-201",
+        "reservation-record-202"
+      ]
+    }
+  }
+}

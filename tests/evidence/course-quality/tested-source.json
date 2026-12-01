@@ -1,0 +1,8 @@
+{
+  "same_files": 165,
+  "identical": true,
+  "reference_git_commit": "51d2c56e682b4c566cb8c6d023df21e1729b39ed",
+  "method": "sorted UTF-8 path + NUL + raw file SHA-256; checks backend tracked files, frontend src/public, JS lock and normal test entry points",
+  "aggregate_sha256": "5b81a6a04b4e2dff1048f66ae23a959058cf66bfa0835cdde6a3d36415bf1ed5",
+  "full_result": "full/result.json"
+}

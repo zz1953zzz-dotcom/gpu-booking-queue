@@ -6,7 +6,7 @@ updated: 2026-11-15
 elicitation_round: 6
 stack_selection: selected
 implementation_rules_review: confirmed
-implementation_verification: pending
+implementation_verification: evidenced_with_open_human_handoff
 sources:
   - product-brief.md
   - PRD.md
@@ -14,9 +14,9 @@ sources:
   - epics.md
 ---
 
-## 交付版核对　2026 年 11 月 30 日
+## 编码规则及运行入口
 
-下文保留规划时的口径。当前实现已验收 4 个史诗、24 个故事，后续 V2.3 补充界面和交付。最新证据见完整工程的 `docs/requirements-evidence.md`、`docs/v23-validation.json` 和 `tests/evidence/submission-config/result.json`。规划历史与实现历史已分别入 Git；真人接手、课程实验 A/B 和目标评审机实测仍待原始记录。
+默认课堂入口从 `02-start-demo.cmd` 启动 Vue 与 Django。本地单一来源浏览器检查使用随包构建、空浏览器配置和真实 PostgreSQL，禁用缓存并仅准访问回环地址。已在本机分别用 Vite 预览和 Caddy 2.11.9 静态发布 / Uvicorn 0.54.0 反代验证，真实登录后查到 6 张卡，外部请求 0。Caddy 配置位于 `ops/Caddyfile`，回执在 `tests/evidence/course-quality/offline-caddy.json`。目标评审机另记现场结果。版本锁与十条实施规则见下文。领取窗口采用 `backend/config/course.toml`，在三个独立后端进程读取 10→12→10 分钟，回执见 `tests/evidence/course-quality/claim-config.json`。
 
 # 项目上下文 V1.0
 
