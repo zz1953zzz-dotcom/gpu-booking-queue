@@ -9,13 +9,33 @@ $courseReport = Join-Path $courseLocal ('handoff-' + $courseStarted.ToString('yy
 $courseSource = Join-Path $courseRoot 'backend/config/course.toml'
 [IO.Directory]::CreateDirectory($courseReport) | Out-Null
 Copy-Item -LiteralPath $courseSource -Destination (Join-Path $courseReport 'course-start.toml')
-$courseManifest = Get-Content -Raw -Encoding UTF8 -LiteralPath (Join-Path $courseRoot 'MANIFEST.json') | ConvertFrom-Json
+$courseManifestPath = Join-Path $courseRoot 'MANIFEST.json'
+$courseCommit = $null
+$courseVersionSource = 'source snapshot'
+if (Test-Path -LiteralPath $courseManifestPath -PathType Leaf) {
+    $courseCommit = (Get-Content -Raw -Encoding UTF8 -LiteralPath $courseManifestPath | ConvertFrom-Json).source_commit
+    $courseVersionSource = 'course manifest'
+} elseif ((Test-Path -LiteralPath (Join-Path $courseRoot '.git')) -and (Get-Command git -ErrorAction SilentlyContinue)) {
+    $courseHead = & git -C $courseRoot rev-parse --verify HEAD
+    if ($LASTEXITCODE -eq 0) {
+        $courseCommit = $courseHead.Trim()
+        $courseVersionSource = 'Git HEAD'
+    }
+} else {
+    # git archive substitutes the commit in a source download.
+    $archiveHead = '$Format:%H$'
+    if ($archiveHead -match '^[a-f0-9]{40,64}$') {
+        $courseCommit = $archiveHead
+        $courseVersionSource = 'Git archive'
+    }
+}
 $courseMode = 'operator'
 if ($Rehearsal -or [Console]::IsInputRedirected) {$courseMode = 'rehearsal'}
 $courseStart = [ordered]@{
     status = 'INCOMPLETE'
     started_at = $courseStarted.ToString('o')
-    source_commit = $courseManifest.source_commit
+    source_commit = $courseCommit
+    source_version_origin = $courseVersionSource
     mode = $courseMode
     clean_runtime_at_start = $courseWasClean
     initial_log_bytes = 0
