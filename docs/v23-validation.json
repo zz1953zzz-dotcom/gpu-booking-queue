@@ -157,5 +157,14 @@
   },
   "source_repository_commit_during_recording": "e1143f64083e337969f51fc11b18d11624190d75",
   "delivery_refresh": "docs/latest-delivery-refresh.json",
-  "test_provenance_note": "This refresh re-recorded the real workflow and rebuilt the unchanged frontend; 95 UI, 56 core backend and 546 full backend retain their original evidence execution dates."
+  "test_provenance_note": "This refresh re-recorded the real workflow and rebuilt the unchanged frontend; 95 UI, 56 core backend and 546 full backend retain their original evidence execution dates.",
+  "course_delivery": {
+    "updated_at": "2026-12-02T15:18:18+08:00",
+    "scope": "Public repository and offline course handoff. The original recording hashes above keep their November 30 values. The delivery audit applies the following updated files.",
+    "preceding_release": "c7c58330f3d2328f27209213aa2a0c8def0b58b7",
+    "source_sha256": {
+      "readMe.docx": "993e4f2b414d2cd6a40e7adb1f3d3646a3873db41c9768bb7de061d80c2219c0",
+      "tools/verify-delivery.ps1": "9d51dceb0917fd53e4c5858998049a91d96a3c99ee312069a49556658eeb008e"
+    }
+  }
 }

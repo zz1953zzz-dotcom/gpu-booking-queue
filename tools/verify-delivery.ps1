@@ -31,8 +31,16 @@ if($gpuFailures -eq 0) {
     $gpuSql=Get-Content -LiteralPath (Join-Path $gpuRoot 'database/export-verification.json') -Raw -Encoding UTF8 | ConvertFrom-Json
     Check-Artifact 'Database SQL SHA256 matches restored snapshot' ((Get-DeliveryFileHash -LiteralPath (Join-Path $gpuRoot 'database/gpu_reservation_demo.sql') -Algorithm SHA256).Hash.ToLowerInvariant() -eq $gpuSql.snapshot_sha256)
     Check-Artifact 'Database schema SHA256 matches restored schema' ((Get-DeliveryFileHash -LiteralPath (Join-Path $gpuRoot 'database/schema.sql') -Algorithm SHA256).Hash.ToLowerInvariant() -eq $gpuSql.schema_sha256)
-    foreach($gpuFile in $gpuValidation.source_sha256.PSObject.Properties) {
-        Check-Artifact ('Source hash '+$gpuFile.Name) ((Get-DeliveryFileHash -LiteralPath (Join-Path $gpuRoot $gpuFile.Name) -Algorithm SHA256).Hash.ToLowerInvariant() -eq $gpuFile.Value)
+    $gpuExpectedSources = @{}
+    foreach ($gpuFile in $gpuValidation.source_sha256.PSObject.Properties) {
+        $gpuExpectedSources[$gpuFile.Name] = $gpuFile.Value
+    }
+    foreach ($gpuFile in $gpuValidation.course_delivery.source_sha256.PSObject.Properties) {
+        $gpuExpectedSources[$gpuFile.Name] = $gpuFile.Value
+    }
+    foreach ($gpuName in ($gpuExpectedSources.Keys | Sort-Object)) {
+        $gpuActualHash = (Get-DeliveryFileHash -LiteralPath (Join-Path $gpuRoot $gpuName)).Hash.ToLowerInvariant()
+        Check-Artifact ('Source hash ' + $gpuName) ($gpuActualHash -eq $gpuExpectedSources[$gpuName])
     }
     $gpuRootStatus=Get-DeliveryFileHash -LiteralPath (Join-Path $gpuRoot 'sprint-status.yaml') -Algorithm SHA256
     $gpuOriginalStatus=Get-DeliveryFileHash -LiteralPath (Join-Path $gpuRoot '_bmad-output/implementation-artifacts/sprint-status.yaml') -Algorithm SHA256
