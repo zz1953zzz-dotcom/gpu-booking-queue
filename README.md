@@ -1,10 +1,12 @@
 # 课题组 GPU 预约与排队系统
 
+**课程提交说明**见仓库根目录的 [readMe.docx](readMe.docx)。文档列出组长林建华（2601020039）及全体成员，说明小组怎样与 BMAD 智能体协作，以及如何按目录找到源码、测试和演示。
+
 本系统供组员查找 GPU、预约、登记使用、释放和排队，供管理员登记设备、预览维护冲突及协调安排。交付版本为 V2.3。课堂可以先播放 [38 秒测试与界面演示](demo/测试与UI演示.mp4)，完整功能见 [10 分钟系统录屏](demo/10分钟系统演示.mp4)。
 
 ## 在 Windows 上启动
 
-1. 完整解压同组的 `源码与测试.zip`，打开 `GPU课程工程`。安装 Python 3.14、Node.js 24（含 npm）、PostgreSQL 17，首次配置需联网安装项目锁定依赖与 Chromium。若路径较长，可解压到 `D:\GPU-Course` 后再进入工程。
+1. 从 GitHub 克隆仓库，或在 Code 菜单选择 Download ZIP 并完整解压。进入含 `readMe.docx`、`backend/`、`frontend/` 的工程根目录。使用课程单独分发的 `源码与测试.zip` 时进入 `GPU课程工程`。准备 Python 3.14、Node.js 24（含 npm）和 PostgreSQL 17，首次运行需联网安装锁定依赖与 Chromium。
 2. 双击根目录 `02-start-demo.cmd`。启动器建立本机隔离数据库，准备 3 个演示账号、2 台服务器、6 张 GPU 和 3 条预约。窗口显示 READY 后访问 `http://127.0.0.1:5173/`。
 3. 从本机首次启动生成的 `.local/demo-accounts.json` 获取演示账号与随机密码。以组员身份查 GPU、改期、释放或加入等待，以管理员身份进入设备台账和维护预览。关闭演示时在启动窗口按 Ctrl+C。
 4. 双击 `01-test.cmd` 快速测试，或 `04-full-test.cmd` 跑完整后端并做浏览器回归。`00-verify-delivery.cmd` 校验文件、SQL、成片与源码哈希。入口、判断标准以及原始报告位置见 [测试 README](tests/README.md)。
@@ -34,7 +36,7 @@
 
 ## 课程提交与实测范围
 
-规划规范位于 `_bmad-output/planning-artifacts`，故事卡、冲刺流转及复盘在 `_bmad-output/implementation-artifacts`。两个课程根文件为 `decision-log.md` 和 `retrospective.md`。Vue 前端、Django/DRF 后端和 PostgreSQL SQL 分别在 `frontend`、`backend` 与 `database`。完整工程内的 `process/gpu-system-v2.bundle` 可恢复本次提交和独立的原小组规划分支，恢复命令见 [小组贡献记录](docs/小组贡献记录.md)。
+规划规范位于 `_bmad-output/planning-artifacts`，故事卡、冲刺流转及复盘在 `_bmad-output/implementation-artifacts`。两个课程根文件为 `decision-log.md` 和 `retrospective.md`。Vue 前端、Django/DRF 后端和 PostgreSQL SQL 分别在 `frontend`、`backend` 与 `database`。GitHub 的提交历史可直接查看，原小组的 11 次规划提交保存在 `codex/team-planning-history`。离线分发的 `源码与测试.zip` 另附 `process/gpu-system-v2.bundle`，恢复命令见 [小组贡献记录](docs/小组贡献记录.md)。
 
 12 月 1 日 23:33:41 至 12 月 2 日 00:01:27（北京时间），从发布的源码包解压后运行完整入口，546 项后端用例全部通过（1,534.021 秒），真实 Chromium 的 95 个检查点全部通过（53.448 秒）。前端构建和请求恢复检查通过，临时测试库已移除。 [完整结果](tests/evidence/course-quality/full/result.json) · [浏览器回执](tests/evidence/course-quality/full/browser/run.json)
 

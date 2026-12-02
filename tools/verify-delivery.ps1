@@ -15,7 +15,11 @@ function Check-Artifact([string]$Name,[bool]$Pass) {
     if($Pass) {Write-Host ('PASS  '+$Name) -ForegroundColor Green}
     else {$script:gpuFailures++;Write-Host ('FAIL  '+$Name) -ForegroundColor Red}
 }
-$gpuRequired=@('frontend/src/App.vue','frontend/src/ReservationSchedule.vue','frontend/src/ModuleFinder.vue','frontend/public/fonts/NotoSansSC-Variable.ttf','frontend/src/ManagementTable.vue','frontend/dist/index.html','backend/manage.py','database/schema.sql','database/gpu_reservation_demo.sql','README.md','01-test.cmd','02-start-demo.cmd','03-export-database.cmd','04-full-test.cmd','sprint-status.yaml','iteration-plan.md','decision-log.md','retrospective.md','00-要求逐项验收.md','demo/10分钟系统演示.mp4','demo/video-verification.json','docs/v23-validation.json','process/gpu-system-v2.bundle')
+$gpuRequired=@('frontend/src/App.vue','frontend/src/ReservationSchedule.vue','frontend/src/ModuleFinder.vue','frontend/public/fonts/NotoSansSC-Variable.ttf','frontend/src/ManagementTable.vue','frontend/package-lock.json','backend/manage.py','database/schema.sql','database/gpu_reservation_demo.sql','README.md','01-test.cmd','02-start-demo.cmd','03-export-database.cmd','04-full-test.cmd','sprint-status.yaml','iteration-plan.md','decision-log.md','retrospective.md','00-要求逐项验收.md','demo/10分钟系统演示.mp4','demo/video-verification.json','docs/v23-validation.json','readMe.docx')
+# Offline course archives also ship the built frontend and a restorable Git bundle.
+if ((Test-Path -LiteralPath (Join-Path $gpuRoot 'MANIFEST.json')) -or (Test-Path -LiteralPath (Join-Path $gpuRoot 'process/gpu-system-v2.bundle'))) {
+    $gpuRequired += @('MANIFEST.json','frontend/dist/index.html','process/gpu-system-v2.bundle')
+}
 foreach($gpuName in $gpuRequired) {Check-Artifact $gpuName (Test-Path -LiteralPath (Join-Path $gpuRoot $gpuName) -PathType Leaf)}
 if($gpuFailures -eq 0) {
     $gpuValidation=Get-Content -LiteralPath (Join-Path $gpuRoot 'docs/v23-validation.json') -Raw -Encoding UTF8 | ConvertFrom-Json
@@ -36,7 +40,7 @@ if($gpuFailures -eq 0) {
 }
 Write-Host ''
 Write-Host 'This checks files and hashes. Run 01-test.cmd for actual API/browser tests.'
-Write-Host 'Team identities and human course experiments still require real team records.'
+Write-Host 'See readMe.docx for the roster and retrospective.md for the recorded experiment conditions.'
 if($gpuFailures -gt 0) {Write-Host ('DELIVERY AUDIT FAILED: '+$gpuFailures);exit 1}
 Write-Host 'DELIVERY ARTIFACT AUDIT PASS' -ForegroundColor Green
 exit 0
