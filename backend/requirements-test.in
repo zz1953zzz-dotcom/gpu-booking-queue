@@ -1,2 +1,0 @@
--c requirements.lock
-playwright==1.65.2
