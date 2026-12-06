@@ -1,0 +1,174 @@
+{
+  "story": "4.3",
+  "status": "PASS",
+  "covered": 27,
+  "criteria": {
+    "AC-4.3-01": {
+      "status": "PASS",
+      "postgresql_evidence": [
+        "root-final-native/test_ac01_02_13_14_15_real_report_original_use_future_booking_and_private_notification.json"
+      ]
+    },
+    "AC-4.3-02": {
+      "status": "PASS",
+      "postgresql_evidence": [
+        "root-final-native/test_ac01_02_13_14_15_real_report_original_use_future_booking_and_private_notification.json"
+      ]
+    },
+    "AC-4.3-03": {
+      "status": "PASS",
+      "postgresql_evidence": [
+        "root-final-native/test_ac03_07_09_10_16_to_19_21_repair_uses_old_order_new_window_and_original_request.json"
+      ]
+    },
+    "AC-4.3-04": {
+      "status": "PASS",
+      "postgresql_evidence": [
+        "root-final-native/test_ac04_07_20_21_maintenance_with_ready_allocation_at_1600.json",
+        "root-final-native/test_ac04_05_06_20_processing_at_1600_then_late_http_and_old_timeout.json"
+      ]
+    },
+    "AC-4.3-05": {
+      "status": "PASS",
+      "postgresql_evidence": [
+        "root-final-native/test_ac04_05_06_20_processing_at_1600_then_late_http_and_old_timeout.json"
+      ]
+    },
+    "AC-4.3-06": {
+      "status": "PASS",
+      "postgresql_evidence": [
+        "root-final-native/test_ac04_05_06_20_processing_at_1600_then_late_http_and_old_timeout.json"
+      ]
+    },
+    "AC-4.3-07": {
+      "status": "PASS",
+      "postgresql_evidence": [
+        "root-final-native/test_ac03_07_09_10_16_to_19_21_repair_uses_old_order_new_window_and_original_request.json",
+        "root-final-native/test_ac04_07_20_21_maintenance_with_ready_allocation_at_1600.json"
+      ]
+    },
+    "AC-4.3-08": {
+      "status": "PASS",
+      "postgresql_evidence": [
+        "root-final-native/test_ac08_release_and_verification_and_second_obstacle_then_latest_fit.json"
+      ]
+    },
+    "AC-4.3-09": {
+      "status": "PASS",
+      "postgresql_evidence": [
+        "root-final-native/test_ac03_07_09_10_16_to_19_21_repair_uses_old_order_new_window_and_original_request.json",
+        "root-final-native/test_ac08_release_and_verification_and_second_obstacle_then_latest_fit.json"
+      ]
+    },
+    "AC-4.3-10": {
+      "status": "PASS",
+      "postgresql_evidence": [
+        "root-final-native/test_ac03_07_09_10_16_to_19_21_repair_uses_old_order_new_window_and_original_request.json"
+      ]
+    },
+    "AC-4.3-11": {
+      "status": "PASS",
+      "postgresql_evidence": [
+        "root-final-native/test_q02_ac11_22_recovery_grace_real_start_and_exact_deadline.json"
+      ]
+    },
+    "AC-4.3-12": {
+      "status": "PASS",
+      "postgresql_evidence": [
+        "root-final-native/test_ac12_23_to_27_delayed_scan_original_http_alone_settles_interrupted_claim.json"
+      ]
+    },
+    "AC-4.3-13": {
+      "status": "PASS",
+      "postgresql_evidence": [
+        "root-final-native/test_ac01_02_13_14_15_real_report_original_use_future_booking_and_private_notification.json"
+      ]
+    },
+    "AC-4.3-14": {
+      "status": "PASS",
+      "postgresql_evidence": [
+        "root-final-native/test_ac01_02_13_14_15_real_report_original_use_future_booking_and_private_notification.json"
+      ]
+    },
+    "AC-4.3-15": {
+      "status": "PASS",
+      "postgresql_evidence": [
+        "root-final-native/test_ac01_02_13_14_15_real_report_original_use_future_booking_and_private_notification.json"
+      ]
+    },
+    "AC-4.3-16": {
+      "status": "PASS",
+      "postgresql_evidence": [
+        "root-final-native/test_ac03_07_09_10_16_to_19_21_repair_uses_old_order_new_window_and_original_request.json"
+      ]
+    },
+    "AC-4.3-17": {
+      "status": "PASS",
+      "postgresql_evidence": [
+        "root-final-native/test_ac03_07_09_10_16_to_19_21_repair_uses_old_order_new_window_and_original_request.json"
+      ]
+    },
+    "AC-4.3-18": {
+      "status": "PASS",
+      "postgresql_evidence": [
+        "root-final-native/test_ac03_07_09_10_16_to_19_21_repair_uses_old_order_new_window_and_original_request.json"
+      ]
+    },
+    "AC-4.3-19": {
+      "status": "PASS",
+      "postgresql_evidence": [
+        "root-final-native/test_ac03_07_09_10_16_to_19_21_repair_uses_old_order_new_window_and_original_request.json"
+      ]
+    },
+    "AC-4.3-20": {
+      "status": "PASS",
+      "postgresql_evidence": [
+        "root-final-native/test_ac04_07_20_21_maintenance_with_ready_allocation_at_1600.json",
+        "root-final-native/test_ac04_05_06_20_processing_at_1600_then_late_http_and_old_timeout.json"
+      ]
+    },
+    "AC-4.3-21": {
+      "status": "PASS",
+      "postgresql_evidence": [
+        "root-final-native/test_ac03_07_09_10_16_to_19_21_repair_uses_old_order_new_window_and_original_request.json",
+        "root-final-native/test_ac04_07_20_21_maintenance_with_ready_allocation_at_1600.json"
+      ]
+    },
+    "AC-4.3-22": {
+      "status": "PASS",
+      "postgresql_evidence": [
+        "root-final-native/test_q02_ac11_22_recovery_grace_real_start_and_exact_deadline.json"
+      ]
+    },
+    "AC-4.3-23": {
+      "status": "PASS",
+      "postgresql_evidence": [
+        "root-final-native/test_ac12_23_to_27_delayed_scan_original_http_alone_settles_interrupted_claim.json"
+      ]
+    },
+    "AC-4.3-24": {
+      "status": "PASS",
+      "postgresql_evidence": [
+        "root-final-native/test_ac12_23_to_27_delayed_scan_original_http_alone_settles_interrupted_claim.json"
+      ]
+    },
+    "AC-4.3-25": {
+      "status": "PASS",
+      "postgresql_evidence": [
+        "root-final-native/test_ac12_23_to_27_delayed_scan_original_http_alone_settles_interrupted_claim.json"
+      ]
+    },
+    "AC-4.3-26": {
+      "status": "PASS",
+      "postgresql_evidence": [
+        "root-final-native/test_ac12_23_to_27_delayed_scan_original_http_alone_settles_interrupted_claim.json"
+      ]
+    },
+    "AC-4.3-27": {
+      "status": "PASS",
+      "postgresql_evidence": [
+        "root-final-native/test_ac12_23_to_27_delayed_scan_original_http_alone_settles_interrupted_claim.json"
+      ]
+    }
+  }
+}

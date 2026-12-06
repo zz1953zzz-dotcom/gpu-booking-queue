@@ -1,0 +1,346 @@
+{
+  "story": "2.4",
+  "acceptance": "AC-2.4-09",
+  "measured_at": "2026-11-17T03:17:24.204651+00:00",
+  "postgresql": "PostgreSQL 17.12 on x86_64-windows, compiled by msvc-19.44.35229, 64-bit",
+  "django": "5.2.19",
+  "transport": "Uvicorn HTTP on loopback",
+  "rounds": [
+    {
+      "round": 1,
+      "mode_order": [
+        "scheduled",
+        "change"
+      ],
+      "maintenance_added_before_unlock": false,
+      "gpu_wait_observed": true,
+      "pending_before_unlock": [
+        {
+          "sequence": 1,
+          "mode": "scheduled",
+          "status": "PROCESSING",
+          "uuid": "981fa303-c969-49b1-8124-9da8274afdb8"
+        },
+        {
+          "sequence": 2,
+          "mode": "change",
+          "status": "PROCESSING",
+          "uuid": "3c60d552-aed3-45b8-a330-85f2f3291c47"
+        }
+      ],
+      "source_gpu_id": 9,
+      "target_gpu_id": 10,
+      "original_reservation_id": 7,
+      "post_commit_original_gpu_id": 9,
+      "one_effective_reservation_id": 8,
+      "original_period_visible_gpu_ids": [
+        9
+      ],
+      "target_period_visible_gpu_ids": [
+        10
+      ],
+      "results": [
+        {
+          "http_status": 200,
+          "request_id": "981fa303-c969-49b1-8124-9da8274afdb8",
+          "sequence": 1,
+          "code": "RESERVATION_CONFIRMED",
+          "message": "预约已确认",
+          "reservation": {
+            "id": 8,
+            "device_id": 10,
+            "server": "Story 2.4 fixture 9a784be0",
+            "gpu_identifier": "GPU-B",
+            "start_at": "2026-11-17T05:17:00+00:00",
+            "end_at": "2026-11-17T06:17:00+00:00"
+          }
+        },
+        {
+          "http_status": 409,
+          "request_id": "3c60d552-aed3-45b8-a330-85f2f3291c47",
+          "sequence": 2,
+          "code": "RESERVATION_CHANGE_REJECTED",
+          "reason_code": "RESERVATION_OVERLAP",
+          "message": "与已确认预约重叠",
+          "conflicts": [
+            {
+              "code": "RESERVATION_OVERLAP",
+              "message": "与已确认预约重叠",
+              "overlap": {
+                "start_at": "2026-11-17T05:17:00+00:00",
+                "end_at": "2026-11-17T06:17:00+00:00"
+              }
+            }
+          ]
+        }
+      ],
+      "final_receipts": [
+        {
+          "sequence": 1,
+          "mode": "scheduled",
+          "status": "CONFIRMED",
+          "uuid": "981fa303-c969-49b1-8124-9da8274afdb8"
+        },
+        {
+          "sequence": 2,
+          "mode": "change",
+          "status": "REJECTED",
+          "uuid": "3c60d552-aed3-45b8-a330-85f2f3291c47"
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "mode_order": [
+        "change",
+        "scheduled"
+      ],
+      "maintenance_added_before_unlock": false,
+      "gpu_wait_observed": true,
+      "pending_before_unlock": [
+        {
+          "sequence": 1,
+          "mode": "change",
+          "status": "PROCESSING",
+          "uuid": "decea40a-4854-48dd-b242-3ca388708f77"
+        },
+        {
+          "sequence": 2,
+          "mode": "scheduled",
+          "status": "PROCESSING",
+          "uuid": "f333df5a-54a0-49fe-80c8-c1c19511a080"
+        }
+      ],
+      "source_gpu_id": 11,
+      "target_gpu_id": 12,
+      "original_reservation_id": 9,
+      "post_commit_original_gpu_id": 12,
+      "one_effective_reservation_id": 9,
+      "original_period_visible_gpu_ids": [],
+      "target_period_visible_gpu_ids": [
+        12
+      ],
+      "results": [
+        {
+          "http_status": 200,
+          "request_id": "decea40a-4854-48dd-b242-3ca388708f77",
+          "sequence": 1,
+          "code": "RESERVATION_CHANGED",
+          "message": "预约已修改",
+          "reservation": {
+            "id": 9,
+            "device_id": 12,
+            "server": "Story 2.4 fixture 96b4d741",
+            "gpu_identifier": "GPU-B",
+            "start_at": "2026-11-17T08:17:00+00:00",
+            "end_at": "2026-11-17T09:17:00+00:00",
+            "version": 2,
+            "status": "CONFIRMED",
+            "can_edit": true,
+            "min_memory_gb": "16.5"
+          }
+        },
+        {
+          "http_status": 409,
+          "request_id": "f333df5a-54a0-49fe-80c8-c1c19511a080",
+          "sequence": 2,
+          "code": "RESERVATION_REJECTED",
+          "reason_code": "RESERVATION_OVERLAP",
+          "message": "与已确认预约重叠",
+          "conflicts": [
+            {
+              "code": "RESERVATION_OVERLAP",
+              "message": "与已确认预约重叠",
+              "overlap": {
+                "start_at": "2026-11-17T08:17:00+00:00",
+                "end_at": "2026-11-17T09:17:00+00:00"
+              }
+            }
+          ]
+        }
+      ],
+      "final_receipts": [
+        {
+          "sequence": 1,
+          "mode": "change",
+          "status": "CONFIRMED",
+          "uuid": "decea40a-4854-48dd-b242-3ca388708f77"
+        },
+        {
+          "sequence": 2,
+          "mode": "scheduled",
+          "status": "REJECTED",
+          "uuid": "f333df5a-54a0-49fe-80c8-c1c19511a080"
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "mode_order": [
+        "scheduled",
+        "change"
+      ],
+      "maintenance_added_before_unlock": true,
+      "gpu_wait_observed": true,
+      "pending_before_unlock": [
+        {
+          "sequence": 1,
+          "mode": "scheduled",
+          "status": "PROCESSING",
+          "uuid": "484256a2-4f63-4714-9164-a70b4a2c2c6b"
+        },
+        {
+          "sequence": 2,
+          "mode": "change",
+          "status": "PROCESSING",
+          "uuid": "b662c1f4-54da-46d9-9173-fd01b962ac63"
+        }
+      ],
+      "source_gpu_id": 13,
+      "target_gpu_id": 14,
+      "original_reservation_id": 10,
+      "post_commit_original_gpu_id": 14,
+      "one_effective_reservation_id": 10,
+      "original_period_visible_gpu_ids": [],
+      "target_period_visible_gpu_ids": [
+        14
+      ],
+      "results": [
+        {
+          "http_status": 409,
+          "request_id": "484256a2-4f63-4714-9164-a70b4a2c2c6b",
+          "sequence": 1,
+          "code": "RESERVATION_REJECTED",
+          "reason_code": "MAINTENANCE",
+          "message": "设备维护",
+          "conflicts": [
+            {
+              "code": "MAINTENANCE",
+              "message": "设备维护",
+              "overlap": {
+                "start_at": "2026-11-17T12:47:00+00:00",
+                "end_at": "2026-11-17T12:57:00+00:00"
+              }
+            }
+          ]
+        },
+        {
+          "http_status": 200,
+          "request_id": "b662c1f4-54da-46d9-9173-fd01b962ac63",
+          "sequence": 2,
+          "code": "RESERVATION_CHANGED",
+          "message": "预约已修改",
+          "reservation": {
+            "id": 10,
+            "device_id": 14,
+            "server": "Story 2.4 fixture fdc2148d",
+            "gpu_identifier": "GPU-B",
+            "start_at": "2026-11-17T11:17:00+00:00",
+            "end_at": "2026-11-17T12:17:00+00:00",
+            "version": 2,
+            "status": "CONFIRMED",
+            "can_edit": true,
+            "min_memory_gb": "16.5"
+          }
+        }
+      ],
+      "final_receipts": [
+        {
+          "sequence": 1,
+          "mode": "scheduled",
+          "status": "REJECTED",
+          "uuid": "484256a2-4f63-4714-9164-a70b4a2c2c6b"
+        },
+        {
+          "sequence": 2,
+          "mode": "change",
+          "status": "CONFIRMED",
+          "uuid": "b662c1f4-54da-46d9-9173-fd01b962ac63"
+        }
+      ]
+    },
+    {
+      "round": 4,
+      "mode_order": [
+        "change",
+        "scheduled"
+      ],
+      "maintenance_added_before_unlock": true,
+      "gpu_wait_observed": true,
+      "pending_before_unlock": [
+        {
+          "sequence": 1,
+          "mode": "change",
+          "status": "PROCESSING",
+          "uuid": "6f29ada0-71af-439a-a872-5e4f8e0d198e"
+        },
+        {
+          "sequence": 2,
+          "mode": "scheduled",
+          "status": "PROCESSING",
+          "uuid": "390392cf-883b-45f4-a76a-649157c6b81a"
+        }
+      ],
+      "source_gpu_id": 15,
+      "target_gpu_id": 16,
+      "original_reservation_id": 11,
+      "post_commit_original_gpu_id": 15,
+      "one_effective_reservation_id": 12,
+      "original_period_visible_gpu_ids": [
+        15
+      ],
+      "target_period_visible_gpu_ids": [
+        16
+      ],
+      "results": [
+        {
+          "http_status": 409,
+          "request_id": "6f29ada0-71af-439a-a872-5e4f8e0d198e",
+          "sequence": 1,
+          "code": "RESERVATION_CHANGE_REJECTED",
+          "reason_code": "MAINTENANCE",
+          "message": "设备维护",
+          "conflicts": [
+            {
+              "code": "MAINTENANCE",
+              "message": "设备维护",
+              "overlap": {
+                "start_at": "2026-11-17T15:47:00+00:00",
+                "end_at": "2026-11-17T15:57:00+00:00"
+              }
+            }
+          ]
+        },
+        {
+          "http_status": 200,
+          "request_id": "390392cf-883b-45f4-a76a-649157c6b81a",
+          "sequence": 2,
+          "code": "RESERVATION_CONFIRMED",
+          "message": "预约已确认",
+          "reservation": {
+            "id": 12,
+            "device_id": 16,
+            "server": "Story 2.4 fixture 686b697d",
+            "gpu_identifier": "GPU-B",
+            "start_at": "2026-11-17T14:17:00+00:00",
+            "end_at": "2026-11-17T15:17:00+00:00"
+          }
+        }
+      ],
+      "final_receipts": [
+        {
+          "sequence": 1,
+          "mode": "change",
+          "status": "REJECTED",
+          "uuid": "6f29ada0-71af-439a-a872-5e4f8e0d198e"
+        },
+        {
+          "sequence": 2,
+          "mode": "scheduled",
+          "status": "CONFIRMED",
+          "uuid": "390392cf-883b-45f4-a76a-649157c6b81a"
+        }
+      ]
+    }
+  ]
+}

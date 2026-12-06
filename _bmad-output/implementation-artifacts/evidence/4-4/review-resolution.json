@@ -1,0 +1,22 @@
+{
+ "status":"PASS",
+ "all_required_layers_returned":true,
+ "failed_layers":[],
+ "active_acceptance_issues":0,
+ "decision_needed":0,
+ "individually_triaged_findings":37,
+ "rounds":[
+  {"workflow":"bmad-build","round":0,"individual_findings":13,"fixed_members":9,"rejected":1,"deferred":3,"source":"story44-build-review.diff"},
+  {"workflow":"bmad-build","round":1,"individual_findings":12,"fixed_members":7,"rejected":3,"carried_deferred":2,"source":"story44-build-review-loop1.diff"},
+  {"workflow":"bmad-code-review","round":1,"individual_findings":12,"patch_groups_fixed":4,"rejected":5,"deferred":3,"source":"story44-code-review.diff","edge_result":"[]"}
+ ],
+ "targeted_independent_confirmation":{
+  "review44_acceptance":"A01/C01/C04 source and tests verified; no outstanding acceptance issue",
+  "review44_gap":"mark and negative-only wait clock floors isolated; two raw JSON traces and31-test log checked",
+  "C04_utf8_addendum":"Python accepts lone-surrogate date separators; added UTF8 check and real HTTP matrix passed. Raw illegal payload retained using JSON ASCII escapes."
+ },
+ "source_frozen_at_final_tests":"story44-final-test-start.json",
+ "standing_authorization":"User explicitly authorized fixing acceptance issues and rerunning; no extra approval required",
+ "story_outcome":"review pending user acceptance",
+ "deferred_areas":["historical SQL/read budget","historical list size/pagination budget","shared admin/account lock wait budget","pre-existing damaged-cache safe reconciliation UI"]
+}

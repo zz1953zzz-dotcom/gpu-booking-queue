@@ -1,0 +1,169 @@
+{
+  "chromium": "159.0.8154.6",
+  "timeline": [],
+  "database": {
+    "DeviceWait": [
+      {
+        "id": 5,
+        "device_id": 10,
+        "user_id": 10,
+        "status": "READY",
+        "registered_at": "2026-12-31 05:05:00+00:00",
+        "sequence": 1,
+        "duration_minutes": 30
+      }
+    ],
+    "ClaimAllocation": [
+      {
+        "id": 5,
+        "wait_id": 5,
+        "hold_id": 5,
+        "visible_at": "2026-12-31 05:06:01.032618+00:00",
+        "expires_at": "2026-12-31 05:16:01.032618+00:00",
+        "window_seconds": 600,
+        "eligible_since": "2026-12-31 05:06:00+00:00",
+        "active": true,
+        "received_at": null,
+        "processing_deadline": null,
+        "decided_at": null,
+        "outcome": "",
+        "result": null
+      }
+    ],
+    "ClaimHold": [
+      {
+        "id": 5,
+        "device_id": 10,
+        "user_id": 10,
+        "start_at": "2026-12-31 05:06:01.032618+00:00",
+        "end_at": "2026-12-31 05:46:01.032618+00:00",
+        "visible_at": "2026-12-31 05:06:01.032618+00:00",
+        "expires_at": "2026-12-31 05:16:01.032618+00:00",
+        "status": "READY",
+        "processing_started_at": null,
+        "processing_deadline_at": null,
+        "person_visible_to_group": false
+      }
+    ],
+    "ClaimNotification": [
+      {
+        "id": 4,
+        "allocation_id": 5,
+        "recipient_id": 10,
+        "visible_at": "2026-12-31 05:06:01.032618+00:00"
+      }
+    ],
+    "DeviceUseReleaseMatch": [
+      {
+        "id": 4,
+        "usage_id": 4,
+        "created_at": "2026-12-31 05:06:00+00:00",
+        "ready_at": "2026-12-31 05:06:00+00:00"
+      }
+    ],
+    "MatchHandoff": [
+      {
+        "id": 7,
+        "device_id": 10,
+        "release_event_id": null,
+        "cancellation_event_id": null,
+        "application_event_id": null,
+        "wait_cancellation_event_id": null,
+        "candidate_id": 5,
+        "checked_at": "2026-12-31 05:06:01.032618+00:00",
+        "attempts": 1,
+        "result": {
+          "code": "CLAIM_PUBLISHED",
+          "hold_id": 5,
+          "skipped": [],
+          "allocated": true,
+          "checked_at": "2026-12-31T05:06:01.032618+00:00",
+          "expires_at": "2026-12-31T05:16:01.032618+00:00",
+          "gap_end_at": "2026-12-31T06:07:00+00:00",
+          "visible_at": "2026-12-31T05:06:01.032618+00:00",
+          "candidate_id": 5,
+          "gap_start_at": "2026-12-31T05:06:01.032618+00:00",
+          "allocation_id": 5,
+          "eligible_since": "2026-12-31T05:06:00+00:00",
+          "window_seconds": 600,
+          "notification_id": 4
+        },
+        "allocation_id": 5,
+        "eligible_since": "2026-12-31 05:06:00+00:00"
+      },
+      {
+        "id": 8,
+        "device_id": 10,
+        "release_event_id": 4,
+        "cancellation_event_id": null,
+        "application_event_id": null,
+        "wait_cancellation_event_id": null,
+        "candidate_id": 5,
+        "checked_at": "2026-12-31 05:06:01.032618+00:00",
+        "attempts": 1,
+        "result": {
+          "code": "CLAIM_PUBLISHED",
+          "hold_id": 5,
+          "skipped": [],
+          "allocated": true,
+          "checked_at": "2026-12-31T05:06:01.032618+00:00",
+          "expires_at": "2026-12-31T05:16:01.032618+00:00",
+          "gap_end_at": "2026-12-31T06:07:00+00:00",
+          "visible_at": "2026-12-31T05:06:01.032618+00:00",
+          "candidate_id": 5,
+          "gap_start_at": "2026-12-31T05:06:01.032618+00:00",
+          "allocation_id": 5,
+          "eligible_since": "2026-12-31T05:06:00+00:00",
+          "window_seconds": 600,
+          "notification_id": 4
+        },
+        "allocation_id": 5,
+        "eligible_since": "2026-12-31 05:06:00+00:00"
+      }
+    ],
+    "DeviceUse": [
+      {
+        "id": 4,
+        "allocation_id": null,
+        "device_id": 10,
+        "user_id": 10,
+        "start_at": "2026-12-31 03:06:00+00:00",
+        "end_at": "2026-12-31 04:06:00+00:00",
+        "initial_confirmed_end_at": null,
+        "estimated_end_at": null,
+        "estimate_updated_at": null,
+        "released_at": "2026-12-31 05:06:00+00:00",
+        "release_pending_verification": false,
+        "release_verified_at": null,
+        "reservation_id": null
+      }
+    ],
+    "Reservation": [
+      {
+        "id": 4,
+        "device_id": 10,
+        "user_id": 11,
+        "start_at": "2026-12-31 06:07:00+00:00",
+        "end_at": "2026-12-31 07:07:00+00:00",
+        "status": "CONFIRMED",
+        "person_visible_to_group": false,
+        "version": 1,
+        "started_at": null,
+        "min_memory_gb": null,
+        "cancelled_at": null,
+        "cancellation_result": null,
+        "registration_deadline": null,
+        "recovery_at": null,
+        "start_decided_at": null,
+        "start_reasons": []
+      }
+    ],
+    "ScheduledApplication": []
+  },
+  "allocation_id": 5,
+  "positive_at": 187318.9633414,
+  "negative_at": 187321.4029856,
+  "held_followup_lists": 1,
+  "no_followup_list_response_released": true,
+  "local_monotonic_crossed_deadline": true
+}

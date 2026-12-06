@@ -1,0 +1,72 @@
+Creating test database for alias 'default' ('test34_review2_browser_f5550402')...
+
+Found 19 test(s).
+Operations to perform:
+  Synchronize unmigrated apps: accounts, rest_framework
+  Apply all migrations: auth, contenttypes, devices, sessions
+Synchronizing apps without migrations:
+  Creating tables...
+    Running deferred SQL...
+Running migrations:
+  Applying contenttypes.0001_initial... OK
+  Applying contenttypes.0002_remove_content_type_name... OK
+  Applying auth.0001_initial... OK
+  Applying auth.0002_alter_permission_name_max_length... OK
+  Applying auth.0003_alter_user_email_max_length... OK
+  Applying auth.0004_alter_user_username_opts... OK
+  Applying auth.0005_alter_user_last_login_null... OK
+  Applying auth.0006_require_contenttypes_0002... OK
+  Applying auth.0007_alter_validators_add_error_messages... OK
+  Applying auth.0008_alter_user_username_max_length... OK
+  Applying auth.0009_alter_user_last_name_max_length... OK
+  Applying auth.0010_alter_group_name_max_length... OK
+  Applying auth.0011_update_proxy_permissions... OK
+  Applying auth.0012_alter_user_first_name_max_length... OK
+  Applying devices.0001_initial... OK
+  Applying devices.0002_availability_facts... OK
+  Applying devices.0003_availability_integrity... OK
+  Applying devices.0004_scheduled_application... OK
+  Applying devices.0005_immediate_application... OK
+  Applying devices.0006_reservation_change... OK
+  Applying devices.0007_reservation_cancellation... OK
+  Applying devices.0008_reservation_start... OK
+  Applying devices.0009_start_contact_references... OK
+  Applying devices.0010_device_use_release_match... OK
+  Applying devices.0011_deviceuse_initial_confirmed_end_at_and_more... OK
+  Applying devices.0012_notification... OK
+  Applying devices.0013_pendingadminreminder... OK
+  Applying devices.0014_application_recovery... OK
+  Applying devices.0015_recovery_fence... OK
+  Applying devices.0016_durable_recovery_timeout... OK
+  Applying devices.0017_wait_registration... OK
+  Applying devices.0018_gap_match_handoff... OK
+  Applying devices.0019_claim_publication... OK
+  Applying devices.0020_claim_confirmation... OK
+test_contradictory_detail_results_and_processing_states_are_rejected (__main__.BrowserClaimTests.test_contradictory_detail_results_and_processing_states_are_rejected) ... ok
+test_corrupted_success_before_visible_keeps_unknown_original_lookup (__main__.BrowserClaimTests.test_corrupted_success_before_visible_keeps_unknown_original_lookup) ... ok
+test_corrupted_success_outside_known_receive_bounds_remains_unconfirmed (__main__.BrowserClaimTests.test_corrupted_success_outside_known_receive_bounds_remains_unconfirmed) ... ok
+test_damaged_receipt_is_unknown_until_original_query (__main__.BrowserClaimTests.test_damaged_receipt_is_unknown_until_original_query) ... ok
+test_known_pending_bounds_survive_reload_and_reject_changed_deadline_detail (__main__.BrowserClaimTests.test_known_pending_bounds_survive_reload_and_reject_changed_deadline_detail) ... ok
+test_late_old_identity_claim_response_cannot_restore_success_surface (__main__.BrowserClaimTests.test_late_old_identity_claim_response_cannot_restore_success_surface) ... ok
+test_lost_pending_then_timeout_new_allocation_reload_recovers_original_without_second_use (__main__.BrowserClaimTests.test_lost_pending_then_timeout_new_allocation_reload_recovers_original_without_second_use) ... ok
+test_lost_response_query_recovers_original_use_and_preserves_inputs (__main__.BrowserClaimTests.test_lost_response_query_recovers_original_use_and_preserves_inputs) ... ok
+test_lost_response_retry_uses_same_allocation_without_second_usage (__main__.BrowserClaimTests.test_lost_response_retry_uses_same_allocation_without_second_usage) ... ok
+test_lost_success_reload_then_query_preserves_original_allocation_and_usage (__main__.BrowserClaimTests.test_lost_success_reload_then_query_preserves_original_allocation_and_usage) ... ok
+test_original_receipt_after_extension_and_release_does_not_claim_current_usage (__main__.BrowserClaimTests.test_original_receipt_after_extension_and_release_does_not_claim_current_usage) ... ok
+test_real_202_immediately_shows_processing_then_polls_original_terminal (__main__.BrowserClaimTests.test_real_202_immediately_shows_processing_then_polls_original_terminal) ... ok
+test_real_business_rejection_refreshes_old_hold_and_navigates_next_original_order_candidate (__main__.BrowserClaimTests.test_real_business_rejection_refreshes_old_hold_and_navigates_next_original_order_candidate) ... ok
+test_rejected_receipt_with_usage_is_unknown_without_fake_usage (__main__.BrowserClaimTests.test_rejected_receipt_with_usage_is_unknown_without_fake_usage) ... ok
+test_same_allocation_read_inflight_and_failure_withdraw_claim_action_but_keep_lookup (__main__.BrowserClaimTests.test_same_allocation_read_inflight_and_failure_withdraw_claim_action_but_keep_lookup) ... ok
+test_success_refreshes_usage_and_keeps_full_original_duration (__main__.BrowserClaimTests.test_success_refreshes_usage_and_keeps_full_original_duration) ... ok
+test_success_requery_converts_hold_to_actual_use_and_keeps_search_inputs (__main__.BrowserClaimTests.test_success_requery_converts_hold_to_actual_use_and_keeps_search_inputs) ... ok
+test_switching_allocation_failure_cannot_mix_previous_receipt_with_new_detail (__main__.BrowserClaimTests.test_switching_allocation_failure_cannot_mix_previous_receipt_with_new_detail) ... ok
+test_unresolved_claim_cache_is_account_scoped_and_damaged_entry_keeps_valid_lookup (__main__.BrowserClaimTests.test_unresolved_claim_cache_is_account_scoped_and_damaged_entry_keeps_valid_lookup) ... ok
+
+----------------------------------------------------------------------
+Ran 19 tests in 112.874s
+
+OK
+Destroying test database for alias 'default' ('test34_review2_browser_f5550402')...
+
+  Applying sessions.0001_initial... OK
+System check identified no issues (0 silenced).

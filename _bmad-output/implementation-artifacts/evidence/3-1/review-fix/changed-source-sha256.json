@@ -1,0 +1,30 @@
+[
+  {
+    "Path": "C:\\Users\\chenyuren\\Downloads\\bmad-course(9)\\bmad-course\\backend\\devices\\waiting.py",
+    "Hash": "3E16E5D5C8887645E81C19B0B12FCB04FDB13463B56B90ADBA096ECF78DB1F16"
+  },
+  {
+    "Path": "C:\\Users\\chenyuren\\Downloads\\bmad-course(9)\\bmad-course\\backend\\devices\\views.py",
+    "Hash": "281B0C6C9BD2008E1DBD3B6B32585B8D48323BC3660B80C876363E2FAE8F609E"
+  },
+  {
+    "Path": "C:\\Users\\chenyuren\\Downloads\\bmad-course(9)\\bmad-course\\backend\\devices\\test_waiting.py",
+    "Hash": "AC89798F8D7A5CB664244EB0D5DE4CDEA3D2D7CE7A192DF4EC7E240D5CD2EE4A"
+  },
+  {
+    "Path": "C:\\Users\\chenyuren\\Downloads\\bmad-course(9)\\bmad-course\\frontend\\src\\api.js",
+    "Hash": "650B787DDF1AC48D52DC0F459ED7B107E2DE385EE0B0933C618CF18B2BAD873B"
+  },
+  {
+    "Path": "C:\\Users\\chenyuren\\Downloads\\bmad-course(9)\\bmad-course\\frontend\\src\\WaitPanel.vue",
+    "Hash": "7EBAF6DAE481637C00FC4789DD06CF563604D02B8F12AEEE29AEC02AD53BEF96"
+  },
+  {
+    "Path": "C:\\Users\\chenyuren\\Downloads\\bmad-course(9)\\bmad-course\\frontend\\src\\DeviceSearch.vue",
+    "Hash": "5B64DAD19135AED58F522A5A19081D4D70DD704AE54552B0925882CD61E16E12"
+  },
+  {
+    "Path": "C:\\Users\\chenyuren\\Downloads\\bmad-course(9)\\bmad-course\\frontend\\tests\\browser_waiting.py",
+    "Hash": "20D87F90E737F57AA2962EB59836D0DA2C7E709BC98F199D8C9090548310373E"
+  }
+]

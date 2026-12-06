@@ -1,0 +1,367 @@
+{
+  "故事": "2.7",
+  "日期": "2026-11-18",
+  "环境": {
+    "PostgreSQL": "17.12",
+    "Chromium": "159.0.8154.6",
+    "时间": "业务时钟受控，接口、锁与会话为真实 PostgreSQL/HTTP"
+  },
+  "回归": {
+    "service-final.log": {
+      "通过数": 34,
+      "耗时秒": 15.193,
+      "测试": [
+        "test_admin_fill_keeps_device_identity_in_member_search",
+        "test_bad_parameters_and_date_overflow",
+        "test_decimal_minimum_and_missing_memory",
+        "test_duration_and_advance_are_notices",
+        "test_each_role_can_search_without_token_but_only_admins_manage",
+        "test_empty_registry",
+        "test_exact_start_and_application_boundaries",
+        "test_immediate_start_uses_each_requests_actual_clock",
+        "test_missing_and_expired_session_and_unsupported_method",
+        "test_no_known_match_with_and_without_missing_memory",
+        "test_only_missing_records_are_listed_without_false_empty_notice",
+        "test_past_and_zero_memory_are_field_errors",
+        "test_removing_last_role_expires_the_session",
+        "test_scheduled_crosses_year",
+        "test_concurrent_release_replays_single_result_on_independent_connections",
+        "test_current_hold_and_future_maintenance_clip_handoff_window",
+        "test_estimate_empty_updated_and_cleared_preserves_period_and_quota",
+        "test_immediate_use_can_release_at_confirmed_start_without_a_task",
+        "test_legacy_release_keeps_timestamp_and_event_failure_rolls_back",
+        "test_only_bound_member_owner_can_read_or_mutate",
+        "test_overdue_use_can_release_and_clear_handoff_obstruction",
+        "test_release_checks_current_membership_after_waiting_for_gpu",
+        "test_release_exact_time_replays_and_search_keeps_next_reservation",
+        "test_release_preserves_linked_reservation",
+        "test_release_saves_waiting_match_when_handoff_blocked",
+        "test_database_rejects_estimates_without_update_timestamp",
+        "test_database_rejects_invalid_hold_processing_timestamps",
+        "test_estimate_staleness_uses_configured_boundary",
+        "test_fault_recovery_and_corresponding_contacts",
+        "test_hold_effectiveness_at_query_time_and_processing_deadline",
+        "test_inventory_and_facts_share_one_committed_snapshot",
+        "test_risk_queries_are_batched_across_all_matching_devices",
+        "test_status_priority_preserves_all_match_ids_and_reasons",
+        "test_use_estimate_conditions_and_actual_release"
+      ]
+    },
+    "browser-verified.log": {
+      "通过数": 7,
+      "耗时秒": 51.423,
+      "测试": [
+        "test_clear_estimate_keeps_confirmed_period_and_actual_occupancy",
+        "test_concurrent_http_releases_return_one_original_result",
+        "test_estimate_changes_independent_fields_and_group_search",
+        "test_estimate_overwrites_existing_value_and_updates_group_search",
+        "test_refresh_after_lost_release_updates_linked_reservation",
+        "test_refresh_updates_untouched_estimate_editor",
+        "test_release_with_lost_response_replays_original_and_preserves_next_reservation"
+      ]
+    }
+  },
+  "Chromium回执": [
+    {
+      "case": "test_clear_estimate_keeps_confirmed_period_and_actual_occupancy",
+      "cleared": {
+        "id": 1,
+        "reservation_id": null,
+        "device_id": 1,
+        "server": "服务器 A",
+        "gpu_identifier": "GPU-A",
+        "status": "IN_USE",
+        "estimated_end_at": null,
+        "estimate_updated_at": "2026-12-31T07:10:00+00:00",
+        "start_at": "2026-12-31T06:00:00+00:00",
+        "end_at": "2026-12-31T08:00:00+00:00",
+        "released_at": null,
+        "release_event_id": null,
+        "release_ready_at": null,
+        "remaining_extension_minutes": 360
+      },
+      "availability": {
+        "status": "CONFLICT",
+        "label": "存在已登记冲突",
+        "waiting_count": 0,
+        "reasons": [
+          {
+            "code": "USE_OVERLAP",
+            "status": "CONFLICT",
+            "message": "与当前用卡的确认时段重叠",
+            "person": {
+              "id": 1,
+              "name": "story11-member"
+            },
+            "contact": {
+              "user_id": 1,
+              "name": "story11-member",
+              "value": null
+            },
+            "period": {
+              "start_at": "2026-12-31T06:00:00+00:00",
+              "end_at": "2026-12-31T08:00:00+00:00"
+            },
+            "estimated_end_at": null,
+            "estimate_updated_at": "2026-12-31T07:10:00+00:00",
+            "overlap": {
+              "start_at": "2026-12-31T07:10:00+00:00",
+              "end_at": "2026-12-31T07:40:00+00:00"
+            }
+          },
+          {
+            "code": "ESTIMATE_MISSING",
+            "status": "NEEDS_CONFIRMATION",
+            "message": "未填写，需联系确认",
+            "person": {
+              "id": 1,
+              "name": "story11-member"
+            },
+            "contact": {
+              "user_id": 1,
+              "name": "story11-member",
+              "value": null
+            },
+            "period": {
+              "start_at": "2026-12-31T06:00:00+00:00",
+              "end_at": "2026-12-31T08:00:00+00:00"
+            },
+            "estimated_end_at": null,
+            "estimate_updated_at": "2026-12-31T07:10:00+00:00"
+          }
+        ],
+        "handoff_window": null
+      }
+    },
+    {
+      "case": "test_concurrent_http_releases_return_one_original_result",
+      "responses": [
+        [
+          200,
+          {
+            "code": "USE_RELEASED",
+            "message": "已登记释放",
+            "usage": {
+              "id": 2,
+              "reservation_id": null,
+              "device_id": 4,
+              "server": "服务器 A",
+              "gpu_identifier": "GPU-A",
+              "status": "RELEASED",
+              "estimated_end_at": null,
+              "estimate_updated_at": null,
+              "start_at": "2026-12-31T06:00:00+00:00",
+              "end_at": "2026-12-31T08:00:00+00:00",
+              "released_at": "2026-12-31T07:30:00+00:00",
+              "release_event_id": 1,
+              "release_ready_at": "2026-12-31T07:30:00+00:00",
+              "remaining_extension_minutes": 360
+            }
+          }
+        ],
+        [
+          200,
+          {
+            "code": "USE_RELEASED",
+            "message": "已登记释放",
+            "usage": {
+              "id": 2,
+              "reservation_id": null,
+              "device_id": 4,
+              "server": "服务器 A",
+              "gpu_identifier": "GPU-A",
+              "status": "RELEASED",
+              "estimated_end_at": null,
+              "estimate_updated_at": null,
+              "start_at": "2026-12-31T06:00:00+00:00",
+              "end_at": "2026-12-31T08:00:00+00:00",
+              "released_at": "2026-12-31T07:30:00+00:00",
+              "release_event_id": 1,
+              "release_ready_at": "2026-12-31T07:30:00+00:00",
+              "remaining_extension_minutes": 360
+            }
+          }
+        ]
+      ],
+      "matching_count": 1
+    },
+    {
+      "case": "test_estimate_changes_independent_fields_and_group_search",
+      "usage": {
+        "id": 3,
+        "reservation_id": 1,
+        "device_id": 7,
+        "server": "服务器 A",
+        "gpu_identifier": "GPU-A",
+        "status": "IN_USE",
+        "estimated_end_at": "2026-12-31T08:20:00+00:00",
+        "estimate_updated_at": "2026-12-31T07:10:00+00:00",
+        "start_at": "2026-12-31T06:00:00+00:00",
+        "end_at": "2026-12-31T08:00:00+00:00",
+        "released_at": null,
+        "release_event_id": null,
+        "release_ready_at": null,
+        "remaining_extension_minutes": 360
+      },
+      "group_use_reason": {
+        "code": "USE_OVERLAP",
+        "status": "CONFLICT",
+        "message": "与当前用卡的确认时段重叠",
+        "person": {
+          "id": 7,
+          "name": "story11-member"
+        },
+        "contact": {
+          "user_id": 7,
+          "name": "story11-member",
+          "value": null
+        },
+        "period": {
+          "start_at": "2026-12-31T06:00:00+00:00",
+          "end_at": "2026-12-31T08:00:00+00:00"
+        },
+        "estimated_end_at": "2026-12-31T08:20:00+00:00",
+        "estimate_updated_at": "2026-12-31T07:10:00+00:00",
+        "overlap": {
+          "start_at": "2026-12-31T07:10:00+00:00",
+          "end_at": "2026-12-31T07:40:00+00:00"
+        }
+      }
+    },
+    {
+      "case": "test_estimate_overwrites_existing_value_and_updates_group_search",
+      "usage": {
+        "id": 4,
+        "reservation_id": 2,
+        "device_id": 10,
+        "server": "服务器 A",
+        "gpu_identifier": "GPU-A",
+        "status": "IN_USE",
+        "estimated_end_at": "2026-12-31T08:20:00+00:00",
+        "estimate_updated_at": "2026-12-31T07:10:00+00:00",
+        "start_at": "2026-12-31T06:00:00+00:00",
+        "end_at": "2026-12-31T08:00:00+00:00",
+        "released_at": null,
+        "release_event_id": null,
+        "release_ready_at": null,
+        "remaining_extension_minutes": 360
+      },
+      "group_use_reason": {
+        "code": "USE_OVERLAP",
+        "status": "CONFLICT",
+        "message": "与当前用卡的确认时段重叠",
+        "person": {
+          "id": 10,
+          "name": "story11-member"
+        },
+        "contact": {
+          "user_id": 10,
+          "name": "story11-member",
+          "value": null
+        },
+        "period": {
+          "start_at": "2026-12-31T06:00:00+00:00",
+          "end_at": "2026-12-31T08:00:00+00:00"
+        },
+        "estimated_end_at": "2026-12-31T08:20:00+00:00",
+        "estimate_updated_at": "2026-12-31T07:10:00+00:00",
+        "overlap": {
+          "start_at": "2026-12-31T07:10:00+00:00",
+          "end_at": "2026-12-31T07:40:00+00:00"
+        }
+      }
+    },
+    {
+      "case": "test_refresh_after_lost_release_updates_linked_reservation",
+      "release": {
+        "id": 5,
+        "reservation_id": 3,
+        "device_id": 13,
+        "server": "服务器 A",
+        "gpu_identifier": "GPU-A",
+        "status": "RELEASED",
+        "estimated_end_at": null,
+        "estimate_updated_at": null,
+        "start_at": "2026-12-31T06:00:00+00:00",
+        "end_at": "2026-12-31T08:00:00+00:00",
+        "released_at": "2026-12-31T07:30:00+00:00",
+        "release_event_id": 2,
+        "release_ready_at": "2026-12-31T07:30:00+00:00",
+        "remaining_extension_minutes": 360
+      },
+      "reservation_id": 3
+    },
+    {
+      "case": "test_refresh_updates_untouched_estimate_editor",
+      "after_refresh": {
+        "id": 6,
+        "reservation_id": null,
+        "device_id": 16,
+        "server": "服务器 A",
+        "gpu_identifier": "GPU-A",
+        "status": "IN_USE",
+        "estimated_end_at": "2026-12-31T08:20:00+00:00",
+        "estimate_updated_at": "2026-12-31T07:10:00+00:00",
+        "start_at": "2026-12-31T06:00:00+00:00",
+        "end_at": "2026-12-31T08:00:00+00:00",
+        "released_at": null,
+        "release_event_id": null,
+        "release_ready_at": null,
+        "remaining_extension_minutes": 360
+      }
+    },
+    {
+      "case": "test_release_with_lost_response_replays_original_and_preserves_next_reservation",
+      "first": {
+        "id": 7,
+        "reservation_id": null,
+        "device_id": 19,
+        "server": "服务器 A",
+        "gpu_identifier": "GPU-A",
+        "status": "RELEASED",
+        "estimated_end_at": null,
+        "estimate_updated_at": null,
+        "start_at": "2026-12-31T06:00:00+00:00",
+        "end_at": "2026-12-31T08:00:00+00:00",
+        "released_at": "2026-12-31T07:30:00+00:00",
+        "release_event_id": 3,
+        "release_ready_at": "2026-12-31T07:30:00+00:00",
+        "remaining_extension_minutes": 360
+      },
+      "retry": {
+        "id": 7,
+        "reservation_id": null,
+        "device_id": 19,
+        "server": "服务器 A",
+        "gpu_identifier": "GPU-A",
+        "status": "RELEASED",
+        "estimated_end_at": null,
+        "estimate_updated_at": null,
+        "start_at": "2026-12-31T06:00:00+00:00",
+        "end_at": "2026-12-31T08:00:00+00:00",
+        "released_at": "2026-12-31T07:30:00+00:00",
+        "release_event_id": 3,
+        "release_ready_at": "2026-12-31T07:30:00+00:00",
+        "remaining_extension_minutes": 360
+      },
+      "handoff_window": {
+        "start_at": "2026-12-31T07:30:00+00:00",
+        "end_at": "2026-12-31T08:00:00+00:00"
+      },
+      "successor_id": 4
+    }
+  ],
+  "变更SHA256": "f9571d8cf776e3fc77a6b93b4c4d87b3652d3227028c1602718de649431adbbd",
+  "审查": {
+    "盲审": "两个页面同步问题已修复",
+    "边界": "无验收缺陷",
+    "验收": "AC-2.7-01 至 12 无违规",
+    "验证缺口": "已补到期与逾期释放、浏览器清空、真实HTTP并发、旧编辑刷新"
+  },
+  "最终源码SHA256": {
+    "backend\\devices\\uses.py": "ffb0189af9b0a1f1a8c5f3acf20887303cf07ec8d0a2db6214f5d26b469b0d8e",
+    "frontend\\src\\UsagePanel.vue": "58c686b22ce48d08a713f07b276d8d2df56612b9e14262e531ace559ee806372",
+    "backend\\devices\\test_uses.py": "92572f91d76d3e6301f5ed2c3ed8c5d81a58c31c85688f7685a0bf16ded3d4b7",
+    "frontend\\tests\\browser_usage.py": "87855246c0bbe08434a9ad8d6e29c44dd4a7da3c4131530aef467b9472bdcf9a"
+  }
+}

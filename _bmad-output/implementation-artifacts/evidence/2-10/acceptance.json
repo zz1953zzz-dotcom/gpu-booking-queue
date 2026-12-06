@@ -1,0 +1,16 @@
+{
+  "story": "2.10",
+  "status": "done",
+  "accepted_at": "2026/11/18 17:59:34",
+  "timezone": "Asia/Shanghai",
+  "actual_start": "2026/11/18 16:10:56",
+  "actual_finish": "2026/11/18 17:54:45",
+  "finish_source": "final-verification.json review_verified_at",
+  "original_verification_sha256": "ad31128625c49b7f57057c1064020b0d707f1880c19d7fa3238f6d627ee54bdb",
+  "artifacts": {
+    "reviewed-source.zip": "efc84c688f37d9458053f6b04f1b94b6d83c32a3feb94dc0d0fef99ed6a09424",
+    "reviewed-build.zip": "428152188619b20f692640877b5173c7de49ddb431df5d56b3e8dee7126a9d23",
+    "source-manifest.json": "609f622c0995f73f6d838e5c0fa1008e5fdb742652063b8a942808b50f5731ac"
+  },
+  "evidence_policy": "原始测试报告、日志、回执、快照、源码和构建包不改写；acceptance.json 是验收后增量记录"
+}

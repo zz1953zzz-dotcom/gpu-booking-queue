@@ -1,0 +1,3225 @@
+[
+  {
+    "at": "2026-11-18T09:46:39.438461+00:00",
+    "event": "server_started",
+    "pid": 13716,
+    "mode": "runserver",
+    "database": "story210_cr_process_final"
+  },
+  {
+    "at": "2026-11-18T09:46:39.899338+00:00",
+    "event": "responses_lost",
+    "applications": [
+      {
+        "id": 1,
+        "account_id": 1,
+        "request_id": "43d85349-2261-49b5-b86a-8aebab49d522",
+        "start_mode": "scheduled",
+        "original_payload": {
+          "start_at": "2026-11-18T10:46:39.438637+00:00",
+          "device_id": 1,
+          "request_id": "43d85349-2261-49b5-b86a-8aebab49d522",
+          "start_mode": "scheduled",
+          "min_memory_gb": "16",
+          "duration_minutes": "30"
+        },
+        "device_id": 1,
+        "sequence": 1,
+        "received_at": "2026-11-18 09:46:39.440569+00:00",
+        "start_at": "2026-11-18 10:46:39.438637+00:00",
+        "end_at": "2026-11-18 11:16:39.438637+00:00",
+        "status": "CONFIRMED",
+        "reservation_id": 1,
+        "change_reservation_id": null,
+        "usage_id": null,
+        "decided_at": "2026-11-18 09:46:39.648658+00:00",
+        "result": {
+          "code": "RESERVATION_CONFIRMED",
+          "message": "预约已确认",
+          "sequence": 1,
+          "request_id": "43d85349-2261-49b5-b86a-8aebab49d522",
+          "reservation": {
+            "id": 1,
+            "end_at": "2026-11-18T11:16:39.438637+00:00",
+            "server": "restart",
+            "start_at": "2026-11-18T10:46:39.438637+00:00",
+            "device_id": 1,
+            "gpu_identifier": "GPU-0"
+          }
+        },
+        "processing_owner": "c398c9b9-d952-4931-9df7-8854a477d31d",
+        "processing_generation": 1,
+        "recovery_started_at": null,
+        "recovery_deadline": null
+      },
+      {
+        "id": 2,
+        "account_id": 1,
+        "request_id": "5deb039d-2ead-4d53-b665-18a9c6fe9287",
+        "start_mode": "now",
+        "original_payload": {
+          "device_id": 2,
+          "request_id": "5deb039d-2ead-4d53-b665-18a9c6fe9287",
+          "start_mode": "now",
+          "min_memory_gb": "16",
+          "duration_minutes": "30"
+        },
+        "device_id": 2,
+        "sequence": 1,
+        "received_at": "2026-11-18 09:46:39.668711+00:00",
+        "start_at": "2026-11-18 09:46:39.668711+00:00",
+        "end_at": "2026-11-18 10:16:39.668711+00:00",
+        "status": "CONFIRMED",
+        "reservation_id": null,
+        "change_reservation_id": null,
+        "usage_id": 1,
+        "decided_at": "2026-11-18 09:46:39.850033+00:00",
+        "result": {
+          "code": "USE_CONFIRMED",
+          "usage": {
+            "id": 1,
+            "end_at": "2026-11-18T10:16:39.668711+00:00",
+            "server": "restart",
+            "status": "IN_USE",
+            "start_at": "2026-11-18T09:46:39.668711+00:00",
+            "device_id": 2,
+            "gpu_identifier": "GPU-1"
+          },
+          "message": "已登记开始",
+          "sequence": 1,
+          "request_id": "5deb039d-2ead-4d53-b665-18a9c6fe9287"
+        },
+        "processing_owner": "dd86a5a7-797a-49dc-8068-184792931e0a",
+        "processing_generation": 1,
+        "recovery_started_at": null,
+        "recovery_deadline": null
+      }
+    ],
+    "fences": [],
+    "reservations": [
+      {
+        "id": 1,
+        "device_id": 1,
+        "user_id": 1,
+        "start_at": "2026-11-18 10:46:39.438637+00:00",
+        "end_at": "2026-11-18 11:16:39.438637+00:00",
+        "status": "CONFIRMED",
+        "person_visible_to_group": false,
+        "version": 1,
+        "started_at": null,
+        "min_memory_gb": "16",
+        "cancelled_at": null,
+        "cancellation_result": null,
+        "registration_deadline": null,
+        "recovery_at": null,
+        "start_decided_at": null,
+        "start_reasons": []
+      }
+    ],
+    "uses": [
+      {
+        "id": 1,
+        "device_id": 2,
+        "user_id": 1,
+        "start_at": "2026-11-18 09:46:39.668711+00:00",
+        "end_at": "2026-11-18 10:16:39.668711+00:00",
+        "initial_confirmed_end_at": null,
+        "estimated_end_at": null,
+        "estimate_updated_at": null,
+        "released_at": null,
+        "release_pending_verification": false,
+        "release_verified_at": null,
+        "reservation_id": null
+      }
+    ],
+    "scheduled": {
+      "request_id": "43d85349-2261-49b5-b86a-8aebab49d522",
+      "sequence": 1,
+      "code": "RESERVATION_CONFIRMED",
+      "message": "预约已确认",
+      "reservation": {
+        "id": 1,
+        "device_id": 1,
+        "server": "restart",
+        "gpu_identifier": "GPU-0",
+        "start_at": "2026-11-18T10:46:39.438637+00:00",
+        "end_at": "2026-11-18T11:16:39.438637+00:00"
+      }
+    },
+    "immediate": {
+      "request_id": "5deb039d-2ead-4d53-b665-18a9c6fe9287",
+      "sequence": 1,
+      "code": "USE_CONFIRMED",
+      "message": "已登记开始",
+      "usage": {
+        "id": 1,
+        "device_id": 2,
+        "server": "restart",
+        "gpu_identifier": "GPU-1",
+        "status": "IN_USE",
+        "start_at": "2026-11-18T09:46:39.668711+00:00",
+        "end_at": "2026-11-18T10:16:39.668711+00:00"
+      }
+    }
+  },
+  {
+    "at": "2026-11-18T09:46:40.835481+00:00",
+    "event": "server_killed",
+    "pid": 13716
+  },
+  {
+    "at": "2026-11-18T09:46:41.903518+00:00",
+    "event": "server_started",
+    "pid": 36172,
+    "mode": "asgi",
+    "database": "story210_cr_process_final"
+  },
+  {
+    "at": "2026-11-18T09:46:42.344269+00:00",
+    "event": "confirmed_replay_after_real_restart",
+    "applications": [
+      {
+        "id": 1,
+        "account_id": 1,
+        "request_id": "43d85349-2261-49b5-b86a-8aebab49d522",
+        "start_mode": "scheduled",
+        "original_payload": {
+          "start_at": "2026-11-18T10:46:39.438637+00:00",
+          "device_id": 1,
+          "request_id": "43d85349-2261-49b5-b86a-8aebab49d522",
+          "start_mode": "scheduled",
+          "min_memory_gb": "16",
+          "duration_minutes": "30"
+        },
+        "device_id": 1,
+        "sequence": 1,
+        "received_at": "2026-11-18 09:46:39.440569+00:00",
+        "start_at": "2026-11-18 10:46:39.438637+00:00",
+        "end_at": "2026-11-18 11:16:39.438637+00:00",
+        "status": "CONFIRMED",
+        "reservation_id": 1,
+        "change_reservation_id": null,
+        "usage_id": null,
+        "decided_at": "2026-11-18 09:46:39.648658+00:00",
+        "result": {
+          "code": "RESERVATION_CONFIRMED",
+          "message": "预约已确认",
+          "sequence": 1,
+          "request_id": "43d85349-2261-49b5-b86a-8aebab49d522",
+          "reservation": {
+            "id": 1,
+            "end_at": "2026-11-18T11:16:39.438637+00:00",
+            "server": "restart",
+            "start_at": "2026-11-18T10:46:39.438637+00:00",
+            "device_id": 1,
+            "gpu_identifier": "GPU-0"
+          }
+        },
+        "processing_owner": "c398c9b9-d952-4931-9df7-8854a477d31d",
+        "processing_generation": 1,
+        "recovery_started_at": null,
+        "recovery_deadline": null
+      },
+      {
+        "id": 2,
+        "account_id": 1,
+        "request_id": "5deb039d-2ead-4d53-b665-18a9c6fe9287",
+        "start_mode": "now",
+        "original_payload": {
+          "device_id": 2,
+          "request_id": "5deb039d-2ead-4d53-b665-18a9c6fe9287",
+          "start_mode": "now",
+          "min_memory_gb": "16",
+          "duration_minutes": "30"
+        },
+        "device_id": 2,
+        "sequence": 1,
+        "received_at": "2026-11-18 09:46:39.668711+00:00",
+        "start_at": "2026-11-18 09:46:39.668711+00:00",
+        "end_at": "2026-11-18 10:16:39.668711+00:00",
+        "status": "CONFIRMED",
+        "reservation_id": null,
+        "change_reservation_id": null,
+        "usage_id": 1,
+        "decided_at": "2026-11-18 09:46:39.850033+00:00",
+        "result": {
+          "code": "USE_CONFIRMED",
+          "usage": {
+            "id": 1,
+            "end_at": "2026-11-18T10:16:39.668711+00:00",
+            "server": "restart",
+            "status": "IN_USE",
+            "start_at": "2026-11-18T09:46:39.668711+00:00",
+            "device_id": 2,
+            "gpu_identifier": "GPU-1"
+          },
+          "message": "已登记开始",
+          "sequence": 1,
+          "request_id": "5deb039d-2ead-4d53-b665-18a9c6fe9287"
+        },
+        "processing_owner": "dd86a5a7-797a-49dc-8068-184792931e0a",
+        "processing_generation": 1,
+        "recovery_started_at": null,
+        "recovery_deadline": null
+      }
+    ],
+    "fences": [],
+    "reservations": [
+      {
+        "id": 1,
+        "device_id": 1,
+        "user_id": 1,
+        "start_at": "2026-11-18 10:46:39.438637+00:00",
+        "end_at": "2026-11-18 11:16:39.438637+00:00",
+        "status": "CONFIRMED",
+        "person_visible_to_group": false,
+        "version": 1,
+        "started_at": null,
+        "min_memory_gb": "16",
+        "cancelled_at": null,
+        "cancellation_result": null,
+        "registration_deadline": null,
+        "recovery_at": null,
+        "start_decided_at": null,
+        "start_reasons": []
+      }
+    ],
+    "uses": [
+      {
+        "id": 1,
+        "device_id": 2,
+        "user_id": 1,
+        "start_at": "2026-11-18 09:46:39.668711+00:00",
+        "end_at": "2026-11-18 10:16:39.668711+00:00",
+        "initial_confirmed_end_at": null,
+        "estimated_end_at": null,
+        "estimate_updated_at": null,
+        "released_at": null,
+        "release_pending_verification": false,
+        "release_verified_at": null,
+        "reservation_id": null
+      }
+    ]
+  },
+  {
+    "at": "2026-11-18T09:46:42.779834+00:00",
+    "event": "two_requests_persisted_before_kill",
+    "applications": [
+      {
+        "id": 1,
+        "account_id": 1,
+        "request_id": "43d85349-2261-49b5-b86a-8aebab49d522",
+        "start_mode": "scheduled",
+        "original_payload": {
+          "start_at": "2026-11-18T10:46:39.438637+00:00",
+          "device_id": 1,
+          "request_id": "43d85349-2261-49b5-b86a-8aebab49d522",
+          "start_mode": "scheduled",
+          "min_memory_gb": "16",
+          "duration_minutes": "30"
+        },
+        "device_id": 1,
+        "sequence": 1,
+        "received_at": "2026-11-18 09:46:39.440569+00:00",
+        "start_at": "2026-11-18 10:46:39.438637+00:00",
+        "end_at": "2026-11-18 11:16:39.438637+00:00",
+        "status": "CONFIRMED",
+        "reservation_id": 1,
+        "change_reservation_id": null,
+        "usage_id": null,
+        "decided_at": "2026-11-18 09:46:39.648658+00:00",
+        "result": {
+          "code": "RESERVATION_CONFIRMED",
+          "message": "预约已确认",
+          "sequence": 1,
+          "request_id": "43d85349-2261-49b5-b86a-8aebab49d522",
+          "reservation": {
+            "id": 1,
+            "end_at": "2026-11-18T11:16:39.438637+00:00",
+            "server": "restart",
+            "start_at": "2026-11-18T10:46:39.438637+00:00",
+            "device_id": 1,
+            "gpu_identifier": "GPU-0"
+          }
+        },
+        "processing_owner": "c398c9b9-d952-4931-9df7-8854a477d31d",
+        "processing_generation": 1,
+        "recovery_started_at": null,
+        "recovery_deadline": null
+      },
+      {
+        "id": 2,
+        "account_id": 1,
+        "request_id": "5deb039d-2ead-4d53-b665-18a9c6fe9287",
+        "start_mode": "now",
+        "original_payload": {
+          "device_id": 2,
+          "request_id": "5deb039d-2ead-4d53-b665-18a9c6fe9287",
+          "start_mode": "now",
+          "min_memory_gb": "16",
+          "duration_minutes": "30"
+        },
+        "device_id": 2,
+        "sequence": 1,
+        "received_at": "2026-11-18 09:46:39.668711+00:00",
+        "start_at": "2026-11-18 09:46:39.668711+00:00",
+        "end_at": "2026-11-18 10:16:39.668711+00:00",
+        "status": "CONFIRMED",
+        "reservation_id": null,
+        "change_reservation_id": null,
+        "usage_id": 1,
+        "decided_at": "2026-11-18 09:46:39.850033+00:00",
+        "result": {
+          "code": "USE_CONFIRMED",
+          "usage": {
+            "id": 1,
+            "end_at": "2026-11-18T10:16:39.668711+00:00",
+            "server": "restart",
+            "status": "IN_USE",
+            "start_at": "2026-11-18T09:46:39.668711+00:00",
+            "device_id": 2,
+            "gpu_identifier": "GPU-1"
+          },
+          "message": "已登记开始",
+          "sequence": 1,
+          "request_id": "5deb039d-2ead-4d53-b665-18a9c6fe9287"
+        },
+        "processing_owner": "dd86a5a7-797a-49dc-8068-184792931e0a",
+        "processing_generation": 1,
+        "recovery_started_at": null,
+        "recovery_deadline": null
+      },
+      {
+        "id": 3,
+        "account_id": 1,
+        "request_id": "ddc9d68b-8b38-418d-bc35-4dbecbf83551",
+        "start_mode": "scheduled",
+        "original_payload": {
+          "start_at": "2026-11-18T11:46:42.344443+00:00",
+          "device_id": 3,
+          "request_id": "ddc9d68b-8b38-418d-bc35-4dbecbf83551",
+          "start_mode": "scheduled",
+          "min_memory_gb": "16",
+          "duration_minutes": "30"
+        },
+        "device_id": 3,
+        "sequence": 1,
+        "received_at": "2026-11-18 09:46:42.351546+00:00",
+        "start_at": "2026-11-18 11:46:42.344443+00:00",
+        "end_at": "2026-11-18 12:16:42.344443+00:00",
+        "status": "PROCESSING",
+        "reservation_id": null,
+        "change_reservation_id": null,
+        "usage_id": null,
+        "decided_at": null,
+        "result": null,
+        "processing_owner": "37c1fc55-8985-4416-9536-c8964d93515d",
+        "processing_generation": 1,
+        "recovery_started_at": null,
+        "recovery_deadline": null
+      },
+      {
+        "id": 4,
+        "account_id": 2,
+        "request_id": "674828a8-a95f-415b-8d2f-8cea0c7bcbd8",
+        "start_mode": "scheduled",
+        "original_payload": {
+          "start_at": "2026-11-18T11:46:42.344443+00:00",
+          "device_id": 3,
+          "request_id": "674828a8-a95f-415b-8d2f-8cea0c7bcbd8",
+          "start_mode": "scheduled",
+          "min_memory_gb": "16",
+          "duration_minutes": "30"
+        },
+        "device_id": 3,
+        "sequence": 2,
+        "received_at": "2026-11-18 09:46:42.568414+00:00",
+        "start_at": "2026-11-18 11:46:42.344443+00:00",
+        "end_at": "2026-11-18 12:16:42.344443+00:00",
+        "status": "PROCESSING",
+        "reservation_id": null,
+        "change_reservation_id": null,
+        "usage_id": null,
+        "decided_at": null,
+        "result": null,
+        "processing_owner": "f16c481d-62e2-4a4b-837d-24f2f7fd56a3",
+        "processing_generation": 1,
+        "recovery_started_at": null,
+        "recovery_deadline": null
+      }
+    ],
+    "fences": [],
+    "reservations": [
+      {
+        "id": 1,
+        "device_id": 1,
+        "user_id": 1,
+        "start_at": "2026-11-18 10:46:39.438637+00:00",
+        "end_at": "2026-11-18 11:16:39.438637+00:00",
+        "status": "CONFIRMED",
+        "person_visible_to_group": false,
+        "version": 1,
+        "started_at": null,
+        "min_memory_gb": "16",
+        "cancelled_at": null,
+        "cancellation_result": null,
+        "registration_deadline": null,
+        "recovery_at": null,
+        "start_decided_at": null,
+        "start_reasons": []
+      }
+    ],
+    "uses": [
+      {
+        "id": 1,
+        "device_id": 2,
+        "user_id": 1,
+        "start_at": "2026-11-18 09:46:39.668711+00:00",
+        "end_at": "2026-11-18 10:16:39.668711+00:00",
+        "initial_confirmed_end_at": null,
+        "estimated_end_at": null,
+        "estimate_updated_at": null,
+        "released_at": null,
+        "release_pending_verification": false,
+        "release_verified_at": null,
+        "reservation_id": null
+      }
+    ]
+  },
+  {
+    "at": "2026-11-18T09:46:43.634414+00:00",
+    "event": "server_killed",
+    "pid": 36172
+  },
+  {
+    "at": "2026-11-18T09:46:44.697609+00:00",
+    "event": "server_started",
+    "pid": 29824,
+    "mode": "asgi",
+    "database": "story210_cr_process_final"
+  },
+  {
+    "at": "2026-11-18T09:46:45.151248+00:00",
+    "event": "asgi_restarted_original_order_pending",
+    "applications": [
+      {
+        "id": 1,
+        "account_id": 1,
+        "request_id": "43d85349-2261-49b5-b86a-8aebab49d522",
+        "start_mode": "scheduled",
+        "original_payload": {
+          "start_at": "2026-11-18T10:46:39.438637+00:00",
+          "device_id": 1,
+          "request_id": "43d85349-2261-49b5-b86a-8aebab49d522",
+          "start_mode": "scheduled",
+          "min_memory_gb": "16",
+          "duration_minutes": "30"
+        },
+        "device_id": 1,
+        "sequence": 1,
+        "received_at": "2026-11-18 09:46:39.440569+00:00",
+        "start_at": "2026-11-18 10:46:39.438637+00:00",
+        "end_at": "2026-11-18 11:16:39.438637+00:00",
+        "status": "CONFIRMED",
+        "reservation_id": 1,
+        "change_reservation_id": null,
+        "usage_id": null,
+        "decided_at": "2026-11-18 09:46:39.648658+00:00",
+        "result": {
+          "code": "RESERVATION_CONFIRMED",
+          "message": "预约已确认",
+          "sequence": 1,
+          "request_id": "43d85349-2261-49b5-b86a-8aebab49d522",
+          "reservation": {
+            "id": 1,
+            "end_at": "2026-11-18T11:16:39.438637+00:00",
+            "server": "restart",
+            "start_at": "2026-11-18T10:46:39.438637+00:00",
+            "device_id": 1,
+            "gpu_identifier": "GPU-0"
+          }
+        },
+        "processing_owner": "c398c9b9-d952-4931-9df7-8854a477d31d",
+        "processing_generation": 1,
+        "recovery_started_at": null,
+        "recovery_deadline": null
+      },
+      {
+        "id": 2,
+        "account_id": 1,
+        "request_id": "5deb039d-2ead-4d53-b665-18a9c6fe9287",
+        "start_mode": "now",
+        "original_payload": {
+          "device_id": 2,
+          "request_id": "5deb039d-2ead-4d53-b665-18a9c6fe9287",
+          "start_mode": "now",
+          "min_memory_gb": "16",
+          "duration_minutes": "30"
+        },
+        "device_id": 2,
+        "sequence": 1,
+        "received_at": "2026-11-18 09:46:39.668711+00:00",
+        "start_at": "2026-11-18 09:46:39.668711+00:00",
+        "end_at": "2026-11-18 10:16:39.668711+00:00",
+        "status": "CONFIRMED",
+        "reservation_id": null,
+        "change_reservation_id": null,
+        "usage_id": 1,
+        "decided_at": "2026-11-18 09:46:39.850033+00:00",
+        "result": {
+          "code": "USE_CONFIRMED",
+          "usage": {
+            "id": 1,
+            "end_at": "2026-11-18T10:16:39.668711+00:00",
+            "server": "restart",
+            "status": "IN_USE",
+            "start_at": "2026-11-18T09:46:39.668711+00:00",
+            "device_id": 2,
+            "gpu_identifier": "GPU-1"
+          },
+          "message": "已登记开始",
+          "sequence": 1,
+          "request_id": "5deb039d-2ead-4d53-b665-18a9c6fe9287"
+        },
+        "processing_owner": "dd86a5a7-797a-49dc-8068-184792931e0a",
+        "processing_generation": 1,
+        "recovery_started_at": null,
+        "recovery_deadline": null
+      },
+      {
+        "id": 3,
+        "account_id": 1,
+        "request_id": "ddc9d68b-8b38-418d-bc35-4dbecbf83551",
+        "start_mode": "scheduled",
+        "original_payload": {
+          "start_at": "2026-11-18T11:46:42.344443+00:00",
+          "device_id": 3,
+          "request_id": "ddc9d68b-8b38-418d-bc35-4dbecbf83551",
+          "start_mode": "scheduled",
+          "min_memory_gb": "16",
+          "duration_minutes": "30"
+        },
+        "device_id": 3,
+        "sequence": 1,
+        "received_at": "2026-11-18 09:46:42.351546+00:00",
+        "start_at": "2026-11-18 11:46:42.344443+00:00",
+        "end_at": "2026-11-18 12:16:42.344443+00:00",
+        "status": "PROCESSING",
+        "reservation_id": null,
+        "change_reservation_id": null,
+        "usage_id": null,
+        "decided_at": null,
+        "result": null,
+        "processing_owner": "7cb31ea0-3db2-43ff-98da-6a3acc9b5901",
+        "processing_generation": 2,
+        "recovery_started_at": "2026-11-18 09:46:44.557742+00:00",
+        "recovery_deadline": "2026-11-18 09:47:14.557742+00:00"
+      },
+      {
+        "id": 4,
+        "account_id": 2,
+        "request_id": "674828a8-a95f-415b-8d2f-8cea0c7bcbd8",
+        "start_mode": "scheduled",
+        "original_payload": {
+          "start_at": "2026-11-18T11:46:42.344443+00:00",
+          "device_id": 3,
+          "request_id": "674828a8-a95f-415b-8d2f-8cea0c7bcbd8",
+          "start_mode": "scheduled",
+          "min_memory_gb": "16",
+          "duration_minutes": "30"
+        },
+        "device_id": 3,
+        "sequence": 2,
+        "received_at": "2026-11-18 09:46:42.568414+00:00",
+        "start_at": "2026-11-18 11:46:42.344443+00:00",
+        "end_at": "2026-11-18 12:16:42.344443+00:00",
+        "status": "PROCESSING",
+        "reservation_id": null,
+        "change_reservation_id": null,
+        "usage_id": null,
+        "decided_at": null,
+        "result": null,
+        "processing_owner": "f16c481d-62e2-4a4b-837d-24f2f7fd56a3",
+        "processing_generation": 1,
+        "recovery_started_at": null,
+        "recovery_deadline": null
+      }
+    ],
+    "fences": [
+      {
+        "application_id": 3,
+        "started_at": "2026-11-18 09:46:44.557742+00:00",
+        "deadline": "2026-11-18 09:47:14.557742+00:00",
+        "decided_at": null,
+        "result": null
+      },
+      {
+        "application_id": 4,
+        "started_at": "2026-11-18 09:46:44.557742+00:00",
+        "deadline": "2026-11-18 09:47:14.557742+00:00",
+        "decided_at": null,
+        "result": null
+      }
+    ],
+    "reservations": [
+      {
+        "id": 1,
+        "device_id": 1,
+        "user_id": 1,
+        "start_at": "2026-11-18 10:46:39.438637+00:00",
+        "end_at": "2026-11-18 11:16:39.438637+00:00",
+        "status": "CONFIRMED",
+        "person_visible_to_group": false,
+        "version": 1,
+        "started_at": null,
+        "min_memory_gb": "16",
+        "cancelled_at": null,
+        "cancellation_result": null,
+        "registration_deadline": null,
+        "recovery_at": null,
+        "start_decided_at": null,
+        "start_reasons": []
+      }
+    ],
+    "uses": [
+      {
+        "id": 1,
+        "device_id": 2,
+        "user_id": 1,
+        "start_at": "2026-11-18 09:46:39.668711+00:00",
+        "end_at": "2026-11-18 10:16:39.668711+00:00",
+        "initial_confirmed_end_at": null,
+        "estimated_end_at": null,
+        "estimate_updated_at": null,
+        "released_at": null,
+        "release_pending_verification": false,
+        "release_verified_at": null,
+        "reservation_id": null
+      }
+    ]
+  },
+  {
+    "at": "2026-11-18T09:46:45.751413+00:00",
+    "event": "original_first_request_won",
+    "applications": [
+      {
+        "id": 1,
+        "account_id": 1,
+        "request_id": "43d85349-2261-49b5-b86a-8aebab49d522",
+        "start_mode": "scheduled",
+        "original_payload": {
+          "start_at": "2026-11-18T10:46:39.438637+00:00",
+          "device_id": 1,
+          "request_id": "43d85349-2261-49b5-b86a-8aebab49d522",
+          "start_mode": "scheduled",
+          "min_memory_gb": "16",
+          "duration_minutes": "30"
+        },
+        "device_id": 1,
+        "sequence": 1,
+        "received_at": "2026-11-18 09:46:39.440569+00:00",
+        "start_at": "2026-11-18 10:46:39.438637+00:00",
+        "end_at": "2026-11-18 11:16:39.438637+00:00",
+        "status": "CONFIRMED",
+        "reservation_id": 1,
+        "change_reservation_id": null,
+        "usage_id": null,
+        "decided_at": "2026-11-18 09:46:39.648658+00:00",
+        "result": {
+          "code": "RESERVATION_CONFIRMED",
+          "message": "预约已确认",
+          "sequence": 1,
+          "request_id": "43d85349-2261-49b5-b86a-8aebab49d522",
+          "reservation": {
+            "id": 1,
+            "end_at": "2026-11-18T11:16:39.438637+00:00",
+            "server": "restart",
+            "start_at": "2026-11-18T10:46:39.438637+00:00",
+            "device_id": 1,
+            "gpu_identifier": "GPU-0"
+          }
+        },
+        "processing_owner": "c398c9b9-d952-4931-9df7-8854a477d31d",
+        "processing_generation": 1,
+        "recovery_started_at": null,
+        "recovery_deadline": null
+      },
+      {
+        "id": 2,
+        "account_id": 1,
+        "request_id": "5deb039d-2ead-4d53-b665-18a9c6fe9287",
+        "start_mode": "now",
+        "original_payload": {
+          "device_id": 2,
+          "request_id": "5deb039d-2ead-4d53-b665-18a9c6fe9287",
+          "start_mode": "now",
+          "min_memory_gb": "16",
+          "duration_minutes": "30"
+        },
+        "device_id": 2,
+        "sequence": 1,
+        "received_at": "2026-11-18 09:46:39.668711+00:00",
+        "start_at": "2026-11-18 09:46:39.668711+00:00",
+        "end_at": "2026-11-18 10:16:39.668711+00:00",
+        "status": "CONFIRMED",
+        "reservation_id": null,
+        "change_reservation_id": null,
+        "usage_id": 1,
+        "decided_at": "2026-11-18 09:46:39.850033+00:00",
+        "result": {
+          "code": "USE_CONFIRMED",
+          "usage": {
+            "id": 1,
+            "end_at": "2026-11-18T10:16:39.668711+00:00",
+            "server": "restart",
+            "status": "IN_USE",
+            "start_at": "2026-11-18T09:46:39.668711+00:00",
+            "device_id": 2,
+            "gpu_identifier": "GPU-1"
+          },
+          "message": "已登记开始",
+          "sequence": 1,
+          "request_id": "5deb039d-2ead-4d53-b665-18a9c6fe9287"
+        },
+        "processing_owner": "dd86a5a7-797a-49dc-8068-184792931e0a",
+        "processing_generation": 1,
+        "recovery_started_at": null,
+        "recovery_deadline": null
+      },
+      {
+        "id": 3,
+        "account_id": 1,
+        "request_id": "ddc9d68b-8b38-418d-bc35-4dbecbf83551",
+        "start_mode": "scheduled",
+        "original_payload": {
+          "start_at": "2026-11-18T11:46:42.344443+00:00",
+          "device_id": 3,
+          "request_id": "ddc9d68b-8b38-418d-bc35-4dbecbf83551",
+          "start_mode": "scheduled",
+          "min_memory_gb": "16",
+          "duration_minutes": "30"
+        },
+        "device_id": 3,
+        "sequence": 1,
+        "received_at": "2026-11-18 09:46:42.351546+00:00",
+        "start_at": "2026-11-18 11:46:42.344443+00:00",
+        "end_at": "2026-11-18 12:16:42.344443+00:00",
+        "status": "CONFIRMED",
+        "reservation_id": 2,
+        "change_reservation_id": null,
+        "usage_id": null,
+        "decided_at": "2026-11-18 09:46:45.169419+00:00",
+        "result": {
+          "code": "RESERVATION_CONFIRMED",
+          "message": "预约已确认",
+          "sequence": 1,
+          "request_id": "ddc9d68b-8b38-418d-bc35-4dbecbf83551",
+          "reservation": {
+            "id": 2,
+            "end_at": "2026-11-18T12:16:42.344443+00:00",
+            "server": "restart",
+            "start_at": "2026-11-18T11:46:42.344443+00:00",
+            "device_id": 3,
+            "gpu_identifier": "GPU-2"
+          }
+        },
+        "processing_owner": "7cb31ea0-3db2-43ff-98da-6a3acc9b5901",
+        "processing_generation": 2,
+        "recovery_started_at": "2026-11-18 09:46:44.557742+00:00",
+        "recovery_deadline": "2026-11-18 09:47:14.557742+00:00"
+      },
+      {
+        "id": 4,
+        "account_id": 2,
+        "request_id": "674828a8-a95f-415b-8d2f-8cea0c7bcbd8",
+        "start_mode": "scheduled",
+        "original_payload": {
+          "start_at": "2026-11-18T11:46:42.344443+00:00",
+          "device_id": 3,
+          "request_id": "674828a8-a95f-415b-8d2f-8cea0c7bcbd8",
+          "start_mode": "scheduled",
+          "min_memory_gb": "16",
+          "duration_minutes": "30"
+        },
+        "device_id": 3,
+        "sequence": 2,
+        "received_at": "2026-11-18 09:46:42.568414+00:00",
+        "start_at": "2026-11-18 11:46:42.344443+00:00",
+        "end_at": "2026-11-18 12:16:42.344443+00:00",
+        "status": "REJECTED",
+        "reservation_id": null,
+        "change_reservation_id": null,
+        "usage_id": null,
+        "decided_at": "2026-11-18 09:46:45.714115+00:00",
+        "result": {
+          "code": "RESERVATION_REJECTED",
+          "message": "与已确认预约重叠",
+          "sequence": 2,
+          "conflicts": [
+            {
+              "code": "RESERVATION_OVERLAP",
+              "source": {
+                "id": 2,
+                "type": "reservation",
+                "device_id": 3
+              },
+              "message": "与已确认预约重叠",
+              "overlap": {
+                "end_at": "2026-11-18T12:16:42.344443+00:00",
+                "start_at": "2026-11-18T11:46:42.344443+00:00"
+              }
+            }
+          ],
+          "request_id": "674828a8-a95f-415b-8d2f-8cea0c7bcbd8",
+          "reason_code": "RESERVATION_OVERLAP"
+        },
+        "processing_owner": "871dfd25-b150-4b5b-abed-a91e84e1a069",
+        "processing_generation": 2,
+        "recovery_started_at": "2026-11-18 09:46:44.557742+00:00",
+        "recovery_deadline": "2026-11-18 09:47:14.557742+00:00"
+      }
+    ],
+    "fences": [
+      {
+        "application_id": 3,
+        "started_at": "2026-11-18 09:46:44.557742+00:00",
+        "deadline": "2026-11-18 09:47:14.557742+00:00",
+        "decided_at": null,
+        "result": null
+      },
+      {
+        "application_id": 4,
+        "started_at": "2026-11-18 09:46:44.557742+00:00",
+        "deadline": "2026-11-18 09:47:14.557742+00:00",
+        "decided_at": null,
+        "result": null
+      }
+    ],
+    "reservations": [
+      {
+        "id": 1,
+        "device_id": 1,
+        "user_id": 1,
+        "start_at": "2026-11-18 10:46:39.438637+00:00",
+        "end_at": "2026-11-18 11:16:39.438637+00:00",
+        "status": "CONFIRMED",
+        "person_visible_to_group": false,
+        "version": 1,
+        "started_at": null,
+        "min_memory_gb": "16",
+        "cancelled_at": null,
+        "cancellation_result": null,
+        "registration_deadline": null,
+        "recovery_at": null,
+        "start_decided_at": null,
+        "start_reasons": []
+      },
+      {
+        "id": 2,
+        "device_id": 3,
+        "user_id": 1,
+        "start_at": "2026-11-18 11:46:42.344443+00:00",
+        "end_at": "2026-11-18 12:16:42.344443+00:00",
+        "status": "CONFIRMED",
+        "person_visible_to_group": false,
+        "version": 1,
+        "started_at": null,
+        "min_memory_gb": "16",
+        "cancelled_at": null,
+        "cancellation_result": null,
+        "registration_deadline": null,
+        "recovery_at": null,
+        "start_decided_at": null,
+        "start_reasons": []
+      }
+    ],
+    "uses": [
+      {
+        "id": 1,
+        "device_id": 2,
+        "user_id": 1,
+        "start_at": "2026-11-18 09:46:39.668711+00:00",
+        "end_at": "2026-11-18 10:16:39.668711+00:00",
+        "initial_confirmed_end_at": null,
+        "estimated_end_at": null,
+        "estimate_updated_at": null,
+        "released_at": null,
+        "release_pending_verification": false,
+        "release_verified_at": null,
+        "reservation_id": null
+      }
+    ]
+  },
+  {
+    "at": "2026-11-18T09:46:46.768592+00:00",
+    "event": "server_killed",
+    "pid": 29824
+  },
+  {
+    "at": "2026-11-18T09:46:47.818593+00:00",
+    "event": "server_started",
+    "pid": 16232,
+    "mode": "runserver",
+    "database": "story210_cr_process_final"
+  },
+  {
+    "at": "2026-11-18T09:46:48.009594+00:00",
+    "event": "timeout_window_started",
+    "applications": [
+      {
+        "id": 1,
+        "account_id": 1,
+        "request_id": "43d85349-2261-49b5-b86a-8aebab49d522",
+        "start_mode": "scheduled",
+        "original_payload": {
+          "start_at": "2026-11-18T10:46:39.438637+00:00",
+          "device_id": 1,
+          "request_id": "43d85349-2261-49b5-b86a-8aebab49d522",
+          "start_mode": "scheduled",
+          "min_memory_gb": "16",
+          "duration_minutes": "30"
+        },
+        "device_id": 1,
+        "sequence": 1,
+        "received_at": "2026-11-18 09:46:39.440569+00:00",
+        "start_at": "2026-11-18 10:46:39.438637+00:00",
+        "end_at": "2026-11-18 11:16:39.438637+00:00",
+        "status": "CONFIRMED",
+        "reservation_id": 1,
+        "change_reservation_id": null,
+        "usage_id": null,
+        "decided_at": "2026-11-18 09:46:39.648658+00:00",
+        "result": {
+          "code": "RESERVATION_CONFIRMED",
+          "message": "预约已确认",
+          "sequence": 1,
+          "request_id": "43d85349-2261-49b5-b86a-8aebab49d522",
+          "reservation": {
+            "id": 1,
+            "end_at": "2026-11-18T11:16:39.438637+00:00",
+            "server": "restart",
+            "start_at": "2026-11-18T10:46:39.438637+00:00",
+            "device_id": 1,
+            "gpu_identifier": "GPU-0"
+          }
+        },
+        "processing_owner": "c398c9b9-d952-4931-9df7-8854a477d31d",
+        "processing_generation": 1,
+        "recovery_started_at": null,
+        "recovery_deadline": null
+      },
+      {
+        "id": 2,
+        "account_id": 1,
+        "request_id": "5deb039d-2ead-4d53-b665-18a9c6fe9287",
+        "start_mode": "now",
+        "original_payload": {
+          "device_id": 2,
+          "request_id": "5deb039d-2ead-4d53-b665-18a9c6fe9287",
+          "start_mode": "now",
+          "min_memory_gb": "16",
+          "duration_minutes": "30"
+        },
+        "device_id": 2,
+        "sequence": 1,
+        "received_at": "2026-11-18 09:46:39.668711+00:00",
+        "start_at": "2026-11-18 09:46:39.668711+00:00",
+        "end_at": "2026-11-18 10:16:39.668711+00:00",
+        "status": "CONFIRMED",
+        "reservation_id": null,
+        "change_reservation_id": null,
+        "usage_id": 1,
+        "decided_at": "2026-11-18 09:46:39.850033+00:00",
+        "result": {
+          "code": "USE_CONFIRMED",
+          "usage": {
+            "id": 1,
+            "end_at": "2026-11-18T10:16:39.668711+00:00",
+            "server": "restart",
+            "status": "IN_USE",
+            "start_at": "2026-11-18T09:46:39.668711+00:00",
+            "device_id": 2,
+            "gpu_identifier": "GPU-1"
+          },
+          "message": "已登记开始",
+          "sequence": 1,
+          "request_id": "5deb039d-2ead-4d53-b665-18a9c6fe9287"
+        },
+        "processing_owner": "dd86a5a7-797a-49dc-8068-184792931e0a",
+        "processing_generation": 1,
+        "recovery_started_at": null,
+        "recovery_deadline": null
+      },
+      {
+        "id": 3,
+        "account_id": 1,
+        "request_id": "ddc9d68b-8b38-418d-bc35-4dbecbf83551",
+        "start_mode": "scheduled",
+        "original_payload": {
+          "start_at": "2026-11-18T11:46:42.344443+00:00",
+          "device_id": 3,
+          "request_id": "ddc9d68b-8b38-418d-bc35-4dbecbf83551",
+          "start_mode": "scheduled",
+          "min_memory_gb": "16",
+          "duration_minutes": "30"
+        },
+        "device_id": 3,
+        "sequence": 1,
+        "received_at": "2026-11-18 09:46:42.351546+00:00",
+        "start_at": "2026-11-18 11:46:42.344443+00:00",
+        "end_at": "2026-11-18 12:16:42.344443+00:00",
+        "status": "CONFIRMED",
+        "reservation_id": 2,
+        "change_reservation_id": null,
+        "usage_id": null,
+        "decided_at": "2026-11-18 09:46:45.169419+00:00",
+        "result": {
+          "code": "RESERVATION_CONFIRMED",
+          "message": "预约已确认",
+          "sequence": 1,
+          "request_id": "ddc9d68b-8b38-418d-bc35-4dbecbf83551",
+          "reservation": {
+            "id": 2,
+            "end_at": "2026-11-18T12:16:42.344443+00:00",
+            "server": "restart",
+            "start_at": "2026-11-18T11:46:42.344443+00:00",
+            "device_id": 3,
+            "gpu_identifier": "GPU-2"
+          }
+        },
+        "processing_owner": "7cb31ea0-3db2-43ff-98da-6a3acc9b5901",
+        "processing_generation": 2,
+        "recovery_started_at": "2026-11-18 09:46:44.557742+00:00",
+        "recovery_deadline": "2026-11-18 09:47:14.557742+00:00"
+      },
+      {
+        "id": 4,
+        "account_id": 2,
+        "request_id": "674828a8-a95f-415b-8d2f-8cea0c7bcbd8",
+        "start_mode": "scheduled",
+        "original_payload": {
+          "start_at": "2026-11-18T11:46:42.344443+00:00",
+          "device_id": 3,
+          "request_id": "674828a8-a95f-415b-8d2f-8cea0c7bcbd8",
+          "start_mode": "scheduled",
+          "min_memory_gb": "16",
+          "duration_minutes": "30"
+        },
+        "device_id": 3,
+        "sequence": 2,
+        "received_at": "2026-11-18 09:46:42.568414+00:00",
+        "start_at": "2026-11-18 11:46:42.344443+00:00",
+        "end_at": "2026-11-18 12:16:42.344443+00:00",
+        "status": "REJECTED",
+        "reservation_id": null,
+        "change_reservation_id": null,
+        "usage_id": null,
+        "decided_at": "2026-11-18 09:46:45.714115+00:00",
+        "result": {
+          "code": "RESERVATION_REJECTED",
+          "message": "与已确认预约重叠",
+          "sequence": 2,
+          "conflicts": [
+            {
+              "code": "RESERVATION_OVERLAP",
+              "source": {
+                "id": 2,
+                "type": "reservation",
+                "device_id": 3
+              },
+              "message": "与已确认预约重叠",
+              "overlap": {
+                "end_at": "2026-11-18T12:16:42.344443+00:00",
+                "start_at": "2026-11-18T11:46:42.344443+00:00"
+              }
+            }
+          ],
+          "request_id": "674828a8-a95f-415b-8d2f-8cea0c7bcbd8",
+          "reason_code": "RESERVATION_OVERLAP"
+        },
+        "processing_owner": "871dfd25-b150-4b5b-abed-a91e84e1a069",
+        "processing_generation": 2,
+        "recovery_started_at": "2026-11-18 09:46:44.557742+00:00",
+        "recovery_deadline": "2026-11-18 09:47:14.557742+00:00"
+      },
+      {
+        "id": 5,
+        "account_id": 1,
+        "request_id": "147fd20e-e252-4cfb-86c7-22029a8fcba5",
+        "start_mode": "scheduled",
+        "original_payload": {
+          "start_at": "2026-11-18T12:46:45.751512+00:00",
+          "device_id": 4,
+          "request_id": "147fd20e-e252-4cfb-86c7-22029a8fcba5",
+          "start_mode": "scheduled",
+          "min_memory_gb": "16",
+          "duration_minutes": "30"
+        },
+        "device_id": 4,
+        "sequence": 1,
+        "received_at": "2026-11-18 09:46:45.759454+00:00",
+        "start_at": "2026-11-18 12:46:45.751512+00:00",
+        "end_at": "2026-11-18 13:16:45.751512+00:00",
+        "status": "PROCESSING",
+        "reservation_id": null,
+        "change_reservation_id": null,
+        "usage_id": null,
+        "decided_at": null,
+        "result": null,
+        "processing_owner": "d8ddc668-0c1e-4d6d-b7d6-198ede7c1fc7",
+        "processing_generation": 2,
+        "recovery_started_at": "2026-11-18 09:46:47.760628+00:00",
+        "recovery_deadline": "2026-11-18 09:47:17.760628+00:00"
+      }
+    ],
+    "fences": [
+      {
+        "application_id": 3,
+        "started_at": "2026-11-18 09:46:44.557742+00:00",
+        "deadline": "2026-11-18 09:47:14.557742+00:00",
+        "decided_at": null,
+        "result": null
+      },
+      {
+        "application_id": 4,
+        "started_at": "2026-11-18 09:46:44.557742+00:00",
+        "deadline": "2026-11-18 09:47:14.557742+00:00",
+        "decided_at": null,
+        "result": null
+      },
+      {
+        "application_id": 5,
+        "started_at": "2026-11-18 09:46:47.760628+00:00",
+        "deadline": "2026-11-18 09:47:17.760628+00:00",
+        "decided_at": null,
+        "result": null
+      }
+    ],
+    "reservations": [
+      {
+        "id": 1,
+        "device_id": 1,
+        "user_id": 1,
+        "start_at": "2026-11-18 10:46:39.438637+00:00",
+        "end_at": "2026-11-18 11:16:39.438637+00:00",
+        "status": "CONFIRMED",
+        "person_visible_to_group": false,
+        "version": 1,
+        "started_at": null,
+        "min_memory_gb": "16",
+        "cancelled_at": null,
+        "cancellation_result": null,
+        "registration_deadline": null,
+        "recovery_at": null,
+        "start_decided_at": null,
+        "start_reasons": []
+      },
+      {
+        "id": 2,
+        "device_id": 3,
+        "user_id": 1,
+        "start_at": "2026-11-18 11:46:42.344443+00:00",
+        "end_at": "2026-11-18 12:16:42.344443+00:00",
+        "status": "CONFIRMED",
+        "person_visible_to_group": false,
+        "version": 1,
+        "started_at": null,
+        "min_memory_gb": "16",
+        "cancelled_at": null,
+        "cancellation_result": null,
+        "registration_deadline": null,
+        "recovery_at": null,
+        "start_decided_at": null,
+        "start_reasons": []
+      }
+    ],
+    "uses": [
+      {
+        "id": 1,
+        "device_id": 2,
+        "user_id": 1,
+        "start_at": "2026-11-18 09:46:39.668711+00:00",
+        "end_at": "2026-11-18 10:16:39.668711+00:00",
+        "initial_confirmed_end_at": null,
+        "estimated_end_at": null,
+        "estimate_updated_at": null,
+        "released_at": null,
+        "release_pending_verification": false,
+        "release_verified_at": null,
+        "reservation_id": null
+      }
+    ],
+    "recovery": {
+      "request_id": "147fd20e-e252-4cfb-86c7-22029a8fcba5",
+      "sequence": 1,
+      "start_mode": "scheduled",
+      "status": "PROCESSING",
+      "original_payload": {
+        "start_at": "2026-11-18T12:46:45.751512+00:00",
+        "device_id": 4,
+        "request_id": "147fd20e-e252-4cfb-86c7-22029a8fcba5",
+        "start_mode": "scheduled",
+        "min_memory_gb": "16",
+        "duration_minutes": "30"
+      },
+      "received_at": "2026-11-18T09:46:45.759454+00:00",
+      "start_at": "2026-11-18T12:46:45.751512+00:00",
+      "end_at": "2026-11-18T13:16:45.751512+00:00",
+      "recovery_started_at": "2026-11-18T09:46:47.760628+00:00",
+      "recovery_deadline": "2026-11-18T09:47:17.760628+00:00",
+      "result": null
+    }
+  },
+  {
+    "at": "2026-11-18T09:47:18.114084+00:00",
+    "event": "old_timed_out_new_request_received",
+    "applications": [
+      {
+        "id": 1,
+        "account_id": 1,
+        "request_id": "43d85349-2261-49b5-b86a-8aebab49d522",
+        "start_mode": "scheduled",
+        "original_payload": {
+          "start_at": "2026-11-18T10:46:39.438637+00:00",
+          "device_id": 1,
+          "request_id": "43d85349-2261-49b5-b86a-8aebab49d522",
+          "start_mode": "scheduled",
+          "min_memory_gb": "16",
+          "duration_minutes": "30"
+        },
+        "device_id": 1,
+        "sequence": 1,
+        "received_at": "2026-11-18 09:46:39.440569+00:00",
+        "start_at": "2026-11-18 10:46:39.438637+00:00",
+        "end_at": "2026-11-18 11:16:39.438637+00:00",
+        "status": "CONFIRMED",
+        "reservation_id": 1,
+        "change_reservation_id": null,
+        "usage_id": null,
+        "decided_at": "2026-11-18 09:46:39.648658+00:00",
+        "result": {
+          "code": "RESERVATION_CONFIRMED",
+          "message": "预约已确认",
+          "sequence": 1,
+          "request_id": "43d85349-2261-49b5-b86a-8aebab49d522",
+          "reservation": {
+            "id": 1,
+            "end_at": "2026-11-18T11:16:39.438637+00:00",
+            "server": "restart",
+            "start_at": "2026-11-18T10:46:39.438637+00:00",
+            "device_id": 1,
+            "gpu_identifier": "GPU-0"
+          }
+        },
+        "processing_owner": "c398c9b9-d952-4931-9df7-8854a477d31d",
+        "processing_generation": 1,
+        "recovery_started_at": null,
+        "recovery_deadline": null
+      },
+      {
+        "id": 2,
+        "account_id": 1,
+        "request_id": "5deb039d-2ead-4d53-b665-18a9c6fe9287",
+        "start_mode": "now",
+        "original_payload": {
+          "device_id": 2,
+          "request_id": "5deb039d-2ead-4d53-b665-18a9c6fe9287",
+          "start_mode": "now",
+          "min_memory_gb": "16",
+          "duration_minutes": "30"
+        },
+        "device_id": 2,
+        "sequence": 1,
+        "received_at": "2026-11-18 09:46:39.668711+00:00",
+        "start_at": "2026-11-18 09:46:39.668711+00:00",
+        "end_at": "2026-11-18 10:16:39.668711+00:00",
+        "status": "CONFIRMED",
+        "reservation_id": null,
+        "change_reservation_id": null,
+        "usage_id": 1,
+        "decided_at": "2026-11-18 09:46:39.850033+00:00",
+        "result": {
+          "code": "USE_CONFIRMED",
+          "usage": {
+            "id": 1,
+            "end_at": "2026-11-18T10:16:39.668711+00:00",
+            "server": "restart",
+            "status": "IN_USE",
+            "start_at": "2026-11-18T09:46:39.668711+00:00",
+            "device_id": 2,
+            "gpu_identifier": "GPU-1"
+          },
+          "message": "已登记开始",
+          "sequence": 1,
+          "request_id": "5deb039d-2ead-4d53-b665-18a9c6fe9287"
+        },
+        "processing_owner": "dd86a5a7-797a-49dc-8068-184792931e0a",
+        "processing_generation": 1,
+        "recovery_started_at": null,
+        "recovery_deadline": null
+      },
+      {
+        "id": 3,
+        "account_id": 1,
+        "request_id": "ddc9d68b-8b38-418d-bc35-4dbecbf83551",
+        "start_mode": "scheduled",
+        "original_payload": {
+          "start_at": "2026-11-18T11:46:42.344443+00:00",
+          "device_id": 3,
+          "request_id": "ddc9d68b-8b38-418d-bc35-4dbecbf83551",
+          "start_mode": "scheduled",
+          "min_memory_gb": "16",
+          "duration_minutes": "30"
+        },
+        "device_id": 3,
+        "sequence": 1,
+        "received_at": "2026-11-18 09:46:42.351546+00:00",
+        "start_at": "2026-11-18 11:46:42.344443+00:00",
+        "end_at": "2026-11-18 12:16:42.344443+00:00",
+        "status": "CONFIRMED",
+        "reservation_id": 2,
+        "change_reservation_id": null,
+        "usage_id": null,
+        "decided_at": "2026-11-18 09:46:45.169419+00:00",
+        "result": {
+          "code": "RESERVATION_CONFIRMED",
+          "message": "预约已确认",
+          "sequence": 1,
+          "request_id": "ddc9d68b-8b38-418d-bc35-4dbecbf83551",
+          "reservation": {
+            "id": 2,
+            "end_at": "2026-11-18T12:16:42.344443+00:00",
+            "server": "restart",
+            "start_at": "2026-11-18T11:46:42.344443+00:00",
+            "device_id": 3,
+            "gpu_identifier": "GPU-2"
+          }
+        },
+        "processing_owner": "7cb31ea0-3db2-43ff-98da-6a3acc9b5901",
+        "processing_generation": 2,
+        "recovery_started_at": "2026-11-18 09:46:44.557742+00:00",
+        "recovery_deadline": "2026-11-18 09:47:14.557742+00:00"
+      },
+      {
+        "id": 4,
+        "account_id": 2,
+        "request_id": "674828a8-a95f-415b-8d2f-8cea0c7bcbd8",
+        "start_mode": "scheduled",
+        "original_payload": {
+          "start_at": "2026-11-18T11:46:42.344443+00:00",
+          "device_id": 3,
+          "request_id": "674828a8-a95f-415b-8d2f-8cea0c7bcbd8",
+          "start_mode": "scheduled",
+          "min_memory_gb": "16",
+          "duration_minutes": "30"
+        },
+        "device_id": 3,
+        "sequence": 2,
+        "received_at": "2026-11-18 09:46:42.568414+00:00",
+        "start_at": "2026-11-18 11:46:42.344443+00:00",
+        "end_at": "2026-11-18 12:16:42.344443+00:00",
+        "status": "REJECTED",
+        "reservation_id": null,
+        "change_reservation_id": null,
+        "usage_id": null,
+        "decided_at": "2026-11-18 09:46:45.714115+00:00",
+        "result": {
+          "code": "RESERVATION_REJECTED",
+          "message": "与已确认预约重叠",
+          "sequence": 2,
+          "conflicts": [
+            {
+              "code": "RESERVATION_OVERLAP",
+              "source": {
+                "id": 2,
+                "type": "reservation",
+                "device_id": 3
+              },
+              "message": "与已确认预约重叠",
+              "overlap": {
+                "end_at": "2026-11-18T12:16:42.344443+00:00",
+                "start_at": "2026-11-18T11:46:42.344443+00:00"
+              }
+            }
+          ],
+          "request_id": "674828a8-a95f-415b-8d2f-8cea0c7bcbd8",
+          "reason_code": "RESERVATION_OVERLAP"
+        },
+        "processing_owner": "871dfd25-b150-4b5b-abed-a91e84e1a069",
+        "processing_generation": 2,
+        "recovery_started_at": "2026-11-18 09:46:44.557742+00:00",
+        "recovery_deadline": "2026-11-18 09:47:14.557742+00:00"
+      },
+      {
+        "id": 5,
+        "account_id": 1,
+        "request_id": "147fd20e-e252-4cfb-86c7-22029a8fcba5",
+        "start_mode": "scheduled",
+        "original_payload": {
+          "start_at": "2026-11-18T12:46:45.751512+00:00",
+          "device_id": 4,
+          "request_id": "147fd20e-e252-4cfb-86c7-22029a8fcba5",
+          "start_mode": "scheduled",
+          "min_memory_gb": "16",
+          "duration_minutes": "30"
+        },
+        "device_id": 4,
+        "sequence": 1,
+        "received_at": "2026-11-18 09:46:45.759454+00:00",
+        "start_at": "2026-11-18 12:46:45.751512+00:00",
+        "end_at": "2026-11-18 13:16:45.751512+00:00",
+        "status": "REJECTED",
+        "reservation_id": null,
+        "change_reservation_id": null,
+        "usage_id": null,
+        "decided_at": "2026-11-18 09:47:17.920747+00:00",
+        "result": {
+          "code": "RESERVATION_REJECTED",
+          "message": "处理超时",
+          "sequence": 1,
+          "conflicts": [],
+          "request_id": "147fd20e-e252-4cfb-86c7-22029a8fcba5",
+          "reason_code": "APPLICATION_PROCESSING_TIMEOUT"
+        },
+        "processing_owner": "d8ddc668-0c1e-4d6d-b7d6-198ede7c1fc7",
+        "processing_generation": 2,
+        "recovery_started_at": "2026-11-18 09:46:47.760628+00:00",
+        "recovery_deadline": "2026-11-18 09:47:17.760628+00:00"
+      },
+      {
+        "id": 6,
+        "account_id": 2,
+        "request_id": "488fee78-52ea-4631-be64-ae563d79a7d1",
+        "start_mode": "scheduled",
+        "original_payload": {
+          "start_at": "2026-11-18T12:46:45.751512+00:00",
+          "device_id": 4,
+          "request_id": "488fee78-52ea-4631-be64-ae563d79a7d1",
+          "start_mode": "scheduled",
+          "min_memory_gb": "16",
+          "duration_minutes": "30"
+        },
+        "device_id": 4,
+        "sequence": 2,
+        "received_at": "2026-11-18 09:47:17.953754+00:00",
+        "start_at": "2026-11-18 12:46:45.751512+00:00",
+        "end_at": "2026-11-18 13:16:45.751512+00:00",
+        "status": "PROCESSING",
+        "reservation_id": null,
+        "change_reservation_id": null,
+        "usage_id": null,
+        "decided_at": null,
+        "result": null,
+        "processing_owner": "7f92a1b1-37ac-48ae-a491-f3006d9e4fda",
+        "processing_generation": 1,
+        "recovery_started_at": null,
+        "recovery_deadline": null
+      }
+    ],
+    "fences": [
+      {
+        "application_id": 3,
+        "started_at": "2026-11-18 09:46:44.557742+00:00",
+        "deadline": "2026-11-18 09:47:14.557742+00:00",
+        "decided_at": null,
+        "result": null
+      },
+      {
+        "application_id": 4,
+        "started_at": "2026-11-18 09:46:44.557742+00:00",
+        "deadline": "2026-11-18 09:47:14.557742+00:00",
+        "decided_at": null,
+        "result": null
+      },
+      {
+        "application_id": 5,
+        "started_at": "2026-11-18 09:46:47.760628+00:00",
+        "deadline": "2026-11-18 09:47:17.760628+00:00",
+        "decided_at": "2026-11-18 09:47:17.920747+00:00",
+        "result": {
+          "code": "RESERVATION_REJECTED",
+          "message": "处理超时",
+          "sequence": 1,
+          "conflicts": [],
+          "request_id": "147fd20e-e252-4cfb-86c7-22029a8fcba5",
+          "reason_code": "APPLICATION_PROCESSING_TIMEOUT"
+        }
+      }
+    ],
+    "reservations": [
+      {
+        "id": 1,
+        "device_id": 1,
+        "user_id": 1,
+        "start_at": "2026-11-18 10:46:39.438637+00:00",
+        "end_at": "2026-11-18 11:16:39.438637+00:00",
+        "status": "CONFIRMED",
+        "person_visible_to_group": false,
+        "version": 1,
+        "started_at": null,
+        "min_memory_gb": "16",
+        "cancelled_at": null,
+        "cancellation_result": null,
+        "registration_deadline": null,
+        "recovery_at": null,
+        "start_decided_at": null,
+        "start_reasons": []
+      },
+      {
+        "id": 2,
+        "device_id": 3,
+        "user_id": 1,
+        "start_at": "2026-11-18 11:46:42.344443+00:00",
+        "end_at": "2026-11-18 12:16:42.344443+00:00",
+        "status": "CONFIRMED",
+        "person_visible_to_group": false,
+        "version": 1,
+        "started_at": null,
+        "min_memory_gb": "16",
+        "cancelled_at": null,
+        "cancellation_result": null,
+        "registration_deadline": null,
+        "recovery_at": null,
+        "start_decided_at": null,
+        "start_reasons": []
+      }
+    ],
+    "uses": [
+      {
+        "id": 1,
+        "device_id": 2,
+        "user_id": 1,
+        "start_at": "2026-11-18 09:46:39.668711+00:00",
+        "end_at": "2026-11-18 10:16:39.668711+00:00",
+        "initial_confirmed_end_at": null,
+        "estimated_end_at": null,
+        "estimate_updated_at": null,
+        "released_at": null,
+        "release_pending_verification": false,
+        "release_verified_at": null,
+        "reservation_id": null
+      }
+    ]
+  },
+  {
+    "at": "2026-11-18T09:47:19.165024+00:00",
+    "event": "server_killed",
+    "pid": 16232
+  },
+  {
+    "at": "2026-11-18T09:47:20.215276+00:00",
+    "event": "server_started",
+    "pid": 20100,
+    "mode": "runserver",
+    "database": "story210_cr_process_final"
+  },
+  {
+    "at": "2026-11-18T09:47:20.454855+00:00",
+    "event": "deadline_survived_second_restart_later_request_confirmed",
+    "applications": [
+      {
+        "id": 1,
+        "account_id": 1,
+        "request_id": "43d85349-2261-49b5-b86a-8aebab49d522",
+        "start_mode": "scheduled",
+        "original_payload": {
+          "start_at": "2026-11-18T10:46:39.438637+00:00",
+          "device_id": 1,
+          "request_id": "43d85349-2261-49b5-b86a-8aebab49d522",
+          "start_mode": "scheduled",
+          "min_memory_gb": "16",
+          "duration_minutes": "30"
+        },
+        "device_id": 1,
+        "sequence": 1,
+        "received_at": "2026-11-18 09:46:39.440569+00:00",
+        "start_at": "2026-11-18 10:46:39.438637+00:00",
+        "end_at": "2026-11-18 11:16:39.438637+00:00",
+        "status": "CONFIRMED",
+        "reservation_id": 1,
+        "change_reservation_id": null,
+        "usage_id": null,
+        "decided_at": "2026-11-18 09:46:39.648658+00:00",
+        "result": {
+          "code": "RESERVATION_CONFIRMED",
+          "message": "预约已确认",
+          "sequence": 1,
+          "request_id": "43d85349-2261-49b5-b86a-8aebab49d522",
+          "reservation": {
+            "id": 1,
+            "end_at": "2026-11-18T11:16:39.438637+00:00",
+            "server": "restart",
+            "start_at": "2026-11-18T10:46:39.438637+00:00",
+            "device_id": 1,
+            "gpu_identifier": "GPU-0"
+          }
+        },
+        "processing_owner": "c398c9b9-d952-4931-9df7-8854a477d31d",
+        "processing_generation": 1,
+        "recovery_started_at": null,
+        "recovery_deadline": null
+      },
+      {
+        "id": 2,
+        "account_id": 1,
+        "request_id": "5deb039d-2ead-4d53-b665-18a9c6fe9287",
+        "start_mode": "now",
+        "original_payload": {
+          "device_id": 2,
+          "request_id": "5deb039d-2ead-4d53-b665-18a9c6fe9287",
+          "start_mode": "now",
+          "min_memory_gb": "16",
+          "duration_minutes": "30"
+        },
+        "device_id": 2,
+        "sequence": 1,
+        "received_at": "2026-11-18 09:46:39.668711+00:00",
+        "start_at": "2026-11-18 09:46:39.668711+00:00",
+        "end_at": "2026-11-18 10:16:39.668711+00:00",
+        "status": "CONFIRMED",
+        "reservation_id": null,
+        "change_reservation_id": null,
+        "usage_id": 1,
+        "decided_at": "2026-11-18 09:46:39.850033+00:00",
+        "result": {
+          "code": "USE_CONFIRMED",
+          "usage": {
+            "id": 1,
+            "end_at": "2026-11-18T10:16:39.668711+00:00",
+            "server": "restart",
+            "status": "IN_USE",
+            "start_at": "2026-11-18T09:46:39.668711+00:00",
+            "device_id": 2,
+            "gpu_identifier": "GPU-1"
+          },
+          "message": "已登记开始",
+          "sequence": 1,
+          "request_id": "5deb039d-2ead-4d53-b665-18a9c6fe9287"
+        },
+        "processing_owner": "dd86a5a7-797a-49dc-8068-184792931e0a",
+        "processing_generation": 1,
+        "recovery_started_at": null,
+        "recovery_deadline": null
+      },
+      {
+        "id": 3,
+        "account_id": 1,
+        "request_id": "ddc9d68b-8b38-418d-bc35-4dbecbf83551",
+        "start_mode": "scheduled",
+        "original_payload": {
+          "start_at": "2026-11-18T11:46:42.344443+00:00",
+          "device_id": 3,
+          "request_id": "ddc9d68b-8b38-418d-bc35-4dbecbf83551",
+          "start_mode": "scheduled",
+          "min_memory_gb": "16",
+          "duration_minutes": "30"
+        },
+        "device_id": 3,
+        "sequence": 1,
+        "received_at": "2026-11-18 09:46:42.351546+00:00",
+        "start_at": "2026-11-18 11:46:42.344443+00:00",
+        "end_at": "2026-11-18 12:16:42.344443+00:00",
+        "status": "CONFIRMED",
+        "reservation_id": 2,
+        "change_reservation_id": null,
+        "usage_id": null,
+        "decided_at": "2026-11-18 09:46:45.169419+00:00",
+        "result": {
+          "code": "RESERVATION_CONFIRMED",
+          "message": "预约已确认",
+          "sequence": 1,
+          "request_id": "ddc9d68b-8b38-418d-bc35-4dbecbf83551",
+          "reservation": {
+            "id": 2,
+            "end_at": "2026-11-18T12:16:42.344443+00:00",
+            "server": "restart",
+            "start_at": "2026-11-18T11:46:42.344443+00:00",
+            "device_id": 3,
+            "gpu_identifier": "GPU-2"
+          }
+        },
+        "processing_owner": "7cb31ea0-3db2-43ff-98da-6a3acc9b5901",
+        "processing_generation": 2,
+        "recovery_started_at": "2026-11-18 09:46:44.557742+00:00",
+        "recovery_deadline": "2026-11-18 09:47:14.557742+00:00"
+      },
+      {
+        "id": 4,
+        "account_id": 2,
+        "request_id": "674828a8-a95f-415b-8d2f-8cea0c7bcbd8",
+        "start_mode": "scheduled",
+        "original_payload": {
+          "start_at": "2026-11-18T11:46:42.344443+00:00",
+          "device_id": 3,
+          "request_id": "674828a8-a95f-415b-8d2f-8cea0c7bcbd8",
+          "start_mode": "scheduled",
+          "min_memory_gb": "16",
+          "duration_minutes": "30"
+        },
+        "device_id": 3,
+        "sequence": 2,
+        "received_at": "2026-11-18 09:46:42.568414+00:00",
+        "start_at": "2026-11-18 11:46:42.344443+00:00",
+        "end_at": "2026-11-18 12:16:42.344443+00:00",
+        "status": "REJECTED",
+        "reservation_id": null,
+        "change_reservation_id": null,
+        "usage_id": null,
+        "decided_at": "2026-11-18 09:46:45.714115+00:00",
+        "result": {
+          "code": "RESERVATION_REJECTED",
+          "message": "与已确认预约重叠",
+          "sequence": 2,
+          "conflicts": [
+            {
+              "code": "RESERVATION_OVERLAP",
+              "source": {
+                "id": 2,
+                "type": "reservation",
+                "device_id": 3
+              },
+              "message": "与已确认预约重叠",
+              "overlap": {
+                "end_at": "2026-11-18T12:16:42.344443+00:00",
+                "start_at": "2026-11-18T11:46:42.344443+00:00"
+              }
+            }
+          ],
+          "request_id": "674828a8-a95f-415b-8d2f-8cea0c7bcbd8",
+          "reason_code": "RESERVATION_OVERLAP"
+        },
+        "processing_owner": "871dfd25-b150-4b5b-abed-a91e84e1a069",
+        "processing_generation": 2,
+        "recovery_started_at": "2026-11-18 09:46:44.557742+00:00",
+        "recovery_deadline": "2026-11-18 09:47:14.557742+00:00"
+      },
+      {
+        "id": 5,
+        "account_id": 1,
+        "request_id": "147fd20e-e252-4cfb-86c7-22029a8fcba5",
+        "start_mode": "scheduled",
+        "original_payload": {
+          "start_at": "2026-11-18T12:46:45.751512+00:00",
+          "device_id": 4,
+          "request_id": "147fd20e-e252-4cfb-86c7-22029a8fcba5",
+          "start_mode": "scheduled",
+          "min_memory_gb": "16",
+          "duration_minutes": "30"
+        },
+        "device_id": 4,
+        "sequence": 1,
+        "received_at": "2026-11-18 09:46:45.759454+00:00",
+        "start_at": "2026-11-18 12:46:45.751512+00:00",
+        "end_at": "2026-11-18 13:16:45.751512+00:00",
+        "status": "REJECTED",
+        "reservation_id": null,
+        "change_reservation_id": null,
+        "usage_id": null,
+        "decided_at": "2026-11-18 09:47:17.920747+00:00",
+        "result": {
+          "code": "RESERVATION_REJECTED",
+          "message": "处理超时",
+          "sequence": 1,
+          "conflicts": [],
+          "request_id": "147fd20e-e252-4cfb-86c7-22029a8fcba5",
+          "reason_code": "APPLICATION_PROCESSING_TIMEOUT"
+        },
+        "processing_owner": "d8ddc668-0c1e-4d6d-b7d6-198ede7c1fc7",
+        "processing_generation": 2,
+        "recovery_started_at": "2026-11-18 09:46:47.760628+00:00",
+        "recovery_deadline": "2026-11-18 09:47:17.760628+00:00"
+      },
+      {
+        "id": 6,
+        "account_id": 2,
+        "request_id": "488fee78-52ea-4631-be64-ae563d79a7d1",
+        "start_mode": "scheduled",
+        "original_payload": {
+          "start_at": "2026-11-18T12:46:45.751512+00:00",
+          "device_id": 4,
+          "request_id": "488fee78-52ea-4631-be64-ae563d79a7d1",
+          "start_mode": "scheduled",
+          "min_memory_gb": "16",
+          "duration_minutes": "30"
+        },
+        "device_id": 4,
+        "sequence": 2,
+        "received_at": "2026-11-18 09:47:17.953754+00:00",
+        "start_at": "2026-11-18 12:46:45.751512+00:00",
+        "end_at": "2026-11-18 13:16:45.751512+00:00",
+        "status": "CONFIRMED",
+        "reservation_id": 3,
+        "change_reservation_id": null,
+        "usage_id": null,
+        "decided_at": "2026-11-18 09:47:18.137737+00:00",
+        "result": {
+          "code": "RESERVATION_CONFIRMED",
+          "message": "预约已确认",
+          "sequence": 2,
+          "request_id": "488fee78-52ea-4631-be64-ae563d79a7d1",
+          "reservation": {
+            "id": 3,
+            "end_at": "2026-11-18T13:16:45.751512+00:00",
+            "server": "restart",
+            "start_at": "2026-11-18T12:46:45.751512+00:00",
+            "device_id": 4,
+            "gpu_identifier": "GPU-3"
+          }
+        },
+        "processing_owner": "7f92a1b1-37ac-48ae-a491-f3006d9e4fda",
+        "processing_generation": 1,
+        "recovery_started_at": null,
+        "recovery_deadline": null
+      }
+    ],
+    "fences": [
+      {
+        "application_id": 3,
+        "started_at": "2026-11-18 09:46:44.557742+00:00",
+        "deadline": "2026-11-18 09:47:14.557742+00:00",
+        "decided_at": null,
+        "result": null
+      },
+      {
+        "application_id": 4,
+        "started_at": "2026-11-18 09:46:44.557742+00:00",
+        "deadline": "2026-11-18 09:47:14.557742+00:00",
+        "decided_at": null,
+        "result": null
+      },
+      {
+        "application_id": 5,
+        "started_at": "2026-11-18 09:46:47.760628+00:00",
+        "deadline": "2026-11-18 09:47:17.760628+00:00",
+        "decided_at": "2026-11-18 09:47:17.920747+00:00",
+        "result": {
+          "code": "RESERVATION_REJECTED",
+          "message": "处理超时",
+          "sequence": 1,
+          "conflicts": [],
+          "request_id": "147fd20e-e252-4cfb-86c7-22029a8fcba5",
+          "reason_code": "APPLICATION_PROCESSING_TIMEOUT"
+        }
+      }
+    ],
+    "reservations": [
+      {
+        "id": 1,
+        "device_id": 1,
+        "user_id": 1,
+        "start_at": "2026-11-18 10:46:39.438637+00:00",
+        "end_at": "2026-11-18 11:16:39.438637+00:00",
+        "status": "CONFIRMED",
+        "person_visible_to_group": false,
+        "version": 1,
+        "started_at": null,
+        "min_memory_gb": "16",
+        "cancelled_at": null,
+        "cancellation_result": null,
+        "registration_deadline": null,
+        "recovery_at": null,
+        "start_decided_at": null,
+        "start_reasons": []
+      },
+      {
+        "id": 2,
+        "device_id": 3,
+        "user_id": 1,
+        "start_at": "2026-11-18 11:46:42.344443+00:00",
+        "end_at": "2026-11-18 12:16:42.344443+00:00",
+        "status": "CONFIRMED",
+        "person_visible_to_group": false,
+        "version": 1,
+        "started_at": null,
+        "min_memory_gb": "16",
+        "cancelled_at": null,
+        "cancellation_result": null,
+        "registration_deadline": null,
+        "recovery_at": null,
+        "start_decided_at": null,
+        "start_reasons": []
+      },
+      {
+        "id": 3,
+        "device_id": 4,
+        "user_id": 2,
+        "start_at": "2026-11-18 12:46:45.751512+00:00",
+        "end_at": "2026-11-18 13:16:45.751512+00:00",
+        "status": "CONFIRMED",
+        "person_visible_to_group": false,
+        "version": 1,
+        "started_at": null,
+        "min_memory_gb": "16",
+        "cancelled_at": null,
+        "cancellation_result": null,
+        "registration_deadline": null,
+        "recovery_at": null,
+        "start_decided_at": null,
+        "start_reasons": []
+      }
+    ],
+    "uses": [
+      {
+        "id": 1,
+        "device_id": 2,
+        "user_id": 1,
+        "start_at": "2026-11-18 09:46:39.668711+00:00",
+        "end_at": "2026-11-18 10:16:39.668711+00:00",
+        "initial_confirmed_end_at": null,
+        "estimated_end_at": null,
+        "estimate_updated_at": null,
+        "released_at": null,
+        "release_pending_verification": false,
+        "release_verified_at": null,
+        "reservation_id": null
+      }
+    ]
+  },
+  {
+    "at": "2026-11-18T09:47:21.477486+00:00",
+    "event": "server_killed",
+    "pid": 20100
+  },
+  {
+    "at": "2026-11-18T09:47:22.547428+00:00",
+    "event": "server_started",
+    "pid": 13640,
+    "mode": "runserver",
+    "database": "story210_cr_process_final"
+  },
+  {
+    "at": "2026-11-18T09:47:22.854760+00:00",
+    "event": "actual_insert_wait_started",
+    "applications": [
+      {
+        "id": 1,
+        "account_id": 1,
+        "request_id": "43d85349-2261-49b5-b86a-8aebab49d522",
+        "start_mode": "scheduled",
+        "original_payload": {
+          "start_at": "2026-11-18T10:46:39.438637+00:00",
+          "device_id": 1,
+          "request_id": "43d85349-2261-49b5-b86a-8aebab49d522",
+          "start_mode": "scheduled",
+          "min_memory_gb": "16",
+          "duration_minutes": "30"
+        },
+        "device_id": 1,
+        "sequence": 1,
+        "received_at": "2026-11-18 09:46:39.440569+00:00",
+        "start_at": "2026-11-18 10:46:39.438637+00:00",
+        "end_at": "2026-11-18 11:16:39.438637+00:00",
+        "status": "CONFIRMED",
+        "reservation_id": 1,
+        "change_reservation_id": null,
+        "usage_id": null,
+        "decided_at": "2026-11-18 09:46:39.648658+00:00",
+        "result": {
+          "code": "RESERVATION_CONFIRMED",
+          "message": "预约已确认",
+          "sequence": 1,
+          "request_id": "43d85349-2261-49b5-b86a-8aebab49d522",
+          "reservation": {
+            "id": 1,
+            "end_at": "2026-11-18T11:16:39.438637+00:00",
+            "server": "restart",
+            "start_at": "2026-11-18T10:46:39.438637+00:00",
+            "device_id": 1,
+            "gpu_identifier": "GPU-0"
+          }
+        },
+        "processing_owner": "c398c9b9-d952-4931-9df7-8854a477d31d",
+        "processing_generation": 1,
+        "recovery_started_at": null,
+        "recovery_deadline": null
+      },
+      {
+        "id": 2,
+        "account_id": 1,
+        "request_id": "5deb039d-2ead-4d53-b665-18a9c6fe9287",
+        "start_mode": "now",
+        "original_payload": {
+          "device_id": 2,
+          "request_id": "5deb039d-2ead-4d53-b665-18a9c6fe9287",
+          "start_mode": "now",
+          "min_memory_gb": "16",
+          "duration_minutes": "30"
+        },
+        "device_id": 2,
+        "sequence": 1,
+        "received_at": "2026-11-18 09:46:39.668711+00:00",
+        "start_at": "2026-11-18 09:46:39.668711+00:00",
+        "end_at": "2026-11-18 10:16:39.668711+00:00",
+        "status": "CONFIRMED",
+        "reservation_id": null,
+        "change_reservation_id": null,
+        "usage_id": 1,
+        "decided_at": "2026-11-18 09:46:39.850033+00:00",
+        "result": {
+          "code": "USE_CONFIRMED",
+          "usage": {
+            "id": 1,
+            "end_at": "2026-11-18T10:16:39.668711+00:00",
+            "server": "restart",
+            "status": "IN_USE",
+            "start_at": "2026-11-18T09:46:39.668711+00:00",
+            "device_id": 2,
+            "gpu_identifier": "GPU-1"
+          },
+          "message": "已登记开始",
+          "sequence": 1,
+          "request_id": "5deb039d-2ead-4d53-b665-18a9c6fe9287"
+        },
+        "processing_owner": "dd86a5a7-797a-49dc-8068-184792931e0a",
+        "processing_generation": 1,
+        "recovery_started_at": null,
+        "recovery_deadline": null
+      },
+      {
+        "id": 3,
+        "account_id": 1,
+        "request_id": "ddc9d68b-8b38-418d-bc35-4dbecbf83551",
+        "start_mode": "scheduled",
+        "original_payload": {
+          "start_at": "2026-11-18T11:46:42.344443+00:00",
+          "device_id": 3,
+          "request_id": "ddc9d68b-8b38-418d-bc35-4dbecbf83551",
+          "start_mode": "scheduled",
+          "min_memory_gb": "16",
+          "duration_minutes": "30"
+        },
+        "device_id": 3,
+        "sequence": 1,
+        "received_at": "2026-11-18 09:46:42.351546+00:00",
+        "start_at": "2026-11-18 11:46:42.344443+00:00",
+        "end_at": "2026-11-18 12:16:42.344443+00:00",
+        "status": "CONFIRMED",
+        "reservation_id": 2,
+        "change_reservation_id": null,
+        "usage_id": null,
+        "decided_at": "2026-11-18 09:46:45.169419+00:00",
+        "result": {
+          "code": "RESERVATION_CONFIRMED",
+          "message": "预约已确认",
+          "sequence": 1,
+          "request_id": "ddc9d68b-8b38-418d-bc35-4dbecbf83551",
+          "reservation": {
+            "id": 2,
+            "end_at": "2026-11-18T12:16:42.344443+00:00",
+            "server": "restart",
+            "start_at": "2026-11-18T11:46:42.344443+00:00",
+            "device_id": 3,
+            "gpu_identifier": "GPU-2"
+          }
+        },
+        "processing_owner": "7cb31ea0-3db2-43ff-98da-6a3acc9b5901",
+        "processing_generation": 2,
+        "recovery_started_at": "2026-11-18 09:46:44.557742+00:00",
+        "recovery_deadline": "2026-11-18 09:47:14.557742+00:00"
+      },
+      {
+        "id": 4,
+        "account_id": 2,
+        "request_id": "674828a8-a95f-415b-8d2f-8cea0c7bcbd8",
+        "start_mode": "scheduled",
+        "original_payload": {
+          "start_at": "2026-11-18T11:46:42.344443+00:00",
+          "device_id": 3,
+          "request_id": "674828a8-a95f-415b-8d2f-8cea0c7bcbd8",
+          "start_mode": "scheduled",
+          "min_memory_gb": "16",
+          "duration_minutes": "30"
+        },
+        "device_id": 3,
+        "sequence": 2,
+        "received_at": "2026-11-18 09:46:42.568414+00:00",
+        "start_at": "2026-11-18 11:46:42.344443+00:00",
+        "end_at": "2026-11-18 12:16:42.344443+00:00",
+        "status": "REJECTED",
+        "reservation_id": null,
+        "change_reservation_id": null,
+        "usage_id": null,
+        "decided_at": "2026-11-18 09:46:45.714115+00:00",
+        "result": {
+          "code": "RESERVATION_REJECTED",
+          "message": "与已确认预约重叠",
+          "sequence": 2,
+          "conflicts": [
+            {
+              "code": "RESERVATION_OVERLAP",
+              "source": {
+                "id": 2,
+                "type": "reservation",
+                "device_id": 3
+              },
+              "message": "与已确认预约重叠",
+              "overlap": {
+                "end_at": "2026-11-18T12:16:42.344443+00:00",
+                "start_at": "2026-11-18T11:46:42.344443+00:00"
+              }
+            }
+          ],
+          "request_id": "674828a8-a95f-415b-8d2f-8cea0c7bcbd8",
+          "reason_code": "RESERVATION_OVERLAP"
+        },
+        "processing_owner": "871dfd25-b150-4b5b-abed-a91e84e1a069",
+        "processing_generation": 2,
+        "recovery_started_at": "2026-11-18 09:46:44.557742+00:00",
+        "recovery_deadline": "2026-11-18 09:47:14.557742+00:00"
+      },
+      {
+        "id": 5,
+        "account_id": 1,
+        "request_id": "147fd20e-e252-4cfb-86c7-22029a8fcba5",
+        "start_mode": "scheduled",
+        "original_payload": {
+          "start_at": "2026-11-18T12:46:45.751512+00:00",
+          "device_id": 4,
+          "request_id": "147fd20e-e252-4cfb-86c7-22029a8fcba5",
+          "start_mode": "scheduled",
+          "min_memory_gb": "16",
+          "duration_minutes": "30"
+        },
+        "device_id": 4,
+        "sequence": 1,
+        "received_at": "2026-11-18 09:46:45.759454+00:00",
+        "start_at": "2026-11-18 12:46:45.751512+00:00",
+        "end_at": "2026-11-18 13:16:45.751512+00:00",
+        "status": "REJECTED",
+        "reservation_id": null,
+        "change_reservation_id": null,
+        "usage_id": null,
+        "decided_at": "2026-11-18 09:47:17.920747+00:00",
+        "result": {
+          "code": "RESERVATION_REJECTED",
+          "message": "处理超时",
+          "sequence": 1,
+          "conflicts": [],
+          "request_id": "147fd20e-e252-4cfb-86c7-22029a8fcba5",
+          "reason_code": "APPLICATION_PROCESSING_TIMEOUT"
+        },
+        "processing_owner": "d8ddc668-0c1e-4d6d-b7d6-198ede7c1fc7",
+        "processing_generation": 2,
+        "recovery_started_at": "2026-11-18 09:46:47.760628+00:00",
+        "recovery_deadline": "2026-11-18 09:47:17.760628+00:00"
+      },
+      {
+        "id": 6,
+        "account_id": 2,
+        "request_id": "488fee78-52ea-4631-be64-ae563d79a7d1",
+        "start_mode": "scheduled",
+        "original_payload": {
+          "start_at": "2026-11-18T12:46:45.751512+00:00",
+          "device_id": 4,
+          "request_id": "488fee78-52ea-4631-be64-ae563d79a7d1",
+          "start_mode": "scheduled",
+          "min_memory_gb": "16",
+          "duration_minutes": "30"
+        },
+        "device_id": 4,
+        "sequence": 2,
+        "received_at": "2026-11-18 09:47:17.953754+00:00",
+        "start_at": "2026-11-18 12:46:45.751512+00:00",
+        "end_at": "2026-11-18 13:16:45.751512+00:00",
+        "status": "CONFIRMED",
+        "reservation_id": 3,
+        "change_reservation_id": null,
+        "usage_id": null,
+        "decided_at": "2026-11-18 09:47:18.137737+00:00",
+        "result": {
+          "code": "RESERVATION_CONFIRMED",
+          "message": "预约已确认",
+          "sequence": 2,
+          "request_id": "488fee78-52ea-4631-be64-ae563d79a7d1",
+          "reservation": {
+            "id": 3,
+            "end_at": "2026-11-18T13:16:45.751512+00:00",
+            "server": "restart",
+            "start_at": "2026-11-18T12:46:45.751512+00:00",
+            "device_id": 4,
+            "gpu_identifier": "GPU-3"
+          }
+        },
+        "processing_owner": "7f92a1b1-37ac-48ae-a491-f3006d9e4fda",
+        "processing_generation": 1,
+        "recovery_started_at": null,
+        "recovery_deadline": null
+      },
+      {
+        "id": 7,
+        "account_id": 1,
+        "request_id": "fbd58496-d212-4a3a-bdee-d657f60e3a92",
+        "start_mode": "scheduled",
+        "original_payload": {
+          "start_at": "2026-11-18T13:47:20.464758+00:00",
+          "device_id": 5,
+          "request_id": "fbd58496-d212-4a3a-bdee-d657f60e3a92",
+          "start_mode": "scheduled",
+          "min_memory_gb": "16",
+          "duration_minutes": "30"
+        },
+        "device_id": 5,
+        "sequence": 1,
+        "received_at": "2026-11-18 09:47:20.469024+00:00",
+        "start_at": "2026-11-18 13:47:20.464758+00:00",
+        "end_at": "2026-11-18 14:17:20.464758+00:00",
+        "status": "PROCESSING",
+        "reservation_id": null,
+        "change_reservation_id": null,
+        "usage_id": null,
+        "decided_at": null,
+        "result": null,
+        "processing_owner": "5c915902-13c3-4d61-b4e2-55dd36dfdd83",
+        "processing_generation": 2,
+        "recovery_started_at": "2026-11-18 09:47:22.379769+00:00",
+        "recovery_deadline": "2026-11-18 09:47:52.379769+00:00"
+      }
+    ],
+    "fences": [
+      {
+        "application_id": 3,
+        "started_at": "2026-11-18 09:46:44.557742+00:00",
+        "deadline": "2026-11-18 09:47:14.557742+00:00",
+        "decided_at": null,
+        "result": null
+      },
+      {
+        "application_id": 4,
+        "started_at": "2026-11-18 09:46:44.557742+00:00",
+        "deadline": "2026-11-18 09:47:14.557742+00:00",
+        "decided_at": null,
+        "result": null
+      },
+      {
+        "application_id": 5,
+        "started_at": "2026-11-18 09:46:47.760628+00:00",
+        "deadline": "2026-11-18 09:47:17.760628+00:00",
+        "decided_at": "2026-11-18 09:47:17.920747+00:00",
+        "result": {
+          "code": "RESERVATION_REJECTED",
+          "message": "处理超时",
+          "sequence": 1,
+          "conflicts": [],
+          "request_id": "147fd20e-e252-4cfb-86c7-22029a8fcba5",
+          "reason_code": "APPLICATION_PROCESSING_TIMEOUT"
+        }
+      },
+      {
+        "application_id": 7,
+        "started_at": "2026-11-18 09:47:22.379769+00:00",
+        "deadline": "2026-11-18 09:47:52.379769+00:00",
+        "decided_at": null,
+        "result": null
+      }
+    ],
+    "reservations": [
+      {
+        "id": 1,
+        "device_id": 1,
+        "user_id": 1,
+        "start_at": "2026-11-18 10:46:39.438637+00:00",
+        "end_at": "2026-11-18 11:16:39.438637+00:00",
+        "status": "CONFIRMED",
+        "person_visible_to_group": false,
+        "version": 1,
+        "started_at": null,
+        "min_memory_gb": "16",
+        "cancelled_at": null,
+        "cancellation_result": null,
+        "registration_deadline": null,
+        "recovery_at": null,
+        "start_decided_at": null,
+        "start_reasons": []
+      },
+      {
+        "id": 2,
+        "device_id": 3,
+        "user_id": 1,
+        "start_at": "2026-11-18 11:46:42.344443+00:00",
+        "end_at": "2026-11-18 12:16:42.344443+00:00",
+        "status": "CONFIRMED",
+        "person_visible_to_group": false,
+        "version": 1,
+        "started_at": null,
+        "min_memory_gb": "16",
+        "cancelled_at": null,
+        "cancellation_result": null,
+        "registration_deadline": null,
+        "recovery_at": null,
+        "start_decided_at": null,
+        "start_reasons": []
+      },
+      {
+        "id": 3,
+        "device_id": 4,
+        "user_id": 2,
+        "start_at": "2026-11-18 12:46:45.751512+00:00",
+        "end_at": "2026-11-18 13:16:45.751512+00:00",
+        "status": "CONFIRMED",
+        "person_visible_to_group": false,
+        "version": 1,
+        "started_at": null,
+        "min_memory_gb": "16",
+        "cancelled_at": null,
+        "cancellation_result": null,
+        "registration_deadline": null,
+        "recovery_at": null,
+        "start_decided_at": null,
+        "start_reasons": []
+      }
+    ],
+    "uses": [
+      {
+        "id": 1,
+        "device_id": 2,
+        "user_id": 1,
+        "start_at": "2026-11-18 09:46:39.668711+00:00",
+        "end_at": "2026-11-18 10:16:39.668711+00:00",
+        "initial_confirmed_end_at": null,
+        "estimated_end_at": null,
+        "estimate_updated_at": null,
+        "released_at": null,
+        "release_pending_verification": false,
+        "release_verified_at": null,
+        "reservation_id": null
+      }
+    ]
+  },
+  {
+    "at": "2026-11-18T09:47:23.605933+00:00",
+    "event": "server_killed",
+    "pid": 13640
+  },
+  {
+    "at": "2026-11-18T09:47:24.654279+00:00",
+    "event": "server_started",
+    "pid": 19220,
+    "mode": "runserver",
+    "database": "story210_cr_process_final"
+  },
+  {
+    "at": "2026-11-18T09:47:24.767883+00:00",
+    "event": "recovered_insert_wait_killed_again_deadline_unchanged",
+    "applications": [
+      {
+        "id": 1,
+        "account_id": 1,
+        "request_id": "43d85349-2261-49b5-b86a-8aebab49d522",
+        "start_mode": "scheduled",
+        "original_payload": {
+          "start_at": "2026-11-18T10:46:39.438637+00:00",
+          "device_id": 1,
+          "request_id": "43d85349-2261-49b5-b86a-8aebab49d522",
+          "start_mode": "scheduled",
+          "min_memory_gb": "16",
+          "duration_minutes": "30"
+        },
+        "device_id": 1,
+        "sequence": 1,
+        "received_at": "2026-11-18 09:46:39.440569+00:00",
+        "start_at": "2026-11-18 10:46:39.438637+00:00",
+        "end_at": "2026-11-18 11:16:39.438637+00:00",
+        "status": "CONFIRMED",
+        "reservation_id": 1,
+        "change_reservation_id": null,
+        "usage_id": null,
+        "decided_at": "2026-11-18 09:46:39.648658+00:00",
+        "result": {
+          "code": "RESERVATION_CONFIRMED",
+          "message": "预约已确认",
+          "sequence": 1,
+          "request_id": "43d85349-2261-49b5-b86a-8aebab49d522",
+          "reservation": {
+            "id": 1,
+            "end_at": "2026-11-18T11:16:39.438637+00:00",
+            "server": "restart",
+            "start_at": "2026-11-18T10:46:39.438637+00:00",
+            "device_id": 1,
+            "gpu_identifier": "GPU-0"
+          }
+        },
+        "processing_owner": "c398c9b9-d952-4931-9df7-8854a477d31d",
+        "processing_generation": 1,
+        "recovery_started_at": null,
+        "recovery_deadline": null
+      },
+      {
+        "id": 2,
+        "account_id": 1,
+        "request_id": "5deb039d-2ead-4d53-b665-18a9c6fe9287",
+        "start_mode": "now",
+        "original_payload": {
+          "device_id": 2,
+          "request_id": "5deb039d-2ead-4d53-b665-18a9c6fe9287",
+          "start_mode": "now",
+          "min_memory_gb": "16",
+          "duration_minutes": "30"
+        },
+        "device_id": 2,
+        "sequence": 1,
+        "received_at": "2026-11-18 09:46:39.668711+00:00",
+        "start_at": "2026-11-18 09:46:39.668711+00:00",
+        "end_at": "2026-11-18 10:16:39.668711+00:00",
+        "status": "CONFIRMED",
+        "reservation_id": null,
+        "change_reservation_id": null,
+        "usage_id": 1,
+        "decided_at": "2026-11-18 09:46:39.850033+00:00",
+        "result": {
+          "code": "USE_CONFIRMED",
+          "usage": {
+            "id": 1,
+            "end_at": "2026-11-18T10:16:39.668711+00:00",
+            "server": "restart",
+            "status": "IN_USE",
+            "start_at": "2026-11-18T09:46:39.668711+00:00",
+            "device_id": 2,
+            "gpu_identifier": "GPU-1"
+          },
+          "message": "已登记开始",
+          "sequence": 1,
+          "request_id": "5deb039d-2ead-4d53-b665-18a9c6fe9287"
+        },
+        "processing_owner": "dd86a5a7-797a-49dc-8068-184792931e0a",
+        "processing_generation": 1,
+        "recovery_started_at": null,
+        "recovery_deadline": null
+      },
+      {
+        "id": 3,
+        "account_id": 1,
+        "request_id": "ddc9d68b-8b38-418d-bc35-4dbecbf83551",
+        "start_mode": "scheduled",
+        "original_payload": {
+          "start_at": "2026-11-18T11:46:42.344443+00:00",
+          "device_id": 3,
+          "request_id": "ddc9d68b-8b38-418d-bc35-4dbecbf83551",
+          "start_mode": "scheduled",
+          "min_memory_gb": "16",
+          "duration_minutes": "30"
+        },
+        "device_id": 3,
+        "sequence": 1,
+        "received_at": "2026-11-18 09:46:42.351546+00:00",
+        "start_at": "2026-11-18 11:46:42.344443+00:00",
+        "end_at": "2026-11-18 12:16:42.344443+00:00",
+        "status": "CONFIRMED",
+        "reservation_id": 2,
+        "change_reservation_id": null,
+        "usage_id": null,
+        "decided_at": "2026-11-18 09:46:45.169419+00:00",
+        "result": {
+          "code": "RESERVATION_CONFIRMED",
+          "message": "预约已确认",
+          "sequence": 1,
+          "request_id": "ddc9d68b-8b38-418d-bc35-4dbecbf83551",
+          "reservation": {
+            "id": 2,
+            "end_at": "2026-11-18T12:16:42.344443+00:00",
+            "server": "restart",
+            "start_at": "2026-11-18T11:46:42.344443+00:00",
+            "device_id": 3,
+            "gpu_identifier": "GPU-2"
+          }
+        },
+        "processing_owner": "7cb31ea0-3db2-43ff-98da-6a3acc9b5901",
+        "processing_generation": 2,
+        "recovery_started_at": "2026-11-18 09:46:44.557742+00:00",
+        "recovery_deadline": "2026-11-18 09:47:14.557742+00:00"
+      },
+      {
+        "id": 4,
+        "account_id": 2,
+        "request_id": "674828a8-a95f-415b-8d2f-8cea0c7bcbd8",
+        "start_mode": "scheduled",
+        "original_payload": {
+          "start_at": "2026-11-18T11:46:42.344443+00:00",
+          "device_id": 3,
+          "request_id": "674828a8-a95f-415b-8d2f-8cea0c7bcbd8",
+          "start_mode": "scheduled",
+          "min_memory_gb": "16",
+          "duration_minutes": "30"
+        },
+        "device_id": 3,
+        "sequence": 2,
+        "received_at": "2026-11-18 09:46:42.568414+00:00",
+        "start_at": "2026-11-18 11:46:42.344443+00:00",
+        "end_at": "2026-11-18 12:16:42.344443+00:00",
+        "status": "REJECTED",
+        "reservation_id": null,
+        "change_reservation_id": null,
+        "usage_id": null,
+        "decided_at": "2026-11-18 09:46:45.714115+00:00",
+        "result": {
+          "code": "RESERVATION_REJECTED",
+          "message": "与已确认预约重叠",
+          "sequence": 2,
+          "conflicts": [
+            {
+              "code": "RESERVATION_OVERLAP",
+              "source": {
+                "id": 2,
+                "type": "reservation",
+                "device_id": 3
+              },
+              "message": "与已确认预约重叠",
+              "overlap": {
+                "end_at": "2026-11-18T12:16:42.344443+00:00",
+                "start_at": "2026-11-18T11:46:42.344443+00:00"
+              }
+            }
+          ],
+          "request_id": "674828a8-a95f-415b-8d2f-8cea0c7bcbd8",
+          "reason_code": "RESERVATION_OVERLAP"
+        },
+        "processing_owner": "871dfd25-b150-4b5b-abed-a91e84e1a069",
+        "processing_generation": 2,
+        "recovery_started_at": "2026-11-18 09:46:44.557742+00:00",
+        "recovery_deadline": "2026-11-18 09:47:14.557742+00:00"
+      },
+      {
+        "id": 5,
+        "account_id": 1,
+        "request_id": "147fd20e-e252-4cfb-86c7-22029a8fcba5",
+        "start_mode": "scheduled",
+        "original_payload": {
+          "start_at": "2026-11-18T12:46:45.751512+00:00",
+          "device_id": 4,
+          "request_id": "147fd20e-e252-4cfb-86c7-22029a8fcba5",
+          "start_mode": "scheduled",
+          "min_memory_gb": "16",
+          "duration_minutes": "30"
+        },
+        "device_id": 4,
+        "sequence": 1,
+        "received_at": "2026-11-18 09:46:45.759454+00:00",
+        "start_at": "2026-11-18 12:46:45.751512+00:00",
+        "end_at": "2026-11-18 13:16:45.751512+00:00",
+        "status": "REJECTED",
+        "reservation_id": null,
+        "change_reservation_id": null,
+        "usage_id": null,
+        "decided_at": "2026-11-18 09:47:17.920747+00:00",
+        "result": {
+          "code": "RESERVATION_REJECTED",
+          "message": "处理超时",
+          "sequence": 1,
+          "conflicts": [],
+          "request_id": "147fd20e-e252-4cfb-86c7-22029a8fcba5",
+          "reason_code": "APPLICATION_PROCESSING_TIMEOUT"
+        },
+        "processing_owner": "d8ddc668-0c1e-4d6d-b7d6-198ede7c1fc7",
+        "processing_generation": 2,
+        "recovery_started_at": "2026-11-18 09:46:47.760628+00:00",
+        "recovery_deadline": "2026-11-18 09:47:17.760628+00:00"
+      },
+      {
+        "id": 6,
+        "account_id": 2,
+        "request_id": "488fee78-52ea-4631-be64-ae563d79a7d1",
+        "start_mode": "scheduled",
+        "original_payload": {
+          "start_at": "2026-11-18T12:46:45.751512+00:00",
+          "device_id": 4,
+          "request_id": "488fee78-52ea-4631-be64-ae563d79a7d1",
+          "start_mode": "scheduled",
+          "min_memory_gb": "16",
+          "duration_minutes": "30"
+        },
+        "device_id": 4,
+        "sequence": 2,
+        "received_at": "2026-11-18 09:47:17.953754+00:00",
+        "start_at": "2026-11-18 12:46:45.751512+00:00",
+        "end_at": "2026-11-18 13:16:45.751512+00:00",
+        "status": "CONFIRMED",
+        "reservation_id": 3,
+        "change_reservation_id": null,
+        "usage_id": null,
+        "decided_at": "2026-11-18 09:47:18.137737+00:00",
+        "result": {
+          "code": "RESERVATION_CONFIRMED",
+          "message": "预约已确认",
+          "sequence": 2,
+          "request_id": "488fee78-52ea-4631-be64-ae563d79a7d1",
+          "reservation": {
+            "id": 3,
+            "end_at": "2026-11-18T13:16:45.751512+00:00",
+            "server": "restart",
+            "start_at": "2026-11-18T12:46:45.751512+00:00",
+            "device_id": 4,
+            "gpu_identifier": "GPU-3"
+          }
+        },
+        "processing_owner": "7f92a1b1-37ac-48ae-a491-f3006d9e4fda",
+        "processing_generation": 1,
+        "recovery_started_at": null,
+        "recovery_deadline": null
+      },
+      {
+        "id": 7,
+        "account_id": 1,
+        "request_id": "fbd58496-d212-4a3a-bdee-d657f60e3a92",
+        "start_mode": "scheduled",
+        "original_payload": {
+          "start_at": "2026-11-18T13:47:20.464758+00:00",
+          "device_id": 5,
+          "request_id": "fbd58496-d212-4a3a-bdee-d657f60e3a92",
+          "start_mode": "scheduled",
+          "min_memory_gb": "16",
+          "duration_minutes": "30"
+        },
+        "device_id": 5,
+        "sequence": 1,
+        "received_at": "2026-11-18 09:47:20.469024+00:00",
+        "start_at": "2026-11-18 13:47:20.464758+00:00",
+        "end_at": "2026-11-18 14:17:20.464758+00:00",
+        "status": "PROCESSING",
+        "reservation_id": null,
+        "change_reservation_id": null,
+        "usage_id": null,
+        "decided_at": null,
+        "result": null,
+        "processing_owner": "5c915902-13c3-4d61-b4e2-55dd36dfdd83",
+        "processing_generation": 2,
+        "recovery_started_at": "2026-11-18 09:47:22.379769+00:00",
+        "recovery_deadline": "2026-11-18 09:47:52.379769+00:00"
+      }
+    ],
+    "fences": [
+      {
+        "application_id": 3,
+        "started_at": "2026-11-18 09:46:44.557742+00:00",
+        "deadline": "2026-11-18 09:47:14.557742+00:00",
+        "decided_at": null,
+        "result": null
+      },
+      {
+        "application_id": 4,
+        "started_at": "2026-11-18 09:46:44.557742+00:00",
+        "deadline": "2026-11-18 09:47:14.557742+00:00",
+        "decided_at": null,
+        "result": null
+      },
+      {
+        "application_id": 5,
+        "started_at": "2026-11-18 09:46:47.760628+00:00",
+        "deadline": "2026-11-18 09:47:17.760628+00:00",
+        "decided_at": "2026-11-18 09:47:17.920747+00:00",
+        "result": {
+          "code": "RESERVATION_REJECTED",
+          "message": "处理超时",
+          "sequence": 1,
+          "conflicts": [],
+          "request_id": "147fd20e-e252-4cfb-86c7-22029a8fcba5",
+          "reason_code": "APPLICATION_PROCESSING_TIMEOUT"
+        }
+      },
+      {
+        "application_id": 7,
+        "started_at": "2026-11-18 09:47:22.379769+00:00",
+        "deadline": "2026-11-18 09:47:52.379769+00:00",
+        "decided_at": null,
+        "result": null
+      }
+    ],
+    "reservations": [
+      {
+        "id": 1,
+        "device_id": 1,
+        "user_id": 1,
+        "start_at": "2026-11-18 10:46:39.438637+00:00",
+        "end_at": "2026-11-18 11:16:39.438637+00:00",
+        "status": "CONFIRMED",
+        "person_visible_to_group": false,
+        "version": 1,
+        "started_at": null,
+        "min_memory_gb": "16",
+        "cancelled_at": null,
+        "cancellation_result": null,
+        "registration_deadline": null,
+        "recovery_at": null,
+        "start_decided_at": null,
+        "start_reasons": []
+      },
+      {
+        "id": 2,
+        "device_id": 3,
+        "user_id": 1,
+        "start_at": "2026-11-18 11:46:42.344443+00:00",
+        "end_at": "2026-11-18 12:16:42.344443+00:00",
+        "status": "CONFIRMED",
+        "person_visible_to_group": false,
+        "version": 1,
+        "started_at": null,
+        "min_memory_gb": "16",
+        "cancelled_at": null,
+        "cancellation_result": null,
+        "registration_deadline": null,
+        "recovery_at": null,
+        "start_decided_at": null,
+        "start_reasons": []
+      },
+      {
+        "id": 3,
+        "device_id": 4,
+        "user_id": 2,
+        "start_at": "2026-11-18 12:46:45.751512+00:00",
+        "end_at": "2026-11-18 13:16:45.751512+00:00",
+        "status": "CONFIRMED",
+        "person_visible_to_group": false,
+        "version": 1,
+        "started_at": null,
+        "min_memory_gb": "16",
+        "cancelled_at": null,
+        "cancellation_result": null,
+        "registration_deadline": null,
+        "recovery_at": null,
+        "start_decided_at": null,
+        "start_reasons": []
+      }
+    ],
+    "uses": [
+      {
+        "id": 1,
+        "device_id": 2,
+        "user_id": 1,
+        "start_at": "2026-11-18 09:46:39.668711+00:00",
+        "end_at": "2026-11-18 10:16:39.668711+00:00",
+        "initial_confirmed_end_at": null,
+        "estimated_end_at": null,
+        "estimate_updated_at": null,
+        "released_at": null,
+        "release_pending_verification": false,
+        "release_verified_at": null,
+        "reservation_id": null
+      }
+    ]
+  },
+  {
+    "at": "2026-11-18T09:47:53.235958+00:00",
+    "event": "actual_insert_wait_timeout_no_late_reservation",
+    "applications": [
+      {
+        "id": 1,
+        "account_id": 1,
+        "request_id": "43d85349-2261-49b5-b86a-8aebab49d522",
+        "start_mode": "scheduled",
+        "original_payload": {
+          "start_at": "2026-11-18T10:46:39.438637+00:00",
+          "device_id": 1,
+          "request_id": "43d85349-2261-49b5-b86a-8aebab49d522",
+          "start_mode": "scheduled",
+          "min_memory_gb": "16",
+          "duration_minutes": "30"
+        },
+        "device_id": 1,
+        "sequence": 1,
+        "received_at": "2026-11-18 09:46:39.440569+00:00",
+        "start_at": "2026-11-18 10:46:39.438637+00:00",
+        "end_at": "2026-11-18 11:16:39.438637+00:00",
+        "status": "CONFIRMED",
+        "reservation_id": 1,
+        "change_reservation_id": null,
+        "usage_id": null,
+        "decided_at": "2026-11-18 09:46:39.648658+00:00",
+        "result": {
+          "code": "RESERVATION_CONFIRMED",
+          "message": "预约已确认",
+          "sequence": 1,
+          "request_id": "43d85349-2261-49b5-b86a-8aebab49d522",
+          "reservation": {
+            "id": 1,
+            "end_at": "2026-11-18T11:16:39.438637+00:00",
+            "server": "restart",
+            "start_at": "2026-11-18T10:46:39.438637+00:00",
+            "device_id": 1,
+            "gpu_identifier": "GPU-0"
+          }
+        },
+        "processing_owner": "c398c9b9-d952-4931-9df7-8854a477d31d",
+        "processing_generation": 1,
+        "recovery_started_at": null,
+        "recovery_deadline": null
+      },
+      {
+        "id": 2,
+        "account_id": 1,
+        "request_id": "5deb039d-2ead-4d53-b665-18a9c6fe9287",
+        "start_mode": "now",
+        "original_payload": {
+          "device_id": 2,
+          "request_id": "5deb039d-2ead-4d53-b665-18a9c6fe9287",
+          "start_mode": "now",
+          "min_memory_gb": "16",
+          "duration_minutes": "30"
+        },
+        "device_id": 2,
+        "sequence": 1,
+        "received_at": "2026-11-18 09:46:39.668711+00:00",
+        "start_at": "2026-11-18 09:46:39.668711+00:00",
+        "end_at": "2026-11-18 10:16:39.668711+00:00",
+        "status": "CONFIRMED",
+        "reservation_id": null,
+        "change_reservation_id": null,
+        "usage_id": 1,
+        "decided_at": "2026-11-18 09:46:39.850033+00:00",
+        "result": {
+          "code": "USE_CONFIRMED",
+          "usage": {
+            "id": 1,
+            "end_at": "2026-11-18T10:16:39.668711+00:00",
+            "server": "restart",
+            "status": "IN_USE",
+            "start_at": "2026-11-18T09:46:39.668711+00:00",
+            "device_id": 2,
+            "gpu_identifier": "GPU-1"
+          },
+          "message": "已登记开始",
+          "sequence": 1,
+          "request_id": "5deb039d-2ead-4d53-b665-18a9c6fe9287"
+        },
+        "processing_owner": "dd86a5a7-797a-49dc-8068-184792931e0a",
+        "processing_generation": 1,
+        "recovery_started_at": null,
+        "recovery_deadline": null
+      },
+      {
+        "id": 3,
+        "account_id": 1,
+        "request_id": "ddc9d68b-8b38-418d-bc35-4dbecbf83551",
+        "start_mode": "scheduled",
+        "original_payload": {
+          "start_at": "2026-11-18T11:46:42.344443+00:00",
+          "device_id": 3,
+          "request_id": "ddc9d68b-8b38-418d-bc35-4dbecbf83551",
+          "start_mode": "scheduled",
+          "min_memory_gb": "16",
+          "duration_minutes": "30"
+        },
+        "device_id": 3,
+        "sequence": 1,
+        "received_at": "2026-11-18 09:46:42.351546+00:00",
+        "start_at": "2026-11-18 11:46:42.344443+00:00",
+        "end_at": "2026-11-18 12:16:42.344443+00:00",
+        "status": "CONFIRMED",
+        "reservation_id": 2,
+        "change_reservation_id": null,
+        "usage_id": null,
+        "decided_at": "2026-11-18 09:46:45.169419+00:00",
+        "result": {
+          "code": "RESERVATION_CONFIRMED",
+          "message": "预约已确认",
+          "sequence": 1,
+          "request_id": "ddc9d68b-8b38-418d-bc35-4dbecbf83551",
+          "reservation": {
+            "id": 2,
+            "end_at": "2026-11-18T12:16:42.344443+00:00",
+            "server": "restart",
+            "start_at": "2026-11-18T11:46:42.344443+00:00",
+            "device_id": 3,
+            "gpu_identifier": "GPU-2"
+          }
+        },
+        "processing_owner": "7cb31ea0-3db2-43ff-98da-6a3acc9b5901",
+        "processing_generation": 2,
+        "recovery_started_at": "2026-11-18 09:46:44.557742+00:00",
+        "recovery_deadline": "2026-11-18 09:47:14.557742+00:00"
+      },
+      {
+        "id": 4,
+        "account_id": 2,
+        "request_id": "674828a8-a95f-415b-8d2f-8cea0c7bcbd8",
+        "start_mode": "scheduled",
+        "original_payload": {
+          "start_at": "2026-11-18T11:46:42.344443+00:00",
+          "device_id": 3,
+          "request_id": "674828a8-a95f-415b-8d2f-8cea0c7bcbd8",
+          "start_mode": "scheduled",
+          "min_memory_gb": "16",
+          "duration_minutes": "30"
+        },
+        "device_id": 3,
+        "sequence": 2,
+        "received_at": "2026-11-18 09:46:42.568414+00:00",
+        "start_at": "2026-11-18 11:46:42.344443+00:00",
+        "end_at": "2026-11-18 12:16:42.344443+00:00",
+        "status": "REJECTED",
+        "reservation_id": null,
+        "change_reservation_id": null,
+        "usage_id": null,
+        "decided_at": "2026-11-18 09:46:45.714115+00:00",
+        "result": {
+          "code": "RESERVATION_REJECTED",
+          "message": "与已确认预约重叠",
+          "sequence": 2,
+          "conflicts": [
+            {
+              "code": "RESERVATION_OVERLAP",
+              "source": {
+                "id": 2,
+                "type": "reservation",
+                "device_id": 3
+              },
+              "message": "与已确认预约重叠",
+              "overlap": {
+                "end_at": "2026-11-18T12:16:42.344443+00:00",
+                "start_at": "2026-11-18T11:46:42.344443+00:00"
+              }
+            }
+          ],
+          "request_id": "674828a8-a95f-415b-8d2f-8cea0c7bcbd8",
+          "reason_code": "RESERVATION_OVERLAP"
+        },
+        "processing_owner": "871dfd25-b150-4b5b-abed-a91e84e1a069",
+        "processing_generation": 2,
+        "recovery_started_at": "2026-11-18 09:46:44.557742+00:00",
+        "recovery_deadline": "2026-11-18 09:47:14.557742+00:00"
+      },
+      {
+        "id": 5,
+        "account_id": 1,
+        "request_id": "147fd20e-e252-4cfb-86c7-22029a8fcba5",
+        "start_mode": "scheduled",
+        "original_payload": {
+          "start_at": "2026-11-18T12:46:45.751512+00:00",
+          "device_id": 4,
+          "request_id": "147fd20e-e252-4cfb-86c7-22029a8fcba5",
+          "start_mode": "scheduled",
+          "min_memory_gb": "16",
+          "duration_minutes": "30"
+        },
+        "device_id": 4,
+        "sequence": 1,
+        "received_at": "2026-11-18 09:46:45.759454+00:00",
+        "start_at": "2026-11-18 12:46:45.751512+00:00",
+        "end_at": "2026-11-18 13:16:45.751512+00:00",
+        "status": "REJECTED",
+        "reservation_id": null,
+        "change_reservation_id": null,
+        "usage_id": null,
+        "decided_at": "2026-11-18 09:47:17.920747+00:00",
+        "result": {
+          "code": "RESERVATION_REJECTED",
+          "message": "处理超时",
+          "sequence": 1,
+          "conflicts": [],
+          "request_id": "147fd20e-e252-4cfb-86c7-22029a8fcba5",
+          "reason_code": "APPLICATION_PROCESSING_TIMEOUT"
+        },
+        "processing_owner": "d8ddc668-0c1e-4d6d-b7d6-198ede7c1fc7",
+        "processing_generation": 2,
+        "recovery_started_at": "2026-11-18 09:46:47.760628+00:00",
+        "recovery_deadline": "2026-11-18 09:47:17.760628+00:00"
+      },
+      {
+        "id": 6,
+        "account_id": 2,
+        "request_id": "488fee78-52ea-4631-be64-ae563d79a7d1",
+        "start_mode": "scheduled",
+        "original_payload": {
+          "start_at": "2026-11-18T12:46:45.751512+00:00",
+          "device_id": 4,
+          "request_id": "488fee78-52ea-4631-be64-ae563d79a7d1",
+          "start_mode": "scheduled",
+          "min_memory_gb": "16",
+          "duration_minutes": "30"
+        },
+        "device_id": 4,
+        "sequence": 2,
+        "received_at": "2026-11-18 09:47:17.953754+00:00",
+        "start_at": "2026-11-18 12:46:45.751512+00:00",
+        "end_at": "2026-11-18 13:16:45.751512+00:00",
+        "status": "CONFIRMED",
+        "reservation_id": 3,
+        "change_reservation_id": null,
+        "usage_id": null,
+        "decided_at": "2026-11-18 09:47:18.137737+00:00",
+        "result": {
+          "code": "RESERVATION_CONFIRMED",
+          "message": "预约已确认",
+          "sequence": 2,
+          "request_id": "488fee78-52ea-4631-be64-ae563d79a7d1",
+          "reservation": {
+            "id": 3,
+            "end_at": "2026-11-18T13:16:45.751512+00:00",
+            "server": "restart",
+            "start_at": "2026-11-18T12:46:45.751512+00:00",
+            "device_id": 4,
+            "gpu_identifier": "GPU-3"
+          }
+        },
+        "processing_owner": "7f92a1b1-37ac-48ae-a491-f3006d9e4fda",
+        "processing_generation": 1,
+        "recovery_started_at": null,
+        "recovery_deadline": null
+      },
+      {
+        "id": 7,
+        "account_id": 1,
+        "request_id": "fbd58496-d212-4a3a-bdee-d657f60e3a92",
+        "start_mode": "scheduled",
+        "original_payload": {
+          "start_at": "2026-11-18T13:47:20.464758+00:00",
+          "device_id": 5,
+          "request_id": "fbd58496-d212-4a3a-bdee-d657f60e3a92",
+          "start_mode": "scheduled",
+          "min_memory_gb": "16",
+          "duration_minutes": "30"
+        },
+        "device_id": 5,
+        "sequence": 1,
+        "received_at": "2026-11-18 09:47:20.469024+00:00",
+        "start_at": "2026-11-18 13:47:20.464758+00:00",
+        "end_at": "2026-11-18 14:17:20.464758+00:00",
+        "status": "REJECTED",
+        "reservation_id": null,
+        "change_reservation_id": null,
+        "usage_id": null,
+        "decided_at": "2026-11-18 09:47:52.551858+00:00",
+        "result": {
+          "code": "RESERVATION_REJECTED",
+          "message": "处理超时",
+          "sequence": 1,
+          "conflicts": [],
+          "request_id": "fbd58496-d212-4a3a-bdee-d657f60e3a92",
+          "reason_code": "APPLICATION_PROCESSING_TIMEOUT"
+        },
+        "processing_owner": "adb54f33-acbe-44d4-9a6a-7eaba18dc123",
+        "processing_generation": 3,
+        "recovery_started_at": "2026-11-18 09:47:22.379769+00:00",
+        "recovery_deadline": "2026-11-18 09:47:52.379769+00:00"
+      }
+    ],
+    "fences": [
+      {
+        "application_id": 3,
+        "started_at": "2026-11-18 09:46:44.557742+00:00",
+        "deadline": "2026-11-18 09:47:14.557742+00:00",
+        "decided_at": null,
+        "result": null
+      },
+      {
+        "application_id": 4,
+        "started_at": "2026-11-18 09:46:44.557742+00:00",
+        "deadline": "2026-11-18 09:47:14.557742+00:00",
+        "decided_at": null,
+        "result": null
+      },
+      {
+        "application_id": 5,
+        "started_at": "2026-11-18 09:46:47.760628+00:00",
+        "deadline": "2026-11-18 09:47:17.760628+00:00",
+        "decided_at": "2026-11-18 09:47:17.920747+00:00",
+        "result": {
+          "code": "RESERVATION_REJECTED",
+          "message": "处理超时",
+          "sequence": 1,
+          "conflicts": [],
+          "request_id": "147fd20e-e252-4cfb-86c7-22029a8fcba5",
+          "reason_code": "APPLICATION_PROCESSING_TIMEOUT"
+        }
+      },
+      {
+        "application_id": 7,
+        "started_at": "2026-11-18 09:47:22.379769+00:00",
+        "deadline": "2026-11-18 09:47:52.379769+00:00",
+        "decided_at": "2026-11-18 09:47:52.551858+00:00",
+        "result": {
+          "code": "RESERVATION_REJECTED",
+          "message": "处理超时",
+          "sequence": 1,
+          "conflicts": [],
+          "request_id": "fbd58496-d212-4a3a-bdee-d657f60e3a92",
+          "reason_code": "APPLICATION_PROCESSING_TIMEOUT"
+        }
+      }
+    ],
+    "reservations": [
+      {
+        "id": 1,
+        "device_id": 1,
+        "user_id": 1,
+        "start_at": "2026-11-18 10:46:39.438637+00:00",
+        "end_at": "2026-11-18 11:16:39.438637+00:00",
+        "status": "CONFIRMED",
+        "person_visible_to_group": false,
+        "version": 1,
+        "started_at": null,
+        "min_memory_gb": "16",
+        "cancelled_at": null,
+        "cancellation_result": null,
+        "registration_deadline": null,
+        "recovery_at": null,
+        "start_decided_at": null,
+        "start_reasons": []
+      },
+      {
+        "id": 2,
+        "device_id": 3,
+        "user_id": 1,
+        "start_at": "2026-11-18 11:46:42.344443+00:00",
+        "end_at": "2026-11-18 12:16:42.344443+00:00",
+        "status": "CONFIRMED",
+        "person_visible_to_group": false,
+        "version": 1,
+        "started_at": null,
+        "min_memory_gb": "16",
+        "cancelled_at": null,
+        "cancellation_result": null,
+        "registration_deadline": null,
+        "recovery_at": null,
+        "start_decided_at": null,
+        "start_reasons": []
+      },
+      {
+        "id": 3,
+        "device_id": 4,
+        "user_id": 2,
+        "start_at": "2026-11-18 12:46:45.751512+00:00",
+        "end_at": "2026-11-18 13:16:45.751512+00:00",
+        "status": "CONFIRMED",
+        "person_visible_to_group": false,
+        "version": 1,
+        "started_at": null,
+        "min_memory_gb": "16",
+        "cancelled_at": null,
+        "cancellation_result": null,
+        "registration_deadline": null,
+        "recovery_at": null,
+        "start_decided_at": null,
+        "start_reasons": []
+      }
+    ],
+    "uses": [
+      {
+        "id": 1,
+        "device_id": 2,
+        "user_id": 1,
+        "start_at": "2026-11-18 09:46:39.668711+00:00",
+        "end_at": "2026-11-18 10:16:39.668711+00:00",
+        "initial_confirmed_end_at": null,
+        "estimated_end_at": null,
+        "estimate_updated_at": null,
+        "released_at": null,
+        "release_pending_verification": false,
+        "release_verified_at": null,
+        "reservation_id": null
+      }
+    ]
+  },
+  {
+    "at": "2026-11-18T09:47:53.236590+00:00",
+    "event": "unrelated_database_session_preserved",
+    "backend_pid": 19248
+  },
+  {
+    "at": "2026-11-18T09:47:53.237056+00:00",
+    "event": "PASS",
+    "launches": 7
+  },
+  {
+    "at": "2026-11-18T09:47:54.196574+00:00",
+    "event": "server_killed",
+    "pid": 19220
+  }
+]

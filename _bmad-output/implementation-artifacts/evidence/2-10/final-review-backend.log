@@ -1,0 +1,57 @@
+Found 7 test(s).
+Creating test database for alias 'default' ('story210_cr_backend')...
+
+Operations to perform:
+  Synchronize unmigrated apps: accounts, rest_framework
+  Apply all migrations: auth, contenttypes, devices, sessions
+Synchronizing apps without migrations:
+  Creating tables...
+    Running deferred SQL...
+Running migrations:
+  Applying contenttypes.0001_initial... OK
+  Applying contenttypes.0002_remove_content_type_name... OK
+  Applying auth.0001_initial... OK
+  Applying auth.0002_alter_permission_name_max_length... OK
+  Applying auth.0003_alter_user_email_max_length... OK
+  Applying auth.0004_alter_user_username_opts... OK
+  Applying auth.0005_alter_user_last_login_null... OK
+  Applying auth.0006_require_contenttypes_0002... OK
+  Applying auth.0007_alter_validators_add_error_messages... OK
+  Applying auth.0008_alter_user_username_max_length... OK
+  Applying auth.0009_alter_user_last_name_max_length... OK
+  Applying auth.0010_alter_group_name_max_length... OK
+  Applying auth.0011_update_proxy_permissions... OK
+  Applying auth.0012_alter_user_first_name_max_length... OK
+  Applying devices.0001_initial... OK
+  Applying devices.0002_availability_facts... OK
+  Applying devices.0003_availability_integrity... OK
+  Applying devices.0004_scheduled_application... OK
+  Applying devices.0005_immediate_application... OK
+  Applying devices.0006_reservation_change... OK
+  Applying devices.0007_reservation_cancellation... OK
+  Applying devices.0008_reservation_start... OK
+  Applying devices.0009_start_contact_references... OK
+  Applying devices.0010_device_use_release_match... OK
+  Applying devices.0011_deviceuse_initial_confirmed_end_at_and_more... OK
+  Applying devices.0012_notification... OK
+  Applying devices.0013_pendingadminreminder... OK
+  Applying devices.0014_application_recovery... OK
+  Applying devices.0015_recovery_fence... OK
+  Applying devices.0016_durable_recovery_timeout... OK
+  Applying sessions.0001_initial... OK
+System check identified no issues (0 silenced).
+test_dispatch_failure_does_not_stop_the_following_recovery_loop_scan (devices.test_recovery.ApplicationRecoveryTests.test_dispatch_failure_does_not_stop_the_following_recovery_loop_scan) ... ok
+test_lease_connection_failure_is_bounded_releases_capacity_and_retries (devices.test_recovery.ApplicationRecoveryTests.test_lease_connection_failure_is_bounded_releases_capacity_and_retries) ... ok
+test_four_locked_now_recoveries_do_not_starve_timed_scheduled_recovery (devices.test_recovery.ApplicationRecoveryTests.test_four_locked_now_recoveries_do_not_starve_timed_scheduled_recovery) ... ok
+test_migration_0013_processing_request_recovers_same_original_once (devices.test_recovery.ApplicationRecoveryTests.test_migration_0013_processing_request_recovers_same_original_once) ... ok
+test_failed_worker_dispatch_releases_lease_and_capacity (devices.test_recovery.ApplicationRecoveryTests.test_failed_worker_dispatch_releases_lease_and_capacity) ... ok
+test_busy_overlap_queue_does_not_starve_other_gpu_recovery (devices.test_recovery.ApplicationRecoveryTests.test_busy_overlap_queue_does_not_starve_other_gpu_recovery) ... ok
+STORY210_HTTP_CONCURRENCY {"case": "test_two_independent_scanner_processes_recover_one_orphan_once", "database": "story210_cr_backend", "request_id": "df8135d3-aabd-45a1-ad4a-edb526213044"}
+test_two_independent_scanner_processes_recover_one_orphan_once (devices.test_recovery.ApplicationRecoveryConcurrencyTests.test_two_independent_scanner_processes_recover_one_orphan_once) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 16.810s
+
+OK
+Destroying test database for alias 'default' ('story210_cr_backend')...
+

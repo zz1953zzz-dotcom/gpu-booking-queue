@@ -1,0 +1,153 @@
+Creating test database for alias 'default' ('test_review27_service_2')...
+
+Found 34 test(s).
+Operations to perform:
+  Synchronize unmigrated apps: accounts, rest_framework
+  Apply all migrations: auth, contenttypes, devices, sessions
+Synchronizing apps without migrations:
+  Creating tables...
+    Running deferred SQL...
+Running migrations:
+  Applying contenttypes.0001_initial... OK
+  Applying contenttypes.0002_remove_content_type_name... OK
+  Applying auth.0001_initial... OK
+  Applying auth.0002_alter_permission_name_max_length... OK
+  Applying auth.0003_alter_user_email_max_length... OK
+  Applying auth.0004_alter_user_username_opts... OK
+  Applying auth.0005_alter_user_last_login_null... OK
+  Applying auth.0006_require_contenttypes_0002... OK
+  Applying auth.0007_alter_validators_add_error_messages... OK
+  Applying auth.0008_alter_user_username_max_length... OK
+  Applying auth.0009_alter_user_last_name_max_length... OK
+  Applying auth.0010_alter_group_name_max_length... OK
+  Applying auth.0011_update_proxy_permissions... OK
+  Applying auth.0012_alter_user_first_name_max_length... OK
+  Applying devices.0001_initial... OK
+  Applying devices.0002_availability_facts... OK
+  Applying devices.0003_availability_integrity... OK
+  Applying devices.0004_scheduled_application... OK
+  Applying devices.0005_immediate_application... OK
+  Applying devices.0006_reservation_change... OK
+  Applying devices.0007_reservation_cancellation... OK
+  Applying devices.0008_reservation_start... OK
+  Applying devices.0009_start_contact_references... OK
+  Applying devices.0010_device_use_release_match... OK
+test_admin_fill_keeps_device_identity_in_member_search (devices.test_search.DeviceSearchTests.test_admin_fill_keeps_device_identity_in_member_search)
+AC-1.3-03 ... ok
+test_bad_parameters_and_date_overflow (devices.test_search.DeviceSearchTests.test_bad_parameters_and_date_overflow) ... ok
+test_decimal_minimum_and_missing_memory (devices.test_search.DeviceSearchTests.test_decimal_minimum_and_missing_memory)
+AC-1.3-01、02 ... ok
+test_duration_and_advance_are_notices (devices.test_search.DeviceSearchTests.test_duration_and_advance_are_notices)
+AC-1.3-07、11、12、13 ... ok
+test_each_role_can_search_without_token_but_only_admins_manage (devices.test_search.DeviceSearchTests.test_each_role_can_search_without_token_but_only_admins_manage) ... ok
+test_empty_registry (devices.test_search.DeviceSearchTests.test_empty_registry)
+AC-1.3-09 ... ok
+test_exact_start_and_application_boundaries (devices.test_search.DeviceSearchTests.test_exact_start_and_application_boundaries) ... ok
+test_immediate_start_uses_each_requests_actual_clock (devices.test_search.DeviceSearchTests.test_immediate_start_uses_each_requests_actual_clock)
+AC-1.3-08 ... ok
+test_missing_and_expired_session_and_unsupported_method (devices.test_search.DeviceSearchTests.test_missing_and_expired_session_and_unsupported_method) ... ok
+test_no_known_match_with_and_without_missing_memory (devices.test_search.DeviceSearchTests.test_no_known_match_with_and_without_missing_memory)
+AC-1.3-10 ... ok
+test_only_missing_records_are_listed_without_false_empty_notice (devices.test_search.DeviceSearchTests.test_only_missing_records_are_listed_without_false_empty_notice) ... ok
+test_past_and_zero_memory_are_field_errors (devices.test_search.DeviceSearchTests.test_past_and_zero_memory_are_field_errors)
+AC-1.3-05、06 ... ok
+test_removing_last_role_expires_the_session (devices.test_search.DeviceSearchTests.test_removing_last_role_expires_the_session) ... ok
+test_scheduled_crosses_year (devices.test_search.DeviceSearchTests.test_scheduled_crosses_year)
+AC-1.3-04 ... ok
+test_concurrent_release_replays_single_result_on_independent_connections (devices.test_uses.DeviceUseTests.test_concurrent_release_replays_single_result_on_independent_connections)
+AC-2.7-10 ... ok
+test_current_hold_and_future_maintenance_clip_handoff_window (devices.test_uses.DeviceUseTests.test_current_hold_and_future_maintenance_clip_handoff_window) ... ok
+test_estimate_empty_updated_and_cleared_preserves_period_and_quota (devices.test_uses.DeviceUseTests.test_estimate_empty_updated_and_cleared_preserves_period_and_quota)
+AC-2.7-01、02、03、11 ... ok
+test_immediate_use_can_release_at_confirmed_start_without_a_task (devices.test_uses.DeviceUseTests.test_immediate_use_can_release_at_confirmed_start_without_a_task)
+AC-2.7-05 ... ok
+test_legacy_release_keeps_timestamp_and_event_failure_rolls_back (devices.test_uses.DeviceUseTests.test_legacy_release_keeps_timestamp_and_event_failure_rolls_back) ... ok
+test_only_bound_member_owner_can_read_or_mutate (devices.test_uses.DeviceUseTests.test_only_bound_member_owner_can_read_or_mutate)
+AC-2.7-08 ... ok
+test_overdue_use_can_release_and_clear_handoff_obstruction (devices.test_uses.DeviceUseTests.test_overdue_use_can_release_and_clear_handoff_obstruction) ... ok
+test_release_checks_current_membership_after_waiting_for_gpu (devices.test_uses.DeviceUseTests.test_release_checks_current_membership_after_waiting_for_gpu) ... ok
+test_release_exact_time_replays_and_search_keeps_next_reservation (devices.test_uses.DeviceUseTests.test_release_exact_time_replays_and_search_keeps_next_reservation)
+AC-2.7-06、09、12 ... ok
+test_release_preserves_linked_reservation (devices.test_uses.DeviceUseTests.test_release_preserves_linked_reservation)
+AC-2.7-04 ... ok
+test_release_saves_waiting_match_when_handoff_blocked (devices.test_uses.DeviceUseTests.test_release_saves_waiting_match_when_handoff_blocked)
+AC-2.7-07 ... ok
+test_database_rejects_estimates_without_update_timestamp (devices.test_availability.DeviceAvailabilityTests.test_database_rejects_estimates_without_update_timestamp) ... ok
+test_database_rejects_invalid_hold_processing_timestamps (devices.test_availability.DeviceAvailabilityTests.test_database_rejects_invalid_hold_processing_timestamps) ... ok
+test_estimate_staleness_uses_configured_boundary (devices.test_availability.DeviceAvailabilityTests.test_estimate_staleness_uses_configured_boundary) ... ok
+test_fault_recovery_and_corresponding_contacts (devices.test_availability.DeviceAvailabilityTests.test_fault_recovery_and_corresponding_contacts)
+AC-1.4-06、07、21 至 27 ... ok
+test_hold_effectiveness_at_query_time_and_processing_deadline (devices.test_availability.DeviceAvailabilityTests.test_hold_effectiveness_at_query_time_and_processing_deadline) ... ok
+test_inventory_and_facts_share_one_committed_snapshot (devices.test_availability.DeviceAvailabilityTests.test_inventory_and_facts_share_one_committed_snapshot) ... ok
+test_risk_queries_are_batched_across_all_matching_devices (devices.test_availability.DeviceAvailabilityTests.test_risk_queries_are_batched_across_all_matching_devices) ... ok
+test_status_priority_preserves_all_match_ids_and_reasons (devices.test_availability.DeviceAvailabilityTests.test_status_priority_preserves_all_match_ids_and_reasons)
+AC-1.4-01 至 05、11 至 14 ... ok
+test_use_estimate_conditions_and_actual_release (devices.test_availability.DeviceAvailabilityTests.test_use_estimate_conditions_and_actual_release)
+AC-1.4-08 至 10、15、16 ... ok
+
+----------------------------------------------------------------------
+Ran 34 tests in 15.193s
+
+OK
+Destroying test database for alias 'default' ('test_review27_service_2')...
+
+  Applying sessions.0001_initial... OK
+System check identified no issues (0 silenced).
+
+Creating test database for alias 'default' ('test_review27_browser_3')...
+
+Found 7 test(s).
+Operations to perform:
+  Synchronize unmigrated apps: accounts, rest_framework
+  Apply all migrations: auth, contenttypes, devices, sessions
+Synchronizing apps without migrations:
+  Creating tables...
+    Running deferred SQL...
+Running migrations:
+  Applying contenttypes.0001_initial... OK
+  Applying contenttypes.0002_remove_content_type_name... OK
+  Applying auth.0001_initial... OK
+  Applying auth.0002_alter_permission_name_max_length... OK
+  Applying auth.0003_alter_user_email_max_length... OK
+  Applying auth.0004_alter_user_username_opts... OK
+  Applying auth.0005_alter_user_last_login_null... OK
+  Applying auth.0006_require_contenttypes_0002... OK
+  Applying auth.0007_alter_validators_add_error_messages... OK
+  Applying auth.0008_alter_user_username_max_length... OK
+  Applying auth.0009_alter_user_last_name_max_length... OK
+  Applying auth.0010_alter_group_name_max_length... OK
+  Applying auth.0011_update_proxy_permissions... OK
+  Applying auth.0012_alter_user_first_name_max_length... OK
+  Applying devices.0001_initial... OK
+  Applying devices.0002_availability_facts... OK
+  Applying devices.0003_availability_integrity... OK
+  Applying devices.0004_scheduled_application... OK
+  Applying devices.0005_immediate_application... OK
+  Applying devices.0006_reservation_change... OK
+  Applying devices.0007_reservation_cancellation... OK
+  Applying devices.0008_reservation_start... OK
+  Applying devices.0009_start_contact_references... OK
+  Applying devices.0010_device_use_release_match... OK
+  Applying sessions.0001_initial... OK
+System check identified no issues (0 silenced).
+STORY27_BROWSER {"case": "test_clear_estimate_keeps_confirmed_period_and_actual_occupancy", "cleared": {"id": 1, "reservation_id": null, "device_id": 1, "server": "服务器 A", "gpu_identifier": "GPU-A", "status": "IN_USE", "estimated_end_at": null, "estimate_updated_at": "2026-12-31T07:10:00+00:00", "start_at": "2026-12-31T06:00:00+00:00", "end_at": "2026-12-31T08:00:00+00:00", "released_at": null, "release_event_id": null, "release_ready_at": null, "remaining_extension_minutes": 360}, "availability": {"status": "CONFLICT", "label": "存在已登记冲突", "waiting_count": 0, "reasons": [{"code": "USE_OVERLAP", "status": "CONFLICT", "message": "与当前用卡的确认时段重叠", "person": {"id": 1, "name": "story11-member"}, "contact": {"user_id": 1, "name": "story11-member", "value": null}, "period": {"start_at": "2026-12-31T06:00:00+00:00", "end_at": "2026-12-31T08:00:00+00:00"}, "estimated_end_at": null, "estimate_updated_at": "2026-12-31T07:10:00+00:00", "overlap": {"start_at": "2026-12-31T07:10:00+00:00", "end_at": "2026-12-31T07:40:00+00:00"}}, {"code": "ESTIMATE_MISSING", "status": "NEEDS_CONFIRMATION", "message": "未填写，需联系确认", "person": {"id": 1, "name": "story11-member"}, "contact": {"user_id": 1, "name": "story11-member", "value": null}, "period": {"start_at": "2026-12-31T06:00:00+00:00", "end_at": "2026-12-31T08:00:00+00:00"}, "estimated_end_at": null, "estimate_updated_at": "2026-12-31T07:10:00+00:00"}], "handoff_window": null}}
+test_clear_estimate_keeps_confirmed_period_and_actual_occupancy (browser_usage.BrowserUsageTests.test_clear_estimate_keeps_confirmed_period_and_actual_occupancy) ... ok
+STORY27_BROWSER {"case": "test_concurrent_http_releases_return_one_original_result", "responses": [[200, {"code": "USE_RELEASED", "message": "已登记释放", "usage": {"id": 2, "reservation_id": null, "device_id": 4, "server": "服务器 A", "gpu_identifier": "GPU-A", "status": "RELEASED", "estimated_end_at": null, "estimate_updated_at": null, "start_at": "2026-12-31T06:00:00+00:00", "end_at": "2026-12-31T08:00:00+00:00", "released_at": "2026-12-31T07:30:00+00:00", "release_event_id": 1, "release_ready_at": "2026-12-31T07:30:00+00:00", "remaining_extension_minutes": 360}}], [200, {"code": "USE_RELEASED", "message": "已登记释放", "usage": {"id": 2, "reservation_id": null, "device_id": 4, "server": "服务器 A", "gpu_identifier": "GPU-A", "status": "RELEASED", "estimated_end_at": null, "estimate_updated_at": null, "start_at": "2026-12-31T06:00:00+00:00", "end_at": "2026-12-31T08:00:00+00:00", "released_at": "2026-12-31T07:30:00+00:00", "release_event_id": 1, "release_ready_at": "2026-12-31T07:30:00+00:00", "remaining_extension_minutes": 360}}]], "matching_count": 1}
+test_concurrent_http_releases_return_one_original_result (browser_usage.BrowserUsageTests.test_concurrent_http_releases_return_one_original_result) ... ok
+STORY27_BROWSER {"case": "test_estimate_changes_independent_fields_and_group_search", "usage": {"id": 3, "reservation_id": 1, "device_id": 7, "server": "服务器 A", "gpu_identifier": "GPU-A", "status": "IN_USE", "estimated_end_at": "2026-12-31T08:20:00+00:00", "estimate_updated_at": "2026-12-31T07:10:00+00:00", "start_at": "2026-12-31T06:00:00+00:00", "end_at": "2026-12-31T08:00:00+00:00", "released_at": null, "release_event_id": null, "release_ready_at": null, "remaining_extension_minutes": 360}, "group_use_reason": {"code": "USE_OVERLAP", "status": "CONFLICT", "message": "与当前用卡的确认时段重叠", "person": {"id": 7, "name": "story11-member"}, "contact": {"user_id": 7, "name": "story11-member", "value": null}, "period": {"start_at": "2026-12-31T06:00:00+00:00", "end_at": "2026-12-31T08:00:00+00:00"}, "estimated_end_at": "2026-12-31T08:20:00+00:00", "estimate_updated_at": "2026-12-31T07:10:00+00:00", "overlap": {"start_at": "2026-12-31T07:10:00+00:00", "end_at": "2026-12-31T07:40:00+00:00"}}}
+test_estimate_changes_independent_fields_and_group_search (browser_usage.BrowserUsageTests.test_estimate_changes_independent_fields_and_group_search) ... ok
+STORY27_BROWSER {"case": "test_estimate_overwrites_existing_value_and_updates_group_search", "usage": {"id": 4, "reservation_id": 2, "device_id": 10, "server": "服务器 A", "gpu_identifier": "GPU-A", "status": "IN_USE", "estimated_end_at": "2026-12-31T08:20:00+00:00", "estimate_updated_at": "2026-12-31T07:10:00+00:00", "start_at": "2026-12-31T06:00:00+00:00", "end_at": "2026-12-31T08:00:00+00:00", "released_at": null, "release_event_id": null, "release_ready_at": null, "remaining_extension_minutes": 360}, "group_use_reason": {"code": "USE_OVERLAP", "status": "CONFLICT", "message": "与当前用卡的确认时段重叠", "person": {"id": 10, "name": "story11-member"}, "contact": {"user_id": 10, "name": "story11-member", "value": null}, "period": {"start_at": "2026-12-31T06:00:00+00:00", "end_at": "2026-12-31T08:00:00+00:00"}, "estimated_end_at": "2026-12-31T08:20:00+00:00", "estimate_updated_at": "2026-12-31T07:10:00+00:00", "overlap": {"start_at": "2026-12-31T07:10:00+00:00", "end_at": "2026-12-31T07:40:00+00:00"}}}
+test_estimate_overwrites_existing_value_and_updates_group_search (browser_usage.BrowserUsageTests.test_estimate_overwrites_existing_value_and_updates_group_search) ... ok
+STORY27_BROWSER {"case": "test_refresh_after_lost_release_updates_linked_reservation", "release": {"id": 5, "reservation_id": 3, "device_id": 13, "server": "服务器 A", "gpu_identifier": "GPU-A", "status": "RELEASED", "estimated_end_at": null, "estimate_updated_at": null, "start_at": "2026-12-31T06:00:00+00:00", "end_at": "2026-12-31T08:00:00+00:00", "released_at": "2026-12-31T07:30:00+00:00", "release_event_id": 2, "release_ready_at": "2026-12-31T07:30:00+00:00", "remaining_extension_minutes": 360}, "reservation_id": 3}
+test_refresh_after_lost_release_updates_linked_reservation (browser_usage.BrowserUsageTests.test_refresh_after_lost_release_updates_linked_reservation) ... ok
+STORY27_BROWSER {"case": "test_refresh_updates_untouched_estimate_editor", "after_refresh": {"id": 6, "reservation_id": null, "device_id": 16, "server": "服务器 A", "gpu_identifier": "GPU-A", "status": "IN_USE", "estimated_end_at": "2026-12-31T08:20:00+00:00", "estimate_updated_at": "2026-12-31T07:10:00+00:00", "start_at": "2026-12-31T06:00:00+00:00", "end_at": "2026-12-31T08:00:00+00:00", "released_at": null, "release_event_id": null, "release_ready_at": null, "remaining_extension_minutes": 360}}
+test_refresh_updates_untouched_estimate_editor (browser_usage.BrowserUsageTests.test_refresh_updates_untouched_estimate_editor) ... ok
+STORY27_BROWSER {"case": "test_release_with_lost_response_replays_original_and_preserves_next_reservation", "first": {"id": 7, "reservation_id": null, "device_id": 19, "server": "服务器 A", "gpu_identifier": "GPU-A", "status": "RELEASED", "estimated_end_at": null, "estimate_updated_at": null, "start_at": "2026-12-31T06:00:00+00:00", "end_at": "2026-12-31T08:00:00+00:00", "released_at": "2026-12-31T07:30:00+00:00", "release_event_id": 3, "release_ready_at": "2026-12-31T07:30:00+00:00", "remaining_extension_minutes": 360}, "retry": {"id": 7, "reservation_id": null, "device_id": 19, "server": "服务器 A", "gpu_identifier": "GPU-A", "status": "RELEASED", "estimated_end_at": null, "estimate_updated_at": null, "start_at": "2026-12-31T06:00:00+00:00", "end_at": "2026-12-31T08:00:00+00:00", "released_at": "2026-12-31T07:30:00+00:00", "release_event_id": 3, "release_ready_at": "2026-12-31T07:30:00+00:00", "remaining_extension_minutes": 360}, "handoff_window": {"start_at": "2026-12-31T07:30:00+00:00", "end_at": "2026-12-31T08:00:00+00:00"}, "successor_id": 4}
+test_release_with_lost_response_replays_original_and_preserves_next_reservation (browser_usage.BrowserUsageTests.test_release_with_lost_response_replays_original_and_preserves_next_reservation) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 51.423s
+
+OK
+Destroying test database for alias 'default' ('test_review27_browser_3')...
+

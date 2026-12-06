@@ -1,0 +1,106 @@
+{
+  "status": "PASS",
+  "suites": [
+    {
+      "module": "browser_application",
+      "tests": 7,
+      "seconds": 28.755,
+      "returncode": 0,
+      "wall_seconds": 32.0525481000077,
+      "database": "story34_browser_0_5bfe213a26eb",
+      "log": "root-final-browser_application.log"
+    },
+    {
+      "module": "browser_reservation",
+      "tests": 13,
+      "seconds": 58.609,
+      "returncode": 0,
+      "wall_seconds": 61.746374900016235,
+      "database": "story34_browser_1_8220ba056665",
+      "log": "root-final-browser_reservation.log"
+    },
+    {
+      "module": "browser_immediate",
+      "tests": 7,
+      "seconds": 37.834,
+      "returncode": 0,
+      "wall_seconds": 41.82820139999967,
+      "database": "story34_browser_2_f20d2660fbf8",
+      "log": "root-final-browser_immediate.log"
+    },
+    {
+      "module": "browser_reservation_cancel",
+      "tests": 5,
+      "seconds": 22.989,
+      "returncode": 0,
+      "wall_seconds": 29.81334349999088,
+      "database": "story34_browser_3_411ef93a521a",
+      "log": "root-final-browser_reservation_cancel.log"
+    },
+    {
+      "module": "browser_reservation_start",
+      "tests": 9,
+      "seconds": 35.592,
+      "returncode": 0,
+      "wall_seconds": 39.565246799989836,
+      "database": "story34_browser_4_f76918714d5f",
+      "log": "root-final-browser_reservation_start.log"
+    },
+    {
+      "module": "browser_usage",
+      "tests": 7,
+      "seconds": 24.489,
+      "returncode": 0,
+      "wall_seconds": 29.102978000009898,
+      "database": "story34_browser_5_b0dcaf57b32f",
+      "log": "root-final-browser_usage.log"
+    },
+    {
+      "module": "browser_extension",
+      "tests": 14,
+      "seconds": 56.942,
+      "returncode": 0,
+      "wall_seconds": 62.5564334000228,
+      "database": "story34_browser_6_34d98f40fbb0",
+      "log": "root-final-browser_extension.log"
+    },
+    {
+      "module": "browser_notifications",
+      "tests": 13,
+      "seconds": 68.704,
+      "returncode": 0,
+      "wall_seconds": 72.45418130001053,
+      "database": "story34_browser_7_b4263f576a32",
+      "log": "root-final-browser_notifications.log"
+    },
+    {
+      "module": "browser_recovery",
+      "tests": 25,
+      "seconds": 125.825,
+      "returncode": 0,
+      "wall_seconds": 130.27227630000561,
+      "database": "story34_browser_8_0853511b7172",
+      "log": "root-final-browser_recovery.log"
+    },
+    {
+      "module": "browser_waiting",
+      "tests": 27,
+      "seconds": 146.487,
+      "returncode": 0,
+      "wall_seconds": 149.63983879997977,
+      "database": "story34_browser_9_1c48bc6e6a02",
+      "log": "root-final-browser_waiting.log"
+    },
+    {
+      "module": "browser_matching",
+      "tests": 1,
+      "seconds": 7.898,
+      "returncode": 0,
+      "wall_seconds": 11.957913799997186,
+      "database": "story34_browser_10_7e756e533b55",
+      "log": "root-final-browser_matching.log"
+    }
+  ],
+  "tests": 128,
+  "isolation": "Each subprocess has its own exact POSTGRES_TEST_DB; no cloned-name guard is bypassed."
+}

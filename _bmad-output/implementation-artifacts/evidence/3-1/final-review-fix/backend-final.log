@@ -1,0 +1,82 @@
+Creating test database for alias 'default' ('story31_finalfix_79af04e84143')...
+
+Found 21 test(s).
+Operations to perform:
+  Synchronize unmigrated apps: accounts, rest_framework
+  Apply all migrations: auth, contenttypes, devices, sessions
+Synchronizing apps without migrations:
+  Creating tables...
+    Running deferred SQL...
+Running migrations:
+  Applying contenttypes.0001_initial... OK
+  Applying contenttypes.0002_remove_content_type_name... OK
+  Applying auth.0001_initial... OK
+  Applying auth.0002_alter_permission_name_max_length... OK
+  Applying auth.0003_alter_user_email_max_length... OK
+  Applying auth.0004_alter_user_username_opts... OK
+  Applying auth.0005_alter_user_last_login_null... OK
+  Applying auth.0006_require_contenttypes_0002... OK
+  Applying auth.0007_alter_validators_add_error_messages... OK
+  Applying auth.0008_alter_user_username_max_length... OK
+  Applying auth.0009_alter_user_last_name_max_length... OK
+  Applying auth.0010_alter_group_name_max_length... OK
+  Applying auth.0011_update_proxy_permissions... OK
+  Applying auth.0012_alter_user_first_name_max_length... OK
+  Applying devices.0001_initial... OK
+  Applying devices.0002_availability_facts... OK
+  Applying devices.0003_availability_integrity... OK
+  Applying devices.0004_scheduled_application... OK
+  Applying devices.0005_immediate_application... OK
+  Applying devices.0006_reservation_change... OK
+  Applying devices.0007_reservation_cancellation... OK
+  Applying devices.0008_reservation_start... OK
+  Applying devices.0009_start_contact_references... OK
+  Applying devices.0010_device_use_release_match... OK
+  Applying devices.0011_deviceuse_initial_confirmed_end_at_and_more... OK
+  Applying devices.0012_notification... OK
+  Applying devices.0013_pendingadminreminder... OK
+  Applying devices.0014_application_recovery... OK
+  Applying devices.0015_recovery_fence... OK
+  Applying devices.0016_durable_recovery_timeout... OK
+  Applying devices.0017_wait_registration... OK
+test_committed_receipt_replays_and_queries_without_waiting_for_gpu_lock (devices.test_waiting.WaitingHTTPTests.test_committed_receipt_replays_and_queries_without_waiting_for_gpu_lock) ... ok
+test_real_http_both_gpu_confirmation_orders_preserve_one_slot (devices.test_waiting.WaitingHTTPTests.test_real_http_both_gpu_confirmation_orders_preserve_one_slot)
+AC05: hold the losing GPU until the chosen winner has committed, in both directions. ... ok
+test_real_http_cross_gpu_and_same_number_concurrency (devices.test_waiting.WaitingHTTPTests.test_real_http_cross_gpu_and_same_number_concurrency)
+Actual TCP HTTP, two database backends, session cookies and explicit CSRF. ... ok
+test_two_distinct_members_block_on_gpu_then_both_http_joins_receive_distinct_sequences (devices.test_waiting.WaitingHTTPTests.test_two_distinct_members_block_on_gpu_then_both_http_joins_receive_distinct_sequences)
+B10: distinct account locks cannot provide the shared GPU's sequence serialization. ... ok
+test_all_four_quota_states_include_null_legacy_metadata (devices.test_waiting.WaitingTests.test_all_four_quota_states_include_null_legacy_metadata)
+AC04, current slot spans all GPUs and all occupying states. ... ok
+test_cancelled_cross_card_history_and_target_history_both_bound_new_sequence (devices.test_waiting.WaitingTests.test_cancelled_cross_card_history_and_target_history_both_bound_new_sequence) ... ok
+test_clock_equal_or_backwards_retains_original_number_without_terminal_receipt (devices.test_waiting.WaitingTests.test_clock_equal_or_backwards_retains_original_number_without_terminal_receipt)
+E3: target-device and own-user history are both protected before sampling the clock. ... ok
+test_configured_limit_metadata_and_immutable_receipt_after_reduction (devices.test_waiting.WaitingTests.test_configured_limit_metadata_and_immutable_receipt_after_reduction) ... ok
+test_confirm_preserves_gpu_duration_and_waiting_without_occupancy (devices.test_waiting.WaitingTests.test_confirm_preserves_gpu_duration_and_waiting_without_occupancy)
+AC02/10/11; no reservation, use, hold, notification side effect. ... ok
+test_current_issues_refuse_future_and_inactive_issues_allow (devices.test_waiting.WaitingTests.test_current_issues_refuse_future_and_inactive_issues_allow)
+AC06/07/15; active time boundaries, not future planned maintenance. ... ok
+test_duration_boundaries_and_strict_fields (devices.test_waiting.WaitingTests.test_duration_boundaries_and_strict_fields)
+AC03/12/13/14, integers and decimal integer strings. ... ok
+test_idempotent_success_rejection_and_private_original_snapshot (devices.test_waiting.WaitingTests.test_idempotent_success_rejection_and_private_original_snapshot) ... ok
+test_independent_connections_cross_gpu_and_same_uuid (devices.test_waiting.WaitingTests.test_independent_connections_cross_gpu_and_same_uuid)
+AC05 plus concurrent same-number replay; PostgreSQL connections are independent. ... ok
+test_issue_commits_before_gpu_lock_is_rechecked (devices.test_waiting.WaitingTests.test_issue_commits_before_gpu_lock_is_rechecked)
+AC06/07/15: maintenance/fault commits while the submitter waits for its GPU lock. ... ok
+test_joined_wait_participates_in_existing_priority_and_extension_rules (devices.test_waiting.WaitingTests.test_joined_wait_participates_in_existing_priority_and_extension_rules) ... ok
+test_missing_device_rejection_is_persisted_and_atomic_write_rolls_back (devices.test_waiting.WaitingTests.test_missing_device_rejection_is_persisted_and_atomic_write_rolls_back) ... ok
+test_ordinary_use_unreleased_pending_and_short_gap_allow_waiting (devices.test_waiting.WaitingTests.test_ordinary_use_unreleased_pending_and_short_gap_allow_waiting) ... ok
+test_permissions_csrf_binding_and_ownership_are_readonly (devices.test_waiting.WaitingTests.test_permissions_csrf_binding_and_ownership_are_readonly) ... ok
+test_recovered_queue_and_cancelled_rejoin_keep_original_order (devices.test_waiting.WaitingTests.test_recovered_queue_and_cancelled_rejoin_keep_original_order)
+AC08/09/16: committed recovery and cancellation fixtures, no new lifecycle writer. ... ok
+test_revoked_member_role_is_rechecked_after_account_lock (devices.test_waiting.WaitingTests.test_revoked_member_role_is_rechecked_after_account_lock) ... ok
+test_unsupported_wait_methods_report_both_allowed_methods_without_writes (devices.test_waiting.WaitingTests.test_unsupported_wait_methods_report_both_allowed_methods_without_writes) ... ok
+
+----------------------------------------------------------------------
+Ran 21 tests in 15.307s
+
+OK
+Destroying test database for alias 'default' ('story31_finalfix_79af04e84143')...
+
+  Applying sessions.0001_initial... OK
+System check identified no issues (0 silenced).

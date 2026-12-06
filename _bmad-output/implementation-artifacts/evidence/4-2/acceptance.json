@@ -1,0 +1,49 @@
+{
+  "story": "4.2",
+  "status": "done",
+  "accepted_at": "2026/11/21 02:00:03",
+  "actual_completion": "2026/11/21 00:55:33",
+  "timezone": "Asia/Shanghai",
+  "original_evidence_entries": 1636,
+  "original_checksums_sha256": "8fd2108f5cadbd5896c40eb810b2f07af56f4319985c7dd97ceabed14e7b6795",
+  "original_evidence_unchanged": true,
+  "nfr003_requests": 600,
+  "nfr003_rounds": [
+    {
+      "requests": 200,
+      "p95_ms": 1892.0999999642372,
+      "max_ms": 2121.399999976158,
+      "timeouts": 0,
+      "failed": 0,
+      "sampled_cards": 9,
+      "mismatches": 0,
+      "overlapping_batches": 20,
+      "max_dispatch_spread_ms": 10.0
+    },
+    {
+      "requests": 200,
+      "p95_ms": 1832.8999999761581,
+      "max_ms": 2015.699999988079,
+      "timeouts": 0,
+      "failed": 0,
+      "sampled_cards": 9,
+      "mismatches": 0,
+      "overlapping_batches": 20,
+      "max_dispatch_spread_ms": 15.89990234375
+    },
+    {
+      "requests": 200,
+      "p95_ms": 1875.3999999761581,
+      "max_ms": 2047.2000000476837,
+      "timeouts": 0,
+      "failed": 0,
+      "sampled_cards": 9,
+      "mismatches": 0,
+      "overlapping_batches": 20,
+      "max_dispatch_spread_ms": 6.900146484375
+    }
+  ],
+  "performance": "root-final-risk-load.json",
+  "notification_evidence": "root-final-publication.json",
+  "final_verification_sha256": "689b82bed7b79e7caaabd4fd1f6b6fc58df760641bfc601a5d12dd02085dc415"
+}

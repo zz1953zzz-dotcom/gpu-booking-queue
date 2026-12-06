@@ -1,0 +1,18 @@
+{
+  "status": "PASS",
+  "database": "story34_legacy_0fc7130399e64b",
+  "phases": [
+    {
+      "phase": "migrate19",
+      "returncode": 0
+    },
+    {
+      "phase": "legacy-fixture",
+      "returncode": 0
+    },
+    {
+      "phase": "upgrade-current",
+      "returncode": 0
+    }
+  ]
+}

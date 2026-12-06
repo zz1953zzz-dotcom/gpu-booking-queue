@@ -1,0 +1,17 @@
+{
+  "agent": "/root/cr210accept",
+  "execution": "PowerShell stdin: @'…'@ | node --input-type=module",
+  "cases": 18,
+  "matrix": {
+    "original_sources": ["knownOriginal=null with preliminary GET", "supplied known original"],
+    "retry_responses": ["USE_CONFIRMED/200", "USE_REJECTED/409", "APPLICATION_PENDING/202"],
+    "variants": ["15:05–15:35 shifted to15:10–15:40", "sequence1 changed to2", "unchanged"]
+  },
+  "observed_output": {
+    "cases": 18,
+    "shiftedAndWrongSequenceRejected": true,
+    "noApiCleanup": true,
+    "currentAcceptanceClears": true
+  },
+  "limits": "Original probe executed from stdin; no standalone script was saved. Browser and backend test source/raw evidence remain separately versioned."
+}

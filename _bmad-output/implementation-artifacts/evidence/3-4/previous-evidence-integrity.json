@@ -1,0 +1,7 @@
+{
+  "status": "PASS",
+  "original_entries": 910,
+  "acceptance_entries": 2,
+  "original_checksums_sha256": "cd7ccaf26f05250f4e2f274c27e64a57cd61656534601badb47c5720b2c7c222",
+  "original_final_verification_sha256": "03f223f4d15c4dc83a0483b21131cdc95485ca2c07082235154a7f88cbc3b7bc"
+}

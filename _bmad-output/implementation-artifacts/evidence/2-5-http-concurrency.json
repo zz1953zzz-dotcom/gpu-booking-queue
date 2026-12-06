@@ -1,0 +1,96 @@
+{
+  "story": "2.5",
+  "measured_at": "2026-11-17T06:57:39.505798+00:00",
+  "postgresql": "PostgreSQL 17.12 on x86_64-windows, compiled by msvc-19.44.35229, 64-bit",
+  "django": "5.2.19",
+  "transport": "real Uvicorn HTTP and independent PostgreSQL connections; registration exercised by test fixture",
+  "confirmation_orders": [
+    {
+      "reservation_id": 18,
+      "first": "cancel",
+      "pg_waiters_before_unlock": 2,
+      "account_lock_available_while_waiting": true,
+      "status": "CANCELLED",
+      "final_version": 2,
+      "cancel_reply": {
+        "http": 200,
+        "code": "RESERVATION_CANCELLED",
+        "message": "预约已取消",
+        "reservation": {
+          "id": 18,
+          "device_id": 19,
+          "server": "Story 2.5 fixtures 73cc1666",
+          "gpu_identifier": "A",
+          "start_at": "2026-11-17T06:52:33.356998+00:00",
+          "end_at": "2026-11-17T07:57:33.357005+00:00",
+          "version": 2,
+          "status": "CANCELLED",
+          "can_edit": false,
+          "can_cancel": false,
+          "cancelled_at": "2026-11-17T06:57:33.770827+00:00",
+          "min_memory_gb": null
+        }
+      },
+      "registration_fixture": {
+        "observed": "CANCELLED",
+        "usage_id": null,
+        "checked_at": "2026-11-17T06:57:33.783513+00:00"
+      },
+      "matches": 1,
+      "new_holds": 0,
+      "refreshed_search_reasons": []
+    },
+    {
+      "reservation_id": 19,
+      "first": "registration_fixture",
+      "pg_waiters_before_unlock": 2,
+      "account_lock_available_while_waiting": true,
+      "status": "CONFIRMED",
+      "final_version": 2,
+      "cancel_reply": {
+        "http": 409,
+        "code": "RESERVATION_ALREADY_STARTED",
+        "message": "预约已登记开始，请通过『结束使用』登记释放"
+      },
+      "registration_fixture": {
+        "observed": "CONFIRMED",
+        "usage_id": 7,
+        "checked_at": "2026-11-17T06:57:34.388548+00:00"
+      },
+      "matches": 0,
+      "new_holds": 0,
+      "refreshed_search_reasons": [
+        "RESERVATION_OVERLAP",
+        "USE_OVERLAP",
+        "ESTIMATE_MISSING"
+      ]
+    }
+  ],
+  "lock_crosses_end": {
+    "observed_wait_at": "2026-11-17T06:57:34.586129+00:00",
+    "original_end": "2026-11-17T06:57:38.478485+00:00",
+    "unlock_at": "2026-11-17T06:57:38.482890+00:00",
+    "http": 409,
+    "response": {
+      "code": "RESERVATION_EXPIRED",
+      "message": "预约已到结束时间，无法取消"
+    }
+  },
+  "foreign_attempt_http": [
+    404,
+    404,
+    404
+  ],
+  "before_move_replay": {
+    "http": 409,
+    "reason": "STALE_RESERVATION",
+    "accepted_cancel_version": 2,
+    "work_count": 1
+  },
+  "blocked_handoff": {
+    "http": 200,
+    "status": "CANCELLED",
+    "matches": 0,
+    "new_holds": 0
+  }
+}

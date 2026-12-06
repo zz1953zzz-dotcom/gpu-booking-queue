@@ -1,0 +1,155 @@
+{
+  "status": "PASS",
+  "tests": 208,
+  "final_js": "index-Cjro-b47.js",
+  "final_css": "index-CZUDV_NR.css",
+  "parallel_suites": {
+    "status": "PASS",
+    "suites": [
+      {
+        "module": "browser_application",
+        "tests": 7,
+        "seconds": 25.369,
+        "returncode": 0,
+        "wall_seconds": 29.05426649999572,
+        "database": "story41_browser_0_b8eef40d0773",
+        "log": "root-final-browser_application.log"
+      },
+      {
+        "module": "browser_reservation",
+        "tests": 13,
+        "seconds": 55.854,
+        "returncode": 0,
+        "wall_seconds": 62.125470300001325,
+        "database": "story41_browser_1_5eafdcec6d70",
+        "log": "root-final-browser_reservation.log"
+      },
+      {
+        "module": "browser_immediate",
+        "tests": 7,
+        "seconds": 35.296,
+        "returncode": 0,
+        "wall_seconds": 40.352038899989566,
+        "database": "story41_browser_2_6298bf55d32b",
+        "log": "root-final-browser_immediate.log"
+      },
+      {
+        "module": "browser_reservation_cancel",
+        "tests": 5,
+        "seconds": 19.895,
+        "returncode": 0,
+        "wall_seconds": 26.752612200012663,
+        "database": "story41_browser_3_19e35ff4486f",
+        "log": "root-final-browser_reservation_cancel.log"
+      },
+      {
+        "module": "browser_reservation_start",
+        "tests": 9,
+        "seconds": 36.342,
+        "returncode": 0,
+        "wall_seconds": 40.73380210000323,
+        "database": "story41_browser_4_740c3d1abdbf",
+        "log": "root-final-browser_reservation_start.log"
+      },
+      {
+        "module": "browser_usage",
+        "tests": 7,
+        "seconds": 26.561,
+        "returncode": 0,
+        "wall_seconds": 32.19570279997424,
+        "database": "story41_browser_5_fa4d0ab1674a",
+        "log": "root-final-browser_usage.log"
+      },
+      {
+        "module": "browser_extension",
+        "tests": 14,
+        "seconds": 58.044,
+        "returncode": 0,
+        "wall_seconds": 68.06018070000573,
+        "database": "story41_browser_6_e2fa450ddee7",
+        "log": "root-final-browser_extension.log"
+      },
+      {
+        "module": "browser_notifications",
+        "tests": 13,
+        "seconds": 76.371,
+        "returncode": 0,
+        "wall_seconds": 83.36130650000996,
+        "database": "story41_browser_7_b279454ac51f",
+        "log": "root-final-browser_notifications.log"
+      },
+      {
+        "module": "browser_recovery",
+        "tests": 25,
+        "seconds": 118.176,
+        "returncode": 0,
+        "wall_seconds": 128.99167739998666,
+        "database": "story41_browser_8_dc7dbd09df49",
+        "log": "root-final-browser_recovery.log"
+      },
+      {
+        "module": "browser_waiting",
+        "tests": 27,
+        "seconds": 140.513,
+        "returncode": 0,
+        "wall_seconds": 148.93002349999733,
+        "database": "story41_browser_9_b2d1753d5db6",
+        "log": "root-final-browser_waiting.log"
+      },
+      {
+        "module": "browser_matching",
+        "tests": 1,
+        "seconds": 9.165,
+        "returncode": 0,
+        "wall_seconds": 15.538518199988175,
+        "database": "story41_browser_10_6ebdce2392f2",
+        "log": "root-final-browser_matching.log"
+      },
+      {
+        "module": "browser_claims",
+        "tests": 19,
+        "seconds": 100.502,
+        "returncode": 0,
+        "wall_seconds": 106.75470119999954,
+        "database": "story41_browser_11_148f665110d7",
+        "log": "root-final-browser_claims.log"
+      },
+      {
+        "module": "browser_wait_cancellations",
+        "tests": 25,
+        "seconds": 116.863,
+        "returncode": 0,
+        "wall_seconds": 125.05632649999461,
+        "database": "story41_browser_12_13733066e25d",
+        "log": "root-final-browser_wait_cancellations.log"
+      },
+      {
+        "module": "browser_maintenance_preview",
+        "tests": 17,
+        "seconds": 82.053,
+        "returncode": 0,
+        "wall_seconds": 85.9100172999897,
+        "database": "story41_browser_13_f4ea2512a153",
+        "log": "root-final-browser_maintenance_preview.log"
+      },
+      {
+        "module": "browser_legacy_devices41",
+        "tests": 13,
+        "seconds": 59.801,
+        "returncode": 0,
+        "wall_seconds": 63.243739199999254,
+        "database": "story41_browser_14_ddd4c6efe810",
+        "log": "root-final-browser_legacy_devices41.log"
+      }
+    ],
+    "tests": 202,
+    "isolation": "Each subprocess has its own exact POSTGRES_TEST_DB; no cloned-name guard is bypassed."
+  },
+  "quiet_publication": {
+    "status": "PASS",
+    "tests": 6,
+    "seconds": 40.314,
+    "log": "root-final-browser-publication.log"
+  },
+  "separate_quiet_run_reason": "NFR005 excludes load-test interference; original assertions and default 1-second scanner unchanged."
+}

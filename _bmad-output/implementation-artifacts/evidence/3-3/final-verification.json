@@ -1,0 +1,101 @@
+{
+  "story": "3.3 生成预留与站内领取通知",
+  "status": "review",
+  "actual_start": "2026/11/19 01:12:17",
+  "actual_finish": null,
+  "implementation_review_finished_at": "2026/11/19 02:23:06",
+  "timezone": "Asia/Shanghai",
+  "finish_policy": "用户验收后按本记录回填完成时间",
+  "previous_story": {
+    "id": "3.2",
+    "status": "done",
+    "actual_finish": "2026/11/19 01:02:40",
+    "original_evidence_unchanged": true
+  },
+  "suites": [
+    {
+      "name": "accounts/devices完整回归",
+      "tests": 331,
+      "seconds": 346.529,
+      "result": "PASS",
+      "log": "root-reviewed-backend.log"
+    },
+    {
+      "name": "既有Chromium",
+      "tests": 75,
+      "seconds": 374.829,
+      "result": "PASS",
+      "log": "root-reviewed-browser75.log"
+    },
+    {
+      "name": "原请求恢复Chromium",
+      "tests": 25,
+      "seconds": 130.459,
+      "result": "PASS",
+      "log": "root-reviewed-recovery25.log"
+    },
+    {
+      "name": "主动入队Chromium",
+      "tests": 27,
+      "seconds": 151.773,
+      "result": "PASS",
+      "log": "root-reviewed-waiting27.log"
+    },
+    {
+      "name": "匹配联验Chromium",
+      "tests": 1,
+      "seconds": 11.457,
+      "result": "PASS",
+      "log": "root-reviewed-matching-browser.log"
+    },
+    {
+      "name": "发布与时效Chromium",
+      "tests": 6,
+      "seconds": 39.328,
+      "result": "PASS",
+      "log": "root-reviewed-claim-browser.log"
+    }
+  ],
+  "backend_tests": 331,
+  "chromium_tests": 134,
+  "nfr005": {
+    "elapsed_seconds": 3.5337580000050366,
+    "passes": true,
+    "old_snapshot_in_flight_before_release": true,
+    "real_scan_matching_daemon_default_sleep_seconds": 1,
+    "includes_notification_failure_retry_and_two_second_get": true,
+    "raw": "root-reviewed-claimbrowser/test_daemon_retry_with_old_two_second_snapshot_in_flight_completes_dom_under_five_seconds.json"
+  },
+  "config_probe": "config-probe-4c52860e1ff2/result.json",
+  "checks": {
+    "django_check": "PASS",
+    "makemigrations_check": "PASS",
+    "frontend_build": "PASS",
+    "review_layers_complete": true,
+    "unresolved_high_medium": 0,
+    "tested_backend_and_frontend_src_hashes_unchanged": true,
+    "owned_postgres_stopped": true
+  },
+  "environment": {
+    "python": "3.14.10",
+    "django": "5.2.19",
+    "postgresql": "17.12",
+    "node": "24.22.3",
+    "npm": "11.19.1",
+    "vite": "8.3.8",
+    "chromium": "159.0.8154.6",
+    "database": "独立回环PostgreSQL、全新测试库及Django并行克隆，已销毁测试库并停止本任务实例"
+  },
+  "source_files": 138,
+  "archives": {
+    "reviewed-source.zip": "e7a5923b21b8cca921eb5cf21a5e6dbe8917ecb15811b290d6bc56487cbcc36e",
+    "reviewed-build.zip": "3f511d78009678c098bc8fbb60bce856accad044aba1cfff0c46ec5a512654d1"
+  },
+  "future_integrations": [
+    "3.4真实领取",
+    "3.5等待取消与超时",
+    "4.3/4.4真实恢复/核实",
+    "NFR004真人接手演练"
+  ],
+  "evidence_policy": "历史失败日志保留，最终结果仅取root-reviewed-*；原3.2档案不改"
+}

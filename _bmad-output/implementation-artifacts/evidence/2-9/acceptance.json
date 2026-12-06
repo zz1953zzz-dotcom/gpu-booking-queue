@@ -1,0 +1,18 @@
+{
+  "story": "2.9",
+  "status": "done",
+  "accepted_at": "2026/11/18 16:14:09",
+  "acceptance": "用户在本聊天确认通过并授权关闭",
+  "actual_start": "2026/11/18 15:17:49",
+  "actual_finish": "2026/11/18 15:58:51",
+  "finish_source": "故事卡最终实现/独立复核/回归记录",
+  "original_verification": "final-verification.json",
+  "original_verification_sha256": "A7AE3B731AD922CA3EF709EA4ADE5492B545E0D8932E17775D6D41353C9CA5E9",
+  "raw_evidence_policy": "原始日志、回执、快照、源码摘要和review时索引保持不变",
+  "followup": "_bmad-output/implementation-artifacts/integration-4-4.md",
+  "recorded_at_timezone": "Asia/Shanghai",
+  "accepted_source": "accepted-source.zip",
+  "accepted_source_sha256": "2C7B72FA27179B766719F2B93EB964FD4ACA51EF4BD73BA3ED7BB1FCA10E4F05",
+  "accepted_build": "accepted-build.zip",
+  "accepted_build_sha256": "8F3D2D801553FF63B8F6FC85B74DF6F7A7EC1127BAE1561BEED3B53DBC992BA5"
+}
