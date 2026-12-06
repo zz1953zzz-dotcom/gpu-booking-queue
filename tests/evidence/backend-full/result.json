@@ -1,9 +1,0 @@
-{
-  "status": "PASS",
-  "backend_exit_code": 0,
-  "frontend_build": "PASS",
-  "recovery_validation": "PASS",
-  "test_database": "test_gpu_handoff_ff54eb55a5",
-  "database_is_isolated": true,
-  "browser_suite_rerun": false
-}

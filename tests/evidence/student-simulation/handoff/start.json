@@ -1,9 +1,0 @@
-﻿{
-    "status":  "INCOMPLETE",
-    "started_at":  "2026-12-02T01:09:37.5070821+08:00",
-    "source_commit":  "e5a76b0f2db0f48e401f676b3de232030cbe6bc5",
-    "mode":  "rehearsal",
-    "clean_runtime_at_start":  true,
-    "initial_log_bytes":  0,
-    "initial_log_sha256":  ""
-}

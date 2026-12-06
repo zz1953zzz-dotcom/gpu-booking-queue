@@ -1,9 +1,0 @@
-/* V2.3: Campus resource management, implemented from the reviewed design plan. */
-@import "./styles/tokens.css";
-@import "./styles/base.css";
-@import "./styles/shell.css";
-@import "./styles/workbench.css";
-@import "./styles/records.css";
-@import "./styles/search.css";
-@import "./styles/panels.css";
-@import "./styles/responsive.css";

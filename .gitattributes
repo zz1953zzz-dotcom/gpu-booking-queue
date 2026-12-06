@@ -1,3 +1,0 @@
-# Keep archived source and evidence byte-identical across platforms.
-* -text
-tools/handoff.ps1 export-subst
