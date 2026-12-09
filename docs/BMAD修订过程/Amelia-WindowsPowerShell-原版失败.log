@@ -1,0 +1,30 @@
+PASS  frontend/src/App.vue
+PASS  frontend/src/ReservationSchedule.vue
+PASS  frontend/src/ModuleFinder.vue
+PASS  frontend/public/fonts/NotoSansSC-Variable.ttf
+PASS  frontend/src/ManagementTable.vue
+PASS  frontend/package-lock.json
+PASS  backend/manage.py
+PASS  database/schema.sql
+PASS  database/gpu_reservation_demo.sql
+PASS  README.md
+PASS  tools/01-test.cmd
+PASS  tools/02-start-demo.cmd
+PASS  tools/03-export-database.cmd
+PASS  tools/04-full-test.cmd
+PASS  _bmad-output/implementation-artifacts/sprint-status.yaml
+PASS  _bmad-output/planning-artifacts/iteration-plan.md
+PASS  decision-log.md
+PASS  retrospective.md
+FAIL  10鍒嗛挓绯荤粺婕旂ず.mp4
+FAIL  docs/婕旂ず璁板綍/video-verification.json
+PASS  docs/v23-validation.json
+PASS  readMe.docx
+PASS  tools/MANIFEST.json
+PASS  frontend/dist/index.html
+PASS  _bmad-output/implementation-artifacts/process/gpu-system-v2.bundle
+
+This checks files and hashes. Run tools/01-test.cmd for actual API/browser tests.
+See readMe.docx for the roster and retrospective.md for the recorded experiment conditions.
+DELIVERY AUDIT FAILED: 2
+

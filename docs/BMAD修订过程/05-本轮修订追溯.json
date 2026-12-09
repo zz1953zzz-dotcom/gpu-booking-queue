@@ -1,0 +1,12 @@
+{
+  "repository": "D:\\小组作业\\软件工程管理\\GPU预约排队系统-BMAD修订版\\正式提交版",
+  "branch": "codex/coursework-evidence-repair",
+  "baseline_commit": "a5fb3fc4e9780e5c68ee47fac331158a9460057c",
+  "revision_commit": "5209dc94f7d4d6411e21540c5a4f11ea4e2bde4c",
+  "revision_committed_at": "2026-12-08T10:48:55+08:00",
+  "revision_subject": "docs: record BMAD role collaboration and repair delivery evidence",
+  "scope": "该提交记录角色实施与复核、文档及BOM修复。后续说明、MANIFEST与源码ZIP收口另记本地提交；最终封装以随包最终校验JSON为准。",
+  "original_bundle_unchanged": true,
+  "revision_in_original_bundle": false,
+  "remote_push_performed": false
+}

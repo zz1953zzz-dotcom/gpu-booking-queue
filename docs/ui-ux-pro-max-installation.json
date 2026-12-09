@@ -1,0 +1,79 @@
+{
+  "status": "PASS",
+  "verified_at": "2026-11-30T16:33:32",
+  "timezone": "Asia/Shanghai",
+  "skill": "ui-ux-pro-max",
+  "repository": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+  "pinned_commit": "8dcc92c1970fa40d204dcdcce42bda9862371501",
+  "installed_path": "C:\\Users\\chenyuren\\.codex\\skills\\ui-ux-pro-max",
+  "local_source_clone": "C:\\Users\\chenyuren\\.codex\\skill-sources\\ui-ux-pro-max-skill",
+  "installer": "Codex skill-installer/scripts/install-skill-from-github.py",
+  "skill_markdown_matches_pinned_git_blob": true,
+  "skill_sha256": "39a82568d06b2555ad248afa7dfd035ed991c5d8bd23ae53460bf955da3af967",
+  "csv_files": 36,
+  "python_files": 27,
+  "references": 2,
+  "search_smoke_tests": [
+    {
+      "query": [
+        "internal resource dashboard",
+        "--design-system",
+        "-p",
+        "GPU Resource Console",
+        "-f",
+        "markdown"
+      ],
+      "exit_code": 0,
+      "output": "docs/ui-research/design-initial.txt"
+    },
+    {
+      "query": [
+        "enterprise operations dashboard",
+        "--design-system",
+        "-p",
+        "GPU Resource Console",
+        "-f",
+        "markdown"
+      ],
+      "exit_code": 0,
+      "output": "docs/ui-research/design-retry.txt"
+    },
+    {
+      "query": [
+        "dashboard table components",
+        "--stack",
+        "vue"
+      ],
+      "exit_code": 0,
+      "output": "docs/ui-research/vue-initial.txt"
+    },
+    {
+      "query": [
+        "computed",
+        "--stack",
+        "vue"
+      ],
+      "exit_code": 0,
+      "output": "docs/ui-research/vue-retry.txt"
+    },
+    {
+      "query": [
+        "focus not obscured",
+        "--domain",
+        "ux"
+      ],
+      "exit_code": 0,
+      "output": "docs/ui-research/focus.txt"
+    }
+  ],
+  "codex_discovery": "installed globally; available from the next conversation turn",
+  "current_task_usage": "instructions loaded explicitly and local searches executed",
+  "runtime_dependency": false,
+  "fit_audit": {
+    "whole_layout": "Initial and retry suggest a marketing hero; rejected for this management system.",
+    "style": "Matched Minimalism & Swiss Style; accepted with existing admin navigation.",
+    "typography": "Remote Fira suggestion not adopted; local Chinese-capable system font stack used.",
+    "vue": "Initial component query empty; narrower computed query returned verified Vue guidance.",
+    "focus": "Focus-not-obscured guidance applied to workspace scroll padding and keyboard navigation."
+  }
+}

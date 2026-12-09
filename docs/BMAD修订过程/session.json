@@ -1,0 +1,21 @@
+{
+  "started_at": "2026-12-08T10:24:17.941151+08:00",
+  "mode": "BMAD角色分工与实际子任务",
+  "source": "GPU预约排队系统-课程提交版(2).zip",
+  "source_sha256": "1daaf490a5b8080f7139b05904ae6cdd1bc89c8c9544f783bcf0ec96a41db683",
+  "user_instruction": "那请你现在调用bmad里的角色来修正，同时要有体现调用这些角色的过程，因为老师明确指出就是要看我们如何吩咐这些角色去干活的",
+  "scope": [
+    "修复校验入口",
+    "合并遗漏决定",
+    "统一当前说明",
+    "补强已有过程追溯"
+  ],
+  "roles": {
+    "Mary": "/root/mary_evidence",
+    "Amelia": "/root/amelia_fix",
+    "John": "/root/john_docs",
+    "Winston": "/root/winston_review"
+  },
+  "workflow": "bmad-build rendered snapshot / oneshot; 定向BMAD角色子任务",
+  "spec": "_bmad-output/implementation-artifacts/spec-coursework-evidence-repair.md"
+}

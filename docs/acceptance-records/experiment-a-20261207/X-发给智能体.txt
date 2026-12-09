@@ -1,0 +1,1 @@
+当前项目是实验 X 的隔离目录。请使用本仓库 bmad-build 技能，实现 _bmad-output/implementation-artifacts/spec-reservations-filter.md 已就绪故事。使用已有规划、架构与项目上下文。请只处理本故事，保留实际进度、修改和验证结果；不要读取另一组目录或历史实验补丁。

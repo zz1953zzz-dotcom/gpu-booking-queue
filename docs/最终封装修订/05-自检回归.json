@@ -1,0 +1,36 @@
+[
+  {
+    "case": "valid",
+    "status": "PASS"
+  },
+  {
+    "case": "tampered",
+    "status": "PASS",
+    "correctly_rejected": "File mismatch: data.txt"
+  },
+  {
+    "case": "extra",
+    "status": "PASS",
+    "correctly_rejected": "Unlisted files: unexpected.txt"
+  },
+  {
+    "case": "require_receipt",
+    "status": "PASS",
+    "correctly_rejected": "Missing packaging artifact: 源码与数据库.zip"
+  },
+  {
+    "case": "missing_source_member",
+    "status": "PASS",
+    "correctly_rejected": "Source archive member set is incomplete or unexpected"
+  },
+  {
+    "case": "empty_receipt_artifacts",
+    "status": "PASS",
+    "correctly_rejected": "Final receipt must cover both packaging containers"
+  },
+  {
+    "case": "expanded_exclusion",
+    "status": "PASS",
+    "correctly_rejected": "Unexpected generated artifact exclusions"
+  }
+]

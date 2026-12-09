@@ -1,0 +1,240 @@
+{
+  "date": "2026-12-08",
+  "policy": "目标001～063稳定；旧027～047补录为064～084；旧048～054去重为现027～033；迁入正文内部旧DEC引用改为现号，来源注释保留旧号。",
+  "source_sha256": "e56e611dad70d7e45c71e244e02d81bd0d50b2fe879f1481315cba9f6b6ca937",
+  "current_map": {
+    "DEC-001": "DEC-001",
+    "DEC-002": "DEC-002",
+    "DEC-003": "DEC-003",
+    "DEC-004": "DEC-004",
+    "DEC-005": "DEC-005",
+    "DEC-006": "DEC-006",
+    "DEC-007": "DEC-007",
+    "DEC-008": "DEC-008",
+    "DEC-009": "DEC-009",
+    "DEC-010": "DEC-010",
+    "DEC-011": "DEC-011",
+    "DEC-012": "DEC-012",
+    "DEC-013": "DEC-013",
+    "DEC-014": "DEC-014",
+    "DEC-015": "DEC-015",
+    "DEC-016": "DEC-016",
+    "DEC-017": "DEC-017",
+    "DEC-018": "DEC-018",
+    "DEC-019": "DEC-019",
+    "DEC-020": "DEC-020",
+    "DEC-021": "DEC-021",
+    "DEC-022": "DEC-022",
+    "DEC-023": "DEC-023",
+    "DEC-024": "DEC-024",
+    "DEC-025": "DEC-025",
+    "DEC-026": "DEC-026",
+    "DEC-027": "DEC-064",
+    "DEC-028": "DEC-065",
+    "DEC-029": "DEC-066",
+    "DEC-030": "DEC-067",
+    "DEC-031": "DEC-068",
+    "DEC-032": "DEC-069",
+    "DEC-033": "DEC-070",
+    "DEC-034": "DEC-071",
+    "DEC-035": "DEC-072",
+    "DEC-036": "DEC-073",
+    "DEC-037": "DEC-074",
+    "DEC-038": "DEC-075",
+    "DEC-039": "DEC-076",
+    "DEC-040": "DEC-077",
+    "DEC-041": "DEC-078",
+    "DEC-042": "DEC-079",
+    "DEC-043": "DEC-080",
+    "DEC-044": "DEC-081",
+    "DEC-045": "DEC-082",
+    "DEC-046": "DEC-083",
+    "DEC-047": "DEC-084",
+    "DEC-048": "DEC-027",
+    "DEC-049": "DEC-028",
+    "DEC-050": "DEC-029",
+    "DEC-051": "DEC-030",
+    "DEC-052": "DEC-031",
+    "DEC-053": "DEC-032",
+    "DEC-054": "DEC-033"
+  },
+  "duplicates_not_migrated": [
+    "DEC-048",
+    "DEC-049",
+    "DEC-050",
+    "DEC-051",
+    "DEC-052",
+    "DEC-053",
+    "DEC-054"
+  ],
+  "new_entries": [
+    {
+      "old": "DEC-027",
+      "current": "DEC-064",
+      "phase": "PRD",
+      "classification": "接受",
+      "title": "采用预配账号和角色，限定首版账号管理范围",
+      "original_time": "2026-11-14，规划阶段，2026-11-15 追溯补录。消息的具体时分秒未记录。"
+    },
+    {
+      "old": "DEC-028",
+      "current": "DEC-065",
+      "phase": "PRD",
+      "classification": "接受",
+      "title": "采用设备登记与缺项补填，已有字段更正后议",
+      "original_time": "2026-11-14，规划阶段，2026-11-15 追溯补录。消息的具体时分秒未记录。"
+    },
+    {
+      "old": "DEC-029",
+      "current": "DEC-066",
+      "phase": "PRD",
+      "classification": "接受",
+      "title": "提前预约与立即使用支持原请求查询和重试",
+      "original_time": "2026-11-14，规划阶段，2026-11-15 追溯补录。消息的具体时分秒未记录。"
+    },
+    {
+      "old": "DEC-030",
+      "current": "DEC-067",
+      "phase": "PRD",
+      "classification": "接受",
+      "title": "争议按原生效安排判断，调整须逐人确认具体版本",
+      "original_time": "2026-11-14，规划阶段，2026-11-15 追溯补录。消息的具体时分秒未记录。"
+    },
+    {
+      "old": "DEC-031",
+      "current": "DEC-068",
+      "phase": "PRD",
+      "classification": "接受",
+      "title": "已确认对象与时点的非领取类提醒采用站内通知",
+      "original_time": "2026-11-14，规划阶段，2026-11-15 追溯补录。消息的具体时分秒未记录。"
+    },
+    {
+      "old": "DEC-032",
+      "current": "DEC-069",
+      "phase": "PRD",
+      "classification": "接受",
+      "title": "跨卡排序与联系人缺失后的联络入口留待后续",
+      "original_time": "2026-11-14，规划阶段，2026-11-15 追溯补录。消息的具体时分秒未记录。"
+    },
+    {
+      "old": "DEC-033",
+      "current": "DEC-070",
+      "phase": "PRD",
+      "classification": "接受",
+      "title": "补充同卡多种风险同时出现的验收",
+      "original_time": "2026-11-14，规划阶段，2026-11-15 追溯补录。消息的具体时分秒未记录。"
+    },
+    {
+      "old": "DEC-034",
+      "current": "DEC-071",
+      "phase": "PRD",
+      "classification": "接受",
+      "title": "补充管理员自身用卡和必要信息采集展示的验收",
+      "original_time": "2026-11-14，规划阶段，2026-11-15 追溯补录。消息的具体时分秒未记录。"
+    },
+    {
+      "old": "DEC-035",
+      "current": "DEC-072",
+      "phase": "PRD",
+      "classification": "接受",
+      "title": "拟维护冲突先挂起，已生效维护到点终止未完成领取",
+      "original_time": "2026-11-14，规划阶段，2026-11-15 追溯补录。消息的具体时分秒未记录。"
+    },
+    {
+      "old": "DEC-036",
+      "current": "DEC-073",
+      "phase": "PRD",
+      "classification": "接受",
+      "title": "有效预约受阻后重算宽限期，已逾期预约不恢复",
+      "original_time": "2026-11-14，规划阶段，2026-11-15 追溯补录。消息的具体时分秒未记录。"
+    },
+    {
+      "old": "DEC-037",
+      "current": "DEC-074",
+      "phase": "PRD",
+      "classification": "接受",
+      "title": "登记开始按接收时间判定，处理上限 30 秒且不超过原结束",
+      "original_time": "2026-11-14，规划阶段，2026-11-15 追溯补录。消息的具体时分秒未记录。"
+    },
+    {
+      "old": "DEC-038",
+      "current": "DEC-075",
+      "phase": "PRD",
+      "classification": "接受",
+      "title": "采用完整方案设计，按四周两冲刺统一跨模块规则",
+      "original_time": "2026-11-14，规划阶段，2026-11-15 追溯补录。消息的具体时分秒未记录。"
+    },
+    {
+      "old": "DEC-039",
+      "current": "DEC-076",
+      "phase": "PRD",
+      "classification": "接受",
+      "title": "确认第二阶段 PRD 正式交付并保留待验证状态",
+      "original_time": "2026-11-14，规划阶段，2026-11-15 追溯补录。消息的具体时分秒未记录。"
+    },
+    {
+      "old": "DEC-040",
+      "current": "DEC-077",
+      "phase": "架构",
+      "classification": "接受",
+      "title": "采用模块化单体与共享数据库",
+      "original_time": "2026-11-14 16:36:49，第一轮模块协作讨论中确认方案 A。"
+    },
+    {
+      "old": "DEC-041",
+      "current": "DEC-078",
+      "phase": "架构",
+      "classification": "实质修改",
+      "title": "重叠的提前预约按受理顺序复检",
+      "original_time": "2026-11-14 17:04:31，预约并发讨论中最终确认先提交者优先。"
+    },
+    {
+      "old": "DEC-042",
+      "current": "DEC-079",
+      "phase": "架构",
+      "classification": "接受",
+      "title": "采用后端定期处理到点任务",
+      "original_time": "2026-11-14 16:44:10，第三轮到点处理讨论中回复「A」。"
+    },
+    {
+      "old": "DEC-043",
+      "current": "DEC-080",
+      "phase": "架构",
+      "classification": "接受",
+      "title": "用原请求编号恢复提交结果",
+      "original_time": "2026-11-14 16:45:29，第四轮请求结果恢复讨论中回复「A」。"
+    },
+    {
+      "old": "DEC-044",
+      "current": "DEC-081",
+      "phase": "架构",
+      "classification": "否决",
+      "title": "否决重启后统一结束申请并重新排队",
+      "original_time": "2026-11-14 18:05:01，确认重启后保留原顺序。18:11:22 确认将 30 秒恢复窗口写入记录。"
+    },
+    {
+      "old": "DEC-045",
+      "current": "DEC-082",
+      "phase": "史诗与故事",
+      "classification": "接受",
+      "title": "以三份定稿为依据按用户结果拆分故事",
+      "original_time": "2026-11-14 23:42:43，史诗范围复核后确认继续故事 2.10。"
+    },
+    {
+      "old": "DEC-046",
+      "current": "DEC-083",
+      "phase": "史诗与故事",
+      "classification": "接受",
+      "title": "分别验收取消和两种领取超时",
+      "original_time": "2026-11-14 23:54:48，故事 3.5 讨论中回复「c」。"
+    },
+    {
+      "old": "DEC-047",
+      "current": "DEC-084",
+      "phase": "史诗与故事",
+      "classification": "接受",
+      "title": "按 BMAD 模板合并交付并定稿",
+      "original_time": "2026-11-15 09:35:09，确认史诗与故事定稿。"
+    }
+  ]
+}

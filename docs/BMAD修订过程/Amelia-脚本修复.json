@@ -1,0 +1,73 @@
+{
+  "role": "Amelia",
+  "skill": "bmad-agent-dev",
+  "implementation_at": "2026-12-08T10:27:58.390068+08:00",
+  "authorization": "主协调批准实施最小兼容修复，用户已授权四项修正",
+  "change": "三份含中文PowerShell脚本仅添加UTF-8 BOM",
+  "files": [
+    {
+      "path": "tools/verify-delivery.ps1",
+      "reason": "含中文脚本由Windows PowerShell 5.1按系统默认编码读取；添加UTF-8 BOM明确源码编码",
+      "before_sha256": "3cd872c802e3c179e6f7a57b14ae906ead3d8a448953fc0f64931df286bed235",
+      "after_sha256": "7e4ff1ddbe5e8acd204142f4aa1f7a4efb319e406b97e7e5ce2490a109234de7",
+      "before_bom": false,
+      "after_bom": true,
+      "body_bytes_unchanged": true
+    },
+    {
+      "path": "tools/handoff.ps1",
+      "reason": "含中文脚本由Windows PowerShell 5.1按系统默认编码读取；添加UTF-8 BOM明确源码编码",
+      "before_sha256": "4cbff59ee5617ec2b36a4cfcca29c1c3c33093e187f2db2f593cec7b12e00619",
+      "after_sha256": "4b3473908dda24a3b969d79c8583a4bafa1a19e9a1cdaeba62be49e30664a115",
+      "before_bom": false,
+      "after_bom": true,
+      "body_bytes_unchanged": true
+    },
+    {
+      "path": "ops/config.example.ps1",
+      "reason": "含中文脚本由Windows PowerShell 5.1按系统默认编码读取；添加UTF-8 BOM明确源码编码",
+      "before_sha256": "9f0bf26be4a5f76968ae8f78a984e13005bd09b55608428f911db4ea617f7344",
+      "after_sha256": "0b92d4753bee912891732056956ab8437197da7517f161802a3fa440ba82bae4",
+      "before_bom": false,
+      "after_bom": true,
+      "body_bytes_unchanged": true
+    }
+  ],
+  "validation": [
+    {
+      "executed_at": "2026-12-08T10:28:35.853433+08:00",
+      "command": "powershell.exe -NoProfile -EncodedCommand [同报告parser_script_utf8]",
+      "exitcode": 0,
+      "stdout": "{\"results\":[{\"utf8_literal_readable\":true,\"file\":\"tools/verify-delivery.ps1\",\"parse_errors\":0},{\"utf8_literal_readable\":true,\"file\":\"tools/handoff.ps1\",\"parse_errors\":0},{\"utf8_literal_readable\":true,\"file\":\"ops/config.example.ps1\",\"parse_errors\":0}],\"powershell_version\":\"5.1.19041.6456\"}",
+      "stderr": "#< CLIXML\r\n<Objs Version=\"1.1.0.1\" xmlns=\"http://schemas.microsoft.com/powershell/2004/04\"><Obj S=\"progress\" RefId=\"0\"><TN RefId=\"0\"><T>System.Management.Automation.PSCustomObject</T><T>System.Object</T></TN><MS><I64 N=\"SourceId\">1</I64><PR N=\"Record\"><AV>Preparing modules for first use.</AV><AI>0</AI><Nil /><PI>-1</PI><PC>-1</PC><T>Completed</T><SR>-1</SR><SD> </SD></PR></MS></Obj><Obj S=\"progress\" RefId=\"1\"><TNRef RefId=\"0\" /><MS><I64 N=\"SourceId\">1</I64><PR N=\"Record\"><AV>Preparing modules for first use.</AV><AI>0</AI><Nil /><PI>-1</PI><PC>-1</PC><T>Completed</T><SR>-1</SR><SD> </SD></PR></MS></Obj></Objs>"
+    },
+    {
+      "executed_at": "2026-12-08T10:28:36.612207+08:00",
+      "command": "pwsh.exe -NoProfile -EncodedCommand [同报告parser_script_utf8]",
+      "exitcode": 0,
+      "stdout": "{\"powershell_version\":\"7.6.9\",\"results\":[{\"parse_errors\":0,\"file\":\"tools/verify-delivery.ps1\",\"utf8_literal_readable\":true},{\"parse_errors\":0,\"file\":\"tools/handoff.ps1\",\"utf8_literal_readable\":true},{\"parse_errors\":0,\"file\":\"ops/config.example.ps1\",\"utf8_literal_readable\":true}]}",
+      "stderr": ""
+    },
+    {
+      "executed_at": "2026-12-08T10:28:40.911627+08:00",
+      "command": "powershell.exe -NoProfile -ExecutionPolicy Bypass -Command [Console]::OutputEncoding=[System.Text.UTF8Encoding]::new($false); & 'D:/小组作业/软件工程管理/GPU预约排队系统-BMAD修订版/正式提交版/tools/verify-delivery.ps1'",
+      "exitcode": 1,
+      "log": "docs/BMAD修订过程/Amelia-WindowsPowerShell-中间校验.log",
+      "explanation": "文件存在性和中文路径已正确读取，当前清单未由主协调刷新，预期有旧哈希失败；最终整包验证由主协调执行"
+    }
+  ],
+  "manifest_and_source_zip": "由主协调在其他角色修改完成后统一更新",
+  "parser_script_utf8": "[Console]::OutputEncoding=[System.Text.UTF8Encoding]::new($false)\n$root='D:/小组作业/软件工程管理/GPU预约排队系统-BMAD修订版/正式提交版'\n$results=@()\nforeach($relative in @('tools/verify-delivery.ps1','tools/handoff.ps1','ops/config.example.ps1')) {\n $tokens=$null\n $errors=$null\n $ast=[System.Management.Automation.Language.Parser]::ParseFile((Join-Path $root $relative),[ref]$tokens,[ref]$errors)\n $strings=@($ast.FindAll({param($node) $node -is [System.Management.Automation.Language.StringConstantExpressionAst]},$true) | ForEach-Object {$_.Value})\n $results+=@{file=$relative;parse_errors=@($errors).Count;utf8_literal_readable=($relative -ne 'tools/verify-delivery.ps1' -or ($strings -contains '10分钟系统演示.mp4' -and $strings -contains 'docs/演示记录/video-verification.json'))}\n}\n@{powershell_version=$PSVersionTable.PSVersion.ToString();results=$results} | ConvertTo-Json -Depth 5 -Compress\nif (@($results | Where-Object {$_.parse_errors -ne 0 -or -not $_.utf8_literal_readable}).Count -gt 0){exit 1}\n",
+  "baseline_reproduction": {
+    "executed_at": "2026-12-08T10:29:00.686005+08:00",
+    "source": "D:\\小组作业\\软件工程管理\\.audit\\gpu127v2\\正式提交版\\tools\\verify-delivery.ps1",
+    "command": "powershell.exe -NoProfile -ExecutionPolicy Bypass -Command [Console]::OutputEncoding=[System.Text.UTF8Encoding]::new($false); & 'D:/小组作业/软件工程管理/.audit/gpu127v2/正式提交版/tools/verify-delivery.ps1'",
+    "exitcode": 1,
+    "log": "docs/BMAD修订过程/Amelia-WindowsPowerShell-原版失败.log",
+    "failure_lines": [
+      "FAIL  10鍒嗛挓绯荤粺婕旂ず.mp4",
+      "FAIL  docs/婕旂ず璁板綍/video-verification.json"
+    ],
+    "original_files_modified": false
+  }
+}

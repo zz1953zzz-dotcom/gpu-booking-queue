@@ -1,0 +1,187 @@
+{
+  "status": "PASS",
+  "checked_at": "2026-12-08T11:27:59.587008+08:00",
+  "unchanged_critical_files": 230,
+  "commands": [
+    {
+      "executed_at": "2026-12-08T11:27:57.129470+08:00",
+      "command": [
+        "C:/Users/Administrator/AppData/Roaming/uv/python/cpython-3.12-windows-x86_64-none/python.exe",
+        "tools/audit_coursework.py"
+      ],
+      "cwd": "D:\\小组作业\\软件工程管理\\GPU预约排队系统-最终完善版\\正式提交版",
+      "exit_code": 0,
+      "summary": {
+        "status": "PASS",
+        "fr": 30,
+        "nfr": 5,
+        "adrs": 5,
+        "stories": 24,
+        "assertions": 338,
+        "rules": 10,
+        "decisions": 84,
+        "evidence_index_sha256": "cbe03e801f1be77f8f02322d19c690d34a7e09f7a68397b9352c99e33485da97"
+      }
+    },
+    {
+      "executed_at": "2026-12-08T11:27:58.838047+08:00",
+      "command": [
+        "powershell.exe",
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "docs/BMAD修订过程/检查脚本文字.ps1"
+      ],
+      "cwd": "D:\\小组作业\\软件工程管理\\GPU预约排队系统-最终完善版\\正式提交版",
+      "exit_code": 0,
+      "summary": {
+        "results": [
+          {
+            "chinese_literals_checked": 4,
+            "all_string_values_equal_utf8": true,
+            "expected_parse_errors": 0,
+            "file": "tools/verify-delivery.ps1",
+            "parse_errors": 0
+          },
+          {
+            "chinese_literals_checked": 4,
+            "all_string_values_equal_utf8": true,
+            "expected_parse_errors": 0,
+            "file": "tools/handoff.ps1",
+            "parse_errors": 0
+          },
+          {
+            "chinese_literals_checked": 5,
+            "all_string_values_equal_utf8": true,
+            "expected_parse_errors": 0,
+            "file": "ops/config.example.ps1",
+            "parse_errors": 0
+          }
+        ],
+        "powershell_version": "5.1.19041.6456"
+      }
+    },
+    {
+      "executed_at": "2026-12-08T11:27:59.587008+08:00",
+      "command": [
+        "pwsh.exe",
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "docs/BMAD修订过程/检查脚本文字.ps1"
+      ],
+      "cwd": "D:\\小组作业\\软件工程管理\\GPU预约排队系统-最终完善版\\正式提交版",
+      "exit_code": 0,
+      "summary": {
+        "results": [
+          {
+            "chinese_literals_checked": 4,
+            "expected_parse_errors": 0,
+            "parse_errors": 0,
+            "all_string_values_equal_utf8": true,
+            "file": "tools/verify-delivery.ps1"
+          },
+          {
+            "chinese_literals_checked": 4,
+            "expected_parse_errors": 0,
+            "parse_errors": 0,
+            "all_string_values_equal_utf8": true,
+            "file": "tools/handoff.ps1"
+          },
+          {
+            "chinese_literals_checked": 5,
+            "expected_parse_errors": 0,
+            "parse_errors": 0,
+            "all_string_values_equal_utf8": true,
+            "file": "ops/config.example.ps1"
+          }
+        ],
+        "powershell_version": "7.6.9"
+      }
+    }
+  ],
+  "navigation": {
+    "status": "PASS",
+    "viewports": {
+      "390": {
+        "width": 390,
+        "scroll": 390,
+        "core": 10,
+        "latest": [
+          {
+            "text": "定稿与历史材料怎么读",
+            "href": "提交阅读说明.md"
+          },
+          {
+            "text": "当前完成及待办状态",
+            "href": "当前提交状态.md"
+          },
+          {
+            "text": "四个 BMAD 角色的交办与回复",
+            "href": "BMAD修订过程/README.md"
+          },
+          {
+            "text": "本轮封装修订与复核",
+            "href": "最终封装修订/README.md"
+          },
+          {
+            "text": "真人执行任务单",
+            "href": "acceptance-records/00-当前状态与执行顺序.md"
+          },
+          {
+            "text": "包内最终校验回执",
+            "href": "最终交付校验.json"
+          },
+          {
+            "text": "恢复完整 Git 历史",
+            "href": "../_bmad-output/implementation-artifacts/process/README.md"
+          }
+        ]
+      },
+      "1440": {
+        "width": 1440,
+        "scroll": 1440,
+        "core": 10,
+        "latest": [
+          {
+            "text": "定稿与历史材料怎么读",
+            "href": "提交阅读说明.md"
+          },
+          {
+            "text": "当前完成及待办状态",
+            "href": "当前提交状态.md"
+          },
+          {
+            "text": "四个 BMAD 角色的交办与回复",
+            "href": "BMAD修订过程/README.md"
+          },
+          {
+            "text": "本轮封装修订与复核",
+            "href": "最终封装修订/README.md"
+          },
+          {
+            "text": "真人执行任务单",
+            "href": "acceptance-records/00-当前状态与执行顺序.md"
+          },
+          {
+            "text": "包内最终校验回执",
+            "href": "最终交付校验.json"
+          },
+          {
+            "text": "恢复完整 Git 历史",
+            "href": "../_bmad-output/implementation-artifacts/process/README.md"
+          }
+        ]
+      }
+    },
+    "page_errors": []
+  },
+  "links": {
+    "local_targets_checked": 164,
+    "pending_generated_receipt_links": 6,
+    "broken_links": []
+  },
+  "scope": "未重跑完整业务回归；本轮仅校验交付与导航。"
+}

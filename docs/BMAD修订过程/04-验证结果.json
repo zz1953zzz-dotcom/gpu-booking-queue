@@ -1,0 +1,268 @@
+{
+  "date": "2026-12-08T10:48:08.489089+08:00",
+  "stage": "修改后、最终封装前的实际检查",
+  "business_code_unchanged": true,
+  "original_source_members": 232,
+  "changed_source_members": [
+    "ops/config.example.ps1",
+    "tools/handoff.ps1",
+    "tools/verify-delivery.ps1"
+  ],
+  "changed_original_files": [
+    "decision-log.md",
+    "README.md",
+    "retrospective.md",
+    "docs/course-experiments.md",
+    "docs/requirements-evidence.md",
+    "docs/课程实验采集.md",
+    "docs/验收范围说明.md",
+    "ops/config.example.ps1",
+    "tools/handoff.ps1",
+    "tools/verify-delivery.ps1",
+    "docs/acceptance-records/00-当前状态与执行顺序.md",
+    "_bmad-output/implementation-artifacts/sprint-status.yaml",
+    "_bmad-output/planning-artifacts/iteration-plan.md"
+  ],
+  "bom_checks": [
+    {
+      "file": "tools/verify-delivery.ps1",
+      "bom_only": true,
+      "sha256": "7e4ff1ddbe5e8acd204142f4aa1f7a4efb319e406b97e7e5ce2490a109234de7"
+    },
+    {
+      "file": "tools/handoff.ps1",
+      "bom_only": true,
+      "sha256": "4b3473908dda24a3b969d79c8583a4bafa1a19e9a1cdaeba62be49e30664a115"
+    },
+    {
+      "file": "ops/config.example.ps1",
+      "bom_only": true,
+      "sha256": "0b92d4753bee912891732056956ab8437197da7517f161802a3fa440ba82bae4"
+    }
+  ],
+  "commands": [
+    {
+      "executed_at": "2026-12-08T10:48:05.789314+08:00",
+      "argv": [
+        "C:/Users/Administrator/AppData/Roaming/uv/python/cpython-3.12-windows-x86_64-none/python.exe",
+        "tools/audit_coursework.py"
+      ],
+      "cwd": "D:\\小组作业\\软件工程管理\\GPU预约排队系统-BMAD修订版\\正式提交版",
+      "exitcode": 0,
+      "log": "D:\\小组作业\\软件工程管理\\.audit\\bmad-repair\\course-traceability.log",
+      "log_sha256": "4d239608434e063f04a81c4d39b9f605e2beffbcf752619295b018d92d710c1f",
+      "summary": {
+        "status": "PASS",
+        "fr": 30,
+        "nfr": 5,
+        "adrs": 5,
+        "stories": 24,
+        "assertions": 338,
+        "rules": 10,
+        "decisions": 84,
+        "evidence_index_sha256": "cbe03e801f1be77f8f02322d19c690d34a7e09f7a68397b9352c99e33485da97"
+      }
+    },
+    {
+      "executed_at": "2026-12-08T10:48:05.966841+08:00",
+      "argv": [
+        "C:/Users/Administrator/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/bin/node.exe",
+        "frontend/tests/recovery_validation.mjs"
+      ],
+      "cwd": "D:\\小组作业\\软件工程管理\\GPU预约排队系统-BMAD修订版\\正式提交版",
+      "exitcode": 0,
+      "log": "D:\\小组作业\\软件工程管理\\.audit\\bmad-repair\\frontend-recovery.log",
+      "log_sha256": "89c92cbaf4f5b0193d70d612446aa2b50ce5137378148918d090765619cfe521",
+      "summary": {
+        "cases": [
+          {
+            "code": "USE_CONFIRMED",
+            "corruption": "sequence",
+            "cached": true
+          },
+          {
+            "code": "USE_CONFIRMED",
+            "corruption": "start_at",
+            "cached": true
+          },
+          {
+            "code": "USE_CONFIRMED",
+            "corruption": "end_at",
+            "cached": true
+          },
+          {
+            "code": "USE_REJECTED",
+            "corruption": "sequence",
+            "cached": true
+          },
+          {
+            "code": "USE_REJECTED",
+            "corruption": "start_at",
+            "cached": true
+          },
+          {
+            "code": "USE_REJECTED",
+            "corruption": "end_at",
+            "cached": true
+          },
+          {
+            "code": "APPLICATION_PENDING",
+            "corruption": "sequence",
+            "cached": true
+          },
+          {
+            "code": "APPLICATION_PENDING",
+            "corruption": "start_at",
+            "cached": true
+          },
+          {
+            "code": "APPLICATION_PENDING",
+            "corruption": "end_at",
+            "cached": true
+          }
+        ],
+        "acceptedCleanup": true,
+        "damagedEntryPreserved": true,
+        "validIndependentEntries": 1
+      }
+    },
+    {
+      "executed_at": "2026-12-08T10:48:06.068570+08:00",
+      "argv": [
+        "git",
+        "-c",
+        "core.whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol",
+        "diff",
+        "--check"
+      ],
+      "cwd": "D:\\小组作业\\软件工程管理\\GPU预约排队系统-BMAD修订版\\正式提交版",
+      "exitcode": 0,
+      "log": "D:\\小组作业\\软件工程管理\\.audit\\bmad-repair\\diff-check.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output": ""
+    },
+    {
+      "executed_at": "2026-12-08T10:48:07.722092+08:00",
+      "argv": [
+        "powershell.exe",
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "docs/BMAD修订过程/检查脚本文字.ps1"
+      ],
+      "cwd": "D:\\小组作业\\软件工程管理\\GPU预约排队系统-BMAD修订版\\正式提交版",
+      "exitcode": 0,
+      "log": "D:\\小组作业\\软件工程管理\\.audit\\bmad-repair\\literal-powershell.exe.log",
+      "log_sha256": "bbe314d0784e8b4740a67a33412f5015cd1cc1ffed0faea11bd20c8817d9151f",
+      "summary": {
+        "results": [
+          {
+            "chinese_literals_checked": 4,
+            "all_string_values_equal_utf8": true,
+            "expected_parse_errors": 0,
+            "file": "tools/verify-delivery.ps1",
+            "parse_errors": 0
+          },
+          {
+            "chinese_literals_checked": 4,
+            "all_string_values_equal_utf8": true,
+            "expected_parse_errors": 0,
+            "file": "tools/handoff.ps1",
+            "parse_errors": 0
+          },
+          {
+            "chinese_literals_checked": 5,
+            "all_string_values_equal_utf8": true,
+            "expected_parse_errors": 0,
+            "file": "ops/config.example.ps1",
+            "parse_errors": 0
+          }
+        ],
+        "powershell_version": "5.1.19041.6456"
+      }
+    },
+    {
+      "executed_at": "2026-12-08T10:48:08.488090+08:00",
+      "argv": [
+        "pwsh.exe",
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "docs/BMAD修订过程/检查脚本文字.ps1"
+      ],
+      "cwd": "D:\\小组作业\\软件工程管理\\GPU预约排队系统-BMAD修订版\\正式提交版",
+      "exitcode": 0,
+      "log": "D:\\小组作业\\软件工程管理\\.audit\\bmad-repair\\literal-pwsh.exe.log",
+      "log_sha256": "b385cb6174b527debd0b469fb0a89886c275e75f86a52414edd78584adc70f17",
+      "summary": {
+        "powershell_version": "7.6.9",
+        "results": [
+          {
+            "chinese_literals_checked": 4,
+            "parse_errors": 0,
+            "expected_parse_errors": 0,
+            "file": "tools/verify-delivery.ps1",
+            "all_string_values_equal_utf8": true
+          },
+          {
+            "chinese_literals_checked": 4,
+            "parse_errors": 0,
+            "expected_parse_errors": 0,
+            "file": "tools/handoff.ps1",
+            "all_string_values_equal_utf8": true
+          },
+          {
+            "chinese_literals_checked": 5,
+            "parse_errors": 0,
+            "expected_parse_errors": 0,
+            "file": "ops/config.example.ps1",
+            "all_string_values_equal_utf8": true
+          }
+        ]
+      }
+    }
+  ],
+  "scope": "本轮执行追溯校验、恢复逻辑检查和交付检查。原546后端、95浏览器等仍为原日期日志，没有冒充本轮重跑。最终ZIP解压校验见随包最终校验JSON。",
+  "human_conditions": "实验A真人及SM-01/02未补造通过；实验B按教师已取消处理。",
+  "delivery_checks_before_final_packaging": [
+    {
+      "executed_at": "2026-12-08T10:48:21.601880+08:00",
+      "argv": [
+        "powershell.exe",
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-Command",
+        "[Console]::OutputEncoding=[System.Text.UTF8Encoding]::new($false); & './tools/verify-delivery.ps1'"
+      ],
+      "cwd": "D:\\小组作业\\软件工程管理\\GPU预约排队系统-BMAD修订版\\正式提交版",
+      "exitcode": 0,
+      "log": "D:\\小组作业\\软件工程管理\\.audit\\bmad-repair\\worktree-powershell.exe.log",
+      "log_sha256": "fa48fc793fca1e1b2c10869b70201f5a6e23457b283e2056f7de8d213c523270",
+      "pass_rows": 876,
+      "conclusion": "DELIVERY ARTIFACT AUDIT PASS",
+      "packaged_log": "docs/BMAD修订过程/校验通过-worktree-powershell.exe.log"
+    },
+    {
+      "executed_at": "2026-12-08T10:48:24.897802+08:00",
+      "argv": [
+        "pwsh.exe",
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-Command",
+        "[Console]::OutputEncoding=[System.Text.UTF8Encoding]::new($false); & './tools/verify-delivery.ps1'"
+      ],
+      "cwd": "D:\\小组作业\\软件工程管理\\GPU预约排队系统-BMAD修订版\\正式提交版",
+      "exitcode": 0,
+      "log": "D:\\小组作业\\软件工程管理\\.audit\\bmad-repair\\worktree-pwsh.exe.log",
+      "log_sha256": "5b58f0c4846dd69ea9c59dcf8afddbf4cbd8c53f7ca278cfb1f3c8a2d92b92fd",
+      "pass_rows": 876,
+      "conclusion": "DELIVERY ARTIFACT AUDIT PASS",
+      "packaged_log": "docs/BMAD修订过程/校验通过-worktree-pwsh.exe.log"
+    }
+  ],
+  "manifest_entries_at_delivery_check": 844
+}
