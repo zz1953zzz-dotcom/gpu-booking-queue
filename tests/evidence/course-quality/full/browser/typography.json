@@ -1,0 +1,10 @@
+{
+  "fonts": [
+    {
+      "familyName": "Noto Sans SC Thin",
+      "postScriptName": "NotoSansSC-Bold",
+      "isCustomFont": true,
+      "glyphCount": 3
+    }
+  ]
+}

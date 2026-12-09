@@ -1,0 +1,2 @@
+PASS: configured browser cache retained; missing metadata gives actionable failure; stale pass replaced.
+{"status": "failed", "error": "RuntimeError: Vite dependency cache is not prepared. In frontend, run npm ci if needed, then npm run dev -- --port 5198 and open http://127.0.0.1:5198/ to prepare dependencies. Keep that server running, then rerun this script. Expected readable metadata with browserHash at D:\\软件工程\\GPU补证-20261207-143234\\实验A代理复做\\gpu-study-9icby1zo\\X\\verification-agent-rerun\\frontend\\node_modules\\.vite\\deps\\_metadata.json"}

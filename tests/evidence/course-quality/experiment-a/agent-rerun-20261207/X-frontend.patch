@@ -1,0 +1,41 @@
+diff --git a/frontend/src/ReservationPanel.vue b/frontend/src/ReservationPanel.vue
+index 05ed735..aa2d063 100644
+--- a/frontend/src/ReservationPanel.vue
++++ b/frontend/src/ReservationPanel.vue
+@@ -13,6 +13,13 @@ const props = defineProps({
+ })
+ const emit = defineEmits(['session-changed', 'usage-changed'])
+ const reservations = ref([])
++const gpuFilter = ref('')
++const filteredReservations = computed(() => {
++  const query = gpuFilter.value.trim().toLowerCase()
++  return query
++    ? reservations.value.filter((item) => item.gpu_identifier.toLowerCase().includes(query))
++    : reservations.value
++})
+ const devices = ref([])
+ const loaded = ref(false)
+ const loading = ref(false)
+@@ -469,6 +476,7 @@ watch([() => props.notificationTarget, reservations, loading, submitting, sessio
+   if (!target || target.type !== 'reservation' || target.nonce === handledNotification
+     || sessionHidden.value || loading.value || submitting.value || successfulReadRevision !== props.revision) return
+   if (!reservations.value.some((item) => item.id === target.id)) return
++  if (!filteredReservations.value.some((item) => item.id === target.id)) gpuFilter.value = ''
+   handledNotification = target.nonce
+   await nextTick()
+   const record = document.getElementById(`reservation-record-${target.id}`)
+@@ -494,9 +502,12 @@ onUnmounted(() => {
+     </button>
+     <p v-if="loading" role="status">正在读取预约…</p>
+     <p v-if="listError" class="error" role="alert">{{ listError }}</p>
++    <label for="reservation-gpu-filter">按 GPU 标识筛选预约</label>
++    <input id="reservation-gpu-filter" v-model="gpuFilter" type="search" autocomplete="off">
+     <p v-if="loaded && !reservations.length">暂无预约</p>
+-    <ul v-else-if="reservations.length" class="reservation-list">
+-      <li v-for="reservation in reservations" :id="`reservation-record-${reservation.id}`" :key="reservation.id" tabindex="-1">
++    <p v-else-if="reservations.length && !filteredReservations.length" role="status">没有匹配的预约，请清空或修改 GPU 标识筛选。</p>
++    <ul v-else-if="filteredReservations.length" class="reservation-list">
++      <li v-for="reservation in filteredReservations" :id="`reservation-record-${reservation.id}`" :key="reservation.id" tabindex="-1">
+         <strong>{{ reservation.server }} · {{ reservation.gpu_identifier }}</strong>
+         <p :role="reservation.start_pending ? 'status' : undefined">预约 #{{ reservation.id }} · {{ reservationStatus(reservation) }}</p>
+         <p>{{ formatPeriod(reservation) }}（北京时间）</p>

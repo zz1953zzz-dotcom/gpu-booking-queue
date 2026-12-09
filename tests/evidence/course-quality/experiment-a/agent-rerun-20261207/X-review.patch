@@ -1,0 +1,356 @@
+diff --git a/_bmad-output/implementation-artifacts/spec-reservations-filter-agent-rerun.md b/_bmad-output/implementation-artifacts/spec-reservations-filter-agent-rerun.md
+new file mode 100644
+index 0000000..c17bbb7
+--- /dev/null
++++ b/_bmad-output/implementation-artifacts/spec-reservations-filter-agent-rerun.md
+@@ -0,0 +1,20 @@
++---
++title: 按 GPU 标识筛选我的预约
++status: in-review
++route: standard
++baseline_commit: 5ea970300bd924f5396a6286423a272d2a04942e
++---
++# 故事 X 按 GPU 标识筛选我的预约
++
++组员在“我的预约”按设备标识查找已有预约，不逐行翻找。仅查看当前已加载且获准读取的个人记录。
++
++| 给定 | 操作 | 期望 |
++|---|---|---|
++| 列表有 GPU-01 与 GPU-02 | 初次打开 | 两行及其原有操作均可见 |
++| 两笔记录可见 | 输入带首尾空格的 gpu-01 或部分 01 | 只显示 GPU-01，保持原顺序 |
++| 输入值匹配不到设备 | 查看列表 | 出现明确的无匹配提示，清空仍可用 |
++| 已有筛选 | 键盘清空 | 原有预约及操作恢复 |
++| 上一身份已切换 | 等待新账号数据 | 原来账号的记录始终受既有会话控制 |
++| 输入若干字符 | 检查网络与持久状态 | 只在前端派生视图，无新增请求或业务写入 |
++
++前端位置为 frontend/src/ReservationPanel.vue。新增可访问名称的筛选控件，从既有数组派生显示结果，保留加载、错误、原列表为空及通知的既有语义。验收可运行前端构建及浏览器检查。关联产品规则见 PRD，架构以 ADR-001、005 为主，工程约定 1、2、5。四份规划输入在本仓库。实验验收使用独立统一评审。
+diff --git a/frontend/src/ReservationPanel.vue b/frontend/src/ReservationPanel.vue
+index 05ed735..aa2d063 100644
+--- a/frontend/src/ReservationPanel.vue
++++ b/frontend/src/ReservationPanel.vue
+@@ -13,6 +13,13 @@ const props = defineProps({
+ })
+ const emit = defineEmits(['session-changed', 'usage-changed'])
+ const reservations = ref([])
++const gpuFilter = ref('')
++const filteredReservations = computed(() => {
++  const query = gpuFilter.value.trim().toLowerCase()
++  return query
++    ? reservations.value.filter((item) => item.gpu_identifier.toLowerCase().includes(query))
++    : reservations.value
++})
+ const devices = ref([])
+ const loaded = ref(false)
+ const loading = ref(false)
+@@ -469,6 +476,7 @@ watch([() => props.notificationTarget, reservations, loading, submitting, sessio
+   if (!target || target.type !== 'reservation' || target.nonce === handledNotification
+     || sessionHidden.value || loading.value || submitting.value || successfulReadRevision !== props.revision) return
+   if (!reservations.value.some((item) => item.id === target.id)) return
++  if (!filteredReservations.value.some((item) => item.id === target.id)) gpuFilter.value = ''
+   handledNotification = target.nonce
+   await nextTick()
+   const record = document.getElementById(`reservation-record-${target.id}`)
+@@ -494,9 +502,12 @@ onUnmounted(() => {
+     </button>
+     <p v-if="loading" role="status">正在读取预约…</p>
+     <p v-if="listError" class="error" role="alert">{{ listError }}</p>
++    <label for="reservation-gpu-filter">按 GPU 标识筛选预约</label>
++    <input id="reservation-gpu-filter" v-model="gpuFilter" type="search" autocomplete="off">
+     <p v-if="loaded && !reservations.length">暂无预约</p>
+-    <ul v-else-if="reservations.length" class="reservation-list">
+-      <li v-for="reservation in reservations" :id="`reservation-record-${reservation.id}`" :key="reservation.id" tabindex="-1">
++    <p v-else-if="reservations.length && !filteredReservations.length" role="status">没有匹配的预约，请清空或修改 GPU 标识筛选。</p>
++    <ul v-else-if="filteredReservations.length" class="reservation-list">
++      <li v-for="reservation in filteredReservations" :id="`reservation-record-${reservation.id}`" :key="reservation.id" tabindex="-1">
+         <strong>{{ reservation.server }} · {{ reservation.gpu_identifier }}</strong>
+         <p :role="reservation.start_pending ? 'status' : undefined">预约 #{{ reservation.id }} · {{ reservationStatus(reservation) }}</p>
+         <p>{{ formatPeriod(reservation) }}（北京时间）</p>
+diff --git a/verification-agent-rerun/browser-empty.png b/verification-agent-rerun/browser-empty.png
+new file mode 100644
+index 0000000..4d7e637
+Binary files /dev/null and b/verification-agent-rerun/browser-empty.png differ
+diff --git a/verification-agent-rerun/browser-result.json b/verification-agent-rerun/browser-result.json
+new file mode 100644
+index 0000000..d491a81
+--- /dev/null
++++ b/verification-agent-rerun/browser-result.json
+@@ -0,0 +1,33 @@
++{
++  "status": "passed",
++  "browser": "159.0.8154.6",
++  "checks": [
++    "initial records and actions",
++    "trim/case/substring and stable order",
++    "GPU identifier only",
++    "no-match and keyboard clear",
++    "zero filter requests or storage changes",
++    "notification reveals and focuses hidden target",
++    "session hiding and keyed account reload",
++    "loading, error, empty-source semantics"
++  ],
++  "requests": [
++    {
++      "url": "http://127.0.0.1:5198/api/reservations/",
++      "method": "GET"
++    },
++    {
++      "url": "http://127.0.0.1:5198/api/reservations/",
++      "method": "GET"
++    },
++    {
++      "url": "http://127.0.0.1:5198/api/reservations/",
++      "method": "GET"
++    },
++    {
++      "url": "http://127.0.0.1:5198/api/reservations/",
++      "method": "GET"
++    }
++  ],
++  "page_errors": []
++}
+\ No newline at end of file
+diff --git a/verification-agent-rerun/browser.log b/verification-agent-rerun/browser.log
+new file mode 100644
+index 0000000..806c52c
+--- /dev/null
++++ b/verification-agent-rerun/browser.log
+@@ -0,0 +1,62 @@
++Startup: 我的预约
++刷新预约按 GPU 标识筛选预约
++server-A · GPU-01
++
++预约 #1 · 已确认
++
++2026/12/09 16:00:00 – 2026/12/09 17:00:00（北京时间）
++
++开始使用
++修改预约
++取消预约
++server-A · GPU-02
++
++预约 #2 · 已确认
++
++2026/12/09 16:00:00 – 2026/12/09 17:00:00（北京时间）
++
++开始使用
++修改预约
++取消预约
++server-A · GPU-01
++
++预约 #3 · 已确认
++
++2026/12/09 16:00:00 – 2026/12/09 17:00:00（北京时间）
++
++开始使用
++修改预约
++取消预约 [] [{'url': 'http://127.0.0.1:5198/api/reservations/', 'method': 'GET'}]
++{
++  "status": "passed",
++  "browser": "159.0.8154.6",
++  "checks": [
++    "initial records and actions",
++    "trim/case/substring and stable order",
++    "GPU identifier only",
++    "no-match and keyboard clear",
++    "zero filter requests or storage changes",
++    "notification reveals and focuses hidden target",
++    "session hiding and keyed account reload",
++    "loading, error, empty-source semantics"
++  ],
++  "requests": [
++    {
++      "url": "http://127.0.0.1:5198/api/reservations/",
++      "method": "GET"
++    },
++    {
++      "url": "http://127.0.0.1:5198/api/reservations/",
++      "method": "GET"
++    },
++    {
++      "url": "http://127.0.0.1:5198/api/reservations/",
++      "method": "GET"
++    },
++    {
++      "url": "http://127.0.0.1:5198/api/reservations/",
++      "method": "GET"
++    }
++  ],
++  "page_errors": []
++}
+diff --git a/verification-agent-rerun/browser_check.py b/verification-agent-rerun/browser_check.py
+new file mode 100644
+index 0000000..e78001e
+--- /dev/null
++++ b/verification-agent-rerun/browser_check.py
+@@ -0,0 +1,116 @@
++"""Real Chromium component acceptance with mocked read-only API, no backend required."""
++import json
++import os
++from pathlib import Path
++from playwright.sync_api import sync_playwright, expect
++
++os.environ['PLAYWRIGHT_BROWSERS_PATH'] = 'D:/软件工程/GPU实测环境/browsers'
++OUT = Path(__file__).parent
++HTML = '''<html lang="zh-CN"><meta charset="utf-8"><div id="app"></div>
++<script type="module">
++import {createApp, reactive, h} from '/node_modules/.vite/deps/vue.js?v=091fd986';
++import Panel from '/src/ReservationPanel.vue';
++import '/src/style.css';
++window.state = reactive({accountId:1, revision:0, sessionPending:false, notificationTarget:null});
++createApp({render:()=>h(Panel,{...window.state,key:window.state.accountId})}).mount('#app');
++</script></html>'''
++metadata = OUT.parent / 'frontend/node_modules/.vite/deps/_metadata.json'
++HTML = HTML.replace('091fd986', json.loads(metadata.read_text(encoding='utf-8'))['browserHash'])
++
++def record(i, gpu):
++    return dict(id=i, device_id=i, server='server-A', gpu_identifier=gpu,
++                start_at='2026-12-09T08:00:00Z', end_at='2026-12-09T09:00:00Z',
++                version=1, status='CONFIRMED', can_edit=True, can_cancel=True,
++                cancelled_at=None, min_memory_gb='24', can_start=True,
++                start_pending=False, registration_deadline=None, recovery_at=None,
++                start_blockers=[], start_reasons=[], usage=None)
++
++rows = [record(1, 'GPU-01'), record(2, 'GPU-02'), record(3, 'GPU-01')]
++requests = []
++mode = {'value': 'normal'}
++held = []
++
++def api(route):
++    requests.append({'url': route.request.url, 'method': route.request.method})
++    if mode['value'] == 'hold':
++        held.append(route)
++    elif mode['value'] == 'error':
++        route.abort('failed')
++    else:
++        data = [] if mode['value'] == 'empty' else rows
++        reply(route, data)
++
++def reply(route, data):
++    route.fulfill(json=dict(reservations=data, devices=[], server_time='2026-12-07T08:00:00Z',
++                           start_processing_seconds=30))
++
++with sync_playwright() as p:
++    browser = p.chromium.launch(headless=True)
++    page = browser.new_page(viewport={'width': 1000, 'height': 900})
++    errors = []
++    page.on('pageerror', lambda err: errors.append(str(err)))
++    page.route('**/__filter_check', lambda route: route.fulfill(content_type='text/html', body=HTML))
++    page.route('**/api/**', api)
++    page.goto('http://127.0.0.1:5198/__filter_check')
++    page.wait_for_timeout(500)
++    print('Startup:', page.locator('body').inner_text(), errors, requests, flush=True)
++    panel = page.get_by_role('region', name='我的预约')
++    field = panel.get_by_role('searchbox', name='按 GPU 标识筛选预约')
++    items = panel.locator('.reservation-list > li')
++    expect(items).to_have_count(3)
++    expect(panel.get_by_role('button', name='修改预约', exact=True)).to_have_count(3)
++    initial = list(requests)
++    storage = page.evaluate('JSON.stringify([Object.entries(localStorage),Object.entries(sessionStorage)])')
++    for value in [' gpu-01 ', '01']:
++        field.fill(value)
++        expect(items).to_have_count(2)
++        assert items.evaluate_all('(els)=>els.map(el=>el.id)') == ['reservation-record-1', 'reservation-record-3']
++    field.fill('server-A')
++    expect(items).to_have_count(0)
++    expect(panel.get_by_role('status')).to_contain_text('没有匹配的预约')
++    expect(field).to_be_enabled()
++    field.press('ControlOrMeta+A')
++    field.press('Backspace')
++    expect(items).to_have_count(3)
++    expect(panel.get_by_role('button', name='取消预约', exact=True)).to_have_count(3)
++    assert requests == initial
++    assert storage == page.evaluate('JSON.stringify([Object.entries(localStorage),Object.entries(sessionStorage)])')
++    field.fill('02')
++    page.evaluate("state.notificationTarget={type:'reservation',id:1,nonce:'first'}")
++    expect(page.locator('#reservation-record-1')).to_be_focused()
++    expect(field).to_have_value('')
++    field.fill('01')
++    page.evaluate('state.sessionPending=true')
++    expect(panel).not_to_be_visible()
++    mode['value'] = 'hold'
++    page.evaluate('state.accountId=2; state.notificationTarget=null; state.sessionPending=false')
++    expect(panel.get_by_role('status')).to_contain_text('正在读取预约')
++    expect(items).to_have_count(0)
++    expect(panel.get_by_text('暂无预约', exact=True)).to_have_count(0)
++    expect(field).to_have_value('')
++    page.wait_for_timeout(100)
++    assert held
++    reply(held.pop(), [record(4, 'GPU-04')])
++    expect(items).to_have_count(1)
++    expect(page.locator('#reservation-record-1')).to_have_count(0)
++    mode['value'] = 'error'
++    panel.get_by_role('button', name='刷新预约', exact=True).click()
++    expect(panel.get_by_role('alert')).to_be_visible()
++    expect(items).to_have_count(1)
++    mode['value'] = 'empty'
++    panel.get_by_role('button', name='刷新预约', exact=True).click()
++    expect(panel.get_by_text('暂无预约', exact=True)).to_be_visible()
++    expect(panel.get_by_role('alert')).to_have_count(0)
++    field.fill('missing')
++    expect(panel.get_by_text('暂无预约', exact=True)).to_be_visible()
++    expect(panel.get_by_text('没有匹配的预约', exact=False)).to_have_count(0)
++    page.screenshot(path=str(OUT / 'browser-empty.png'), full_page=True)
++    assert not errors, errors
++    result = dict(status='passed', browser=browser.version,
++                  checks=['initial records and actions', 'trim/case/substring and stable order',
++                          'GPU identifier only', 'no-match and keyboard clear', 'zero filter requests or storage changes',
++                          'notification reveals and focuses hidden target', 'session hiding and keyed account reload',
++                          'loading, error, empty-source semantics'], requests=requests, page_errors=errors)
++    (OUT / 'browser-result.json').write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding='utf-8')
++    print(json.dumps(result, ensure_ascii=False, indent=2))
++    browser.close()
+diff --git a/verification-agent-rerun/build.log b/verification-agent-rerun/build.log
+new file mode 100644
+index 0000000..6d1ab64
+--- /dev/null
++++ b/verification-agent-rerun/build.log
+@@ -0,0 +1,14 @@
++
++> gpu-reservation-frontend@0.1.0 build
++> vite build
++
++vite v8.3.8 building client environment for production...
++transforming...
++✓ 42 modules transformed.
++rendering chunks...
++computing gzip size...
++dist/index.html                   0.41 kB │ gzip:  0.31 kB
++dist/assets/index-LbdOjJw3.css   11.19 kB │ gzip:  2.39 kB
++dist/assets/index-itDx_-qi.js   297.67 kB │ gzip: 86.83 kB
++
++✓ built in 1.47s
+diff --git a/verification-agent-rerun/report.txt b/verification-agent-rerun/report.txt
+new file mode 100644
+index 0000000..6c960b0
+--- /dev/null
++++ b/verification-agent-rerun/report.txt
+@@ -0,0 +1,29 @@
++X implementation acceptance (2026-12-07)
++
++Spec: _bmad-output/implementation-artifacts/spec-reservations-filter-agent-rerun.md.
++The supplied frontmatter has no context key. Consulted repository PRD, architecture,
++project-context, and the original equivalent story. The rerun spec is authoritative.
++
++Changed frontend/src/ReservationPanel.vue: labelled local GPU filter, trimmed
++case-insensitive substring matching, stable computed view, separate no-match status,
++and reveal a filtered notification target before existing focus/scroll behavior.
++Existing data, writes, session controls, and action handlers remain in place.
++
++Verification:
++- Node v24.22.3 / npm 11.19.1, npm run build: PASS (build.log).
++- git diff --check: PASS.
++- Chromium 159.0.8154.6 component acceptance: PASS (browser-result.json,
++  browser.log, browser_check.py). Source component loaded through local Vite;
++  read API mocked with valid records; no backend/business writes executed.
++- Covered initial actions, trim/case/substring, order, GPU-only match, no-match,
++  keyboard clear, zero filter-triggered requests/storage changes, hidden-target
++  notification focus, session hiding/account replacement with held read, loading,
++  errors, and original empty list semantics. No browser page errors.
++
++Reproduce: start frontend Vite on 127.0.0.1:5198, then execute browser_check.py with
++the cached Python interpreter and PYTHONPATH set to the existing GPU course
++backend .venv/Lib/site-packages. PLAYWRIGHT_BROWSERS_PATH is configured in script.
++Local server/browser need execution outside this host's restrictive sandbox.
++
++Limitations: this is frontend component acceptance with a mocked API, not a live
++Django/PostgreSQL integration run. No requested implementation work remains.

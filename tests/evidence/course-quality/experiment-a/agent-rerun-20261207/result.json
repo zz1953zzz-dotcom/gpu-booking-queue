@@ -1,0 +1,65 @@
+{
+  "status": "completed-automated",
+  "recorded_at": "2026-12-07T15:29:09.332356+08:00",
+  "operator": "Codex自动化代理",
+  "human_operator": null,
+  "human_operator_requirement_met": false,
+  "study_type": "公开旧题的自动化复做",
+  "groups": {
+    "X": {
+      "implementation_sessions": 1,
+      "internal_review_sessions": 3,
+      "common_review_sessions": 1,
+      "unique_sessions": 5,
+      "session_ids": [
+        "/root/trial_x_implementation",
+        "/root/x_blind_review",
+        "/root/x_edge_review",
+        "/root/x_gap_review",
+        "/root/common_trial_review"
+      ],
+      "first_common_review_passed_stories": 1,
+      "total_stories": 1,
+      "violated_project_context_rule_ids": [],
+      "actual_ADR_deviations": [],
+      "post_done_reworked_stories": 0,
+      "post_done_observation": "仅截止本次封存，未做长期跟踪",
+      "frontend_first_delivery_unchanged": true,
+      "final_commit": "0ee32684f9f50c379f4e674a697489121b860b1c",
+      "common_browser_passed_checks": 6
+    },
+    "Y": {
+      "implementation_sessions": 1,
+      "internal_review_sessions": 0,
+      "common_review_sessions": 1,
+      "unique_sessions": 2,
+      "session_ids": [
+        "/root/trial_y_implementation",
+        "/root/common_trial_review"
+      ],
+      "first_common_review_passed_stories": 1,
+      "total_stories": 1,
+      "violated_project_context_rule_ids": [],
+      "actual_ADR_deviations": [],
+      "post_done_reworked_stories": 0,
+      "post_done_observation": "仅截止本次封存，未做长期跟踪",
+      "frontend_first_delivery_unchanged": true,
+      "final_commit": "ce265623ecd64fb364b48fed327d14729f2364ef",
+      "common_browser_passed_checks": 6
+    }
+  },
+  "counting_policy": "不计共同父协调会话/root；同一子会话修补不重复计数；共同评审同一会话在两组各关联一次",
+  "X_internal_review_required_verification_repairs": true,
+  "X_product_code_repair": false,
+  "common_first_review_product_results": {
+    "X": "PASS",
+    "Y": "PASS"
+  },
+  "production_code_changed": false,
+  "meaning": "两组在共同采样均通过，X内部流程发现测试脚本问题并修补；不证明BMAD总体收益或真人条件完成",
+  "raw_transcript_export_available": false,
+  "conversation_evidence": "events.json包含真实调度与公开进度摘录，不是完整聊天导出",
+  "done_recorded_at": "2026-12-07T15:29:09.332356+08:00",
+  "observation_end": "2026-12-07T15:29:09.332356+08:00",
+  "post_done_horizon": "即时封存，没有后续观察时长"
+}

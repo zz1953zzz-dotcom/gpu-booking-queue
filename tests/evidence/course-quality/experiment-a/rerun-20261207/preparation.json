@@ -1,0 +1,33 @@
+{
+  "prepared_at": "2026-12-07T14:36:35.051662+08:00",
+  "planned_operator": "陈禹任",
+  "operator_name_basis": "用户回复「陈那个人，试一下」，按已登记团队名单暂作对应；本人实际发起前不认定参与",
+  "status": "prepared_not_human_executed",
+  "human_sessions_observed": 0,
+  "study_type": "同题复做，非盲测；历史任务及结果已公开",
+  "runtime_preparation_excluded_from_trial_metrics": true,
+  "groups": {
+    "X": {
+      "directory": "D:\\软件工程\\GPU补证-20261207-143234\\实验A同题复做\\gpu-study-dt1ye6fp\\X",
+      "head": "5ea970300bd924f5396a6286423a272d2a04942e",
+      "frontend_tree": "27c399cb94b9d5f8a4b991a85c052feb0a7081d9",
+      "tracked_worktree_clean": true,
+      "lock_sha256": "41379559ead5ce3f9474bb6b8f073f1a55c88caea7391aa81ed0c403ec021db9",
+      "dependency_entries_match_cache": true,
+      "root_package_version_difference": "基线0.1.0，缓存应用0.2.0；全部67项依赖条目逐项相同，基线锁文件未改",
+      "baseline_build": "PASS",
+      "build_output": "\n> gpu-reservation-frontend@0.1.0 build\n> vite build\n\nvite v8.3.8 building client environment for production...\ntransforming...\n✓ 42 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                   0.41 kB │ gzip:  0.31 kB\ndist/assets/index-TUd6WLo6.css   11.19 kB │ gzip:  2.39 kB\ndist/assets/index-Cc1q4-0d.js   297.12 kB │ gzip: 86.63 kB\n\n✓ built in 1.52s\n"
+    },
+    "Y": {
+      "directory": "D:\\软件工程\\GPU补证-20261207-143234\\实验A同题复做\\gpu-study-dt1ye6fp\\Y",
+      "head": "9cdaec4b6e79aa4034049e0eebdfc97262639382",
+      "frontend_tree": "27c399cb94b9d5f8a4b991a85c052feb0a7081d9",
+      "tracked_worktree_clean": true,
+      "lock_sha256": "41379559ead5ce3f9474bb6b8f073f1a55c88caea7391aa81ed0c403ec021db9",
+      "dependency_entries_match_cache": true,
+      "root_package_version_difference": "基线0.1.0，缓存应用0.2.0；全部67项依赖条目逐项相同，基线锁文件未改",
+      "baseline_build": "PASS",
+      "build_output": "\n> gpu-reservation-frontend@0.1.0 build\n> vite build\n\nvite v8.3.8 building client environment for production...\ntransforming...\n✓ 42 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                   0.41 kB │ gzip:  0.31 kB\ndist/assets/index-TUd6WLo6.css   11.19 kB │ gzip:  2.39 kB\ndist/assets/index-Cc1q4-0d.js   297.12 kB │ gzip: 86.63 kB\n\n✓ built in 1.33s\n"
+    }
+  }
+}

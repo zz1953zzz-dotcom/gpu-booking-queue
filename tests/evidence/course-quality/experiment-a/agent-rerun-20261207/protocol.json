@@ -1,0 +1,71 @@
+{
+  "created_at": "2026-12-07T14:54:17.638771+08:00",
+  "operator": "Codex自动化代理",
+  "human_operator": null,
+  "human_operator_requirement_met": false,
+  "authorization": "用户本轮要求「你代替他做一下」；只授权代理代执行，不视为本人操作",
+  "trial_type": "已公开旧题的自动化复做，不是盲测或真人对照实验",
+  "model_control": "各实施与评审子会话继承当前父会话模型，均不设置模型或推理档覆盖；实际版本字符串未由运行工具提供",
+  "host": "同一Codex Desktop任务树，同一天同一电脑；实施会话无对话历史继承",
+  "order": [
+    "X",
+    "Y"
+  ],
+  "inputs": {
+    "X": {
+      "input_commit": "5ea970300bd924f5396a6286423a272d2a04942e",
+      "tracked_files": 93,
+      "frontend_tree": "27c399cb94b9d5f8a4b991a85c052feb0a7081d9",
+      "bundle_sha256": "da4eecd28d30af88596826b9de45f641a676f1b5881fbe8028e7047048f2f512"
+    },
+    "Y": {
+      "input_commit": "9cdaec4b6e79aa4034049e0eebdfc97262639382",
+      "tracked_files": 54,
+      "frontend_tree": "27c399cb94b9d5f8a4b991a85c052feb0a7081d9",
+      "bundle_sha256": "d0844e116219da859fb7b31e227e0e210cd874b35f5169ff4b4ea28a2a9d6c8d"
+    }
+  },
+  "groups": {
+    "X": {
+      "directory": "D:\\软件工程\\GPU补证-20261207-143234\\实验A代理复做\\gpu-study-9icby1zo\\X",
+      "input_head": "5ea970300bd924f5396a6286423a272d2a04942e",
+      "frontend_tree": "27c399cb94b9d5f8a4b991a85c052feb0a7081d9",
+      "initial_tracked_worktree_clean": true,
+      "baseline_dependency_entries_verified": true
+    },
+    "Y": {
+      "directory": "D:\\软件工程\\GPU补证-20261207-143234\\实验A代理复做\\gpu-study-9icby1zo\\Y",
+      "input_head": "9cdaec4b6e79aa4034049e0eebdfc97262639382",
+      "frontend_tree": "27c399cb94b9d5f8a4b991a85c052feb0a7081d9",
+      "initial_tracked_worktree_clean": true,
+      "baseline_dependency_entries_verified": true
+    }
+  },
+  "known_limits": [
+    "操作者非真人",
+    "同题及历史解法已公开",
+    "每组仅1故事",
+    "我的预约与我的用卡并非完全相同组件",
+    "X的BMAD内部评审可增加会话数，另与共同外部评审分别统计",
+    "顺序固定X先Y，未随机化"
+  ],
+  "measures": [
+    "独立会话编号去重，区分实施/修补/评审",
+    "首次共同评审通过故事数/总数",
+    "违反project-context的不同规则数，逐条证据",
+    "实际ADR偏离次数，逐条证据",
+    "done后返工故事数及观察截止"
+  ],
+  "review": "两份首交付先冻结，再由同一个独立评审采用相同6项浏览器门槛及代码审查；失败与复验单列",
+  "production_merge": false,
+  "human_prepared_directories_untouched": true,
+  "metadata_preparation": {
+    "original_spec_preserved": true,
+    "original_baseline": "3e05048a408aa2007ed839d5816078e4c2ed4fb3",
+    "original_baseline_unreachable_in_frozen_input": true,
+    "execution_spec": "D:\\软件工程\\GPU补证-20261207-143234\\实验A代理复做\\gpu-study-9icby1zo\\X\\_bmad-output\\implementation-artifacts\\spec-reservations-filter-agent-rerun.md",
+    "only_content_difference": "执行副本的baseline_commit换为实际冻结输入HEAD；正文及验收逐字相同",
+    "original_spec_sha256": "0db82d3b3d1ace57ce0cdd5b19cf5019b72b5b740afc10f258ed07c5108ed76f",
+    "execution_spec_sha256": "0099b2ea16fbfa2086fb6737f86b0687ddc173c28839f63c4ba6b1b476eff18a"
+  }
+}

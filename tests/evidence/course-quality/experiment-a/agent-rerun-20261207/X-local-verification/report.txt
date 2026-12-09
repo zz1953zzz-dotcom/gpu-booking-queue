@@ -1,0 +1,45 @@
+X implementation acceptance (2026-12-07)
+
+Spec: _bmad-output/implementation-artifacts/spec-reservations-filter-agent-rerun.md.
+The supplied frontmatter has no context key. Consulted repository PRD, architecture,
+project-context, and the original equivalent story. The rerun spec is authoritative.
+
+Changed frontend/src/ReservationPanel.vue: labelled local GPU filter, trimmed
+case-insensitive substring matching, stable computed view, separate no-match status,
+and reveal a filtered notification target before existing focus/scroll behavior.
+Existing data, writes, session controls, and action handlers remain in place.
+
+Verification:
+- Node v24.22.3 / npm 11.19.1, npm run build: PASS (build.log).
+- git diff --check: PASS.
+- Chromium 159.0.8154.6 component acceptance: PASS (browser-result.json,
+  browser.log, browser_check.py). Source component loaded through local Vite;
+  read API mocked with valid records; no backend/business writes executed.
+- Covered initial actions, trim/case/substring, order, GPU-only match, no-match,
+  keyboard clear, zero filter-triggered requests/storage changes, hidden-target
+  notification focus, session hiding/account replacement with held read, loading,
+  errors, and original empty list semantics. Also holds the filter constant across
+  refreshed GPU identifiers to check removed matches, new matches and no-match
+  feedback. Account-switch reads are awaited via the intercepted handler state.
+  No browser page errors.
+
+Precondition: install frontend dependencies with npm ci if needed. Start frontend
+with npm run dev -- --port 5198, open http://127.0.0.1:5198/ to prepare Vite's
+dependency cache, and keep the server running. The script requires the generated
+frontend/node_modules/.vite/deps/_metadata.json and reports these preparation
+steps if that cache is absent or invalid.
+
+Reproduce: with Vite running on 127.0.0.1:5198, execute browser_check.py with
+the cached Python interpreter and PYTHONPATH set to the existing GPU course
+backend .venv/Lib/site-packages. Existing PLAYWRIGHT_BROWSERS_PATH is honored;
+the script supplies the local GPU browser cache only when it is unset.
+Local server/browser need execution outside this host's restrictive sandbox.
+Each run overwrites browser-result.json with running before startup, and finally
+records passed or failed with failure details; a failed rerun cannot retain an
+older passed result. An externally killed process may leave running.
+
+Limitations: this is frontend component acceptance with a mocked API, not a live
+Django/PostgreSQL integration run. It mounts ReservationPanel directly and models
+the existing parent session/account lifecycle; it does not test App.vue login or
+server authorization. It is a standalone experimental harness, not an application
+entry point or a replacement for the independent full verification suite.

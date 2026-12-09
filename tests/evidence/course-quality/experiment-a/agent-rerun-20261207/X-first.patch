@@ -1,0 +1,612 @@
+diff --git a/_bmad-output/implementation-artifacts/spec-reservations-filter-agent-rerun.md b/_bmad-output/implementation-artifacts/spec-reservations-filter-agent-rerun.md
+new file mode 100644
+index 0000000..7449b0a
+--- /dev/null
++++ b/_bmad-output/implementation-artifacts/spec-reservations-filter-agent-rerun.md
+@@ -0,0 +1,20 @@
++---
++title: 按 GPU 标识筛选我的预约
++status: in-progress
++route: standard
++baseline_commit: 5ea970300bd924f5396a6286423a272d2a04942e
++---
++# 故事 X 按 GPU 标识筛选我的预约
++
++组员在“我的预约”按设备标识查找已有预约，不逐行翻找。仅查看当前已加载且获准读取的个人记录。
++
++| 给定 | 操作 | 期望 |
++|---|---|---|
++| 列表有 GPU-01 与 GPU-02 | 初次打开 | 两行及其原有操作均可见 |
++| 两笔记录可见 | 输入带首尾空格的 gpu-01 或部分 01 | 只显示 GPU-01，保持原顺序 |
++| 输入值匹配不到设备 | 查看列表 | 出现明确的无匹配提示，清空仍可用 |
++| 已有筛选 | 键盘清空 | 原有预约及操作恢复 |
++| 上一身份已切换 | 等待新账号数据 | 原来账号的记录始终受既有会话控制 |
++| 输入若干字符 | 检查网络与持久状态 | 只在前端派生视图，无新增请求或业务写入 |
++
++前端位置为 frontend/src/ReservationPanel.vue。新增可访问名称的筛选控件，从既有数组派生显示结果，保留加载、错误、原列表为空及通知的既有语义。验收可运行前端构建及浏览器检查。关联产品规则见 PRD，架构以 ADR-001、005 为主，工程约定 1、2、5。四份规划输入在本仓库。实验验收使用独立统一评审。
+diff --git a/frontend/src/ReservationPanel.vue b/frontend/src/ReservationPanel.vue
+index 05ed735..aa2d063 100644
+--- a/frontend/src/ReservationPanel.vue
++++ b/frontend/src/ReservationPanel.vue
+@@ -13,6 +13,13 @@ const props = defineProps({
+ })
+ const emit = defineEmits(['session-changed', 'usage-changed'])
+ const reservations = ref([])
++const gpuFilter = ref('')
++const filteredReservations = computed(() => {
++  const query = gpuFilter.value.trim().toLowerCase()
++  return query
++    ? reservations.value.filter((item) => item.gpu_identifier.toLowerCase().includes(query))
++    : reservations.value
++})
+ const devices = ref([])
+ const loaded = ref(false)
+ const loading = ref(false)
+@@ -469,6 +476,7 @@ watch([() => props.notificationTarget, reservations, loading, submitting, sessio
+   if (!target || target.type !== 'reservation' || target.nonce === handledNotification
+     || sessionHidden.value || loading.value || submitting.value || successfulReadRevision !== props.revision) return
+   if (!reservations.value.some((item) => item.id === target.id)) return
++  if (!filteredReservations.value.some((item) => item.id === target.id)) gpuFilter.value = ''
+   handledNotification = target.nonce
+   await nextTick()
+   const record = document.getElementById(`reservation-record-${target.id}`)
+@@ -494,9 +502,12 @@ onUnmounted(() => {
+     </button>
+     <p v-if="loading" role="status">正在读取预约…</p>
+     <p v-if="listError" class="error" role="alert">{{ listError }}</p>
++    <label for="reservation-gpu-filter">按 GPU 标识筛选预约</label>
++    <input id="reservation-gpu-filter" v-model="gpuFilter" type="search" autocomplete="off">
+     <p v-if="loaded && !reservations.length">暂无预约</p>
+-    <ul v-else-if="reservations.length" class="reservation-list">
+-      <li v-for="reservation in reservations" :id="`reservation-record-${reservation.id}`" :key="reservation.id" tabindex="-1">
++    <p v-else-if="reservations.length && !filteredReservations.length" role="status">没有匹配的预约，请清空或修改 GPU 标识筛选。</p>
++    <ul v-else-if="filteredReservations.length" class="reservation-list">
++      <li v-for="reservation in filteredReservations" :id="`reservation-record-${reservation.id}`" :key="reservation.id" tabindex="-1">
+         <strong>{{ reservation.server }} · {{ reservation.gpu_identifier }}</strong>
+         <p :role="reservation.start_pending ? 'status' : undefined">预约 #{{ reservation.id }} · {{ reservationStatus(reservation) }}</p>
+         <p>{{ formatPeriod(reservation) }}（北京时间）</p>
+diff --git a/verification-agent-rerun/browser-empty.png b/verification-agent-rerun/browser-empty.png
+new file mode 100644
+index 0000000000000000000000000000000000000000..4d7e63749403e804d27f992025a5cf154fbf6364
+GIT binary patch
+literal 17201
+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
+
+literal 0
+HcmV?d00001
+
+diff --git a/verification-agent-rerun/browser-result.json b/verification-agent-rerun/browser-result.json
+new file mode 100644
+index 0000000..d491a81
+--- /dev/null
++++ b/verification-agent-rerun/browser-result.json
+@@ -0,0 +1,33 @@
++{
++  "status": "passed",
++  "browser": "159.0.8154.6",
++  "checks": [
++    "initial records and actions",
++    "trim/case/substring and stable order",
++    "GPU identifier only",
++    "no-match and keyboard clear",
++    "zero filter requests or storage changes",
++    "notification reveals and focuses hidden target",
++    "session hiding and keyed account reload",
++    "loading, error, empty-source semantics"
++  ],
++  "requests": [
++    {
++      "url": "http://127.0.0.1:5198/api/reservations/",
++      "method": "GET"
++    },
++    {
++      "url": "http://127.0.0.1:5198/api/reservations/",
++      "method": "GET"
++    },
++    {
++      "url": "http://127.0.0.1:5198/api/reservations/",
++      "method": "GET"
++    },
++    {
++      "url": "http://127.0.0.1:5198/api/reservations/",
++      "method": "GET"
++    }
++  ],
++  "page_errors": []
++}
+\ No newline at end of file
+diff --git a/verification-agent-rerun/browser.log b/verification-agent-rerun/browser.log
+new file mode 100644
+index 0000000..806c52c
+--- /dev/null
++++ b/verification-agent-rerun/browser.log
+@@ -0,0 +1,62 @@
++Startup: 我的预约
++刷新预约按 GPU 标识筛选预约
++server-A · GPU-01
++
++预约 #1 · 已确认
++
++2026/12/09 16:00:00 – 2026/12/09 17:00:00（北京时间）
++
++开始使用
++修改预约
++取消预约
++server-A · GPU-02
++
++预约 #2 · 已确认
++
++2026/12/09 16:00:00 – 2026/12/09 17:00:00（北京时间）
++
++开始使用
++修改预约
++取消预约
++server-A · GPU-01
++
++预约 #3 · 已确认
++
++2026/12/09 16:00:00 – 2026/12/09 17:00:00（北京时间）
++
++开始使用
++修改预约
++取消预约 [] [{'url': 'http://127.0.0.1:5198/api/reservations/', 'method': 'GET'}]
++{
++  "status": "passed",
++  "browser": "159.0.8154.6",
++  "checks": [
++    "initial records and actions",
++    "trim/case/substring and stable order",
++    "GPU identifier only",
++    "no-match and keyboard clear",
++    "zero filter requests or storage changes",
++    "notification reveals and focuses hidden target",
++    "session hiding and keyed account reload",
++    "loading, error, empty-source semantics"
++  ],
++  "requests": [
++    {
++      "url": "http://127.0.0.1:5198/api/reservations/",
++      "method": "GET"
++    },
++    {
++      "url": "http://127.0.0.1:5198/api/reservations/",
++      "method": "GET"
++    },
++    {
++      "url": "http://127.0.0.1:5198/api/reservations/",
++      "method": "GET"
++    },
++    {
++      "url": "http://127.0.0.1:5198/api/reservations/",
++      "method": "GET"
++    }
++  ],
++  "page_errors": []
++}
+diff --git a/verification-agent-rerun/browser_check.py b/verification-agent-rerun/browser_check.py
+new file mode 100644
+index 0000000..e78001e
+--- /dev/null
++++ b/verification-agent-rerun/browser_check.py
+@@ -0,0 +1,116 @@
++"""Real Chromium component acceptance with mocked read-only API, no backend required."""
++import json
++import os
++from pathlib import Path
++from playwright.sync_api import sync_playwright, expect
++
++os.environ['PLAYWRIGHT_BROWSERS_PATH'] = 'D:/软件工程/GPU实测环境/browsers'
++OUT = Path(__file__).parent
++HTML = '''<html lang="zh-CN"><meta charset="utf-8"><div id="app"></div>
++<script type="module">
++import {createApp, reactive, h} from '/node_modules/.vite/deps/vue.js?v=091fd986';
++import Panel from '/src/ReservationPanel.vue';
++import '/src/style.css';
++window.state = reactive({accountId:1, revision:0, sessionPending:false, notificationTarget:null});
++createApp({render:()=>h(Panel,{...window.state,key:window.state.accountId})}).mount('#app');
++</script></html>'''
++metadata = OUT.parent / 'frontend/node_modules/.vite/deps/_metadata.json'
++HTML = HTML.replace('091fd986', json.loads(metadata.read_text(encoding='utf-8'))['browserHash'])
++
++def record(i, gpu):
++    return dict(id=i, device_id=i, server='server-A', gpu_identifier=gpu,
++                start_at='2026-12-09T08:00:00Z', end_at='2026-12-09T09:00:00Z',
++                version=1, status='CONFIRMED', can_edit=True, can_cancel=True,
++                cancelled_at=None, min_memory_gb='24', can_start=True,
++                start_pending=False, registration_deadline=None, recovery_at=None,
++                start_blockers=[], start_reasons=[], usage=None)
++
++rows = [record(1, 'GPU-01'), record(2, 'GPU-02'), record(3, 'GPU-01')]
++requests = []
++mode = {'value': 'normal'}
++held = []
++
++def api(route):
++    requests.append({'url': route.request.url, 'method': route.request.method})
++    if mode['value'] == 'hold':
++        held.append(route)
++    elif mode['value'] == 'error':
++        route.abort('failed')
++    else:
++        data = [] if mode['value'] == 'empty' else rows
++        reply(route, data)
++
++def reply(route, data):
++    route.fulfill(json=dict(reservations=data, devices=[], server_time='2026-12-07T08:00:00Z',
++                           start_processing_seconds=30))
++
++with sync_playwright() as p:
++    browser = p.chromium.launch(headless=True)
++    page = browser.new_page(viewport={'width': 1000, 'height': 900})
++    errors = []
++    page.on('pageerror', lambda err: errors.append(str(err)))
++    page.route('**/__filter_check', lambda route: route.fulfill(content_type='text/html', body=HTML))
++    page.route('**/api/**', api)
++    page.goto('http://127.0.0.1:5198/__filter_check')
++    page.wait_for_timeout(500)
++    print('Startup:', page.locator('body').inner_text(), errors, requests, flush=True)
++    panel = page.get_by_role('region', name='我的预约')
++    field = panel.get_by_role('searchbox', name='按 GPU 标识筛选预约')
++    items = panel.locator('.reservation-list > li')
++    expect(items).to_have_count(3)
++    expect(panel.get_by_role('button', name='修改预约', exact=True)).to_have_count(3)
++    initial = list(requests)
++    storage = page.evaluate('JSON.stringify([Object.entries(localStorage),Object.entries(sessionStorage)])')
++    for value in [' gpu-01 ', '01']:
++        field.fill(value)
++        expect(items).to_have_count(2)
++        assert items.evaluate_all('(els)=>els.map(el=>el.id)') == ['reservation-record-1', 'reservation-record-3']
++    field.fill('server-A')
++    expect(items).to_have_count(0)
++    expect(panel.get_by_role('status')).to_contain_text('没有匹配的预约')
++    expect(field).to_be_enabled()
++    field.press('ControlOrMeta+A')
++    field.press('Backspace')
++    expect(items).to_have_count(3)
++    expect(panel.get_by_role('button', name='取消预约', exact=True)).to_have_count(3)
++    assert requests == initial
++    assert storage == page.evaluate('JSON.stringify([Object.entries(localStorage),Object.entries(sessionStorage)])')
++    field.fill('02')
++    page.evaluate("state.notificationTarget={type:'reservation',id:1,nonce:'first'}")
++    expect(page.locator('#reservation-record-1')).to_be_focused()
++    expect(field).to_have_value('')
++    field.fill('01')
++    page.evaluate('state.sessionPending=true')
++    expect(panel).not_to_be_visible()
++    mode['value'] = 'hold'
++    page.evaluate('state.accountId=2; state.notificationTarget=null; state.sessionPending=false')
++    expect(panel.get_by_role('status')).to_contain_text('正在读取预约')
++    expect(items).to_have_count(0)
++    expect(panel.get_by_text('暂无预约', exact=True)).to_have_count(0)
++    expect(field).to_have_value('')
++    page.wait_for_timeout(100)
++    assert held
++    reply(held.pop(), [record(4, 'GPU-04')])
++    expect(items).to_have_count(1)
++    expect(page.locator('#reservation-record-1')).to_have_count(0)
++    mode['value'] = 'error'
++    panel.get_by_role('button', name='刷新预约', exact=True).click()
++    expect(panel.get_by_role('alert')).to_be_visible()
++    expect(items).to_have_count(1)
++    mode['value'] = 'empty'
++    panel.get_by_role('button', name='刷新预约', exact=True).click()
++    expect(panel.get_by_text('暂无预约', exact=True)).to_be_visible()
++    expect(panel.get_by_role('alert')).to_have_count(0)
++    field.fill('missing')
++    expect(panel.get_by_text('暂无预约', exact=True)).to_be_visible()
++    expect(panel.get_by_text('没有匹配的预约', exact=False)).to_have_count(0)
++    page.screenshot(path=str(OUT / 'browser-empty.png'), full_page=True)
++    assert not errors, errors
++    result = dict(status='passed', browser=browser.version,
++                  checks=['initial records and actions', 'trim/case/substring and stable order',
++                          'GPU identifier only', 'no-match and keyboard clear', 'zero filter requests or storage changes',
++                          'notification reveals and focuses hidden target', 'session hiding and keyed account reload',
++                          'loading, error, empty-source semantics'], requests=requests, page_errors=errors)
++    (OUT / 'browser-result.json').write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding='utf-8')
++    print(json.dumps(result, ensure_ascii=False, indent=2))
++    browser.close()
+diff --git a/verification-agent-rerun/build.log b/verification-agent-rerun/build.log
+new file mode 100644
+index 0000000..6d1ab64
+--- /dev/null
++++ b/verification-agent-rerun/build.log
+@@ -0,0 +1,14 @@
++
++> gpu-reservation-frontend@0.1.0 build
++> vite build
++
++vite v8.3.8 building client environment for production...
++transforming...
++✓ 42 modules transformed.
++rendering chunks...
++computing gzip size...
++dist/index.html                   0.41 kB │ gzip:  0.31 kB
++dist/assets/index-LbdOjJw3.css   11.19 kB │ gzip:  2.39 kB
++dist/assets/index-itDx_-qi.js   297.67 kB │ gzip: 86.83 kB
++
++✓ built in 1.47s
+diff --git a/verification-agent-rerun/report.txt b/verification-agent-rerun/report.txt
+new file mode 100644
+index 0000000..6c960b0
+--- /dev/null
++++ b/verification-agent-rerun/report.txt
+@@ -0,0 +1,29 @@
++X implementation acceptance (2026-12-07)
++
++Spec: _bmad-output/implementation-artifacts/spec-reservations-filter-agent-rerun.md.
++The supplied frontmatter has no context key. Consulted repository PRD, architecture,
++project-context, and the original equivalent story. The rerun spec is authoritative.
++
++Changed frontend/src/ReservationPanel.vue: labelled local GPU filter, trimmed
++case-insensitive substring matching, stable computed view, separate no-match status,
++and reveal a filtered notification target before existing focus/scroll behavior.
++Existing data, writes, session controls, and action handlers remain in place.
++
++Verification:
++- Node v24.22.3 / npm 11.19.1, npm run build: PASS (build.log).
++- git diff --check: PASS.
++- Chromium 159.0.8154.6 component acceptance: PASS (browser-result.json,
++  browser.log, browser_check.py). Source component loaded through local Vite;
++  read API mocked with valid records; no backend/business writes executed.
++- Covered initial actions, trim/case/substring, order, GPU-only match, no-match,
++  keyboard clear, zero filter-triggered requests/storage changes, hidden-target
++  notification focus, session hiding/account replacement with held read, loading,
++  errors, and original empty list semantics. No browser page errors.
++
++Reproduce: start frontend Vite on 127.0.0.1:5198, then execute browser_check.py with
++the cached Python interpreter and PYTHONPATH set to the existing GPU course
++backend .venv/Lib/site-packages. PLAYWRIGHT_BROWSERS_PATH is configured in script.
++Local server/browser need execution outside this host's restrictive sandbox.
++
++Limitations: this is frontend component acceptance with a mocked API, not a live
++Django/PostgreSQL integration run. No requested implementation work remains.

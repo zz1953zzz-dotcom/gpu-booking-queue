@@ -1,0 +1,53 @@
+diff --git a/frontend/src/UsagePanel.vue b/frontend/src/UsagePanel.vue
+index b2772ad..e1217af 100644
+--- a/frontend/src/UsagePanel.vue
++++ b/frontend/src/UsagePanel.vue
+@@ -10,6 +10,10 @@ const props = defineProps({
+ })
+ const emit = defineEmits(['session-changed', 'usage-changed'])
+ const uses = ref([])
++const gpuIdentifierFilter = ref('')
++const normalizedGpuIdentifierFilter = computed(() => gpuIdentifierFilter.value.trim().toLowerCase())
++const filteredUses = computed(() => uses.value.filter((use) =>
++  use.gpu_identifier.toLowerCase().includes(normalizedGpuIdentifierFilter.value)))
+ const recovery = ref({})
+ const loaded = ref(false)
+ const loading = ref(false)
+@@ -189,6 +193,7 @@ watch([() => props.notificationTarget, uses, loading, saving, hidden], async ()
+   const use = uses.value.find((item) => item.id === target.id)
+   if (!use) return
+   handledNotification = target.nonce
++  gpuIdentifierFilter.value = ''
+   form.value = null
+   if (use.status === 'IN_USE') open(use, 'release')
+   await nextTick()
+@@ -208,10 +213,17 @@ onUnmounted(() => {
+   <section v-show="!hidden" class="usage-panel" aria-labelledby="usage-title">
+     <h2 id="usage-title">我的用卡</h2>
+     <button type="button" :disabled="loading || saving" @click="refresh">刷新用卡</button>
++    <div class="usage-filter">
++      <label for="usage-gpu-filter">按 GPU 标识筛选</label>
++      <input id="usage-gpu-filter" v-model="gpuIdentifierFilter" type="search"
++        placeholder="输入部分 GPU 标识" aria-controls="usage-list">
++      <button type="button" :disabled="!gpuIdentifierFilter" @click="gpuIdentifierFilter = ''">清空筛选</button>
++    </div>
+     <p v-if="loading" role="status">正在读取用卡…</p>
+     <p v-if="loaded && !uses.length">暂无用卡记录</p>
+-    <ul v-if="uses.length" class="usage-list">
+-      <li v-for="use in uses" :id="`use-record-${use.id}`" :key="use.id" tabindex="-1">
++    <p v-if="loaded && !loading && uses.length && !filteredUses.length" role="status">未找到匹配的 GPU 标识，请修改或清空筛选。</p>
++    <ul v-if="filteredUses.length" id="usage-list" class="usage-list">
++      <li v-for="use in filteredUses" :id="`use-record-${use.id}`" :key="use.id" tabindex="-1">
+         <strong>{{ use.server }} · {{ use.gpu_identifier }}</strong>
+         <p>用卡 #{{ use.id }} · {{ use.display_status || (use.status === 'RELEASED' ? '已结束' : '使用中') }}</p>
+         <p v-if="use.fault">故障 #{{ use.fault.id }} · {{ use.fault.reason || '原因待确认' }}</p>
+@@ -279,6 +291,9 @@ onUnmounted(() => {
+ <style scoped>
+ .usage-panel { margin-top: 1.2rem; }
+ .usage-panel > button { width: auto; }
++.usage-filter { display: flex; flex-wrap: wrap; align-items: center; gap: 0.55rem; margin-top: 0.85rem; }
++.usage-filter input { flex: 1 1 14rem; width: auto; min-width: 0; margin: 0; }
++.usage-filter button { width: auto; margin: 0; }
+ .usage-list { list-style: none; padding: 0; display: grid; gap: 0.65rem; }
+ .usage-list > li, .usage-editor { border: 1px solid #d7e5e1; border-radius: 0.6rem; padding: 0.85rem; }
+ .usage-list dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: 0.55rem; }

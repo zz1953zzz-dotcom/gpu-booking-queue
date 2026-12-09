@@ -1,0 +1,1 @@
+PASS: partial matching, case/whitespace normalization, no matches, clearing, whitespace-only input, original records preserved.

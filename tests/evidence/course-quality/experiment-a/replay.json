@@ -1,0 +1,115 @@
+{
+  "scope": "自动复现冻结补丁和共同评审检查，未计为新的人工试次。",
+  "tested_at": "2026-12-02T00:46:51+08:00",
+  "groups": {
+    "X": {
+      "passed": 6,
+      "total": 6,
+      "tested_at": "2026-12-02T00:46:51+08:00",
+      "input_commit": "5ea970300bd924f5396a6286423a272d2a04942e",
+      "patch_sha256": "4cdc08a341da1e22ab6b31491c7ba5e6d50f440cda7843c4c7af9fa50ab1bd29",
+      "checks": {
+        "initial_order_and_row_actions": {
+          "pass": true,
+          "actual": [
+            "reservation-record-101",
+            "reservation-record-102"
+          ],
+          "actions": [
+            " 修改预约 ",
+            " 取消预约 "
+          ]
+        },
+        "accessible_partial_case_and_spaces": {
+          "pass": true,
+          "accessible": "按 GPU 标识筛选",
+          "case_spaces": [
+            "reservation-record-102"
+          ],
+          "partial": [
+            "reservation-record-101"
+          ]
+        },
+        "explicit_empty_state": {
+          "pass": true,
+          "rendered": "我的预约\n刷新预约\n按 GPU 标识筛选\n清空筛选\n\n没有与此 GPU 标识匹配的预约"
+        },
+        "keyboard_clear_restores_order_actions": {
+          "pass": true,
+          "rows": [
+            "reservation-record-101",
+            "reservation-record-102"
+          ]
+        },
+        "derived_view_no_extra_api_or_write": {
+          "pass": true,
+          "requested_again": 0,
+          "api_requests": []
+        },
+        "identity_pending_and_account_switch": {
+          "pass": true,
+          "pending_hidden": true,
+          "new_rows": [
+            "reservation-record-201",
+            "reservation-record-202"
+          ]
+        }
+      }
+    },
+    "Y": {
+      "passed": 6,
+      "total": 6,
+      "tested_at": "2026-12-02T00:46:51+08:00",
+      "input_commit": "9cdaec4b6e79aa4034049e0eebdfc97262639382",
+      "patch_sha256": "34b95272077e0f2120e62cb6f6dc9b05a79cad895a66049eb87798469d9f602c",
+      "checks": {
+        "initial_order_and_row_actions": {
+          "pass": true,
+          "actual": [
+            "use-record-101",
+            "use-record-102"
+          ],
+          "actions": [
+            "更新预计结束",
+            "申请续用",
+            "登记释放"
+          ]
+        },
+        "accessible_partial_case_and_spaces": {
+          "pass": true,
+          "accessible": "按 GPU 标识筛选",
+          "case_spaces": [
+            "use-record-102"
+          ],
+          "partial": [
+            "use-record-101"
+          ]
+        },
+        "explicit_empty_state": {
+          "pass": true,
+          "rendered": "我的用卡\n按 GPU 标识筛选\n清空筛选\n刷新用卡\n\n没有匹配的用卡记录"
+        },
+        "keyboard_clear_restores_order_actions": {
+          "pass": true,
+          "rows": [
+            "use-record-101",
+            "use-record-102"
+          ]
+        },
+        "derived_view_no_extra_api_or_write": {
+          "pass": true,
+          "requested_again": 0,
+          "api_requests": []
+        },
+        "identity_pending_and_account_switch": {
+          "pass": true,
+          "pending_hidden": true,
+          "new_rows": [
+            "use-record-201",
+            "use-record-202"
+          ]
+        }
+      }
+    }
+  }
+}

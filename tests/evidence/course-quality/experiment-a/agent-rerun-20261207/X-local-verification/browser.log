@@ -1,0 +1,42 @@
+{
+  "status": "passed",
+  "browser": "159.0.8154.6",
+  "checks": [
+    "initial records and actions",
+    "trim/case/substring and stable order",
+    "GPU identifier only",
+    "no-match and keyboard clear",
+    "zero filter requests or storage changes",
+    "notification reveals and focuses hidden target",
+    "constant filter reacts to refreshed identifiers and no matches",
+    "session hiding and keyed account reload",
+    "loading, error, empty-source semantics"
+  ],
+  "requests": [
+    {
+      "url": "http://127.0.0.1:5198/api/reservations/",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5198/api/reservations/",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5198/api/reservations/",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5198/api/reservations/",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5198/api/reservations/",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5198/api/reservations/",
+      "method": "GET"
+    }
+  ],
+  "page_errors": []
+}

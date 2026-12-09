@@ -1,0 +1,41 @@
+{
+  "recorded_at": "2026-12-07T15:22:45.727499+08:00",
+  "findings": [
+    {
+      "id": "blind-1",
+      "verdict": "low",
+      "evidence": "Standalone experimental harness reads Vite private cache; confirmed clean-cache reproducibility precondition missing. Patch explicit precondition; normal common browser harness remains independent."
+    },
+    {
+      "id": "blind-2",
+      "verdict": "low",
+      "evidence": "Hardcoded local browser path overrides setup; allow environment and document known local dependency paths."
+    },
+    {
+      "id": "blind-3",
+      "verdict": "medium",
+      "evidence": "Old passed JSON remains if rerun aborts; write running/failure states to avoid stale results."
+    },
+    {
+      "id": "blind-4",
+      "verdict": "false",
+      "evidence": "Claim of no old late response scenario is true coverage limit, but not a new production defect; App keys panel by account, request guards and unmount deactivate old panel. Common six-item check covers pending and new identity; original delayed old fetch behavior unchanged."
+    },
+    {
+      "id": "blind-5",
+      "verdict": "low",
+      "evidence": "Existing row buttons and closures unchanged, stable key and computed filtered references retain record identity; production action tests remain. New data-update regression added for exposed gap, broader old writes not rerun."
+    },
+    {
+      "id": "edge-1",
+      "verdict": "low",
+      "evidence": "fixed wait/assert held is timing-sensitive; replace with deterministic request-handler observation."
+    },
+    {
+      "id": "gap-1",
+      "verdict": "medium",
+      "evidence": "No active-filter data replacement assertion; add targeted regression for replacement, entering/leaving filter and empty-match feedback."
+    }
+  ],
+  "route": "targeted verification harness patches; frontend source frozen; no intent/spec change"
+}

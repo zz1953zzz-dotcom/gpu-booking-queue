@@ -1,0 +1,23 @@
+{
+  "recorded_at": "2026-12-07T15:16:57.291442+08:00",
+  "group": "X",
+  "baseline": "5ea970300bd924f5396a6286423a272d2a04942e",
+  "first_delivery_commit": "3883ad49b47f3be7845b859a586333ce345830e3",
+  "changed_files": [
+    "_bmad-output/implementation-artifacts/spec-reservations-filter-agent-rerun.md",
+    "frontend/src/ReservationPanel.vue",
+    "verification-agent-rerun/browser-empty.png",
+    "verification-agent-rerun/browser-result.json",
+    "verification-agent-rerun/browser.log",
+    "verification-agent-rerun/browser_check.py",
+    "verification-agent-rerun/build.log",
+    "verification-agent-rerun/report.txt"
+  ],
+  "diffstat": ".../spec-reservations-filter-agent-rerun.md        |  20 ++++\n frontend/src/ReservationPanel.vue                  |  15 ++-\n verification-agent-rerun/browser-empty.png         | Bin 0 -> 17201 bytes\n verification-agent-rerun/browser-result.json       |  33 ++++++\n verification-agent-rerun/browser.log               |  62 +++++++++++\n verification-agent-rerun/browser_check.py          | 116 +++++++++++++++++++++\n verification-agent-rerun/build.log                 |  14 +++\n verification-agent-rerun/report.txt                |  29 ++++++\n 8 files changed, 287 insertions(+), 2 deletions(-)",
+  "patch_sha256": "59e72725aa4de693f04ec25910651c45e6db7f825bc1e662a128eb5c909f4a57",
+  "frontend_patch_sha256": "a5e881aaddb3c6dfa81e588c43430a8fa0917bd382231deef338e9e3fa1f77cd",
+  "diff_file_for_coordinator": "C:\\Users\\ljh\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{927b9f5f-fd92-4000-b3be-dbe98e107617}\\Temp\\gpu-experiment-X-20261207151653.patch",
+  "operator": "Codex自动化代理",
+  "human_operator": null,
+  "review_started": false
+}
