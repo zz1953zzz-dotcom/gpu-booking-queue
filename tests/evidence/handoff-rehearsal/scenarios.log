@@ -1,0 +1,61 @@
+Creating test database for alias 'default' ('test_gpu_scenarios_4d052e79f66e')...
+Found 2 test(s).
+Operations to perform:
+  Synchronize unmigrated apps: accounts, rest_framework
+  Apply all migrations: auth, contenttypes, devices, sessions
+Synchronizing apps without migrations:
+  Creating tables...
+    Running deferred SQL...
+Running migrations:
+  Applying contenttypes.0001_initial... OK
+  Applying contenttypes.0002_remove_content_type_name... OK
+  Applying auth.0001_initial... OK
+  Applying auth.0002_alter_permission_name_max_length... OK
+  Applying auth.0003_alter_user_email_max_length... OK
+  Applying auth.0004_alter_user_username_opts... OK
+  Applying auth.0005_alter_user_last_login_null... OK
+  Applying auth.0006_require_contenttypes_0002... OK
+  Applying auth.0007_alter_validators_add_error_messages... OK
+  Applying auth.0008_alter_user_username_max_length... OK
+  Applying auth.0009_alter_user_last_name_max_length... OK
+  Applying auth.0010_alter_group_name_max_length... OK
+  Applying auth.0011_update_proxy_permissions... OK
+  Applying auth.0012_alter_user_first_name_max_length... OK
+  Applying devices.0001_initial... OK
+  Applying devices.0002_availability_facts... OK
+  Applying devices.0003_availability_integrity... OK
+  Applying devices.0004_scheduled_application... OK
+  Applying devices.0005_immediate_application... OK
+  Applying devices.0006_reservation_change... OK
+  Applying devices.0007_reservation_cancellation... OK
+  Applying devices.0008_reservation_start... OK
+  Applying devices.0009_start_contact_references... OK
+  Applying devices.0010_device_use_release_match... OK
+  Applying devices.0011_deviceuse_initial_confirmed_end_at_and_more... OK
+  Applying devices.0012_notification... OK
+  Applying devices.0013_pendingadminreminder... OK
+  Applying devices.0014_application_recovery... OK
+  Applying devices.0015_recovery_fence... OK
+  Applying devices.0016_durable_recovery_timeout... OK
+  Applying devices.0017_wait_registration... OK
+  Applying devices.0018_gap_match_handoff... OK
+  Applying devices.0019_claim_publication... OK
+  Applying devices.0020_claim_confirmation... OK
+  Applying devices.0021_wait_cancellation... OK
+  Applying devices.0022_intakeentry_maintenanceplan_maintenanceversion_and_more... OK
+  Applying devices.0023_fault_recovery... OK
+  Applying devices.0024_release_verification... OK
+  Applying devices.0025_release_verification_release_link... OK
+  Applying devices.0026_verification_origin... OK
+  Applying devices.0027_arrangement_coordination... OK
+  Applying devices.0028_queue_projection... OK
+  Applying sessions.0001_initial...test_sm01_two_cards (course_scenarios.Scenarios.test_sm01_two_cards) ... ok
+test_sm02_maintenance_boundary (course_scenarios.Scenarios.test_sm02_maintenance_boundary) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 1.991s
+
+OK
+Destroying test database for alias 'default' ('test_gpu_scenarios_4d052e79f66e')...
+ OK
+System check identified no issues (0 silenced).
