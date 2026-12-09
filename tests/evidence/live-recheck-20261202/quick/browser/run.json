@@ -1,0 +1,715 @@
+{
+  "status": "PASS",
+  "recorded_at": "2026-12-02T19:39:39",
+  "checks": [
+    {
+      "name": "密码显示切换保持输入与自动填充标记",
+      "status": "PASS"
+    },
+    {
+      "name": "登录与身份：demo-member",
+      "status": "PASS"
+    },
+    {
+      "name": "组员无管理员导航",
+      "status": "PASS"
+    },
+    {
+      "name": "组员直达管理URL被拒绝",
+      "status": "PASS"
+    },
+    {
+      "name": "未知路由回到工作台",
+      "status": "PASS"
+    },
+    {
+      "name": "独立页面：search",
+      "status": "PASS"
+    },
+    {
+      "name": "独立页面：reservations",
+      "status": "PASS"
+    },
+    {
+      "name": "独立页面：usage",
+      "status": "PASS"
+    },
+    {
+      "name": "独立页面：waiting",
+      "status": "PASS"
+    },
+    {
+      "name": "独立页面：notifications",
+      "status": "PASS"
+    },
+    {
+      "name": "独立页面：coordination",
+      "status": "PASS"
+    },
+    {
+      "name": "独立页面：confirmations",
+      "status": "PASS"
+    },
+    {
+      "name": "独立页面：recovery",
+      "status": "PASS"
+    },
+    {
+      "name": "独立页面：account",
+      "status": "PASS"
+    },
+    {
+      "name": "独立页面：dashboard",
+      "status": "PASS"
+    },
+    {
+      "name": "独立页面：search",
+      "status": "PASS"
+    },
+    {
+      "name": "独立页面：reservations",
+      "status": "PASS"
+    },
+    {
+      "name": "独立页面：search",
+      "status": "PASS"
+    },
+    {
+      "name": "切换页面保留查询草稿",
+      "status": "PASS"
+    },
+    {
+      "name": "浏览器返回同步导航",
+      "status": "PASS"
+    },
+    {
+      "name": "桌面外层页面没有长滚动",
+      "status": "PASS"
+    },
+    {
+      "name": "独立页面：search",
+      "status": "PASS"
+    },
+    {
+      "name": "独立页面：search",
+      "status": "PASS"
+    },
+    {
+      "name": "页面标签关闭后可从导航重开且保留草稿",
+      "status": "PASS"
+    },
+    {
+      "name": "独立页面：reservations",
+      "status": "PASS"
+    },
+    {
+      "name": "预约关键词筛选",
+      "status": "PASS"
+    },
+    {
+      "name": "独立页面：usage",
+      "status": "PASS"
+    },
+    {
+      "name": "独立页面：reservations",
+      "status": "PASS"
+    },
+    {
+      "name": "表格筛选跨页面保留",
+      "status": "PASS"
+    },
+    {
+      "name": "表格无匹配结果提示",
+      "status": "PASS"
+    },
+    {
+      "name": "预约状态筛选",
+      "status": "PASS"
+    },
+    {
+      "name": "选中一条预约后办理，其他详情保持收起",
+      "status": "PASS"
+    },
+    {
+      "name": "详情自动聚焦、底表不可交互、Escape关闭与焦点返回",
+      "status": "PASS"
+    },
+    {
+      "name": "编辑中的详情不会被Escape丢弃",
+      "status": "PASS"
+    },
+    {
+      "name": "独立页面：dashboard",
+      "status": "PASS"
+    },
+    {
+      "name": "13组正文、状态、导航、输入边界及焦点色对比度达到所列阈值",
+      "status": "PASS"
+    },
+    {
+      "name": "减少动态效果偏好生效",
+      "status": "PASS"
+    },
+    {
+      "name": "375、768、1024、1440宽度工作台无外层横向溢出",
+      "status": "PASS"
+    },
+    {
+      "name": "横屏844×390工作台可在内容区滚动",
+      "status": "PASS"
+    },
+    {
+      "name": "200%文字放大后主导航和工作台仍可滚动访问",
+      "status": "PASS"
+    },
+    {
+      "name": "手机导航聚焦、Escape收起与焦点返回",
+      "status": "PASS"
+    },
+    {
+      "name": "独立页面：search",
+      "status": "PASS"
+    },
+    {
+      "name": "手机导航与无横向溢出",
+      "status": "PASS"
+    },
+    {
+      "name": "独立页面：reservations",
+      "status": "PASS"
+    },
+    {
+      "name": "手机表格在内容区域内滚动，外层无横向溢出",
+      "status": "PASS"
+    },
+    {
+      "name": "独立页面：dashboard",
+      "status": "PASS"
+    },
+    {
+      "name": "本地中文字体已加载，实际渲染使用随包的Noto字体",
+      "status": "PASS"
+    },
+    {
+      "name": "工作台预约列表来自实际记录，并能进入对应预约办理",
+      "status": "PASS"
+    },
+    {
+      "name": "独立页面：dashboard",
+      "status": "PASS"
+    },
+    {
+      "name": "时间轴日期切换、实际时段和点击预约均可用",
+      "status": "PASS"
+    },
+    {
+      "name": "独立页面：reservations",
+      "status": "PASS"
+    },
+    {
+      "name": "表格真实升降序及状态快捷筛选与原筛选器同步",
+      "status": "PASS"
+    },
+    {
+      "name": "功能搜索可跳转角色可见页面并处理无匹配结果",
+      "status": "PASS"
+    },
+    {
+      "name": "独立页面：search",
+      "status": "PASS"
+    },
+    {
+      "name": "设备列表与卡片切换使用同一真实查询且保持条件",
+      "status": "PASS"
+    },
+    {
+      "name": "独立页面：search",
+      "status": "PASS"
+    },
+    {
+      "name": "真实申请状态：200",
+      "status": "PASS"
+    },
+    {
+      "name": "独立页面：reservations",
+      "status": "PASS"
+    },
+    {
+      "name": "独立页面：search",
+      "status": "PASS"
+    },
+    {
+      "name": "真实申请状态：200",
+      "status": "PASS"
+    },
+    {
+      "name": "独立页面：usage",
+      "status": "PASS"
+    },
+    {
+      "name": "登录与身份：demo-waiter",
+      "status": "PASS"
+    },
+    {
+      "name": "独立页面：search",
+      "status": "PASS"
+    },
+    {
+      "name": "真实申请状态：409",
+      "status": "PASS"
+    },
+    {
+      "name": "独立页面：waiting",
+      "status": "PASS"
+    },
+    {
+      "name": "密码显示切换保持输入与自动填充标记",
+      "status": "PASS"
+    },
+    {
+      "name": "登录与身份：demo-member",
+      "status": "PASS"
+    },
+    {
+      "name": "独立页面：usage",
+      "status": "PASS"
+    },
+    {
+      "name": "实际释放：1",
+      "status": "PASS"
+    },
+    {
+      "name": "登录与身份：demo-waiter",
+      "status": "PASS"
+    },
+    {
+      "name": "独立页面：waiting",
+      "status": "PASS"
+    },
+    {
+      "name": "独立页面：usage",
+      "status": "PASS"
+    },
+    {
+      "name": "领取后用卡记录存在",
+      "status": "PASS"
+    },
+    {
+      "name": "独立页面：usage",
+      "status": "PASS"
+    },
+    {
+      "name": "实际释放：2",
+      "status": "PASS"
+    },
+    {
+      "name": "登录与身份：demo-admin",
+      "status": "PASS"
+    },
+    {
+      "name": "独立页面：devices",
+      "status": "PASS"
+    },
+    {
+      "name": "独立页面：dashboard",
+      "status": "PASS"
+    },
+    {
+      "name": "管理员按两台真实服务器分组展示六张GPU台账",
+      "status": "PASS"
+    },
+    {
+      "name": "独立页面：devices",
+      "status": "PASS"
+    },
+    {
+      "name": "独立页面：dashboard",
+      "status": "PASS"
+    },
+    {
+      "name": "独立页面：devices",
+      "status": "PASS"
+    },
+    {
+      "name": "新增设备表单切页保留草稿",
+      "status": "PASS"
+    },
+    {
+      "name": "设备登记后实际补填资料",
+      "status": "PASS"
+    },
+    {
+      "name": "设备列表真实筛选与分页",
+      "status": "PASS"
+    },
+    {
+      "name": "独立页面：preview",
+      "status": "PASS"
+    },
+    {
+      "name": "维护只读预览显示真实预约交集",
+      "status": "PASS"
+    },
+    {
+      "name": "独立页面：maintenance",
+      "status": "PASS"
+    },
+    {
+      "name": "独立页面：faults",
+      "status": "PASS"
+    },
+    {
+      "name": "独立页面：verification",
+      "status": "PASS"
+    },
+    {
+      "name": "独立页面：coordination",
+      "status": "PASS"
+    },
+    {
+      "name": "独立页面：notifications",
+      "status": "PASS"
+    },
+    {
+      "name": "独立页面：devices",
+      "status": "PASS"
+    },
+    {
+      "name": "独立页面：dashboard",
+      "status": "PASS"
+    },
+    {
+      "name": "管理员各模块均可打开",
+      "status": "PASS"
+    }
+  ],
+  "mode": "private local Chromium browser test recording",
+  "external_network_allowed": false,
+  "desktop_chrome_controlled": false,
+  "mocked_business_responses": false,
+  "business_clock": "real local clock",
+  "scenes": [
+    {
+      "index": 2,
+      "title": "预约申请",
+      "planned_start": 0,
+      "actual_start": 15.914,
+      "actions_finished_at": 19.235,
+      "actual_end": 19.295
+    },
+    {
+      "index": 3,
+      "title": "预约修改",
+      "planned_start": 0,
+      "actual_start": 19.296,
+      "actions_finished_at": 20.485,
+      "actual_end": 20.547
+    },
+    {
+      "index": 4,
+      "title": "立即使用",
+      "planned_start": 0,
+      "actual_start": 20.548,
+      "actions_finished_at": 24.159,
+      "actual_end": 24.225
+    },
+    {
+      "index": 5,
+      "title": "冲突排队",
+      "planned_start": 0,
+      "actual_start": 24.225,
+      "actions_finished_at": 30.511,
+      "actual_end": 30.579
+    },
+    {
+      "index": 6,
+      "title": "登记释放",
+      "planned_start": 0,
+      "actual_start": 30.579,
+      "actions_finished_at": 35.184,
+      "actual_end": 35.246
+    },
+    {
+      "index": 7,
+      "title": "领取",
+      "planned_start": 0,
+      "actual_start": 35.247,
+      "actions_finished_at": 39.842,
+      "actual_end": 39.896
+    },
+    {
+      "index": 8,
+      "title": "刷新与释放",
+      "planned_start": 0,
+      "actual_start": 39.896,
+      "actions_finished_at": 42.817,
+      "actual_end": 42.872
+    },
+    {
+      "index": 9,
+      "title": "设备登记",
+      "planned_start": 0,
+      "actual_start": 42.873,
+      "actions_finished_at": 49.282,
+      "actual_end": 49.333
+    },
+    {
+      "index": 10,
+      "title": "维护预览",
+      "planned_start": 0,
+      "actual_start": 49.333,
+      "actions_finished_at": 50.861,
+      "actual_end": 50.915
+    }
+  ],
+  "receipts": {
+    "reservation": {
+      "request_id": "2e9d333b-4188-4fc0-9e57-5477ebe93207",
+      "sequence": 1,
+      "code": "RESERVATION_CONFIRMED",
+      "message": "预约已确认",
+      "reservation": {
+        "id": 4,
+        "device_id": 3,
+        "server": "计算节点 A",
+        "gpu_identifier": "GPU-03",
+        "start_at": "2026-12-03T10:00:00+00:00",
+        "end_at": "2026-12-03T11:00:00+00:00"
+      }
+    },
+    "reservation_change": {
+      "request_id": "94841a66-53cd-47c8-a477-0fd21a610948",
+      "sequence": 2,
+      "code": "RESERVATION_CHANGED",
+      "message": "预约已修改",
+      "reservation": {
+        "id": 4,
+        "device_id": 3,
+        "server": "计算节点 A",
+        "gpu_identifier": "GPU-03",
+        "start_at": "2026-12-03T11:00:00+00:00",
+        "end_at": "2026-12-03T12:00:00+00:00",
+        "version": 2,
+        "status": "CONFIRMED",
+        "can_edit": true,
+        "can_cancel": true,
+        "cancelled_at": null,
+        "min_memory_gb": "16",
+        "can_start": false,
+        "start_pending": false,
+        "registration_deadline": "2026-12-03T11:15:00+00:00",
+        "recovery_at": null,
+        "started_at": null,
+        "start_decided_at": null,
+        "start_blockers": [],
+        "start_reasons": [],
+        "usage": null
+      }
+    },
+    "immediate": {
+      "request_id": "1be7654d-0eaa-49ed-8a4b-19f3f5aecde3",
+      "sequence": 1,
+      "code": "USE_CONFIRMED",
+      "message": "已登记开始",
+      "usage": {
+        "id": 1,
+        "device_id": 1,
+        "server": "计算节点 A",
+        "gpu_identifier": "GPU-01",
+        "status": "IN_USE",
+        "start_at": "2026-12-02T11:40:02.677795+00:00",
+        "end_at": "2026-12-02T12:10:02.677795+00:00"
+      }
+    },
+    "conflict": {
+      "request_id": "9f43d704-cb02-49d2-89df-f6729d96863b",
+      "sequence": 2,
+      "code": "USE_REJECTED",
+      "reason_code": "USE_NOT_RELEASED",
+      "message": "前一位尚未登记释放，暂无法开始",
+      "conflicts": [
+        {
+          "code": "USE_OVERLAP",
+          "message": "与当前用卡的确认时段重叠",
+          "overlap": {
+            "start_at": "2026-12-02T11:40:07.883254+00:00",
+            "end_at": "2026-12-02T12:00:07.883254+00:00"
+          },
+          "source": {
+            "type": "deviceuse",
+            "id": 1,
+            "device_id": 1
+          }
+        }
+      ],
+      "requested_period": {
+        "start_at": "2026-12-02T11:40:07.883254+00:00",
+        "end_at": "2026-12-02T12:00:07.883254+00:00"
+      },
+      "waiting_option": true,
+      "contact": {
+        "user_id": 1,
+        "name": "demo-member",
+        "value": null
+      }
+    },
+    "wait_join": {
+      "code": "WAIT_JOINED",
+      "message": "已加入等待",
+      "request_id": "f5f08211-a3b1-4b3e-827c-fee644304ffb",
+      "wait": {
+        "id": 1,
+        "device_id": 1,
+        "server": "计算节点 A",
+        "gpu_identifier": "GPU-01",
+        "duration_minutes": 20,
+        "status": "WAITING",
+        "registered_at": "2026-12-02T11:40:09.231869+00:00",
+        "sequence": 1,
+        "request_id": "f5f08211-a3b1-4b3e-827c-fee644304ffb",
+        "allocation": null
+      }
+    },
+    "release_a": {
+      "code": "USE_RELEASED",
+      "message": "已登记释放",
+      "usage": {
+        "id": 1,
+        "reservation_id": null,
+        "device_id": 1,
+        "server": "计算节点 A",
+        "gpu_identifier": "GPU-01",
+        "status": "RELEASED",
+        "estimated_end_at": null,
+        "estimate_updated_at": null,
+        "start_at": "2026-12-02T11:40:02.677795+00:00",
+        "end_at": "2026-12-02T12:10:02.677795+00:00",
+        "released_at": "2026-12-02T11:40:15.242617+00:00",
+        "release_pending_verification": false,
+        "release_verified_at": null,
+        "release_event_id": 1,
+        "release_ready_at": "2026-12-02T11:40:15.242617+00:00",
+        "initial_confirmed_end_at": "2026-12-02T12:10:02.677795+00:00",
+        "initial_confirmed_duration_minutes": 30.0,
+        "approved_extension_minutes": 0,
+        "confirmed_duration_minutes": 30.0,
+        "remaining_extension_minutes": 450
+      }
+    },
+    "claim": {
+      "code": "CLAIM_CONFIRMED",
+      "allocation_id": 1,
+      "outcome": "CLAIMED",
+      "message": "已领取并登记开始，请自行启动服务器任务；通过『结束使用』登记释放",
+      "decided_at": "2026-12-02T11:40:19.095957+00:00",
+      "wait_id": 1,
+      "wait_status": "CLAIMED",
+      "usage": {
+        "id": 2,
+        "reservation_id": null,
+        "device_id": 1,
+        "server": "计算节点 A",
+        "gpu_identifier": "GPU-01",
+        "status": "IN_USE",
+        "estimated_end_at": null,
+        "estimate_updated_at": null,
+        "start_at": "2026-12-02T11:40:19.095957+00:00",
+        "end_at": "2026-12-02T12:00:19.095957+00:00"
+      }
+    },
+    "release_b": {
+      "code": "USE_RELEASED",
+      "message": "已登记释放",
+      "usage": {
+        "id": 2,
+        "reservation_id": null,
+        "device_id": 1,
+        "server": "计算节点 A",
+        "gpu_identifier": "GPU-01",
+        "status": "RELEASED",
+        "estimated_end_at": null,
+        "estimate_updated_at": null,
+        "start_at": "2026-12-02T11:40:19.095957+00:00",
+        "end_at": "2026-12-02T12:00:19.095957+00:00",
+        "released_at": "2026-12-02T11:40:22.910532+00:00",
+        "release_pending_verification": false,
+        "release_verified_at": null,
+        "release_event_id": 2,
+        "release_ready_at": "2026-12-02T11:40:22.910532+00:00",
+        "initial_confirmed_end_at": "2026-12-02T12:00:19.095957+00:00",
+        "initial_confirmed_duration_minutes": 20.0,
+        "approved_extension_minutes": 0,
+        "confirmed_duration_minutes": 20.0,
+        "remaining_extension_minutes": 460
+      }
+    },
+    "new_device": {
+      "device": {
+        "id": 7,
+        "server": "计算节点 B",
+        "gpu_identifier": "GPU-UI-1796211625",
+        "model": null,
+        "memory_gb": null
+      }
+    },
+    "device_metadata_filled": {
+      "device": {
+        "id": 7,
+        "server": "计算节点 B",
+        "gpu_identifier": "GPU-UI-1796211625",
+        "model": "RTX 4090",
+        "memory_gb": 24
+      },
+      "filled_fields": [
+        "model",
+        "memory_gb"
+      ],
+      "unchanged_fields": [],
+      "message": "已补填设备资料"
+    },
+    "maintenance_preview": {
+      "server_time": "2026-12-02T11:40:31.022915+00:00",
+      "preview_only": true,
+      "device": {
+        "id": 3,
+        "server": "计算节点 A",
+        "gpu_identifier": "GPU-03",
+        "model": "A100",
+        "memory_gb": 80
+      },
+      "maintenance": {
+        "start_at": "2026-12-03T11:10:00+00:00",
+        "end_at": "2026-12-03T11:30:00+00:00",
+        "reason": "设备例行检查"
+      },
+      "reservations": [
+        {
+          "id": 4,
+          "device_id": 3,
+          "person": {
+            "id": 1,
+            "name": "demo-member"
+          },
+          "start_at": "2026-12-03T11:00:00+00:00",
+          "end_at": "2026-12-03T12:00:00+00:00",
+          "version": 2,
+          "status": "CONFIRMED",
+          "overlap": {
+            "start_at": "2026-12-03T11:10:00+00:00",
+            "end_at": "2026-12-03T11:30:00+00:00"
+          }
+        }
+      ],
+      "uses": [],
+      "holds": [],
+      "waiting": [],
+      "adjustments": [],
+      "handoff_blockers": []
+    }
+  },
+  "duration_seconds": 51.335,
+  "reservation_id": 4,
+  "first_usage_id": 1,
+  "wait_id": 1,
+  "claimed_usage_id": 2
+}

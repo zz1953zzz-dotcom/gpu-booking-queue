@@ -1,0 +1,33 @@
+{
+  "status": "PASS",
+  "date": "2026-12-02",
+  "timezone": "Asia/Shanghai",
+  "execution": "Codex 调用交付入口，在本机真实 PostgreSQL 与 Chromium 中执行",
+  "backend_scope": "quick",
+  "backend_cases": 56,
+  "backend_seconds": 14.115,
+  "browser_checks": 95,
+  "browser_seconds": 51.335,
+  "frontend_build": "PASS",
+  "request_recovery": "PASS",
+  "claim_window_seconds": [
+    600,
+    720,
+    600
+  ],
+  "config_restored": true,
+  "six_account_correct": 6,
+  "maintenance_three_steps_passed": true,
+  "human_participants": 0,
+  "full_546_suite_rerun": false,
+  "course_submission_ready": false,
+  "python": "3.14.10",
+  "node": "24.22.3",
+  "npm": "11.19.1",
+  "postgresql": "17.12",
+  "playwright": "1.65.2",
+  "chromium": "159.0.8154.6",
+  "started_at": "2026-12-02T19:38:12",
+  "quick_finished_at": "2026-12-02T19:40:32",
+  "initial_attempt": "PostgreSQL binary in Chinese path failed initialization; retry with ASCII binary path passed while retaining the Chinese project directory."
+}

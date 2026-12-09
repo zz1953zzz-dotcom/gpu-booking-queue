@@ -1,0 +1,24 @@
+{
+  "status": "PASS",
+  "started_at": "2026-12-02T19:38:12",
+  "timezone": "Asia/Shanghai",
+  "mode": "quick",
+  "report": ".local\\check-20261202-193812",
+  "frontend_build": "PASS",
+  "request_recovery_validation": "PASS",
+  "backend": "PASS",
+  "backend_labels": [
+    "accounts",
+    "devices.test_application",
+    "devices.test_search",
+    "devices.test_maintenance_preview"
+  ],
+  "backend_test_database": "test_gpu_check_8d39ef025dc1",
+  "browser": "PASS",
+  "browser_check_count": 95,
+  "browser_duration_seconds": 51.335,
+  "browser_test_database": "gpu_ui_test_70cbec4b5442",
+  "mocked_business_responses": false,
+  "isolated_database_removed": true,
+  "finished_at": "2026-12-02T19:40:32"
+}

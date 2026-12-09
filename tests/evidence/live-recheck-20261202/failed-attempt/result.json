@@ -1,0 +1,9 @@
+{
+  "status": "FAIL",
+  "started_at": "2026-12-02T19:36:49",
+  "timezone": "Asia/Shanghai",
+  "mode": "quick",
+  "report": ".local\\check-20261202-193649",
+  "error": "Command '['D:\\\\软件工程\\\\GPU实测环境\\\\postgres\\\\pgsql\\\\bin\\\\initdb.exe', '-D', 'D:\\\\软件工程\\\\GPU实测20261202\\\\GPU课程工程\\\\.local\\\\postgres-data', '-U', 'gpu_course', '--encoding=UTF8', '--locale=C', '--auth-host=scram-sha-256', '--auth-local=scram-sha-256', '--pwfile', 'D:\\\\软件工程\\\\GPU实测20261202\\\\GPU课程工程\\\\.local\\\\init-password.txt']' returned non-zero exit status 1.",
+  "finished_at": "2026-12-02T19:36:51"
+}
