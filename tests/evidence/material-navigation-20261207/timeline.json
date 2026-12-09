@@ -1,0 +1,19 @@
+{
+  "scope": "本轮真实用户材料导航变更",
+  "analysis_freeze": "2026-12-07T14:34:17.872239+08:00",
+  "proposal_sha256": "0acb24f3f908fd0aee492b7f51498defa6190fc3f80e1de13ddafab35f7a43b8",
+  "approval_recorded_at": "2026-12-07T14:38:32.305140+08:00",
+  "implementation_started_at": "2026-12-07T14:38:32.305140+08:00",
+  "browser_verified_at": "2026-12-07T14:43:56.134369+08:00",
+  "implementation_to_browser_minutes": 5.4,
+  "additional_estimate_minutes": 40,
+  "estimate_is_student_labor": false,
+  "bookkeeping_recorded_at": "2026-12-07T14:45:41.013161+08:00",
+  "package_verification": "see package-validation.json",
+  "human_experiment_a": "prepared-not-executed",
+  "historical_evidence_rewritten": false,
+  "package_candidate_verified_at": "2026-12-07T14:47:17.653991+08:00",
+  "actual_agent_elapsed_to_candidate_minutes": 8.76,
+  "variance_to_40min_estimate_minutes": -31.24,
+  "actual_elapsed_boundary": "含实现、验证、记录和候选打包；不含最终重打包及桌面同步；不是学生工时"
+}

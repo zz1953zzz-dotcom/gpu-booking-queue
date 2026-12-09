@@ -1,0 +1,15 @@
+{
+  "status": "PASS",
+  "recorded_at": "2026-12-07T14:47:17.653991+08:00",
+  "NAV-06": "PASS",
+  "stage": "重建候选提交包并实际完成内外CRC及全部逻辑文件哈希检查，最终包同步后再核对",
+  "candidate": {
+    "status": "PASS",
+    "logical_files_hashed": 786,
+    "inner_and_outer_crc": "PASS",
+    "manifest": "PASS",
+    "sha256": "804a4f0613ad52d56098a68ca4d38c5e1c7fa88a9e8af7c52a3b276ebb674247"
+  },
+  "new_business_test_run": false,
+  "desktop_sync": "see deployment receipt"
+}

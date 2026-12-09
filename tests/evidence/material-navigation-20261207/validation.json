@@ -1,0 +1,308 @@
+{
+  "started_at": "2026-12-07T14:43:53.425400+08:00",
+  "scope": "离线材料导航，非GPU业务回归",
+  "checks": {
+    "NAV-02": {
+      "status": "PASS",
+      "core_items": 10,
+      "unique_stories": 24,
+      "local_targets_checked": 52
+    },
+    "NAV-03": {
+      "status": "PASS",
+      "videos": [
+        {
+          "duration": 600,
+          "decoded_frames": 4,
+          "error": null
+        },
+        {
+          "duration": 38,
+          "decoded_frames": 4,
+          "error": null
+        }
+      ],
+      "method": "Chromium本地文件加载、播放及帧解码"
+    },
+    "NAV-04": {
+      "status": "PASS",
+      "download_filename": "源码与数据库.zip",
+      "source_unpacked_required": false
+    },
+    "NAV-01": {
+      "status": "PASS",
+      "offline": true,
+      "browser_errors": [],
+      "remote_requests": [],
+      "viewports": [
+        1440,
+        390
+      ],
+      "no_horizontal_overflow": true
+    }
+  },
+  "links": [
+    {
+      "href": "../_bmad-output/planning-artifacts/product-brief.md",
+      "target": "_bmad-output/planning-artifacts/product-brief.md",
+      "exists": true
+    },
+    {
+      "href": "../_bmad-output/planning-artifacts/PRD.md",
+      "target": "_bmad-output/planning-artifacts/PRD.md",
+      "exists": true
+    },
+    {
+      "href": "../_bmad-output/planning-artifacts/architecture.md",
+      "target": "_bmad-output/planning-artifacts/architecture.md",
+      "exists": true
+    },
+    {
+      "href": "../_bmad-output/planning-artifacts/epics.md",
+      "target": "_bmad-output/planning-artifacts/epics.md",
+      "exists": true
+    },
+    {
+      "href": "../docs/%E9%AA%8C%E6%94%B6%E6%96%AD%E8%A8%80%E7%B4%A2%E5%BC%95.md",
+      "target": "docs/验收断言索引.md",
+      "exists": true
+    },
+    {
+      "href": "../_bmad-output/planning-artifacts/project-context.md",
+      "target": "_bmad-output/planning-artifacts/project-context.md",
+      "exists": true
+    },
+    {
+      "href": "../_bmad-output/implementation-artifacts/sprint-status.yaml",
+      "target": "_bmad-output/implementation-artifacts/sprint-status.yaml",
+      "exists": true
+    },
+    {
+      "href": "../_bmad-output/planning-artifacts/iteration-plan.md",
+      "target": "_bmad-output/planning-artifacts/iteration-plan.md",
+      "exists": true
+    },
+    {
+      "href": "../%E6%BA%90%E7%A0%81%E4%B8%8E%E6%95%B0%E6%8D%AE%E5%BA%93.zip",
+      "target": "源码与数据库.zip",
+      "exists": true
+    },
+    {
+      "href": "../tests/README.md",
+      "target": "tests/README.md",
+      "exists": true
+    },
+    {
+      "href": "../docs/requirements-evidence.md",
+      "target": "docs/requirements-evidence.md",
+      "exists": true
+    },
+    {
+      "href": "../decision-log.md",
+      "target": "decision-log.md",
+      "exists": true
+    },
+    {
+      "href": "../retrospective.md",
+      "target": "retrospective.md",
+      "exists": true
+    },
+    {
+      "href": "../docs/course-experiments.md",
+      "target": "docs/course-experiments.md",
+      "exists": true
+    },
+    {
+      "href": "../docs/acceptance-records/experiment-a-20261207/README.md",
+      "target": "docs/acceptance-records/experiment-a-20261207/README.md",
+      "exists": true
+    },
+    {
+      "href": "../readMe.docx",
+      "target": "readMe.docx",
+      "exists": true
+    },
+    {
+      "href": "../README.md",
+      "target": "README.md",
+      "exists": true
+    },
+    {
+      "href": "../10%E5%88%86%E9%92%9F%E7%B3%BB%E7%BB%9F%E6%BC%94%E7%A4%BA.mp4",
+      "target": "10分钟系统演示.mp4",
+      "exists": true
+    },
+    {
+      "href": "../_bmad-output/implementation-artifacts/spec-1-1-preconfigured-login.md",
+      "target": "_bmad-output/implementation-artifacts/spec-1-1-preconfigured-login.md",
+      "exists": true
+    },
+    {
+      "href": "../_bmad-output/implementation-artifacts/spec-1-2-device-registration.md",
+      "target": "_bmad-output/implementation-artifacts/spec-1-2-device-registration.md",
+      "exists": true
+    },
+    {
+      "href": "../_bmad-output/implementation-artifacts/spec-1-3-device-search.md",
+      "target": "_bmad-output/implementation-artifacts/spec-1-3-device-search.md",
+      "exists": true
+    },
+    {
+      "href": "../_bmad-output/implementation-artifacts/spec-1-4-device-search-risks.md",
+      "target": "_bmad-output/implementation-artifacts/spec-1-4-device-search-risks.md",
+      "exists": true
+    },
+    {
+      "href": "../_bmad-output/implementation-artifacts/spec-2-1-application-handoff.md",
+      "target": "_bmad-output/implementation-artifacts/spec-2-1-application-handoff.md",
+      "exists": true
+    },
+    {
+      "href": "../_bmad-output/implementation-artifacts/spec-2-2-confirm-scheduled-reservation.md",
+      "target": "_bmad-output/implementation-artifacts/spec-2-2-confirm-scheduled-reservation.md",
+      "exists": true
+    },
+    {
+      "href": "../_bmad-output/implementation-artifacts/spec-2-3-start-immediate-use.md",
+      "target": "_bmad-output/implementation-artifacts/spec-2-3-start-immediate-use.md",
+      "exists": true
+    },
+    {
+      "href": "../_bmad-output/implementation-artifacts/spec-2-4-change-reservation.md",
+      "target": "_bmad-output/implementation-artifacts/spec-2-4-change-reservation.md",
+      "exists": true
+    },
+    {
+      "href": "../_bmad-output/implementation-artifacts/spec-2-5-cancel-reservation.md",
+      "target": "_bmad-output/implementation-artifacts/spec-2-5-cancel-reservation.md",
+      "exists": true
+    },
+    {
+      "href": "../_bmad-output/implementation-artifacts/spec-2-6-register-start.md",
+      "target": "_bmad-output/implementation-artifacts/spec-2-6-register-start.md",
+      "exists": true
+    },
+    {
+      "href": "../_bmad-output/implementation-artifacts/spec-2-7-estimate-and-release.md",
+      "target": "_bmad-output/implementation-artifacts/spec-2-7-estimate-and-release.md",
+      "exists": true
+    },
+    {
+      "href": "../_bmad-output/implementation-artifacts/spec-2-8-extend-use.md",
+      "target": "_bmad-output/implementation-artifacts/spec-2-8-extend-use.md",
+      "exists": true
+    },
+    {
+      "href": "../_bmad-output/implementation-artifacts/spec-2-9-overdue-reminders.md",
+      "target": "_bmad-output/implementation-artifacts/spec-2-9-overdue-reminders.md",
+      "exists": true
+    },
+    {
+      "href": "../_bmad-output/implementation-artifacts/spec-2-10-request-recovery.md",
+      "target": "_bmad-output/implementation-artifacts/spec-2-10-request-recovery.md",
+      "exists": true
+    },
+    {
+      "href": "../_bmad-output/implementation-artifacts/spec-3-1-join-waiting.md",
+      "target": "_bmad-output/implementation-artifacts/spec-3-1-join-waiting.md",
+      "exists": true
+    },
+    {
+      "href": "../_bmad-output/implementation-artifacts/spec-3-2-gap-matching.md",
+      "target": "_bmad-output/implementation-artifacts/spec-3-2-gap-matching.md",
+      "exists": true
+    },
+    {
+      "href": "../_bmad-output/implementation-artifacts/spec-3-3-claim-publication.md",
+      "target": "_bmad-output/implementation-artifacts/spec-3-3-claim-publication.md",
+      "exists": true
+    },
+    {
+      "href": "../_bmad-output/implementation-artifacts/spec-3-4-claim-confirmation.md",
+      "target": "_bmad-output/implementation-artifacts/spec-3-4-claim-confirmation.md",
+      "exists": true
+    },
+    {
+      "href": "../_bmad-output/implementation-artifacts/spec-3-5-cancel-wait-and-timeouts.md",
+      "target": "_bmad-output/implementation-artifacts/spec-3-5-cancel-wait-and-timeouts.md",
+      "exists": true
+    },
+    {
+      "href": "../_bmad-output/implementation-artifacts/spec-4-1-maintenance-preview.md",
+      "target": "_bmad-output/implementation-artifacts/spec-4-1-maintenance-preview.md",
+      "exists": true
+    },
+    {
+      "href": "../_bmad-output/implementation-artifacts/spec-4-2-maintenance-coordination.md",
+      "target": "_bmad-output/implementation-artifacts/spec-4-2-maintenance-coordination.md",
+      "exists": true
+    },
+    {
+      "href": "../_bmad-output/implementation-artifacts/spec-4-3-fault-maintenance-recovery.md",
+      "target": "_bmad-output/implementation-artifacts/spec-4-3-fault-maintenance-recovery.md",
+      "exists": true
+    },
+    {
+      "href": "../_bmad-output/implementation-artifacts/spec-4-4-release-verification.md",
+      "target": "_bmad-output/implementation-artifacts/spec-4-4-release-verification.md",
+      "exists": true
+    },
+    {
+      "href": "../_bmad-output/implementation-artifacts/spec-4-5-arrangement-coordination.md",
+      "target": "_bmad-output/implementation-artifacts/spec-4-5-arrangement-coordination.md",
+      "exists": true
+    },
+    {
+      "href": "../10%E5%88%86%E9%92%9F%E7%B3%BB%E7%BB%9F%E6%BC%94%E7%A4%BA.mp4",
+      "target": "10分钟系统演示.mp4",
+      "exists": true
+    },
+    {
+      "href": "%E6%BC%94%E7%A4%BA%E8%AE%B0%E5%BD%95/%E6%B5%8B%E8%AF%95%E4%B8%8EUI%E6%BC%94%E7%A4%BA.mp4",
+      "target": "docs/演示记录/测试与UI演示.mp4",
+      "exists": true
+    },
+    {
+      "href": "../docs/%E5%B0%8F%E7%BB%84%E8%B4%A1%E7%8C%AE%E8%AE%B0%E5%BD%95.md",
+      "target": "docs/小组贡献记录.md",
+      "exists": true
+    },
+    {
+      "href": "../docs/AI%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E.docx",
+      "target": "docs/AI使用说明.docx",
+      "exists": true
+    },
+    {
+      "href": "../docs/AI%E5%85%B3%E9%94%AE%E4%BC%9A%E8%AF%9D%E6%91%98%E5%BD%95.md",
+      "target": "docs/AI关键会话摘录.md",
+      "exists": true
+    },
+    {
+      "href": "../docs/%E9%AA%8C%E6%94%B6%E8%8C%83%E5%9B%B4%E8%AF%B4%E6%98%8E.md",
+      "target": "docs/验收范围说明.md",
+      "exists": true
+    },
+    {
+      "href": "../_bmad-output/planning-artifacts/sprint-change-proposal-2026-12-07-material-navigation.md",
+      "target": "_bmad-output/planning-artifacts/sprint-change-proposal-2026-12-07-material-navigation.md",
+      "exists": true
+    },
+    {
+      "href": "../_bmad-output/implementation-artifacts/delivery-nav-01.md",
+      "target": "_bmad-output/implementation-artifacts/delivery-nav-01.md",
+      "exists": true
+    },
+    {
+      "href": "../10%E5%88%86%E9%92%9F%E7%B3%BB%E7%BB%9F%E6%BC%94%E7%A4%BA.mp4",
+      "target": "10分钟系统演示.mp4",
+      "exists": true
+    },
+    {
+      "href": "%E6%BC%94%E7%A4%BA%E8%AE%B0%E5%BD%95/%E6%B5%8B%E8%AF%95%E4%B8%8EUI%E6%BC%94%E7%A4%BA.mp4",
+      "target": "docs/演示记录/测试与UI演示.mp4",
+      "exists": true
+    }
+  ],
+  "status": "PASS",
+  "finished_at": "2026-12-07T14:43:56.134369+08:00"
+}

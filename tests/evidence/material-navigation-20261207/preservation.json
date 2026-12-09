@@ -1,0 +1,152 @@
+{
+  "status": "PASS",
+  "recorded_at": "2026-12-07T14:45:41.013161+08:00",
+  "NAV-05": "PASS",
+  "original_story_cards_unchanged": 24,
+  "original_338_ac_index_unchanged": true,
+  "original_planning_documents_unchanged": true,
+  "original_source_files_unchanged": 230,
+  "preserved_materials": [
+    {
+      "path": "10分钟系统演示.mp4",
+      "sha256": "2169610bf9276b9a8593522f202dd43fa0cb9211afef0daf7f8dace90d0a60c4"
+    },
+    {
+      "path": "_bmad-output/implementation-artifacts/spec-1-1-preconfigured-login.md",
+      "sha256": "8b6b36238c4a49c8aebae1024632980e564c83369c160e33a50eb260a34238f0"
+    },
+    {
+      "path": "_bmad-output/implementation-artifacts/spec-1-2-device-registration.md",
+      "sha256": "3f750ff3c0d3a3e6751afdfd1397582506a5fcf41b56584f9d5947f01dce1f4c"
+    },
+    {
+      "path": "_bmad-output/implementation-artifacts/spec-1-3-device-search.md",
+      "sha256": "6856c2fc4fcb35e506d2a64cd5c806607931fa5c5248545bd5b8bd2766a91173"
+    },
+    {
+      "path": "_bmad-output/implementation-artifacts/spec-1-4-device-search-risks.md",
+      "sha256": "4e9196e8982c7b9ec61e6c2209c4bacca163bfd1b4e91b5e1549bd84f8ccb047"
+    },
+    {
+      "path": "_bmad-output/implementation-artifacts/spec-2-1-application-handoff.md",
+      "sha256": "63250b60767631df99a99e541189de6cfdc854b3b990ebd1b6121729ac823123"
+    },
+    {
+      "path": "_bmad-output/implementation-artifacts/spec-2-10-request-recovery.md",
+      "sha256": "0ace96dbe451ea72bb2a9342adf613fda5aeaa78808c1f54d927c3d1e92be872"
+    },
+    {
+      "path": "_bmad-output/implementation-artifacts/spec-2-2-confirm-scheduled-reservation.md",
+      "sha256": "685afdfa89b88362441643d0ab336b2362ec0b319f06c24eb9d415af6e6a8f45"
+    },
+    {
+      "path": "_bmad-output/implementation-artifacts/spec-2-3-start-immediate-use.md",
+      "sha256": "c48edeed5eb5747cd3c8233c5a7e54afc05d8caafec0b1eb5878448cc4af30aa"
+    },
+    {
+      "path": "_bmad-output/implementation-artifacts/spec-2-4-change-reservation.md",
+      "sha256": "543800386d9185a825a46105604e0c9cf9ec6289bc101ad506a19e36b4d40d46"
+    },
+    {
+      "path": "_bmad-output/implementation-artifacts/spec-2-5-cancel-reservation.md",
+      "sha256": "380952d7d5cc351a947f8c67773c72e7061f12cdaa27c3024d36205be21daa05"
+    },
+    {
+      "path": "_bmad-output/implementation-artifacts/spec-2-6-register-start.md",
+      "sha256": "16ed6e718968dd54e756f89c55c77678116b35624426cad49fbbfde78c0b8f0f"
+    },
+    {
+      "path": "_bmad-output/implementation-artifacts/spec-2-7-estimate-and-release.md",
+      "sha256": "f0c434494689d6d5873e1b9fbac2a175feaf6d8a97020713216aaa268ff54e38"
+    },
+    {
+      "path": "_bmad-output/implementation-artifacts/spec-2-8-extend-use.md",
+      "sha256": "7f3a9646fdab1522df995fa41d7f24858426b3669625b6ed646626a5d6bf6c01"
+    },
+    {
+      "path": "_bmad-output/implementation-artifacts/spec-2-9-overdue-reminders.md",
+      "sha256": "5f8d13639563795c6d07c28477e0b5a81919c46781fc281f6a588dc8205c0fea"
+    },
+    {
+      "path": "_bmad-output/implementation-artifacts/spec-3-1-join-waiting.md",
+      "sha256": "b1ec19f9a10740c18978aa5b2bb92498611c306e0481f5bebcde37d1d7905b57"
+    },
+    {
+      "path": "_bmad-output/implementation-artifacts/spec-3-2-gap-matching.md",
+      "sha256": "b86367be19d43efc6b392b8b49fdffc28adee474cc99093e573c164950fff8b2"
+    },
+    {
+      "path": "_bmad-output/implementation-artifacts/spec-3-3-claim-publication.md",
+      "sha256": "bb440843290376810f42a696a0c42d2a1f4fbb1e427f638aaa8ed9ebd4d8b063"
+    },
+    {
+      "path": "_bmad-output/implementation-artifacts/spec-3-4-claim-confirmation.md",
+      "sha256": "6e2eb123565fa1a1c1df6f95ded07d2b061c8042a7a3bb82339ad7c32f3549de"
+    },
+    {
+      "path": "_bmad-output/implementation-artifacts/spec-3-5-cancel-wait-and-timeouts.md",
+      "sha256": "c4290c8cfe007ed9ab33cd71361d7957c0bab7a53cc046c72c485e1c94920d8f"
+    },
+    {
+      "path": "_bmad-output/implementation-artifacts/spec-4-1-maintenance-preview.md",
+      "sha256": "c7f5155c7a527c7b91036579282ce76b112996d2c6948c05551681b39f68bca4"
+    },
+    {
+      "path": "_bmad-output/implementation-artifacts/spec-4-2-maintenance-coordination.md",
+      "sha256": "671c183678256025d807da9df07025f00c3bd2149074378cedc855eb93556038"
+    },
+    {
+      "path": "_bmad-output/implementation-artifacts/spec-4-3-fault-maintenance-recovery.md",
+      "sha256": "5b8c67e936b232d2162e822a25a5300e68a217165ef66d5f701f8c280c66fcb5"
+    },
+    {
+      "path": "_bmad-output/implementation-artifacts/spec-4-4-release-verification.md",
+      "sha256": "c477aa8379865ed7a1691c5679dda83abe5698976e538407ff4c394e9b12eefc"
+    },
+    {
+      "path": "_bmad-output/implementation-artifacts/spec-4-5-arrangement-coordination.md",
+      "sha256": "bafbff9151c343ef479b2a9b3db61c41ccb9d6b494835527f29e1c91c78d9596"
+    },
+    {
+      "path": "_bmad-output/planning-artifacts/architecture.md",
+      "sha256": "c17664eb12a34d13e1780156ad32d06af08947d0a7d90a2d84c159e68bae7466"
+    },
+    {
+      "path": "_bmad-output/planning-artifacts/epics.md",
+      "sha256": "272f131f1a9ceb452e9ab13d8c3d1177d8c2b8c99faf3e0e724c6801c81aa01b"
+    },
+    {
+      "path": "_bmad-output/planning-artifacts/iteration-plan.md",
+      "sha256": "26102b36fd7543cd6abc79db473800c89f8dcb7b55f928c19e52e73ea0f5ada6"
+    },
+    {
+      "path": "_bmad-output/planning-artifacts/PRD.md",
+      "sha256": "d7df2e976a0a639209552ae215195964108dd4a0bede6a50e0d48ca86804929a"
+    },
+    {
+      "path": "_bmad-output/planning-artifacts/product-brief.md",
+      "sha256": "bcf7abed31a4d6a229b039989bf8c9067c8901cd2ff06d7df65b9dec1fe4aacd"
+    },
+    {
+      "path": "_bmad-output/planning-artifacts/project-context.md",
+      "sha256": "6296abc76adb226d2080ce73f95407b1047dcd3305315bdef751907084b8336b"
+    },
+    {
+      "path": "_bmad-output/planning-artifacts/sprint-change-proposal-2026-11-30.md",
+      "sha256": "babdbbaaf8b0ee136170f1c5c74df98afa4053820582333a13fa61e4e3ac6acc"
+    },
+    {
+      "path": "docs/演示记录/测试与UI演示.mp4",
+      "sha256": "2d357e687051c5fafe6b0c3d2fce07a668f653c47c440f688a1e920e1b517f20"
+    },
+    {
+      "path": "docs/验收断言索引.md",
+      "sha256": "aa5a4e0f325c688d32e5f7b4c2566ef5d4a9a9a71df8f58d2019d900505f6286"
+    },
+    {
+      "path": "readMe.docx",
+      "sha256": "5493924dad2cbc3c98ac8a09da5bb58a2853a1ca62e7ede4852e5e70371f1950"
+    }
+  ],
+  "new_business_test_run": false
+}

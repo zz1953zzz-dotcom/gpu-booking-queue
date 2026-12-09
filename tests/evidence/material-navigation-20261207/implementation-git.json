@@ -1,0 +1,7 @@
+{
+  "implementation_commit": "f923687593d48010119aca53e1d86f6ca96bb999",
+  "recorded_at": "2026-12-07T14:47:19.563673+08:00",
+  "analysis_commit": "08a8ffd9b3579ad391fd0115b920fa132b8ec378",
+  "bundle": "navigation-change-history.bundle",
+  "purpose": "只记录本轮新分析及实现证据，不替代产品历史、不证明真人实验"
+}

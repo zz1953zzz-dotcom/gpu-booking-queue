@@ -1,0 +1,33 @@
+{
+  "recorded_at": "2026-12-07T14:34:17.872239+08:00",
+  "phase": "analysis-before-implementation",
+  "status": "awaiting_complete_proposal_approval",
+  "user_scope_adoption": "采用材料导航页",
+  "source_archive_sha256": "01a37d8d1dc5b3e8dd0bcb192bdcc290a34dde99c834aad7245c7b849af11e86",
+  "proposal": "_bmad-output/planning-artifacts/sprint-change-proposal-2026-12-07-material-navigation.md",
+  "proposal_sha256": "0acb24f3f908fd0aee492b7f51498defa6190fc3f80e1de13ddafab35f7a43b8",
+  "estimate_elapsed_minutes": 40,
+  "estimate_is_student_labor": false,
+  "input_artifacts": {
+    "PRD.md": {
+      "bytes": 43763,
+      "sha256": "d7df2e976a0a639209552ae215195964108dd4a0bede6a50e0d48ca86804929a",
+      "loaded_for_analysis": true
+    },
+    "epics.md": {
+      "bytes": 129944,
+      "sha256": "272f131f1a9ceb452e9ab13d8c3d1177d8c2b8c99faf3e0e724c6801c81aa01b",
+      "loaded_for_analysis": true
+    },
+    "architecture.md": {
+      "bytes": 32764,
+      "sha256": "c17664eb12a34d13e1780156ad32d06af08947d0a7d90a2d84c159e68bae7466",
+      "loaded_for_analysis": true
+    },
+    "project-context.md": {
+      "bytes": 26256,
+      "sha256": "6296abc76adb226d2080ce73f95407b1047dcd3305315bdef751907084b8336b",
+      "loaded_for_analysis": true
+    }
+  }
+}
