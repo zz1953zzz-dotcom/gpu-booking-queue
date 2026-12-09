@@ -1,0 +1,1022 @@
+{
+  "status": "PASS",
+  "checked_at": "2026-12-07T15:48:04.027609+08:00",
+  "scope": "文档与既有验收证据复核，未重跑业务测试",
+  "story_count": 24,
+  "epic_count": 4,
+  "all_story_cards_done": true,
+  "all_sprint_story_statuses_done": true,
+  "all_historical_closeout_statuses_done": true,
+  "actual_time_rows_present": 24,
+  "actual_dates_changed": false,
+  "story_cards_changed": false,
+  "exact_finish_present_in_story_count": 15,
+  "historical_closeout": {
+    "path": "_bmad-output/implementation-artifacts/all-stories-closeout.json",
+    "sha256": "49e66d772951ba47cc11248813fe2958d6bd2880d65e7d6c686ea2484f21aca9",
+    "checked_at": "2026/11/21 19:01:59"
+  },
+  "historical_test_evidence": [
+    "tests/evidence/course-quality/full/result.json",
+    "tests/evidence/live-recheck-20261202/summary.json"
+  ],
+  "no_inferred_old_git_commits": true,
+  "stories": [
+    {
+      "story": "1.1",
+      "title": "使用预配账号登录",
+      "sprint": "冲刺 1",
+      "status": "done",
+      "actual_start": "2026/11/16 15:48:16",
+      "actual_finish": "2026/11/16 19:04:33",
+      "original_plan_start": null,
+      "original_plan_finish": null,
+      "original_plan_dates_status": "未记录",
+      "completion_time_basis": "历史迭代计划逐故事实际时间；未在当前故事正文找到同一精确时间，未补造独立时间证明",
+      "finish_time_present_in_story": false,
+      "story_file": "_bmad-output/implementation-artifacts/spec-1-1-preconfigured-login.md",
+      "story_sha256": "8b6b36238c4a49c8aebae1024632980e564c83369c160e33a50eb260a34238f0",
+      "existing_linked_files": [
+        "README.md"
+      ],
+      "story_evidence_json": []
+    },
+    {
+      "story": "1.2",
+      "title": "登记设备与补填资料",
+      "sprint": "冲刺 1",
+      "status": "done",
+      "actual_start": "2026/11/16 19:25:58",
+      "actual_finish": "2026/11/16 21:27:22",
+      "original_plan_start": null,
+      "original_plan_finish": null,
+      "original_plan_dates_status": "未记录",
+      "completion_time_basis": "历史迭代计划逐故事实际时间；未在当前故事正文找到同一精确时间，未补造独立时间证明",
+      "finish_time_present_in_story": false,
+      "story_file": "_bmad-output/implementation-artifacts/spec-1-2-device-registration.md",
+      "story_sha256": "3f750ff3c0d3a3e6751afdfd1397582506a5fcf41b56584f9d5947f01dce1f4c",
+      "existing_linked_files": [],
+      "story_evidence_json": []
+    },
+    {
+      "story": "1.3",
+      "title": "按时段和显存查卡",
+      "sprint": "冲刺 1",
+      "status": "done",
+      "actual_start": "2026/11/16 22:00:23",
+      "actual_finish": "2026/11/16 22:24:39",
+      "original_plan_start": null,
+      "original_plan_finish": null,
+      "original_plan_dates_status": "未记录",
+      "completion_time_basis": "历史迭代计划逐故事实际时间；未在当前故事正文找到同一精确时间，未补造独立时间证明",
+      "finish_time_present_in_story": false,
+      "story_file": "_bmad-output/implementation-artifacts/spec-1-3-device-search.md",
+      "story_sha256": "6856c2fc4fcb35e506d2a64cd5c806607931fa5c5248545bd5b8bd2766a91173",
+      "existing_linked_files": [
+        "docs/api-contract.md"
+      ],
+      "story_evidence_json": []
+    },
+    {
+      "story": "1.4",
+      "title": "查看冲突和交接风险",
+      "sprint": "冲刺 1",
+      "status": "done",
+      "actual_start": "2026/11/16 22:27:44",
+      "actual_finish": "2026/11/17 08:30:38",
+      "original_plan_start": null,
+      "original_plan_finish": null,
+      "original_plan_dates_status": "未记录",
+      "completion_time_basis": "历史迭代计划逐故事实际时间；未在当前故事正文找到同一精确时间，未补造独立时间证明",
+      "finish_time_present_in_story": false,
+      "story_file": "_bmad-output/implementation-artifacts/spec-1-4-device-search-risks.md",
+      "story_sha256": "4e9196e8982c7b9ec61e6c2209c4bacca163bfd1b4e91b5e1549bd84f8ccb047",
+      "existing_linked_files": [
+        "_bmad-output/implementation-artifacts/evidence/1-4-nfr-003.json",
+        "docs/api-contract.md"
+      ],
+      "story_evidence_json": [
+        {
+          "path": "_bmad-output/implementation-artifacts/evidence/1-4-nfr-003.json",
+          "sha256": "2a1c40b7b117058fae3f66aee6b459b6137f086b10279409fefe773975e45fbc",
+          "top_level_status": null
+        }
+      ]
+    },
+    {
+      "story": "2.1",
+      "title": "从查卡结果发起用卡申请",
+      "sprint": "冲刺 1",
+      "status": "done",
+      "actual_start": "2026/11/17 08:38:23",
+      "actual_finish": "2026/11/17 09:05:43",
+      "original_plan_start": null,
+      "original_plan_finish": null,
+      "original_plan_dates_status": "未记录",
+      "completion_time_basis": "历史迭代计划逐故事实际时间；未在当前故事正文找到同一精确时间，未补造独立时间证明",
+      "finish_time_present_in_story": false,
+      "story_file": "_bmad-output/implementation-artifacts/spec-2-1-application-handoff.md",
+      "story_sha256": "63250b60767631df99a99e541189de6cfdc854b3b990ebd1b6121729ac823123",
+      "existing_linked_files": [
+        "docs/api-contract.md"
+      ],
+      "story_evidence_json": []
+    },
+    {
+      "story": "2.10",
+      "title": "查询原请求与重试",
+      "sprint": "冲刺 1",
+      "status": "done",
+      "actual_start": "2026/11/18 16:10:56",
+      "actual_finish": "2026/11/18 17:54:45",
+      "original_plan_start": null,
+      "original_plan_finish": null,
+      "original_plan_dates_status": "未记录",
+      "completion_time_basis": "故事原文及历史迭代计划",
+      "finish_time_present_in_story": true,
+      "story_file": "_bmad-output/implementation-artifacts/spec-2-10-request-recovery.md",
+      "story_sha256": "0ace96dbe451ea72bb2a9342adf613fda5aeaa78808c1f54d927c3d1e92be872",
+      "existing_linked_files": [
+        "_bmad-output/implementation-artifacts/evidence/2-10/acceptance.json",
+        "_bmad-output/implementation-artifacts/evidence/2-10/final-review-backend.log",
+        "_bmad-output/implementation-artifacts/evidence/2-10/final-review-browser-full.log",
+        "_bmad-output/implementation-artifacts/evidence/2-10/final-review-build.log",
+        "_bmad-output/implementation-artifacts/evidence/2-10/final-review-process/process-timeline.json",
+        "_bmad-output/implementation-artifacts/evidence/2-10/final-review-validation.log",
+        "_bmad-output/implementation-artifacts/evidence/2-10/final-verification.json",
+        "_bmad-output/implementation-artifacts/evidence/2-10/independent-retry-probe.json",
+        "_bmad-output/implementation-artifacts/evidence/2-10/independent-review.json",
+        "_bmad-output/implementation-artifacts/evidence/2-10/review-backend-focused.log",
+        "_bmad-output/implementation-artifacts/evidence/2-10/review-browser-focused.log",
+        "_bmad-output/implementation-artifacts/evidence/2-10/review-browser-noform.log",
+        "_bmad-output/implementation-artifacts/evidence/2-10/review-frontier.log",
+        "_bmad-output/implementation-artifacts/evidence/2-10/review-original-browser3.log",
+        "_bmad-output/implementation-artifacts/evidence/2-10/review-process.log",
+        "_bmad-output/implementation-artifacts/evidence/2-10/review-process/process-timeline.json",
+        "_bmad-output/implementation-artifacts/evidence/2-10/root-final-backend.log",
+        "_bmad-output/implementation-artifacts/evidence/2-10/root-final-browser75.log",
+        "_bmad-output/implementation-artifacts/evidence/2-10/root-final-concurrent/test_two_independent_scanner_processes_recover_one_orphan_once.json",
+        "_bmad-output/implementation-artifacts/evidence/2-10/root-final-django-check.log",
+        "_bmad-output/implementation-artifacts/evidence/2-10/root-final-migration-check.log",
+        "_bmad-output/implementation-artifacts/readiness-2-10.md"
+      ],
+      "story_evidence_json": [
+        {
+          "path": "_bmad-output/implementation-artifacts/evidence/2-10/acceptance.json",
+          "sha256": "e2c617e4f859922e3530c383717429b4395ed3c3d6e13ed35e68b42553998e8a",
+          "top_level_status": "done"
+        },
+        {
+          "path": "_bmad-output/implementation-artifacts/evidence/2-10/final-verification.json",
+          "sha256": "ad31128625c49b7f57057c1064020b0d707f1880c19d7fa3238f6d627ee54bdb",
+          "top_level_status": "review"
+        },
+        {
+          "path": "_bmad-output/implementation-artifacts/evidence/2-10/independent-retry-probe.json",
+          "sha256": "20bbd60ed9e8cda33da8b1d523b92d9d34ce5cdde1861a509c874707719b2df3",
+          "top_level_status": null
+        },
+        {
+          "path": "_bmad-output/implementation-artifacts/evidence/2-10/independent-review.json",
+          "sha256": "dd4b772d84eb321f3cb4a0409e5d1c67925c6e40856f4e5d236bafd4a788f06e",
+          "top_level_status": "complete"
+        },
+        {
+          "path": "_bmad-output/implementation-artifacts/evidence/2-10/final-review-process/process-timeline.json",
+          "sha256": "d20436582917e329535d7c050ed6782354db655390846cc846f173908a838a47",
+          "top_level_status": null
+        },
+        {
+          "path": "_bmad-output/implementation-artifacts/evidence/2-10/review-process/process-timeline.json",
+          "sha256": "5420e9997b1b55e25b64b679ca918bc934e0f1639c8b724b85264fe7b6ea4b9c",
+          "top_level_status": null
+        },
+        {
+          "path": "_bmad-output/implementation-artifacts/evidence/2-10/root-final-concurrent/test_two_independent_scanner_processes_recover_one_orphan_once.json",
+          "sha256": "eef84630ab98cb37299622d4f0f049ba5c005e168911832ebd9233f45cd14bc3",
+          "top_level_status": null
+        }
+      ]
+    },
+    {
+      "story": "2.2",
+      "title": "提交并确认提前预约",
+      "sprint": "冲刺 1",
+      "status": "done",
+      "actual_start": "2026/11/17 09:09:51",
+      "actual_finish": "2026/11/17 09:50:54",
+      "original_plan_start": null,
+      "original_plan_finish": null,
+      "original_plan_dates_status": "未记录",
+      "completion_time_basis": "历史迭代计划逐故事实际时间；未在当前故事正文找到同一精确时间，未补造独立时间证明",
+      "finish_time_present_in_story": false,
+      "story_file": "_bmad-output/implementation-artifacts/spec-2-2-confirm-scheduled-reservation.md",
+      "story_sha256": "685afdfa89b88362441643d0ab336b2362ec0b319f06c24eb9d415af6e6a8f45",
+      "existing_linked_files": [
+        "_bmad-output/implementation-artifacts/evidence/2-2-concurrency.json",
+        "docs/api-contract.md"
+      ],
+      "story_evidence_json": [
+        {
+          "path": "_bmad-output/implementation-artifacts/evidence/2-2-concurrency.json",
+          "sha256": "290507c3b008c670f8c3dfd3baa7e1cd9a7185380b97f2e631cc6918de8cb27f",
+          "top_level_status": null
+        }
+      ]
+    },
+    {
+      "story": "2.3",
+      "title": "申请立即使用 GPU",
+      "sprint": "冲刺 1",
+      "status": "done",
+      "actual_start": "2026/11/17 09:59:50",
+      "actual_finish": "2026/11/17 10:42:18",
+      "original_plan_start": null,
+      "original_plan_finish": null,
+      "original_plan_dates_status": "未记录",
+      "completion_time_basis": "历史迭代计划逐故事实际时间；未在当前故事正文找到同一精确时间，未补造独立时间证明",
+      "finish_time_present_in_story": false,
+      "story_file": "_bmad-output/implementation-artifacts/spec-2-3-start-immediate-use.md",
+      "story_sha256": "c48edeed5eb5747cd3c8233c5a7e54afc05d8caafec0b1eb5878448cc4af30aa",
+      "existing_linked_files": [
+        "_bmad-output/planning-artifacts/epics.md"
+      ],
+      "story_evidence_json": []
+    },
+    {
+      "story": "2.4",
+      "title": "修改预约与换卡",
+      "sprint": "冲刺 2",
+      "status": "done",
+      "actual_start": "2026/11/17 10:53:00",
+      "actual_finish": "2026/11/17 14:22:33",
+      "original_plan_start": null,
+      "original_plan_finish": null,
+      "original_plan_dates_status": "未记录",
+      "completion_time_basis": "历史迭代计划逐故事实际时间；未在当前故事正文找到同一精确时间，未补造独立时间证明",
+      "finish_time_present_in_story": false,
+      "story_file": "_bmad-output/implementation-artifacts/spec-2-4-change-reservation.md",
+      "story_sha256": "543800386d9185a825a46105604e0c9cf9ec6289bc101ad506a19e36b4d40d46",
+      "existing_linked_files": [
+        "_bmad-output/implementation-artifacts/evidence/2-4-concurrency.json",
+        "_bmad-output/implementation-artifacts/evidence/2-4-independent-review.json"
+      ],
+      "story_evidence_json": [
+        {
+          "path": "_bmad-output/implementation-artifacts/evidence/2-4-concurrency.json",
+          "sha256": "9854d92333946f5b6ddd574b8d1e27226f9031f666bf3cad0b0e68a30af1d2e6",
+          "top_level_status": null
+        },
+        {
+          "path": "_bmad-output/implementation-artifacts/evidence/2-4-independent-review.json",
+          "sha256": "a2477a7be10173b65858234dd7fe2a96fea357c6d92783e9ce11bdc865a07ac0",
+          "top_level_status": null
+        }
+      ]
+    },
+    {
+      "story": "2.5",
+      "title": "取消预约",
+      "sprint": "冲刺 1",
+      "status": "done",
+      "actual_start": "2026/11/17 14:29:21",
+      "actual_finish": "2026/11/17 15:43:38",
+      "original_plan_start": null,
+      "original_plan_finish": null,
+      "original_plan_dates_status": "未记录",
+      "completion_time_basis": "历史迭代计划逐故事实际时间；未在当前故事正文找到同一精确时间，未补造独立时间证明",
+      "finish_time_present_in_story": false,
+      "story_file": "_bmad-output/implementation-artifacts/spec-2-5-cancel-reservation.md",
+      "story_sha256": "380952d7d5cc351a947f8c67773c72e7061f12cdaa27c3024d36205be21daa05",
+      "existing_linked_files": [
+        "_bmad-output/implementation-artifacts/evidence/2-5-http-concurrency.json",
+        "_bmad-output/implementation-artifacts/evidence/2-5-independent-review.json"
+      ],
+      "story_evidence_json": [
+        {
+          "path": "_bmad-output/implementation-artifacts/evidence/2-5-http-concurrency.json",
+          "sha256": "8b97a21661aeed12712803614d8eaafba5999b6afac4455d5f8e7628aa5848e3",
+          "top_level_status": null
+        },
+        {
+          "path": "_bmad-output/implementation-artifacts/evidence/2-5-independent-review.json",
+          "sha256": "36d7badd0b88a9145ebae6b968120c137f36656cc5dcaffbac3bc76ffdf036aa",
+          "top_level_status": null
+        }
+      ]
+    },
+    {
+      "story": "2.6",
+      "title": "登记开始与宽限期",
+      "sprint": "冲刺 1",
+      "status": "done",
+      "actual_start": "2026/11/17 15:57:26",
+      "actual_finish": "2026/11/17 22:10:10",
+      "original_plan_start": null,
+      "original_plan_finish": null,
+      "original_plan_dates_status": "未记录",
+      "completion_time_basis": "故事原文及历史迭代计划",
+      "finish_time_present_in_story": true,
+      "story_file": "_bmad-output/implementation-artifacts/spec-2-6-register-start.md",
+      "story_sha256": "16ed6e718968dd54e756f89c55c77678116b35624426cad49fbbfde78c0b8f0f",
+      "existing_linked_files": [
+        "_bmad-output/implementation-artifacts/evidence/2-6-closure.json",
+        "_bmad-output/implementation-artifacts/evidence/2-6-http-and-scanner.json",
+        "_bmad-output/implementation-artifacts/evidence/2-6-independent-rereview.json",
+        "_bmad-output/implementation-artifacts/evidence/2-6-independent-review.json",
+        "_bmad-output/implementation-artifacts/evidence/2-6-rereview-fixes.json",
+        "_bmad-output/implementation-artifacts/evidence/2-6-review-fixes.json",
+        "_bmad-output/planning-artifacts/epics.md"
+      ],
+      "story_evidence_json": [
+        {
+          "path": "_bmad-output/implementation-artifacts/evidence/2-6-closure.json",
+          "sha256": "e10a289a7ea8376f35dd3ea9f954b2e36dcda9fc9f24cd477ece1e34b9b333f6",
+          "top_level_status": null
+        },
+        {
+          "path": "_bmad-output/implementation-artifacts/evidence/2-6-http-and-scanner.json",
+          "sha256": "f784f692110ca0c88b4605d749e645e2d6fa6b70331af8b33d64dd7ad3ffbd4f",
+          "top_level_status": null
+        },
+        {
+          "path": "_bmad-output/implementation-artifacts/evidence/2-6-independent-rereview.json",
+          "sha256": "e10ad26f2f6550effc51da80674deea0bc8dbb67590d8186f34740d21ed76963",
+          "top_level_status": null
+        },
+        {
+          "path": "_bmad-output/implementation-artifacts/evidence/2-6-independent-review.json",
+          "sha256": "412cddbc235db62436f0e3114f13b9ae80fe4c1036a77d8a38f2904a9f242c52",
+          "top_level_status": null
+        },
+        {
+          "path": "_bmad-output/implementation-artifacts/evidence/2-6-rereview-fixes.json",
+          "sha256": "248a3efbc0241901b8bf61dca7ce15e4318bbc0e9ea9b8e072efa5574574ad14",
+          "top_level_status": null
+        },
+        {
+          "path": "_bmad-output/implementation-artifacts/evidence/2-6-review-fixes.json",
+          "sha256": "ae0f912621f7a70ed927cbc99efa8dfb934a6ecb3ac2f2f994a34d7c62e103c3",
+          "top_level_status": null
+        }
+      ]
+    },
+    {
+      "story": "2.7",
+      "title": "更新预计结束与登记释放",
+      "sprint": "冲刺 1",
+      "status": "done",
+      "actual_start": "2026/11/17 22:11:09",
+      "actual_finish": "2026/11/18 10:33:32",
+      "original_plan_start": null,
+      "original_plan_finish": null,
+      "original_plan_dates_status": "未记录",
+      "completion_time_basis": "故事原文及历史迭代计划",
+      "finish_time_present_in_story": true,
+      "story_file": "_bmad-output/implementation-artifacts/spec-2-7-estimate-and-release.md",
+      "story_sha256": "f0c434494689d6d5873e1b9fbac2a175feaf6d8a97020713216aaa268ff54e38",
+      "existing_linked_files": [
+        "_bmad-output/implementation-artifacts/evidence/2-7-independent-review.json",
+        "_bmad-output/implementation-artifacts/evidence/2-7-independent-review.log",
+        "_bmad-output/implementation-artifacts/evidence/2-7-usage.json"
+      ],
+      "story_evidence_json": [
+        {
+          "path": "_bmad-output/implementation-artifacts/evidence/2-7-independent-review.json",
+          "sha256": "345b7537ee94fc4ff806922521f72f4ed7f71bc6a9adf2fcf71f8fd93a50f21b",
+          "top_level_status": null
+        },
+        {
+          "path": "_bmad-output/implementation-artifacts/evidence/2-7-usage.json",
+          "sha256": "32d72b6ed4d051fcf9ccbcefef3d1b81b7997cd5fce739edd59b8a43a00a9ca7",
+          "top_level_status": null
+        }
+      ]
+    },
+    {
+      "story": "2.8",
+      "title": "申请续用",
+      "sprint": "冲刺 2",
+      "status": "done",
+      "actual_start": "2026/11/18 10:34:14",
+      "actual_finish": "2026/11/18 11:55:00",
+      "original_plan_start": null,
+      "original_plan_finish": null,
+      "original_plan_dates_status": "未记录",
+      "completion_time_basis": "故事原文及历史迭代计划",
+      "finish_time_present_in_story": true,
+      "story_file": "_bmad-output/implementation-artifacts/spec-2-8-extend-use.md",
+      "story_sha256": "7f3a9646fdab1522df995fa41d7f24858426b3669625b6ed646626a5d6bf6c01",
+      "existing_linked_files": [
+        "_bmad-output/implementation-artifacts/evidence/2-8-independent-review.json",
+        "_bmad-output/implementation-artifacts/evidence/2-8-independent-review.log",
+        "_bmad-output/implementation-artifacts/evidence/2-8/final-verification.json",
+        "_bmad-output/implementation-artifacts/evidence/2-8/implementation.json"
+      ],
+      "story_evidence_json": [
+        {
+          "path": "_bmad-output/implementation-artifacts/evidence/2-8-independent-review.json",
+          "sha256": "a2ee009f2a0ccda0f912d4ceb19a34914e4051866df699891bff6f81dfbcd40f",
+          "top_level_status": null
+        },
+        {
+          "path": "_bmad-output/implementation-artifacts/evidence/2-8/final-verification.json",
+          "sha256": "fad6de37d983b866abc43495ba1e6ce03701c885cb398926cde9149926289bbc",
+          "top_level_status": null
+        },
+        {
+          "path": "_bmad-output/implementation-artifacts/evidence/2-8/implementation.json",
+          "sha256": "056ffde33b562d6b8629f84d0ebcdb83846fbf2f3dd2e3091efe11436062f156",
+          "top_level_status": "review"
+        }
+      ]
+    },
+    {
+      "story": "2.9",
+      "title": "到期未释放与提醒",
+      "sprint": "冲刺 2",
+      "status": "done",
+      "actual_start": "2026/11/18 15:17:49",
+      "actual_finish": "2026/11/18 15:58:51",
+      "original_plan_start": null,
+      "original_plan_finish": null,
+      "original_plan_dates_status": "未记录",
+      "completion_time_basis": "故事原文及历史迭代计划",
+      "finish_time_present_in_story": true,
+      "story_file": "_bmad-output/implementation-artifacts/spec-2-9-overdue-reminders.md",
+      "story_sha256": "5f8d13639563795c6d07c28477e0b5a81919c46781fc281f6a588dc8205c0fea",
+      "existing_linked_files": [
+        "_bmad-output/implementation-artifacts/evidence/2-9/acceptance.json",
+        "_bmad-output/implementation-artifacts/evidence/2-9/browser-reviewed.log",
+        "_bmad-output/implementation-artifacts/evidence/2-9/final-verification.json",
+        "_bmad-output/implementation-artifacts/evidence/2-9/full-reviewed.log",
+        "_bmad-output/implementation-artifacts/evidence/2-9/notification-review-fixes-browser.log",
+        "_bmad-output/implementation-artifacts/integration-4-4.md"
+      ],
+      "story_evidence_json": [
+        {
+          "path": "_bmad-output/implementation-artifacts/evidence/2-9/acceptance.json",
+          "sha256": "4a31124e9cd2ab9cbd88e4b94026fc8441df030e12916fece61ce740aa193493",
+          "top_level_status": "done"
+        },
+        {
+          "path": "_bmad-output/implementation-artifacts/evidence/2-9/final-verification.json",
+          "sha256": "a7ae3b731ad922ca3ef709ea4ade5492b545e0d8932e17775d6d41353c9ca5e9",
+          "top_level_status": "review"
+        }
+      ]
+    },
+    {
+      "story": "3.1",
+      "title": "主动入队与名额校验",
+      "sprint": "冲刺 1",
+      "status": "done",
+      "actual_start": "2026/11/18 18:09:31",
+      "actual_finish": "2026/11/18 19:30:29",
+      "original_plan_start": null,
+      "original_plan_finish": null,
+      "original_plan_dates_status": "未记录",
+      "completion_time_basis": "故事原文及历史迭代计划",
+      "finish_time_present_in_story": true,
+      "story_file": "_bmad-output/implementation-artifacts/spec-3-1-join-waiting.md",
+      "story_sha256": "b1ec19f9a10740c18978aa5b2bb92498611c306e0481f5bebcde37d1d7905b57",
+      "existing_linked_files": [
+        "_bmad-output/implementation-artifacts/evidence/3-1/final-review-fix/README.md",
+        "_bmad-output/implementation-artifacts/evidence/3-1/final-review-fix/backend-final.log",
+        "_bmad-output/implementation-artifacts/evidence/3-1/final-review-fix/browser-final.log",
+        "_bmad-output/implementation-artifacts/evidence/3-1/final-verification.json",
+        "_bmad-output/implementation-artifacts/evidence/3-1/implementation-verification.md",
+        "_bmad-output/implementation-artifacts/evidence/3-1/review-fix/README.md",
+        "_bmad-output/implementation-artifacts/evidence/3-1/root-final-build.log",
+        "_bmad-output/implementation-artifacts/evidence/3-1/root-final-check.log",
+        "_bmad-output/implementation-artifacts/evidence/3-1/root-final-migrations.log",
+        "_bmad-output/implementation-artifacts/evidence/3-1/root-full-final.log",
+        "_bmad-output/implementation-artifacts/evidence/3-1/root-legacy75-final.log",
+        "_bmad-output/implementation-artifacts/evidence/3-1/root-nfr002.json",
+        "_bmad-output/implementation-artifacts/evidence/3-1/root-recovery25-final.log",
+        "_bmad-output/implementation-artifacts/integration-3-2-3-3.md"
+      ],
+      "story_evidence_json": [
+        {
+          "path": "_bmad-output/implementation-artifacts/evidence/3-1/final-verification.json",
+          "sha256": "6abd06d23a1f50ac0ced3e448c0c048c4f8f4ad94b755430747efbda6a904cd7",
+          "top_level_status": "review"
+        },
+        {
+          "path": "_bmad-output/implementation-artifacts/evidence/3-1/root-nfr002.json",
+          "sha256": "0f178f877461b35569a551aee39b6c2983dff1a4dedcc586fce5ec39433390d1",
+          "top_level_status": null
+        },
+        {
+          "path": "_bmad-output/implementation-artifacts/evidence/3-1/final-review-fix/changed-source-sha256.json",
+          "sha256": "dacf46582601c340887338f6977e0fa76d66953072dcda2a3d77814075a82660",
+          "top_level_status": null
+        },
+        {
+          "path": "_bmad-output/implementation-artifacts/evidence/3-1/review-fix/changed-source-sha256.json",
+          "sha256": "fd9b766c94ff45a289edd936a7fa1d4b1d6830bfa7a320cbf35a84a2f78bfbac",
+          "top_level_status": null
+        }
+      ]
+    },
+    {
+      "story": "3.2",
+      "title": "按可交接空档匹配",
+      "sprint": "冲刺 1",
+      "status": "done",
+      "actual_start": "2026/11/19 00:19:21",
+      "actual_finish": "2026/11/19 01:02:40",
+      "original_plan_start": null,
+      "original_plan_finish": null,
+      "original_plan_dates_status": "未记录",
+      "completion_time_basis": "故事原文及历史迭代计划",
+      "finish_time_present_in_story": true,
+      "story_file": "_bmad-output/implementation-artifacts/spec-3-2-gap-matching.md",
+      "story_sha256": "b86367be19d43efc6b392b8b49fdffc28adee474cc99093e573c164950fff8b2",
+      "existing_linked_files": [
+        "_bmad-output/implementation-artifacts/evidence/3-2/ac-mapping.md",
+        "_bmad-output/implementation-artifacts/evidence/3-2/final-verification.json",
+        "_bmad-output/implementation-artifacts/evidence/3-2/matching-duration-policy-test.log",
+        "_bmad-output/implementation-artifacts/evidence/3-2/root-full-final.log",
+        "_bmad-output/implementation-artifacts/evidence/3-2/root-legacy75-final.log",
+        "_bmad-output/implementation-artifacts/evidence/3-2/root-matching-browser-final.log",
+        "_bmad-output/implementation-artifacts/evidence/3-2/root-recovery25-final.log",
+        "_bmad-output/implementation-artifacts/evidence/3-2/root-waiting27-final.log"
+      ],
+      "story_evidence_json": [
+        {
+          "path": "_bmad-output/implementation-artifacts/evidence/3-2/final-verification.json",
+          "sha256": "e40fae5ed2ed0d454193e40283c7e8d5a162a2feb2d58e12b65101606ceaf1d5",
+          "top_level_status": "review"
+        }
+      ]
+    },
+    {
+      "story": "3.3",
+      "title": "生成预留与站内领取通知",
+      "sprint": "冲刺 1",
+      "status": "done",
+      "actual_start": "2026/11/19 01:12:17",
+      "actual_finish": "2026/11/19 02:23:06",
+      "original_plan_start": null,
+      "original_plan_finish": null,
+      "original_plan_dates_status": "未记录",
+      "completion_time_basis": "故事原文及历史迭代计划",
+      "finish_time_present_in_story": true,
+      "story_file": "_bmad-output/implementation-artifacts/spec-3-3-claim-publication.md",
+      "story_sha256": "bb440843290376810f42a696a0c42d2a1f4fbb1e427f638aaa8ed9ebd4d8b063",
+      "existing_linked_files": [
+        "_bmad-output/implementation-artifacts/evidence/3-3/INDEX.md",
+        "_bmad-output/implementation-artifacts/evidence/3-3/ac-mapping.md",
+        "_bmad-output/implementation-artifacts/evidence/3-3/final-verification.json",
+        "_bmad-output/implementation-artifacts/integration-3-2-3-3.md"
+      ],
+      "story_evidence_json": [
+        {
+          "path": "_bmad-output/implementation-artifacts/evidence/3-3/checksums.json",
+          "sha256": "cd7ccaf26f05250f4e2f274c27e64a57cd61656534601badb47c5720b2c7c222",
+          "top_level_status": null
+        },
+        {
+          "path": "_bmad-output/implementation-artifacts/evidence/3-3/final-verification.json",
+          "sha256": "03f223f4d15c4dc83a0483b21131cdc95485ca2c07082235154a7f88cbc3b7bc",
+          "top_level_status": "review"
+        },
+        {
+          "path": "_bmad-output/implementation-artifacts/evidence/3-3/independent-review.json",
+          "sha256": "be164dabd7198037a6437d4d233ecb24c16fb0ff5b3ef171d86514470a227c48",
+          "top_level_status": null
+        },
+        {
+          "path": "_bmad-output/implementation-artifacts/evidence/3-3/source-manifest.json",
+          "sha256": "46d81e2f487b98735095fb01dfcf9a0bcfb77167bce301f2a2bc8af691c2290e",
+          "top_level_status": null
+        },
+        {
+          "path": "_bmad-output/implementation-artifacts/evidence/3-3/config-probe-4c52860e1ff2/result.json",
+          "sha256": "8c7ba9971ee37034ad8efeb2bb4ae756007628ad2e676a30fabdc0b2e1d8f796",
+          "top_level_status": "PASS"
+        },
+        {
+          "path": "_bmad-output/implementation-artifacts/evidence/3-3/root-reviewed-claimbrowser/test_daemon_retry_with_old_two_second_snapshot_in_flight_completes_dom_under_five_seconds.json",
+          "sha256": "263011c5289883d413c546c44191995fade9d95977fc49cac310c97fe67a80cd",
+          "top_level_status": null
+        }
+      ]
+    },
+    {
+      "story": "3.4",
+      "title": "领取复检与登记开始",
+      "sprint": "冲刺 1",
+      "status": "done",
+      "actual_start": "2026/11/19 13:23:55",
+      "actual_finish": "2026/11/19 14:49:41",
+      "original_plan_start": null,
+      "original_plan_finish": null,
+      "original_plan_dates_status": "未记录",
+      "completion_time_basis": "故事原文及历史迭代计划",
+      "finish_time_present_in_story": true,
+      "story_file": "_bmad-output/implementation-artifacts/spec-3-4-claim-confirmation.md",
+      "story_sha256": "6e2eb123565fa1a1c1df6f95ded07d2b061c8042a7a3bb82339ad7c32f3549de",
+      "existing_linked_files": [
+        "_bmad-output/implementation-artifacts/evidence/3-4/INDEX.md",
+        "_bmad-output/implementation-artifacts/evidence/3-4/ac-mapping.md",
+        "_bmad-output/implementation-artifacts/evidence/3-4/final-verification.json",
+        "_bmad-output/implementation-artifacts/evidence/3-4/independent-review.json"
+      ],
+      "story_evidence_json": [
+        {
+          "path": "_bmad-output/implementation-artifacts/evidence/3-4/checksums.json",
+          "sha256": "ad46bafe1320f242391a4831120e010d6407a7f6b4d84b9ef5b08b1835a3fdf1",
+          "top_level_status": null
+        },
+        {
+          "path": "_bmad-output/implementation-artifacts/evidence/3-4/final-verification.json",
+          "sha256": "8e2b11220bf71dc7fcbec51d52845fa2d5fbec8096924cd5e1fdf0095c1af0ca",
+          "top_level_status": "review"
+        },
+        {
+          "path": "_bmad-output/implementation-artifacts/evidence/3-4/independent-review.json",
+          "sha256": "2cc34f4f7bc5ce209a9a0b7613aa860a4c7b001391f580dd3a629f300da39871",
+          "top_level_status": "专项、限定复核及最终整体回归通过"
+        },
+        {
+          "path": "_bmad-output/implementation-artifacts/evidence/3-4/legacy-migration-probe.json",
+          "sha256": "7cc47c39614422d9740b991d207a9e748573af72c559f4bfba5534944b5da8ef",
+          "top_level_status": "PASS"
+        },
+        {
+          "path": "_bmad-output/implementation-artifacts/evidence/3-4/previous-evidence-integrity.json",
+          "sha256": "2f7fb10ed9601e742bb0da9bf599b6b4da6c5a3dd072f1d9841e35c21c63c9d5",
+          "top_level_status": "PASS"
+        },
+        {
+          "path": "_bmad-output/implementation-artifacts/evidence/3-4/reviewed-build-manifest.json",
+          "sha256": "7d7563dd19d86b5f7c1c90f3781bc02c75ea6a1deb862bf1f2293304eb08a05b",
+          "top_level_status": null
+        },
+        {
+          "path": "_bmad-output/implementation-artifacts/evidence/3-4/reviewed-source-manifest.json",
+          "sha256": "7e22031a6cee71203892cdae076480e1d4d19b07dc10385e7b522ed30766307e",
+          "top_level_status": null
+        },
+        {
+          "path": "_bmad-output/implementation-artifacts/evidence/3-4/root-final-browser128.json",
+          "sha256": "4dc21a91d4437b334e5046e8680b826e2e69a9aeb4943c9f1a557cd87d95d946",
+          "top_level_status": "PASS"
+        },
+        {
+          "path": "_bmad-output/implementation-artifacts/evidence/3-4/root-postgres-cleanup.json",
+          "sha256": "a3e8c87ae838dd4b157e0f4bfc4a569e4302d28c27de48722ebcef0b6726a43f",
+          "top_level_status": "PASS"
+        },
+        {
+          "path": "_bmad-output/implementation-artifacts/evidence/3-4/root-final-claimbrowser-v2/test_daemon_retry_with_old_two_second_snapshot_in_flight_completes_dom_under_five_seconds.json",
+          "sha256": "363193c03691c2a2c0f56e28b07dae69884323f6170d89a3310f98bdbbb591e5",
+          "top_level_status": null
+        },
+        {
+          "path": "_bmad-output/implementation-artifacts/evidence/3-4/root-final-claims/test_cons02_forty_five_independent_connection_confirm_orders.json",
+          "sha256": "4b89bbb550b3770c5274b06c8bb69b9f8dc11d630aa2ca537dccc9d65d81fa97",
+          "top_level_status": null
+        },
+        {
+          "path": "_bmad-output/implementation-artifacts/evidence/3-4/root-search-load/browser-load.json",
+          "sha256": "79cdb3cab83393b1e4f052225226e74336c65e95492944f9eefdb276326f2da6",
+          "top_level_status": null
+        }
+      ]
+    },
+    {
+      "story": "3.5",
+      "title": "取消等待与超时处理",
+      "sprint": "冲刺 2",
+      "status": "done",
+      "actual_start": "2026/11/19 17:56:49",
+      "actual_finish": "2026/11/19 19:34:45",
+      "original_plan_start": null,
+      "original_plan_finish": null,
+      "original_plan_dates_status": "未记录",
+      "completion_time_basis": "故事原文及历史迭代计划",
+      "finish_time_present_in_story": true,
+      "story_file": "_bmad-output/implementation-artifacts/spec-3-5-cancel-wait-and-timeouts.md",
+      "story_sha256": "c4290c8cfe007ed9ab33cd71361d7957c0bab7a53cc046c72c485e1c94920d8f",
+      "existing_linked_files": [
+        "_bmad-output/implementation-artifacts/evidence/3-5/ac-mapping.md",
+        "_bmad-output/implementation-artifacts/evidence/3-5/checksums.json",
+        "_bmad-output/implementation-artifacts/evidence/3-5/final-verification.json",
+        "_bmad-output/implementation-artifacts/evidence/3-5/reviewed-build.zip",
+        "_bmad-output/implementation-artifacts/evidence/3-5/reviewed-source.zip",
+        "_bmad-output/implementation-artifacts/evidence/3-5/root-approved-extension-chain.json",
+        "_bmad-output/implementation-artifacts/evidence/3-5/root-approved-nfr003/browser-load.json",
+        "_bmad-output/implementation-artifacts/evidence/3-5/root-approved-scanner/scanner-process-result.json",
+        "_bmad-output/implementation-artifacts/evidence/3-5/root-confirmed-backend.log",
+        "_bmad-output/implementation-artifacts/evidence/3-5/root-confirmed-cancellations/test_cons02_real_http_forty_five_rounds_observe_independent_pg_lock_wait.json"
+      ],
+      "story_evidence_json": [
+        {
+          "path": "_bmad-output/implementation-artifacts/evidence/3-5/checksums.json",
+          "sha256": "173313ff1e933b9912d8efd8d0e8af7a8355cf4b07208a18cebadc76d45da752",
+          "top_level_status": null
+        },
+        {
+          "path": "_bmad-output/implementation-artifacts/evidence/3-5/final-verification.json",
+          "sha256": "2ab58c16653a7134d779b1d6fdf2186381b14baf888cfd9521458498a86a66ce",
+          "top_level_status": "PASS"
+        },
+        {
+          "path": "_bmad-output/implementation-artifacts/evidence/3-5/root-approved-extension-chain.json",
+          "sha256": "f0e32d8755a52910f3f6ac5dbd7c0a69a3c7bb2d7b50a7d7b70fc127c8d41a4f",
+          "top_level_status": "PASS"
+        },
+        {
+          "path": "_bmad-output/implementation-artifacts/evidence/3-5/root-approved-browser-publication/test_daemon_retry_with_old_two_second_snapshot_in_flight_completes_dom_under_five_seconds.json",
+          "sha256": "a10a5c9a010bf74f4852d62dec3655672f7c6f090da4d859e9ce2f3ef38466c6",
+          "top_level_status": null
+        },
+        {
+          "path": "_bmad-output/implementation-artifacts/evidence/3-5/root-approved-browser-publication/test_damaged_detail_and_late_old_identity_response_never_restore_claim.json",
+          "sha256": "a22d47260c5a69c03820ed41f5489b17c4400f9258d227a57ffad44874104a26",
+          "top_level_status": null
+        },
+        {
+          "path": "_bmad-output/implementation-artifacts/evidence/3-5/root-approved-browser-publication/test_double_click_slow_detail_dispatches_one_read.json",
+          "sha256": "449a58446bbf64f0c6daec7f83727c7d2994d91ede1a5aceec25427cde672536",
+          "top_level_status": null
+        },
+        {
+          "path": "_bmad-output/implementation-artifacts/evidence/3-5/root-approved-browser-publication/test_open_detail_crosses_deadline_with_all_followup_list_responses_held.json",
+          "sha256": "a5bd2d5212ecbc18b1aa889f46899ecdc76ba6a4e368b6741f6f856b19c68e6a",
+          "top_level_status": null
+        },
+        {
+          "path": "_bmad-output/implementation-artifacts/evidence/3-5/root-approved-browser-publication/test_same_account_identity_recheck_requires_fresh_successful_list.json",
+          "sha256": "a7e3a958714d14a37dcb2e739691c71d4d9cc6aa0db9879f6b9c1396e6f056e7",
+          "top_level_status": null
+        },
+        {
+          "path": "_bmad-output/implementation-artifacts/evidence/3-5/root-approved-browser-publication/test_two_second_old_detail_response_near_expiry_cannot_show_window_inside.json",
+          "sha256": "f5cda712ea7c0c0a2410421d52bf43367c08c5a70a5ad1961a40acc2a56d27c6",
+          "top_level_status": null
+        },
+        {
+          "path": "_bmad-output/implementation-artifacts/evidence/3-5/root-approved-nfr003/browser-load.json",
+          "sha256": "1a2bd678b4d9fdcb1e2040c81ff1101d70dc689e5545f4123f8facc275d894b1",
+          "top_level_status": null
+        },
+        {
+          "path": "_bmad-output/implementation-artifacts/evidence/3-5/root-approved-scanner/scanner-process-result.json",
+          "sha256": "5b148224d6e73fdfd9d517b340d185bcdee0b4b85af184116f66324fe621f5b4",
+          "top_level_status": "PASS"
+        },
+        {
+          "path": "_bmad-output/implementation-artifacts/evidence/3-5/root-confirmed-cancellations/test_cons02_real_http_forty_five_rounds_observe_independent_pg_lock_wait.json",
+          "sha256": "6d508147bd1aea8005cdc003855f63706f5c1db7e6919db0d75801ebef1e256e",
+          "top_level_status": null
+        }
+      ]
+    },
+    {
+      "story": "4.1",
+      "title": "预览计划维护影响",
+      "sprint": "冲刺 1",
+      "status": "done",
+      "actual_start": "2026/11/19 19:54:30",
+      "actual_finish": "2026/11/19 21:21:58",
+      "original_plan_start": null,
+      "original_plan_finish": null,
+      "original_plan_dates_status": "未记录",
+      "completion_time_basis": "故事原文及历史迭代计划",
+      "finish_time_present_in_story": true,
+      "story_file": "_bmad-output/implementation-artifacts/spec-4-1-maintenance-preview.md",
+      "story_sha256": "c7f5155c7a527c7b91036579282ce76b112996d2c6948c05551681b39f68bca4",
+      "existing_linked_files": [
+        "_bmad-output/implementation-artifacts/evidence/4-1/checksums.json",
+        "_bmad-output/implementation-artifacts/evidence/4-1/final-verification.json",
+        "_bmad-output/implementation-artifacts/evidence/4-1/reviewed-source-manifest.json",
+        "_bmad-output/implementation-artifacts/evidence/4-1/root-final-browser-combined.json",
+        "_bmad-output/implementation-artifacts/evidence/4-1/root-nfr003-final/browser-load.json"
+      ],
+      "story_evidence_json": [
+        {
+          "path": "_bmad-output/implementation-artifacts/evidence/4-1/checksums.json",
+          "sha256": "5eceb0783263b9b7489e32b5542e95aadcb27a3df80d1c65c3b10eb4b6ef5bd7",
+          "top_level_status": null
+        },
+        {
+          "path": "_bmad-output/implementation-artifacts/evidence/4-1/final-verification.json",
+          "sha256": "f29e4b18d8b8970f0feed5a10056b400076f8be39fe38b872dc3269c55210763",
+          "top_level_status": "PASS"
+        },
+        {
+          "path": "_bmad-output/implementation-artifacts/evidence/4-1/reviewed-source-manifest.json",
+          "sha256": "2968ad58e2b92141aa50c38b2ffe02e0c180be61e6fbace73b8e0d1d0a81f4ea",
+          "top_level_status": null
+        },
+        {
+          "path": "_bmad-output/implementation-artifacts/evidence/4-1/root-final-browser-combined.json",
+          "sha256": "334432e8abbe6051a29f12239c416c1b1b8544f7ddd84b06a04f855363dd1722",
+          "top_level_status": "PASS"
+        },
+        {
+          "path": "_bmad-output/implementation-artifacts/evidence/4-1/root-nfr003-final/browser-load.json",
+          "sha256": "e20bca668aa1508d85eb4373fd82d8540413c29c755637492b016919e3546a92",
+          "top_level_status": null
+        }
+      ]
+    },
+    {
+      "story": "4.2",
+      "title": "计划维护协调与生效",
+      "sprint": "冲刺 1",
+      "status": "done",
+      "actual_start": "2026/11/20 22:29:11",
+      "actual_finish": "2026/11/21 00:55:33",
+      "original_plan_start": null,
+      "original_plan_finish": null,
+      "original_plan_dates_status": "未记录",
+      "completion_time_basis": "故事原文及历史迭代计划",
+      "finish_time_present_in_story": true,
+      "story_file": "_bmad-output/implementation-artifacts/spec-4-2-maintenance-coordination.md",
+      "story_sha256": "671c183678256025d807da9df07025f00c3bd2149074378cedc855eb93556038",
+      "existing_linked_files": [
+        "_bmad-output/implementation-artifacts/evidence/4-2/acceptance.json"
+      ],
+      "story_evidence_json": [
+        {
+          "path": "_bmad-output/implementation-artifacts/evidence/4-2/acceptance.json",
+          "sha256": "5d8aeb17c256a31ccec8a8f29865580781bc877279cc6f75cc2c382efec4d845",
+          "top_level_status": "done"
+        }
+      ]
+    },
+    {
+      "story": "4.3",
+      "title": "设备故障、维护到点与保序恢复",
+      "sprint": "冲刺 2",
+      "status": "done",
+      "actual_start": "2026/11/21 02:04:04",
+      "actual_finish": "2026/11/21 02:58:53",
+      "original_plan_start": null,
+      "original_plan_finish": null,
+      "original_plan_dates_status": "未记录",
+      "completion_time_basis": "故事原文及历史迭代计划",
+      "finish_time_present_in_story": true,
+      "story_file": "_bmad-output/implementation-artifacts/spec-4-3-fault-maintenance-recovery.md",
+      "story_sha256": "5b8c67e936b232d2162e822a25a5300e68a217165ef66d5f701f8c280c66fcb5",
+      "existing_linked_files": [
+        "_bmad-output/implementation-artifacts/evidence/4-3/final-verification.json",
+        "_bmad-output/implementation-artifacts/verification-4-3.md",
+        "_bmad-output/planning-artifacts/epics.md"
+      ],
+      "story_evidence_json": [
+        {
+          "path": "_bmad-output/implementation-artifacts/evidence/4-3/final-verification.json",
+          "sha256": "190b06033386369fcc3f68a6b92d743a7c1565951940c60b644828bb1d2b82d5",
+          "top_level_status": "PASS"
+        },
+        {
+          "path": "_bmad-output/implementation-artifacts/evidence/4-3/review-resolution.json",
+          "sha256": "6477efc1a3df3470b91818595fe1e270ef80cbdbf0de3f210570f27875219446",
+          "top_level_status": "PASS"
+        },
+        {
+          "path": "_bmad-output/implementation-artifacts/evidence/4-3/root-matrix-audit.json",
+          "sha256": "dc0fb59055049e5da3f40f4c9ea6748f24bfea0d8ba5c7f6effd9dab51ddc55b",
+          "top_level_status": "PASS"
+        }
+      ]
+    },
+    {
+      "story": "4.4",
+      "title": "释放核实与管理员代登记",
+      "sprint": "冲刺 2",
+      "status": "done",
+      "actual_start": "2026/11/21 11:55:03",
+      "actual_finish": "2026/11/21 13:25:14",
+      "original_plan_start": null,
+      "original_plan_finish": null,
+      "original_plan_dates_status": "未记录",
+      "completion_time_basis": "故事原文及历史迭代计划",
+      "finish_time_present_in_story": true,
+      "story_file": "_bmad-output/implementation-artifacts/spec-4-4-release-verification.md",
+      "story_sha256": "c477aa8379865ed7a1691c5679dda83abe5698976e538407ff4c394e9b12eefc",
+      "existing_linked_files": [
+        "_bmad-output/implementation-artifacts/evidence/4-4/checksums.json",
+        "_bmad-output/implementation-artifacts/evidence/4-4/final-verification.json",
+        "_bmad-output/implementation-artifacts/evidence/4-4/review-resolution.json",
+        "_bmad-output/implementation-artifacts/verification-4-4.md"
+      ],
+      "story_evidence_json": [
+        {
+          "path": "_bmad-output/implementation-artifacts/evidence/4-4/checksums.json",
+          "sha256": "8e29a165f44715aff6c2a9399500c93770449a954dc6037ed09412b21831e883",
+          "top_level_status": null
+        },
+        {
+          "path": "_bmad-output/implementation-artifacts/evidence/4-4/final-verification.json",
+          "sha256": "177efaa2c67d830772792fed023e2ae853f896c87598be717864a0270759a0dd",
+          "top_level_status": "PASS"
+        },
+        {
+          "path": "_bmad-output/implementation-artifacts/evidence/4-4/review-resolution.json",
+          "sha256": "fe625698aec4dafed328a2f74cf27ef9f566a2817f82a549de141669c8902a12",
+          "top_level_status": "PASS"
+        },
+        {
+          "path": "_bmad-output/implementation-artifacts/evidence/4-4/root-final-backend-inventory.json",
+          "sha256": "86895d48eb6fba32dcba76cf135b67eb603511861db2397120b77ff56a8a65a6",
+          "top_level_status": null
+        },
+        {
+          "path": "_bmad-output/implementation-artifacts/evidence/4-4/root-final-browser-full.json",
+          "sha256": "91f07a1eb21a48c377ec5990273149f7731ac1d43cadd8e61dc064017440a3b0",
+          "top_level_status": "PASS"
+        },
+        {
+          "path": "_bmad-output/implementation-artifacts/evidence/4-4/root-matrix-audit.json",
+          "sha256": "f66f4bf624a821d886de7e30bf28bc09cb32d353f2fe1b32e489dc6bb56ca9d1",
+          "top_level_status": "PASS"
+        },
+        {
+          "path": "_bmad-output/implementation-artifacts/evidence/4-4/root-final-risk-load/browser-load.json",
+          "sha256": "fc6926a45e8e75411307ce25eb65fb0d4b3c3b5931f90ddfef7a95374655a6ff",
+          "top_level_status": null
+        },
+        {
+          "path": "_bmad-output/implementation-artifacts/evidence/4-4/root-final-verification-publication/nfr005-verification.json",
+          "sha256": "c470da6ca51e3e47338c413f5faf5c225b191a76ad7490e5288b42e828f1ee92",
+          "top_level_status": "PASS"
+        }
+      ]
+    },
+    {
+      "story": "4.5",
+      "title": "调整他人安排与管理员回避",
+      "sprint": "冲刺 2",
+      "status": "done",
+      "actual_start": "2026/11/21 15:55:50",
+      "actual_finish": "2026/11/21 18:15:17",
+      "original_plan_start": null,
+      "original_plan_finish": null,
+      "original_plan_dates_status": "未记录",
+      "completion_time_basis": "故事原文及历史迭代计划",
+      "finish_time_present_in_story": true,
+      "story_file": "_bmad-output/implementation-artifacts/spec-4-5-arrangement-coordination.md",
+      "story_sha256": "bafbff9151c343ef479b2a9b3db61c41ccb9d6b494835527f29e1c91c78d9596",
+      "existing_linked_files": [],
+      "story_evidence_json": [
+        {
+          "path": "_bmad-output/implementation-artifacts/evidence/4-5/final-verification.json",
+          "sha256": "09b6c3c9f92cddd995e5e3e3d4f7cbbd95a60b1fa51e33dcec702656e9374ee3",
+          "top_level_status": "PASS"
+        },
+        {
+          "path": "_bmad-output/implementation-artifacts/evidence/4-5/root-final-backend.json",
+          "sha256": "852b0abe5817778470772b022132063e2f78c61b5cdbe398eb0a49b0d2ce4d60",
+          "top_level_status": "PASS"
+        },
+        {
+          "path": "_bmad-output/implementation-artifacts/evidence/4-5/root-final-focused.json",
+          "sha256": "7617dce358558722da5841f73fa3c61a42145a7672f5968ed39ae38d8430c1c0",
+          "top_level_status": "PASS"
+        },
+        {
+          "path": "_bmad-output/implementation-artifacts/evidence/4-5/root-final-publication/test_daemon_retry_with_old_two_second_snapshot_in_flight_completes_dom_under_five_seconds.json",
+          "sha256": "e81d28cfa42050659abc76f6fad07c711c1de25d4282f25a9c3ba9f2f8526c84",
+          "top_level_status": null
+        },
+        {
+          "path": "_bmad-output/implementation-artifacts/evidence/4-5/root-final-risk-load/browser-load.json",
+          "sha256": "633e17aa594a1e57236cb24ee52bbbc5d13795ea2a090dd4c225030076ca7186",
+          "top_level_status": null
+        },
+        {
+          "path": "_bmad-output/implementation-artifacts/evidence/4-5/root-final-verification-publication/nfr005-verification.json",
+          "sha256": "e38323a308e9c8b843f2d1d616e813d28dc0ccf8abd5f025464b12daf506ce2e",
+          "top_level_status": "PASS"
+        },
+        {
+          "path": "_bmad-output/implementation-artifacts/evidence/4-5/first-load-attempt/root-final-risk-load/browser-load.json",
+          "sha256": "8185ae2105a3af2d6ba1119b1799b218b4fa162079380532c8ff0a99dc91fa00",
+          "top_level_status": null
+        },
+        {
+          "path": "_bmad-output/implementation-artifacts/evidence/4-5/be-3fa9c7a33c/remaining/story-35/test_cons02_real_http_forty_five_rounds_observe_independent_pg_lock_wait.json",
+          "sha256": "f89e502edd8ec2534916976d31be65201166366ac93dcb0422546d2ba068e4df",
+          "top_level_status": null
+        },
+        {
+          "path": "_bmad-output/implementation-artifacts/evidence/4-5/be-3fa9c7a33c/remaining/story-44/test_ac04_14_15_auth02_four_branches_three_rounds_preserve_use_and_release.json",
+          "sha256": "2eafc3b7d19181ba681087b95b15a3c3eaf8ff0c8a2dee6708ba969a3bb19e2f",
+          "top_level_status": null
+        },
+        {
+          "path": "_bmad-output/implementation-artifacts/evidence/4-5/be-3fa9c7a33c/remaining/story-44/test_auth02_qualified_and_previous_release_three_independent_initial_states_each.json",
+          "sha256": "10a1193235c5f27b6d23e7b763701b270eb1db2e562b541f6134a5b0845e7f03",
+          "top_level_status": null
+        }
+      ]
+    }
+  ]
+}
