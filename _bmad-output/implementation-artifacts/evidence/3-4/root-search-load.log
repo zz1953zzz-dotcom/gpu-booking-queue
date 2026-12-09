@@ -1,0 +1,59 @@
+Creating test database for alias 'default' ('gpu_story14_story34_68ee27a5ea7947')...
+
+Found 1 test(s).
+Operations to perform:
+  Synchronize unmigrated apps: accounts, rest_framework
+  Apply all migrations: auth, contenttypes, devices, sessions
+Synchronizing apps without migrations:
+  Creating tables...
+    Running deferred SQL...
+Running migrations:
+  Applying contenttypes.0001_initial... OK
+  Applying contenttypes.0002_remove_content_type_name... OK
+  Applying auth.0001_initial... OK
+  Applying auth.0002_alter_permission_name_max_length... OK
+  Applying auth.0003_alter_user_email_max_length... OK
+  Applying auth.0004_alter_user_username_opts... OK
+  Applying auth.0005_alter_user_last_login_null... OK
+  Applying auth.0006_require_contenttypes_0002... OK
+  Applying auth.0007_alter_validators_add_error_messages... OK
+  Applying auth.0008_alter_user_username_max_length... OK
+  Applying auth.0009_alter_user_last_name_max_length... OK
+  Applying auth.0010_alter_group_name_max_length... OK
+  Applying auth.0011_update_proxy_permissions... OK
+  Applying auth.0012_alter_user_first_name_max_length... OK
+  Applying devices.0001_initial... OK
+  Applying devices.0002_availability_facts... OK
+  Applying devices.0003_availability_integrity... OK
+  Applying devices.0004_scheduled_application... OK
+  Applying devices.0005_immediate_application... OK
+  Applying devices.0006_reservation_change... OK
+  Applying devices.0007_reservation_cancellation... OK
+  Applying devices.0008_reservation_start... OK
+  Applying devices.0009_start_contact_references... OK
+  Applying devices.0010_device_use_release_match... OK
+  Applying devices.0011_deviceuse_initial_confirmed_end_at_and_more... OK
+  Applying devices.0012_notification... OK
+  Applying devices.0013_pendingadminreminder... OK
+  Applying devices.0014_application_recovery... OK
+  Applying devices.0015_recovery_fence... OK
+  Applying devices.0016_durable_recovery_timeout... OK
+  Applying devices.0017_wait_registration... OK
+  Applying devices.0018_gap_match_handoff... OK
+  Applying devices.0019_claim_publication... OK
+  Applying devices.0020_claim_confirmation... OK
+  Applying sessions.0001_initial... OK
+System check identified no issues (0 silenced).
+{"accounts": 30, "servers": 4, "gpus": 16, "reservations": 600, "device_uses": 400, "waiting_records": 20, "holds": 1, "device_issues": 2}
+{"round": 1, "requests": 200, "p95_ms": 553, "max_ms": 743.3999999761581, "timeouts": 0, "failed": 0, "sampled_cards": 9, "mismatches": 0, "overlapping_batches": 20, "max_dispatch_spread_ms": 4.400146484375}
+{"round": 2, "requests": 200, "p95_ms": 792.0999999940395, "max_ms": 912.1000000238419, "timeouts": 0, "failed": 0, "sampled_cards": 9, "mismatches": 0, "overlapping_batches": 20, "max_dispatch_spread_ms": 3.199951171875}
+{"round": 3, "requests": 200, "p95_ms": 764.0999999940395, "max_ms": 959, "timeouts": 0, "failed": 0, "sampled_cards": 9, "mismatches": 0, "overlapping_batches": 20, "max_dispatch_spread_ms": 3.300048828125}
+test_nfr003_600_queries_with_new_claim_hold_predicate (risk_load34.ClaimHoldSearchLoadTests.test_nfr003_600_queries_with_new_claim_hold_predicate) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 33.660s
+
+OK
+Destroying test database for alias 'default' ('gpu_story14_story34_68ee27a5ea7947')...
+
+EXIT_CODE=0

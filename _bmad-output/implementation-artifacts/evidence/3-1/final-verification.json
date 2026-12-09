@@ -1,0 +1,97 @@
+{
+  "story": "3.1 主动入队与名额校验",
+  "status": "review",
+  "recorded_at": "2026/11/18 19:30:29",
+  "timezone": "Asia/Shanghai",
+  "actual_start": "2026/11/18 18:09:31",
+  "actual_finish": null,
+  "review_verified_at": "2026/11/18 19:30:29",
+  "finish_policy": "用户验收后关闭并回填本次实际实现/复核记录",
+  "epic2": {
+    "status": "done",
+    "stories_verified": 10,
+    "story210_actual_finish": "2026/11/18 17:54:45",
+    "closeout": "../../epic-2-closeout.json",
+    "acceptance": "../2-10/acceptance.json"
+  },
+  "environment": {
+    "database": "PostgreSQL17.12，独立新实例/全新测试库，仅回环47670",
+    "python": "3.14.10",
+    "django": "5.2.19",
+    "node": "24.22.3",
+    "npm": "11.19.1",
+    "chromium": "159.0.8154.6",
+    "clock": "受控业务时钟；记录时间单独使用Asia/Shanghai",
+    "vcs": "NO_HEAD；以已验收2.10源码包为基线，无提交/推送/部署"
+  },
+  "suites": [
+    {
+      "name": "accounts/devices 完整回归",
+      "tests": 264,
+      "seconds": 325.886,
+      "result": "PASS",
+      "log": "root-full-final.log"
+    },
+    {
+      "name": "3.1 后端专项",
+      "tests": 21,
+      "seconds": 15.307,
+      "result": "PASS",
+      "log": "final-review-fix/backend-final.log"
+    },
+    {
+      "name": "既有 Chromium",
+      "tests": 75,
+      "seconds": 476.804,
+      "result": "PASS",
+      "log": "root-legacy75-final.log"
+    },
+    {
+      "name": "2.10 恢复 Chromium",
+      "tests": 25,
+      "seconds": 164.441,
+      "result": "PASS",
+      "log": "root-recovery25-final.log"
+    },
+    {
+      "name": "3.1 Chromium",
+      "tests": 27,
+      "seconds": 181.838,
+      "result": "PASS",
+      "log": "final-review-fix/browser-final.log"
+    }
+  ],
+  "unique_backend_cases": 264,
+  "chromium_cases": 127,
+  "permission_scope": {
+    "rounds": 3,
+    "result": "PASS",
+    "index": "root-nfr002.json",
+    "scope": "3.1入队权限分支，不冒充整个平台后续管理员NFR-002联验"
+  },
+  "checks": {
+    "django": "root-final-check.log",
+    "migrations": "root-final-migrations.log",
+    "build": "root-final-build.log",
+    "cleanup": "root-environment-cleanup.log"
+  },
+  "ac_mapping": [
+    "implementation-verification.md",
+    "review-fix/README.md",
+    "final-review-fix/README.md"
+  ],
+  "independent_review": "independent-review.json",
+  "clock_decision": "暂不登记，保留原编号；时钟恢复后可原号重试",
+  "integration_todos": "../../integration-3-2-3-3.md",
+  "coverage_notes": "初轮257项和内审后261项均通过；最终仅统计264项和127项，不叠加重复阶段。新增浏览器用例最初的选择器/事件方法问题保留定位日志，最终27项已重新完整通过。",
+  "source_integrity": {
+    "backend_unchanged_files": 72,
+    "frontend_build_unchanged_files": 17,
+    "build_reproduced_byte_identical": true
+  },
+  "artifacts": {
+    "reviewed-source.zip": "55c585aa7a2bc2d05dc8dd69f78112876c9c53d9deb403d0f0c5d253d682d665",
+    "reviewed-build.zip": "8d2cd3cb642c8418542efb94c5334daec80477a256560b736d2eac39477e0637",
+    "source-manifest.json": "4449b9c6f2e0467f929a0caf86644be516418b5b092c57f20a63da015aeb2ab0"
+  }
+}

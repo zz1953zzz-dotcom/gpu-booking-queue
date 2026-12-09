@@ -1,0 +1,256 @@
+{
+  "story": "3.4 领取复检与登记开始",
+  "status": "review",
+  "actual_start": "2026/11/19 13:23:55",
+  "actual_finish": null,
+  "implementation_review_finished_at": "2026/11/19 14:49:41",
+  "timezone": "Asia/Shanghai",
+  "finish_policy": "用户验收后以本记录回填实际完成时间",
+  "previous_story": {
+    "id": "3.3",
+    "status": "done",
+    "actual_finish": "2026/11/19 02:23:06",
+    "original_evidence_entries_unchanged": 910
+  },
+  "backend": {
+    "tests": 363,
+    "seconds": 336.826,
+    "result": "PASS",
+    "log": "root-final-backend.log"
+  },
+  "backend_tests": 363,
+  "chromium_tests": 153,
+  "chromium": {
+    "legacy": {
+      "status": "PASS",
+      "suites": [
+        {
+          "module": "browser_application",
+          "tests": 7,
+          "seconds": 28.755,
+          "returncode": 0,
+          "wall_seconds": 32.0525481000077,
+          "database": "story34_browser_0_5bfe213a26eb",
+          "log": "root-final-browser_application.log"
+        },
+        {
+          "module": "browser_reservation",
+          "tests": 13,
+          "seconds": 58.609,
+          "returncode": 0,
+          "wall_seconds": 61.746374900016235,
+          "database": "story34_browser_1_8220ba056665",
+          "log": "root-final-browser_reservation.log"
+        },
+        {
+          "module": "browser_immediate",
+          "tests": 7,
+          "seconds": 37.834,
+          "returncode": 0,
+          "wall_seconds": 41.82820139999967,
+          "database": "story34_browser_2_f20d2660fbf8",
+          "log": "root-final-browser_immediate.log"
+        },
+        {
+          "module": "browser_reservation_cancel",
+          "tests": 5,
+          "seconds": 22.989,
+          "returncode": 0,
+          "wall_seconds": 29.81334349999088,
+          "database": "story34_browser_3_411ef93a521a",
+          "log": "root-final-browser_reservation_cancel.log"
+        },
+        {
+          "module": "browser_reservation_start",
+          "tests": 9,
+          "seconds": 35.592,
+          "returncode": 0,
+          "wall_seconds": 39.565246799989836,
+          "database": "story34_browser_4_f76918714d5f",
+          "log": "root-final-browser_reservation_start.log"
+        },
+        {
+          "module": "browser_usage",
+          "tests": 7,
+          "seconds": 24.489,
+          "returncode": 0,
+          "wall_seconds": 29.102978000009898,
+          "database": "story34_browser_5_b0dcaf57b32f",
+          "log": "root-final-browser_usage.log"
+        },
+        {
+          "module": "browser_extension",
+          "tests": 14,
+          "seconds": 56.942,
+          "returncode": 0,
+          "wall_seconds": 62.5564334000228,
+          "database": "story34_browser_6_34d98f40fbb0",
+          "log": "root-final-browser_extension.log"
+        },
+        {
+          "module": "browser_notifications",
+          "tests": 13,
+          "seconds": 68.704,
+          "returncode": 0,
+          "wall_seconds": 72.45418130001053,
+          "database": "story34_browser_7_b4263f576a32",
+          "log": "root-final-browser_notifications.log"
+        },
+        {
+          "module": "browser_recovery",
+          "tests": 25,
+          "seconds": 125.825,
+          "returncode": 0,
+          "wall_seconds": 130.27227630000561,
+          "database": "story34_browser_8_0853511b7172",
+          "log": "root-final-browser_recovery.log"
+        },
+        {
+          "module": "browser_waiting",
+          "tests": 27,
+          "seconds": 146.487,
+          "returncode": 0,
+          "wall_seconds": 149.63983879997977,
+          "database": "story34_browser_9_1c48bc6e6a02",
+          "log": "root-final-browser_waiting.log"
+        },
+        {
+          "module": "browser_matching",
+          "tests": 1,
+          "seconds": 7.898,
+          "returncode": 0,
+          "wall_seconds": 11.957913799997186,
+          "database": "story34_browser_10_7e756e533b55",
+          "log": "root-final-browser_matching.log"
+        }
+      ],
+      "tests": 128,
+      "isolation": "Each subprocess has its own exact POSTGRES_TEST_DB; no cloned-name guard is bypassed."
+    },
+    "claims": {
+      "tests": 19,
+      "seconds": 112.874,
+      "result": "PASS",
+      "log": "review2-targeted-browser.log"
+    },
+    "publication": {
+      "tests": 6,
+      "seconds": 46.096,
+      "result": "PASS",
+      "log": "root-final-claimbrowser-v2.log"
+    }
+  },
+  "cons02": {
+    "rounds": 45,
+    "orders": {
+      "claim_first": 15,
+      "cancel_first": 15,
+      "processing_cancel_first": 15
+    },
+    "real_independent_connection_lock_waits": true,
+    "duplicates": 0,
+    "inconsistencies": 0,
+    "raw": "root-final-claims/test_cons02_forty_five_independent_connection_confirm_orders.json"
+  },
+  "nfr005": {
+    "elapsed_seconds": 3.572546000010334,
+    "passes": true,
+    "old_snapshot_in_flight_before_release": true,
+    "real_scan_matching_daemon_default_sleep_seconds": 1,
+    "includes_notification_failure_retry_and_two_second_get": true
+  },
+  "nfr003": {
+    "requests": 600,
+    "summaries": [
+      {
+        "requests": 200,
+        "p95_ms": 553,
+        "max_ms": 743.3999999761581,
+        "timeouts": 0,
+        "failed": 0,
+        "sampled_cards": 9,
+        "mismatches": 0,
+        "overlapping_batches": 20,
+        "max_dispatch_spread_ms": 4.400146484375
+      },
+      {
+        "requests": 200,
+        "p95_ms": 792.0999999940395,
+        "max_ms": 912.1000000238419,
+        "timeouts": 0,
+        "failed": 0,
+        "sampled_cards": 9,
+        "mismatches": 0,
+        "overlapping_batches": 20,
+        "max_dispatch_spread_ms": 3.199951171875
+      },
+      {
+        "requests": 200,
+        "p95_ms": 764.0999999940395,
+        "max_ms": 959,
+        "timeouts": 0,
+        "failed": 0,
+        "sampled_cards": 9,
+        "mismatches": 0,
+        "overlapping_batches": 20,
+        "max_dispatch_spread_ms": 3.300048828125
+      }
+    ],
+    "raw": "root-search-load/browser-load.json",
+    "environment": {
+      "os": "Windows-11-10.0.26200-SP0",
+      "processor": "Intel64 Family 6 Model 198 Stepping 2, GenuineIntel",
+      "logical_processors": 18,
+      "cpu_model": "Intel64 Family 6 Model 198 Stepping 2, GenuineIntel",
+      "physical_memory_gib": null,
+      "python": "3.14.10",
+      "django": "5.2.19",
+      "frontend": "Vite正式构建 (3.4已测同版)",
+      "backend": "Django LiveServer WSGI独立回归服务器",
+      "postgresql": {
+        "version": "17.12",
+        "shared_buffers": "128MB",
+        "max_connections": "100",
+        "work_mem": "4MB",
+        "default_isolation": "read committed"
+      },
+      "chromium": "159.0.8154.6"
+    },
+    "scope": "本机正式Vite构建与隔离Django LiveServer WSGI回归；不替代课程目标机部署及NFR004真人交接演练"
+  },
+  "checks": {
+    "django_check": "PASS",
+    "makemigrations_check": "PASS",
+    "frontend_build": "PASS",
+    "sprint_validate": "PASS",
+    "review_layers_complete": 7,
+    "targeted_independent_rechecks": 2,
+    "unresolved_high_medium": 0,
+    "tested_source_and_rebuilt_bundle_hashes_unchanged": true,
+    "owned_postgres_stopped": true
+  },
+  "review": "independent-review.json",
+  "ac_mapping": "ac-mapping.md",
+  "previous_evidence_integrity": "previous-evidence-integrity.json",
+  "version_control": {
+    "baseline": "NO_HEAD",
+    "comparison": "已验收3.3 reviewed-source.zip",
+    "local_commit": null,
+    "reason": "当前仓库全部历史未追踪，沿已接受约定不暂存/提交其他故事；保留统一diff和同版源包"
+  },
+  "evidence_policy": "保留历史失败与修补前结果；最终口径只取root-final-*、review2-targeted-browser及本JSON所列日志。Django克隆并行触发精确库名保护，改为独立进程各自精确库执行；未削弱保护。旧慢详情用例改为等待真实响应而非新只读占位框，原2秒/窗口断言保留。",
+  "remaining_nonblocking": [
+    "C05沿3.3已验收保守RTT上界；其余low拒绝理由逐条保留故事卡"
+  ],
+  "future_integrations": [
+    "3.5真实取消页面/入口、新登记顺序和完整超时调度接入共享服务",
+    "4.3/4.4完整维护、故障、核实与恢复入口",
+    "2.8续用改变空档后接后续领取的完整链路",
+    "NFR004真人接手演练"
+  ],
+  "source_files": 161,
+  "archives": {
+    "reviewed-source.zip": "28afc3af36c7271bceca29e6ac48edc0ef60237192bc01f43d0af528c22ed93f",
+    "reviewed-build.zip": "da62b0caa4aaae476f5a25a9c2fa9832b63a8c68f1534c532b9ef457443b82c7"
+  }
+}

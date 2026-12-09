@@ -1,0 +1,137 @@
+{
+  "story": "3.2 按可交接空档匹配",
+  "status": "review",
+  "recorded_at": "2026/11/19 01:02:40",
+  "timezone": "Asia/Shanghai",
+  "actual_start": "2026/11/19 00:19:21",
+  "actual_finish": null,
+  "implementation_review_finished_at": "2026/11/19 01:02:40",
+  "finish_policy": "用户验收后关闭并按本次记录回填",
+  "previous_story": {
+    "id": "3.1",
+    "status": "done",
+    "actual_finish": "2026/11/18 19:30:29",
+    "acceptance": "../3-1/acceptance.json",
+    "original_evidence_unchanged": true
+  },
+  "environment": {
+    "python": "3.14.10",
+    "django": "5.2.19",
+    "postgresql": "17.12",
+    "node": "24.22.3",
+    "npm": "11.19.1",
+    "vite": "8.3.8",
+    "chromium": "159.0.8154.6",
+    "database": "独立回环实例、唯一测试库及Django并行克隆；测试结束销毁，实例已停止"
+  },
+  "suites": [
+    {
+      "name": "accounts/devices 完整回归",
+      "tests": 302,
+      "seconds": 309.981,
+      "result": "PASS",
+      "log": "root-full-final.log"
+    },
+    {
+      "name": "3.2 最终专项",
+      "tests": 38,
+      "seconds": 35.244,
+      "result": "PASS",
+      "log": "matching-duration-policy-test.log"
+    },
+    {
+      "name": "3.2 Chromium",
+      "tests": 1,
+      "seconds": 8.696,
+      "result": "PASS",
+      "log": "root-matching-browser-final.log"
+    },
+    {
+      "name": "既有 Chromium",
+      "tests": 75,
+      "seconds": 403.391,
+      "result": "PASS",
+      "log": "root-legacy75-final.log"
+    },
+    {
+      "name": "原请求恢复 Chromium",
+      "tests": 25,
+      "seconds": 118.289,
+      "result": "PASS",
+      "log": "root-recovery25-final.log"
+    },
+    {
+      "name": "等待 Chromium",
+      "tests": 27,
+      "seconds": 144.403,
+      "result": "PASS",
+      "log": "root-waiting27-final.log"
+    }
+  ],
+  "backend_cases": 302,
+  "chromium_cases": 128,
+  "source_integrity": {
+    "unchanged_runtime_source_test_build_files": 110,
+    "manifest": "root-final-v2-start-hashes.json"
+  },
+  "review": {
+    "status": "PASS",
+    "mode": "full",
+    "all_layers_completed": true,
+    "layers": [
+      "blind-hunter",
+      "edge-case-hunter",
+      "verification-gap",
+      "acceptance-auditor"
+    ],
+    "build_review": {
+      "findings": 11,
+      "fixed_groups": 5,
+      "rejected": 3
+    },
+    "independent_review": {
+      "findings": 12,
+      "fixed_groups": 7,
+      "fixed_findings": 8,
+      "rejected": 4,
+      "decisions_resolved": 1,
+      "deferred": 0,
+      "pending_decisions": 0
+    },
+    "user_decision": "调低新入队上限不改变旧等待已登记时长；继续按原时长完整匹配",
+    "followup_rechecks": {
+      "blind": "CR1/3/4/7/8/10 PASS",
+      "verification_gap": "常驻二轮 PASS",
+      "acceptance": "异常传播及旧时长规则 PASS"
+    },
+    "recheck_limits": "原审查者只读核对源码、测试和日志，未自行重跑；真实运行见单独原始测试日志。",
+    "acceptance_blockers": 0,
+    "details": "../../spec-3-2-gap-matching.md#review-triage-log"
+  },
+  "checks": [
+    "root-final-check.log",
+    "root-final-migrations.log",
+    "root-build.log",
+    "root-environment-cleanup.log"
+  ],
+  "ac_mapping": "ac-mapping.md",
+  "integration_todos": "../../integration-3-2-3-3.md",
+  "scope_limits": "候选未分配；AC09真实预留/通知、原子分配及NFR-005留3.3；完整NFR-004接手演练未冒充完成；本人跨卡领取复检留3.4。",
+  "intermediate_run": {
+    "first_full": {
+      "tests": 292,
+      "result": "PASS",
+      "log": "root-full.log"
+    },
+    "postreview_attempt": {
+      "result": "FAIL_TEST_CLONE_GUARD",
+      "log": "root-full-postreview.log",
+      "resolution": "严格允许合法数字后缀测试克隆，保留目标SQL核对；最终并行全量通过"
+    }
+  },
+  "artifacts": {
+    "reviewed-source.zip": "283041d91751357af390280a525f74e969ceda81c8faa1280e37b65d5c070191",
+    "reviewed-build.zip": "3e704bdb168f8b5efc81747752461ab11d3d425d8c20743ab61c2b3c5520779d",
+    "source-manifest.json": "840346a4cd3022e852064d1c008d8b9b8674e95e305f7bb88847539407dc1e3a"
+  }
+}

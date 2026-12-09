@@ -1,0 +1,72 @@
+Found 20 test(s).
+Creating test database for alias 'default' ('story210_review_backend1')...
+
+Operations to perform:
+  Synchronize unmigrated apps: accounts, rest_framework
+  Apply all migrations: auth, contenttypes, devices, sessions
+Synchronizing apps without migrations:
+  Creating tables...
+    Running deferred SQL...
+Running migrations:
+  Applying contenttypes.0001_initial... OK
+  Applying contenttypes.0002_remove_content_type_name... OK
+  Applying auth.0001_initial... OK
+  Applying auth.0002_alter_permission_name_max_length... OK
+  Applying auth.0003_alter_user_email_max_length... OK
+  Applying auth.0004_alter_user_username_opts... OK
+  Applying auth.0005_alter_user_last_login_null... OK
+  Applying auth.0006_require_contenttypes_0002... OK
+  Applying auth.0007_alter_validators_add_error_messages... OK
+  Applying auth.0008_alter_user_username_max_length... OK
+  Applying auth.0009_alter_user_last_name_max_length... OK
+  Applying auth.0010_alter_group_name_max_length... OK
+  Applying auth.0011_update_proxy_permissions... OK
+  Applying auth.0012_alter_user_first_name_max_length... OK
+  Applying devices.0001_initial... OK
+  Applying devices.0002_availability_facts... OK
+  Applying devices.0003_availability_integrity... OK
+  Applying devices.0004_scheduled_application... OK
+  Applying devices.0005_immediate_application... OK
+  Applying devices.0006_reservation_change... OK
+  Applying devices.0007_reservation_cancellation... OK
+  Applying devices.0008_reservation_start... OK
+  Applying devices.0009_start_contact_references... OK
+  Applying devices.0010_device_use_release_match... OK
+  Applying devices.0011_deviceuse_initial_confirmed_end_at_and_more... OK
+  Applying devices.0012_notification... OK
+  Applying devices.0013_pendingadminreminder... OK
+  Applying devices.0014_application_recovery... OK
+  Applying devices.0015_recovery_fence... OK
+  Applying devices.0016_durable_recovery_timeout... OK
+  Applying sessions.0001_initial... OK
+System check identified no issues (0 silenced).
+STORY210_HTTP_CONCURRENCY {"case": "test_parallel_now_queries_and_retries_before_and_after_confirmation", "database": "story210_review_backend1", "mode": "now", "request_id": "6f4eeb0b-21ad-4814-aaf8-72021bee5343"}
+test_parallel_now_queries_and_retries_before_and_after_confirmation (devices.test_recovery.ApplicationRecoveryConcurrencyTests.test_parallel_now_queries_and_retries_before_and_after_confirmation) ... ok
+STORY210_HTTP_CONCURRENCY {"case": "test_parallel_scheduled_queries_and_retries_before_and_after_confirmation", "database": "story210_review_backend1", "mode": "scheduled", "request_id": "ab55c375-944c-49dd-bb9b-bbb42dd61e6e"}
+test_parallel_scheduled_queries_and_retries_before_and_after_confirmation (devices.test_recovery.ApplicationRecoveryConcurrencyTests.test_parallel_scheduled_queries_and_retries_before_and_after_confirmation) ... ok
+STORY210_HTTP_CONCURRENCY {"case": "test_simultaneous_identical_first_posts_across_independent_backends", "database": "story210_review_backend1", "request_id": "950bc245-ddd4-4951-9d94-8c7d93bdc2b4", "waiters": [3104, 25680], "responses": [[202, {"code": "APPLICATION_PENDING", "message": "处理中", "request_id": "950bc245-ddd4-4951-9d94-8c7d93bdc2b4", "sequence": 1, "start_at": "2026-11-18T10:10:21.946502+00:00", "end_at": "2026-11-18T10:40:21.946502+00:00"}], [200, {"request_id": "950bc245-ddd4-4951-9d94-8c7d93bdc2b4", "sequence": 1, "code": "RESERVATION_CONFIRMED", "message": "预约已确认", "reservation": {"id": 2, "device_id": 5, "server": "recovery", "gpu_identifier": "GPU", "start_at": "2026-11-18T10:10:21.946502+00:00", "end_at": "2026-11-18T10:40:21.946502+00:00"}}]]}
+test_simultaneous_identical_first_posts_across_independent_backends (devices.test_recovery.ApplicationRecoveryConcurrencyTests.test_simultaneous_identical_first_posts_across_independent_backends) ... ok
+test_active_worker_is_not_adopted_by_scanner_and_queries_do_not_send_again (devices.test_recovery.ApplicationRecoveryTests.test_active_worker_is_not_adopted_by_scanner_and_queries_do_not_send_again) ... ok
+test_bounded_backlog_establishes_all_first_fences_and_makes_progress (devices.test_recovery.ApplicationRecoveryTests.test_bounded_backlog_establishes_all_first_fences_and_makes_progress) ... ok
+test_combined_gpu_then_insert_wait_keeps_original_overall_deadline (devices.test_recovery.ApplicationRecoveryTests.test_combined_gpu_then_insert_wait_keeps_original_overall_deadline) ... ok
+test_database_insert_wait_crossing_deadline_rolls_back_business_and_receipt (devices.test_recovery.ApplicationRecoveryTests.test_database_insert_wait_crossing_deadline_rolls_back_business_and_receipt) ... ok
+test_failed_worker_dispatch_releases_lease_and_capacity (devices.test_recovery.ApplicationRecoveryTests.test_failed_worker_dispatch_releases_lease_and_capacity) ... ok
+test_generation_fences_late_worker_even_before_deadline (devices.test_recovery.ApplicationRecoveryTests.test_generation_fences_late_worker_even_before_deadline) ... ok
+test_historical_contact_reads_current_visibility (devices.test_recovery.ApplicationRecoveryTests.test_historical_contact_reads_current_visibility) ... ok
+test_live_wait_outlasts_recovery_window_without_new_live_timeout (devices.test_recovery.ApplicationRecoveryTests.test_live_wait_outlasts_recovery_window_without_new_live_timeout) ... ok
+test_locked_orphan_gets_durable_start_boundary_before_row_is_writable (devices.test_recovery.ApplicationRecoveryTests.test_locked_orphan_gets_durable_start_boundary_before_row_is_writable) ... ok
+test_now_orphan_uses_original_period_without_new_timeout_policy (devices.test_recovery.ApplicationRecoveryTests.test_now_orphan_uses_original_period_without_new_timeout_policy) ... ok
+test_now_receipt_retains_original_period_after_release_and_repeat_release (devices.test_recovery.ApplicationRecoveryTests.test_now_receipt_retains_original_period_after_release_and_repeat_release) ... ok
+test_orphan_change_rechecks_original_version_and_unblocks_new_request (devices.test_recovery.ApplicationRecoveryTests.test_orphan_change_rechecks_original_version_and_unblocks_new_request) ... ok
+test_read_is_readonly_retry_requires_owner_csrf_binding_and_exact_parameters (devices.test_recovery.ApplicationRecoveryTests.test_read_is_readonly_retry_requires_owner_csrf_binding_and_exact_parameters) ... ok
+test_recovery_rechecks_current_member_and_active_eligibility (devices.test_recovery.ApplicationRecoveryTests.test_recovery_rechecks_current_member_and_active_eligibility) ... ok
+test_scheduled_original_receipt_survives_cancel_and_past_start (devices.test_recovery.ApplicationRecoveryTests.test_scheduled_original_receipt_survives_cancel_and_past_start) ... ok
+test_timeout_old_request_releases_later_new_application (devices.test_recovery.ApplicationRecoveryTests.test_timeout_old_request_releases_later_new_application) ... ok
+test_two_orphans_recover_in_original_order_and_keep_fixed_clock (devices.test_recovery.ApplicationRecoveryTests.test_two_orphans_recover_in_original_order_and_keep_fixed_clock) ... ok
+
+----------------------------------------------------------------------
+Ran 20 tests in 41.104s
+
+OK
+Destroying test database for alias 'default' ('story210_review_backend1')...
+

@@ -1,0 +1,61 @@
+{
+  "workflow": "bmad-code-review",
+  "mode": "full",
+  "reviewed_diff": "independent-review.diff",
+  "diff_bytes": 156042,
+  "diff_lines": 3062,
+  "source_files": 24,
+  "layers": [
+    {
+      "agent": "/root/cr210blind",
+      "layer": "blind-hunter",
+      "status": "completed",
+      "findings": 11
+    },
+    {
+      "agent": "/root/cr210verify",
+      "layer": "verification-gap",
+      "status": "completed",
+      "findings": 2
+    },
+    {
+      "agent": "/root/cr210edge",
+      "layer": "edge-case-hunter",
+      "status": "completed",
+      "findings": 1
+    },
+    {
+      "agent": "/root/cr210accept",
+      "layer": "acceptance-auditor",
+      "status": "completed",
+      "findings": 1
+    }
+  ],
+  "additional_root_finding": "CR16: busy query loses a cross-tab settlement notification",
+  "triage": {
+    "decision_needed": 0,
+    "patch_groups": 10,
+    "defer": 0,
+    "rejected": 3
+  },
+  "per_finding_verdicts": "../../spec-2-10-request-recovery.md#独立-code-review-逐条裁定",
+  "authorization": "用户已明确授权修复影响验收的问题并复跑，不重复请求确认",
+  "postfix_targeted_review": [
+    {
+      "agent": "/root/cr210edge",
+      "result": "PASS",
+      "scope": "dispatch RuntimeError cleanup, separate bounded pools, first fence/deadline, generation/lease/timeout guards, lease initialization cleanup",
+      "limits": "read-only source review; root regression required"
+    },
+    {
+      "agent": "/root/cr210accept",
+      "result": "PASS",
+      "scope": "18-case API probe for shifted periods/changed sequences across immediate pending, confirmation, rejection with known original and preliminary GET; epoch/cache/queued identity review",
+      "limits": "focused probes and source review; browser race and full regression required"
+    }
+  ],
+  "status": "complete",
+  "patch_groups_fixed": 10,
+  "unresolved_acceptance_blockers": 0,
+  "verified_at": "2026/11/18 17:54:45"
+}

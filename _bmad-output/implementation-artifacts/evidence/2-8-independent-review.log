@@ -1,0 +1,450 @@
+Creating test database for alias 'default' ('test_r28_review_full')...
+
+Found 194 test(s).
+Operations to perform:
+  Synchronize unmigrated apps: accounts, rest_framework
+  Apply all migrations: auth, contenttypes, devices, sessions
+Synchronizing apps without migrations:
+  Creating tables...
+    Running deferred SQL...
+Running migrations:
+  Applying contenttypes.0001_initial... OK
+  Applying contenttypes.0002_remove_content_type_name... OK
+  Applying auth.0001_initial... OK
+  Applying auth.0002_alter_permission_name_max_length... OK
+  Applying auth.0003_alter_user_email_max_length... OK
+  Applying auth.0004_alter_user_username_opts... OK
+  Applying auth.0005_alter_user_last_login_null... OK
+  Applying auth.0006_require_contenttypes_0002... OK
+  Applying auth.0007_alter_validators_add_error_messages... OK
+  Applying auth.0008_alter_user_username_max_length... OK
+  Applying auth.0009_alter_user_last_name_max_length... OK
+  Applying auth.0010_alter_group_name_max_length... OK
+  Applying auth.0011_update_proxy_permissions... OK
+  Applying auth.0012_alter_user_first_name_max_length... OK
+  Applying devices.0001_initial... OK
+  Applying devices.0002_availability_facts... OK
+  Applying devices.0003_availability_integrity... OK
+  Applying devices.0004_scheduled_application... OK
+  Applying devices.0005_immediate_application... OK
+  Applying devices.0006_reservation_change... OK
+  Applying devices.0007_reservation_cancellation... OK
+  Applying devices.0008_reservation_start... OK
+  Applying devices.0009_start_contact_references... OK
+  Applying devices.0010_device_use_release_match... OK
+  Applying devices.0011_deviceuse_initial_confirmed_end_at_and_more... OK
+Cloning test database for alias 'default' ('test_r28_review_full')...
+
+Cloning test database for alias 'default' ('test_r28_review_full')...
+
+Cloning test database for alias 'default' ('test_r28_review_full')...
+
+Cloning test database for alias 'default' ('test_r28_review_full')...
+
+test_application_limits_are_inclusive_and_use_submission_clock (devices.test_application.DeviceApplicationTests.test_application_limits_are_inclusive_and_use_submission_clock) ... ok
+test_immediate_recheck_uses_new_time_and_session_account_without_occupancy_changes (devices.test_application.DeviceApplicationTests.test_immediate_recheck_uses_new_time_and_session_account_without_occupancy_changes)
+AC-2.1-02、03。 ... ok
+test_json_types_and_start_mode_specific_fields (devices.test_application.DeviceApplicationTests.test_json_types_and_start_mode_specific_fields) ... ok
+test_scheduled_recheck_preserves_offset_and_cross_year_end (devices.test_application.DeviceApplicationTests.test_scheduled_recheck_preserves_offset_and_cross_year_end)
+AC-2.1-01。 ... ok
+test_session_csrf_role_and_account_denials_never_reach_intake (devices.test_application.DeviceApplicationTests.test_session_csrf_role_and_account_denials_never_reach_intake)
+AC-2.1-03。 ... ok
+test_admin_fill_keeps_device_identity_in_member_search (devices.test_search.DeviceSearchTests.test_admin_fill_keeps_device_identity_in_member_search)
+AC-1.3-03 ... ok
+test_bad_parameters_and_date_overflow (devices.test_search.DeviceSearchTests.test_bad_parameters_and_date_overflow) ... ok
+test_decimal_minimum_and_missing_memory (devices.test_search.DeviceSearchTests.test_decimal_minimum_and_missing_memory)
+AC-1.3-01、02 ... ok
+test_duration_and_advance_are_notices (devices.test_search.DeviceSearchTests.test_duration_and_advance_are_notices)
+AC-1.3-07、11、12、13 ... ok
+test_each_role_can_search_without_token_but_only_admins_manage (devices.test_search.DeviceSearchTests.test_each_role_can_search_without_token_but_only_admins_manage) ... ok
+test_empty_registry (devices.test_search.DeviceSearchTests.test_empty_registry)
+AC-1.3-09 ... ok
+test_exact_start_and_application_boundaries (devices.test_search.DeviceSearchTests.test_exact_start_and_application_boundaries) ... ok
+test_immediate_start_uses_each_requests_actual_clock (devices.test_search.DeviceSearchTests.test_immediate_start_uses_each_requests_actual_clock)
+AC-1.3-08 ... ok
+test_missing_and_expired_session_and_unsupported_method (devices.test_search.DeviceSearchTests.test_missing_and_expired_session_and_unsupported_method) ... ok
+test_no_known_match_with_and_without_missing_memory (devices.test_search.DeviceSearchTests.test_no_known_match_with_and_without_missing_memory)
+AC-1.3-10 ... ok
+test_only_missing_records_are_listed_without_false_empty_notice (devices.test_search.DeviceSearchTests.test_only_missing_records_are_listed_without_false_empty_notice) ... ok
+test_past_and_zero_memory_are_field_errors (devices.test_search.DeviceSearchTests.test_past_and_zero_memory_are_field_errors)
+AC-1.3-05、06 ... ok
+test_removing_last_role_expires_the_session (devices.test_search.DeviceSearchTests.test_removing_last_role_expires_the_session) ... ok
+test_scheduled_crosses_year (devices.test_search.DeviceSearchTests.test_scheduled_crosses_year)
+AC-1.3-04 ... ok
+test_hidden_input_fallback_does_not_read_password (accounts.tests.ProvisionAccountTests.test_hidden_input_fallback_does_not_read_password) ... ok
+test_invalid_unicode_password_does_not_create_account (accounts.tests.ProvisionAccountTests.test_invalid_unicode_password_does_not_create_account) ... ok
+test_mismatched_passwords_do_not_create_account (accounts.tests.ProvisionAccountTests.test_mismatched_passwords_do_not_create_account) ... ok
+test_provisions_hashed_password_and_roles (accounts.tests.ProvisionAccountTests.test_provisions_hashed_password_and_roles) ... ok
+test_role_assignment_failure_rolls_back_user_and_groups (accounts.tests.ProvisionAccountTests.test_role_assignment_failure_rolls_back_user_and_groups) ... ok
+test_admin_writes_require_csrf_header (devices.tests.DeviceApiTests.test_admin_writes_require_csrf_header) ... ok
+test_anonymous_and_expired_sessions (devices.tests.DeviceApiTests.test_anonymous_and_expired_sessions) ... ok
+test_blank_details_are_skipped_and_both_missing_values_can_be_filled (devices.tests.DeviceApiTests.test_blank_details_are_skipped_and_both_missing_values_can_be_filled) ... ok
+test_database_rejects_duplicate_device_on_existing_server (devices.tests.DeviceApiTests.test_database_rejects_duplicate_device_on_existing_server) ... ok
+test_device_creation_failure_rolls_back_new_server (devices.tests.DeviceApiTests.test_device_creation_failure_rolls_back_new_server) ... ok
+test_device_writes_reject_replaced_or_missing_session_binding (devices.tests.DeviceApiTests.test_device_writes_reject_replaced_or_missing_session_binding) ... ok
+test_dual_role_and_server_side_role_changes (devices.tests.DeviceApiTests.test_dual_role_and_server_side_role_changes) ... ok
+test_duplicate_retains_original (devices.tests.DeviceApiTests.test_duplicate_retains_original)
+AC-1.2-02、AC-1.2-06 ... ok
+test_fill_only_missing_details_on_original_device (devices.tests.DeviceApiTests.test_fill_only_missing_details_on_original_device)
+AC-1.2-03、AC-1.2-04 ... ok
+test_identity_is_independent_and_case_sensitive (devices.tests.DeviceApiTests.test_identity_is_independent_and_case_sensitive) ... ok
+test_invalid_identity_or_specs_do_not_create_a_server_or_device (devices.tests.DeviceApiTests.test_invalid_identity_or_specs_do_not_create_a_server_or_device) ... ok
+test_invalid_patch_and_unknown_device (devices.tests.DeviceApiTests.test_invalid_patch_and_unknown_device) ... ok
+test_login_binding_matches_new_admin_session_after_switch (devices.tests.DeviceApiTests.test_login_binding_matches_new_admin_session_after_switch) ... ok
+test_member_cannot_read_or_write_device_data (devices.tests.DeviceApiTests.test_member_cannot_read_or_write_device_data)
+AC-1.2-05 ... ok
+test_registration_and_list (devices.tests.DeviceApiTests.test_registration_and_list)
+AC-1.2-01 ... ok
+test_write_requires_json_objects (devices.tests.DeviceApiTests.test_write_requires_json_objects) ... ok
+test_admin_login_and_current_account (accounts.tests.AuthTests.test_admin_login_and_current_account)
+AC-1.1-02 ... ok
+test_csrf_rejected_logout_does_not_change_cookie (accounts.tests.AuthTests.test_csrf_rejected_logout_does_not_change_cookie) ... ok
+test_current_account_never_refreshes_session_cookie (accounts.tests.AuthTests.test_current_account_never_refreshes_session_cookie) ... ok
+test_current_account_reads_roles_from_django_groups (accounts.tests.AuthTests.test_current_account_reads_roles_from_django_groups) ... ok
+test_dual_login_and_current_account (accounts.tests.AuthTests.test_dual_login_and_current_account)
+AC-1.1-03 ... ok
+test_expired_database_session_requires_new_login (accounts.tests.AuthTests.test_expired_database_session_requires_new_login) ... ok
+test_inactive_account_session_cannot_be_reused_after_reactivation (accounts.tests.AuthTests.test_inactive_account_session_cannot_be_reused_after_reactivation) ... ok
+test_invalid_input (accounts.tests.AuthTests.test_invalid_input) ... ok
+test_invalid_password_and_unassigned_account_cannot_log_in (accounts.tests.AuthTests.test_invalid_password_and_unassigned_account_cannot_log_in) ... ok
+test_login_requires_csrf (accounts.tests.AuthTests.test_login_requires_csrf) ... ok
+test_login_rotates_token_and_logout_deletes_session (accounts.tests.AuthTests.test_login_rotates_token_and_logout_deletes_session) ... ok
+test_logout_rejects_get_and_checks_csrf_before_unsafe_methods (accounts.tests.AuthTests.test_logout_rejects_get_and_checks_csrf_before_unsafe_methods) ... ok
+test_member_login_and_current_account (accounts.tests.AuthTests.test_member_login_and_current_account)
+AC-1.1-01 ... ok
+test_missing_account_cannot_establish_session (accounts.tests.AuthTests.test_missing_account_cannot_establish_session)
+AC-1.1-04 ... ok
+test_oversized_json_returns_invalid_input (accounts.tests.AuthTests.test_oversized_json_returns_invalid_input) ... ok
+test_stale_current_account_response_preserves_new_login_cookie (accounts.tests.AuthTests.test_stale_current_account_response_preserves_new_login_cookie) ... ok
+test_stale_logout_response_preserves_new_login_cookie (accounts.tests.AuthTests.test_stale_logout_response_preserves_new_login_cookie) ... ok
+test_database_rejects_estimates_without_update_timestamp (devices.test_availability.DeviceAvailabilityTests.test_database_rejects_estimates_without_update_timestamp) ... ok
+test_database_rejects_invalid_hold_processing_timestamps (devices.test_availability.DeviceAvailabilityTests.test_database_rejects_invalid_hold_processing_timestamps) ... ok
+test_estimate_staleness_uses_configured_boundary (devices.test_availability.DeviceAvailabilityTests.test_estimate_staleness_uses_configured_boundary) ... ok
+test_fault_recovery_and_corresponding_contacts (devices.test_availability.DeviceAvailabilityTests.test_fault_recovery_and_corresponding_contacts)
+AC-1.4-06、07、21 至 27 ... ok
+test_hold_effectiveness_at_query_time_and_processing_deadline (devices.test_availability.DeviceAvailabilityTests.test_hold_effectiveness_at_query_time_and_processing_deadline) ... ok
+test_inventory_and_facts_share_one_committed_snapshot (devices.test_availability.DeviceAvailabilityTests.test_inventory_and_facts_share_one_committed_snapshot) ... ok
+test_risk_queries_are_batched_across_all_matching_devices (devices.test_availability.DeviceAvailabilityTests.test_risk_queries_are_batched_across_all_matching_devices) ... ok
+test_status_priority_preserves_all_match_ids_and_reasons (devices.test_availability.DeviceAvailabilityTests.test_status_priority_preserves_all_match_ids_and_reasons)
+AC-1.4-01 至 05、11 至 14 ... ok
+test_use_estimate_conditions_and_actual_release (devices.test_availability.DeviceAvailabilityTests.test_use_estimate_conditions_and_actual_release)
+AC-1.4-08 至 10、15、16 ... ok
+test_upgrade_preserves_scheduled_receipt_sequence_and_legacy_fixtures (devices.test_immediate_migration.ImmediateMigrationTests.test_upgrade_preserves_scheduled_receipt_sequence_and_legacy_fixtures) ... ok
+test_cancel_wins_and_match_is_visible_only_after_commit (devices.test_cancellations.ReservationCancellationTests.test_cancel_wins_and_match_is_visible_only_after_commit) ... ok
+test_cancelled_period_can_be_confirmed_by_a_new_application (devices.test_cancellations.ReservationCancellationTests.test_cancelled_period_can_be_confirmed_by_a_new_application) ... ok
+test_clock_is_sampled_after_the_request_waits_for_the_lock (devices.test_cancellations.ReservationCancellationTests.test_clock_is_sampled_after_the_request_waits_for_the_lock) ... ok
+test_closed_invalid_version_and_real_move_leave_original_state_untouched (devices.test_cancellations.ReservationCancellationTests.test_closed_invalid_version_and_real_move_leave_original_state_untouched) ... ok
+test_completed_handoff_and_future_or_inactive_maintenance_allow_matching (devices.test_cancellations.ReservationCancellationTests.test_completed_handoff_and_future_or_inactive_maintenance_allow_matching) ... ok
+test_duplicate_cancel_waits_for_gpu_before_account_and_replays_once (devices.test_cancellations.ReservationCancellationTests.test_duplicate_cancel_waits_for_gpu_before_account_and_replays_once) ... ok
+test_each_handoff_barrier_skips_matching_and_still_cancels (devices.test_cancellations.ReservationCancellationTests.test_each_handoff_barrier_skips_matching_and_still_cancels) ... ok
+test_matching_write_failure_rolls_back_cancellation (devices.test_cancellations.ReservationCancellationTests.test_matching_write_failure_rolls_back_cancellation) ... ok
+test_migration_reverse_protects_committed_cancellation (devices.test_cancellations.ReservationCancellationTests.test_migration_reverse_protects_committed_cancellation) ... ok
+test_move_during_lock_wait_retries_under_new_gpu_lock (devices.test_cancellations.ReservationCancellationTests.test_move_during_lock_wait_retries_under_new_gpu_lock) ... ok
+test_real_sessions_require_owner_member_role_and_csrf (devices.test_cancellations.ReservationCancellationTests.test_real_sessions_require_owner_member_role_and_csrf) ... ok
+test_search_receipt_and_matching_handoff_follow_committed_state (devices.test_cancellations.ReservationCancellationTests.test_search_receipt_and_matching_handoff_follow_committed_state) ... ok
+test_start_wins_with_one_active_usage_and_release_instruction (devices.test_cancellations.ReservationCancellationTests.test_start_wins_with_one_active_usage_and_release_instruction) ... ok
+test_starts_and_finishes_are_independent_from_editing (devices.test_cancellations.ReservationCancellationTests.test_starts_and_finishes_are_independent_from_editing) ... ok
+test_concurrent_immediate_same_account_cross_card_confirms_once (devices.test_immediate.ImmediateUseTests.test_concurrent_immediate_same_account_cross_card_confirms_once) ... ok
+test_concurrent_immediate_same_card_confirms_once (devices.test_immediate.ImmediateUseTests.test_concurrent_immediate_same_card_confirms_once) ... ok
+test_earlier_scheduled_intake_finishes_before_immediate (devices.test_immediate.ImmediateUseTests.test_earlier_scheduled_intake_finishes_before_immediate) ... ok
+test_earlier_scheduled_recheck_rejects_then_immediate_rechecks (devices.test_immediate.ImmediateUseTests.test_earlier_scheduled_recheck_rejects_then_immediate_rechecks) ... ok
+test_failed_receipt_write_rolls_back_usage_and_allows_later_request (devices.test_immediate.ImmediateUseTests.test_failed_receipt_write_rolls_back_usage_and_allows_later_request) ... ok
+test_full_immediate_window_elapsed_at_final_check (devices.test_immediate.ImmediateUseTests.test_full_immediate_window_elapsed_at_final_check) ... ok
+test_gap_ends_at_maintenance_before_later_reservation (devices.test_immediate.ImmediateUseTests.test_gap_ends_at_maintenance_before_later_reservation) ... ok
+test_gap_starts_at_confirmation_skips_oversized_wait_and_preserves_order (devices.test_immediate.ImmediateUseTests.test_gap_starts_at_confirmation_skips_oversized_wait_and_preserves_order) ... ok
+test_gap_uses_configured_claim_window (devices.test_immediate.ImmediateUseTests.test_gap_uses_configured_claim_window) ... ok
+test_handoff_ignores_estimates_and_respects_contact_visibility (devices.test_immediate.ImmediateUseTests.test_handoff_ignores_estimates_and_respects_contact_visibility) ... ok
+test_hold_timeout_during_wait_clips_at_ready_or_processing_deadline (devices.test_immediate.ImmediateUseTests.test_hold_timeout_during_wait_clips_at_ready_or_processing_deadline) ... ok
+test_own_cross_card_use_released_during_wait_clips_actual_intersection (devices.test_immediate.ImmediateUseTests.test_own_cross_card_use_released_during_wait_clips_actual_intersection) ... ok
+test_queue_registration_cutoff_uses_receipt_and_priority_preserves_applicant_conflict (devices.test_immediate.ImmediateUseTests.test_queue_registration_cutoff_uses_receipt_and_priority_preserves_applicant_conflict) ... ok
+test_receipt_and_usage_keep_actual_request_time (devices.test_immediate.ImmediateUseTests.test_receipt_and_usage_keep_actual_request_time) ... ok
+test_release_or_verification_during_gpu_row_lock_requires_new_request (devices.test_immediate.ImmediateUseTests.test_release_or_verification_during_gpu_row_lock_requires_new_request) ... ok
+test_same_account_uuid_cannot_be_reused_between_modes (devices.test_immediate.ImmediateUseTests.test_same_account_uuid_cannot_be_reused_between_modes) ... ok
+test_valid_hold_returns_exact_intersection (devices.test_immediate.ImmediateUseTests.test_valid_hold_returns_exact_intersection) ... ok
+test_concurrent_same_request_and_competing_new_requests (devices.test_extensions.ExtensionTests.test_concurrent_same_request_and_competing_new_requests) ... ok
+test_conflicts_report_only_new_interval_and_actual_sources (devices.test_extensions.ExtensionTests.test_conflicts_report_only_new_interval_and_actual_sources)
+AC-07,13,11,14: same GPU, owner cross GPU and effective maintenance all intersect 16:15–16:30. ... ok
+test_datetime_overflow_is_a_durable_rejection (devices.test_extensions.ExtensionTests.test_datetime_overflow_is_a_durable_rejection) ... ok
+test_downgrade_preserves_affected_wait_without_extension_receipts (devices.test_extensions.ExtensionTests.test_downgrade_preserves_affected_wait_without_extension_receipts) ... ok
+test_durable_success_and_rejection_replay_and_changed_parameters (devices.test_extensions.ExtensionTests.test_durable_success_and_rejection_replay_and_changed_parameters) ... ok
+test_duration_integer_and_string_use_identical_numeric_bounds (devices.test_extensions.ExtensionTests.test_duration_integer_and_string_use_identical_numeric_bounds) ... ok
+test_existing_records_migrate_with_no_fabricated_extensions (devices.test_extensions.ExtensionTests.test_existing_records_migrate_with_no_fabricated_extensions) ... ok
+test_extension_competes_with_real_reservation_entrypoint (devices.test_extensions.ExtensionTests.test_extension_competes_with_real_reservation_entrypoint) ... ok
+test_fault_added_while_waiting_is_rechecked (devices.test_extensions.ExtensionTests.test_fault_added_while_waiting_is_rechecked) ... ok
+test_individual_sources_and_touching_boundaries (devices.test_extensions.ExtensionTests.test_individual_sources_and_touching_boundaries) ... ok
+test_legacy_partial_minutes_keep_exact_quota (devices.test_extensions.ExtensionTests.test_legacy_partial_minutes_keep_exact_quota) ... ok
+test_membership_revoked_after_intake (devices.test_extensions.ExtensionTests.test_membership_revoked_after_intake) ... ok
+test_new_waiter_and_new_end_are_rechecked_after_lock_wait (devices.test_extensions.ExtensionTests.test_new_waiter_and_new_end_are_rechecked_after_lock_wait) ... ok
+test_original_reservation_duration_and_cumulative_limit (devices.test_extensions.ExtensionTests.test_original_reservation_duration_and_cumulative_limit)
+AC-04,05: punctual and late registration both consume the original 420 minutes. ... ok
+test_permissions_input_and_release_state (devices.test_extensions.ExtensionTests.test_permissions_input_and_release_state) ... ok
+test_receipt_failure_rolls_back_end_and_baseline (devices.test_extensions.ExtensionTests.test_receipt_failure_rolls_back_end_and_baseline) ... ok
+test_release_wins_while_extension_waits (devices.test_extensions.ExtensionTests.test_release_wins_while_extension_waits) ... ok
+test_strict_intake_endpoint_skips_business_recheck (devices.test_extensions.ExtensionTests.test_strict_intake_endpoint_skips_business_recheck)
+AC-06,12: receipt at 15:59:59 remains valid after lock delay; exactly 16:00 does not recheck. ... ok
+test_success_preserves_estimate_reservation_and_release_facts (devices.test_extensions.ExtensionTests.test_success_preserves_estimate_reservation_and_release_facts)
+AC-01,02,03: 14–16 + 30 → 16:30 / 150; later estimate/release remain valid. ... ok
+test_timely_http_intake_keeps_receipt_time_while_gpu_lock_delays_confirmation (devices.test_extensions.ExtensionTests.test_timely_http_intake_keeps_receipt_time_while_gpu_lock_delays_confirmation) ... ok
+test_waiting_fault_and_affected_only (devices.test_extensions.ExtensionTests.test_waiting_fault_and_affected_only)
+AC-08,09,10: only WAITING peers prohibit; affected arrangements alone do not. ... ok
+test_legacy_json_is_sanitized_on_read_and_migration (devices.test_start_privacy.RegistrationContactTests.test_legacy_json_is_sanitized_on_read_and_migration) ... ok
+test_persisted_reservation_reasons_respect_visibility_changes (devices.test_start_privacy.RegistrationContactTests.test_persisted_reservation_reasons_respect_visibility_changes) ... ok
+test_rejected_receipt_replays_with_live_contact_visibility (devices.test_start_privacy.RegistrationContactTests.test_rejected_receipt_replays_with_live_contact_visibility) ... ok
+test_conflicts_include_target_and_own_intersections_and_keep_live_record (devices.test_reservation_change.ReservationChangeTests.test_conflicts_include_target_and_own_intersections_and_keep_live_record) ... ok
+test_fallback_memory_input_limits_and_old_form (devices.test_reservation_change.ReservationChangeTests.test_fallback_memory_input_limits_and_old_form) ... ok
+test_malformed_legacy_receipt_minimum_is_missing (devices.test_reservation_change.ReservationChangeTests.test_malformed_legacy_receipt_minimum_is_missing) ... ok
+test_malformed_provided_minimum_is_rejected_even_when_original_is_known (devices.test_reservation_change.ReservationChangeTests.test_malformed_provided_minimum_is_rejected_even_when_original_is_known) ... ok
+test_memory_fault_and_hold_each_preserve_reservation (devices.test_reservation_change.ReservationChangeTests.test_memory_fault_and_hold_each_preserve_reservation) ... ok
+test_migration_preserves_legacy_receipt_minimum_and_prevents_unsafe_reverse (devices.test_reservation_change.ReservationChangeTests.test_migration_preserves_legacy_receipt_minimum_and_prevents_unsafe_reverse) ... ok
+test_only_owner_with_member_session_can_read_or_change (devices.test_reservation_change.ReservationChangeTests.test_only_owner_with_member_session_can_read_or_change) ... ok
+test_original_period_and_start_registration_take_precedence (devices.test_reservation_change.ReservationChangeTests.test_original_period_and_start_registration_take_precedence) ... ok
+test_receipt_write_failure_rolls_back_live_change (devices.test_reservation_change.ReservationChangeTests.test_receipt_write_failure_rolls_back_live_change) ... ok
+test_same_card_and_switch_leave_original_receipt_frozen (devices.test_reservation_change.ReservationChangeTests.test_same_card_and_switch_leave_original_receipt_frozen) ... ok
+test_shared_queue_honors_acceptance_order_and_rechecks_after_first_rejection (devices.test_reservation_change.ReservationChangeTests.test_shared_queue_honors_acceptance_order_and_rechecks_after_first_rejection) ... ok
+test_source_switch_while_waiting_retries_full_lock_set_and_rejects_stale_form (devices.test_reservation_change.ReservationChangeTests.test_source_switch_while_waiting_retries_full_lock_set_and_rejects_stale_form) ... ok
+test_concurrent_release_replays_single_result_on_independent_connections (devices.test_uses.DeviceUseTests.test_concurrent_release_replays_single_result_on_independent_connections)
+AC-2.7-10 ... ok
+test_current_hold_and_future_maintenance_clip_handoff_window (devices.test_uses.DeviceUseTests.test_current_hold_and_future_maintenance_clip_handoff_window) ... ok
+test_estimate_empty_updated_and_cleared_preserves_period_and_quota (devices.test_uses.DeviceUseTests.test_estimate_empty_updated_and_cleared_preserves_period_and_quota)
+AC-2.7-01、02、03、11 ... ok
+test_immediate_use_can_release_at_confirmed_start_without_a_task (devices.test_uses.DeviceUseTests.test_immediate_use_can_release_at_confirmed_start_without_a_task)
+AC-2.7-05 ... ok
+test_legacy_release_keeps_timestamp_and_event_failure_rolls_back (devices.test_uses.DeviceUseTests.test_legacy_release_keeps_timestamp_and_event_failure_rolls_back) ... ok
+test_only_bound_member_owner_can_read_or_mutate (devices.test_uses.DeviceUseTests.test_only_bound_member_owner_can_read_or_mutate)
+AC-2.7-08 ... ok
+test_overdue_use_can_release_and_clear_handoff_obstruction (devices.test_uses.DeviceUseTests.test_overdue_use_can_release_and_clear_handoff_obstruction) ... ok
+test_release_checks_current_membership_after_waiting_for_gpu (devices.test_uses.DeviceUseTests.test_release_checks_current_membership_after_waiting_for_gpu) ... ok
+test_release_exact_time_replays_and_search_keeps_next_reservation (devices.test_uses.DeviceUseTests.test_release_exact_time_replays_and_search_keeps_next_reservation)
+AC-2.7-06、09、12 ... ok
+test_release_preserves_linked_reservation (devices.test_uses.DeviceUseTests.test_release_preserves_linked_reservation)
+AC-2.7-04 ... ok
+test_release_saves_waiting_match_when_handoff_blocked (devices.test_uses.DeviceUseTests.test_release_saves_waiting_match_when_handoff_blocked)
+AC-2.7-07 ... ok
+test_simultaneous_fills_keep_first_value (devices.tests.DeviceConcurrencyTests.test_simultaneous_fills_keep_first_value) ... ok
+test_simultaneous_registration_returns_one_original (devices.tests.DeviceConcurrencyTests.test_simultaneous_registration_returns_one_original) ... ok
+test_committed_issue_recovery_clears_start_search_and_cancel_handoff (devices.test_starts.ReservationStartTests.test_committed_issue_recovery_clears_start_search_and_cancel_handoff) ... ok
+test_expiring_prior_receipt_waits_for_a_fresh_timely_intake (devices.test_starts.ReservationStartTests.test_expiring_prior_receipt_waits_for_a_fresh_timely_intake) ... ok
+test_final_current_conflict_wins_over_unlocked_snapshot (devices.test_starts.ReservationStartTests.test_final_current_conflict_wins_over_unlocked_snapshot) ... ok
+test_ingress_is_visible_before_commit_and_pending_reserves_the_original_period (devices.test_starts.ReservationStartTests.test_ingress_is_visible_before_commit_and_pending_reserves_the_original_period) ... ok
+test_late_or_unauthorized_posts_never_enter_recheck (devices.test_starts.ReservationStartTests.test_late_or_unauthorized_posts_never_enter_recheck) ... ok
+test_recheck_timeout_failure_and_cancel_first_cannot_write_usage (devices.test_starts.ReservationStartTests.test_recheck_timeout_failure_and_cancel_first_cannot_write_usage) ... ok
+test_reports_all_obstructions_at_original_end (devices.test_starts.ReservationStartTests.test_reports_all_obstructions_at_original_end) ... ok
+test_same_id_at_registration_cutoff_joins_original_precommit_receipt (devices.test_starts.ReservationStartTests.test_same_id_at_registration_cutoff_joins_original_precommit_receipt) ... ok
+test_scan_deadline_and_post_expiry_obstruction (devices.test_starts.ReservationStartTests.test_scan_deadline_and_post_expiry_obstruction) ... ok
+test_scan_defers_receipt_locked_by_fresh_intake_and_revisits_next_sweep (devices.test_starts.ReservationStartTests.test_scan_defers_receipt_locked_by_fresh_intake_and_revisits_next_sweep) ... ok
+test_scan_recovers_at_the_last_cleared_obstruction_and_caps_deadline (devices.test_starts.ReservationStartTests.test_scan_recovers_at_the_last_cleared_obstruction_and_caps_deadline) ... ok
+test_scan_refreshes_clock_after_a_new_receipt_commits (devices.test_starts.ReservationStartTests.test_scan_refreshes_clock_after_a_new_receipt_commits) ... ok
+test_scanner_skips_locked_gpu_without_gating_timely_receipt (devices.test_starts.ReservationStartTests.test_scanner_skips_locked_gpu_without_gating_timely_receipt) ... ok
+test_scheduled_issue_and_hold_are_evaluated_at_confirmation_clock (devices.test_starts.ReservationStartTests.test_scheduled_issue_and_hold_are_evaluated_at_confirmation_clock) ... ok
+test_success_estimate_duplicate_and_old_migration (devices.test_starts.ReservationStartTests.test_success_estimate_duplicate_and_old_migration) ... ok
+test_unlocked_operational_error_recovers_via_final_current_facts (devices.test_starts.ReservationStartTests.test_unlocked_operational_error_recovers_via_final_current_facts) ... ok
+test_30_live_http_races_preserve_order_and_refresh (devices.test_reservations.ScheduledReservationTests.test_30_live_http_races_preserve_order_and_refresh) ... ok
+test_database_error_after_commit_preserves_terminal_confirmation (devices.test_reservations.ScheduledReservationTests.test_database_error_after_commit_preserves_terminal_confirmation) ... ok
+test_device_memory_latest_clock_and_duplicate_number (devices.test_reservations.ScheduledReservationTests.test_device_memory_latest_clock_and_duplicate_number) ... ok
+test_failure_saving_result_rolls_back_and_releases_later_overlap (devices.test_reservations.ScheduledReservationTests.test_failure_saving_result_rolls_back_and_releases_later_overlap) ... ok
+test_half_open_and_expired_or_inactive_facts_leave_slot_open (devices.test_reservations.ScheduledReservationTests.test_half_open_and_expired_or_inactive_facts_leave_slot_open) ... ok
+test_invalid_uuid_and_window_fail_before_intake (devices.test_reservations.ScheduledReservationTests.test_invalid_uuid_and_window_fail_before_intake) ... ok
+test_later_adjacent_request_can_confirm_while_first_is_paused (devices.test_reservations.ScheduledReservationTests.test_later_adjacent_request_can_confirm_while_first_is_paused) ... ok
+test_later_overlap_rechecks_clock_after_waiting (devices.test_reservations.ScheduledReservationTests.test_later_overlap_rechecks_clock_after_waiting) ... ok
+test_reads_new_committed_facts_after_search (devices.test_reservations.ScheduledReservationTests.test_reads_new_committed_facts_after_search) ... ok
+test_same_account_concurrent_cross_card_confirms_once (devices.test_reservations.ScheduledReservationTests.test_same_account_concurrent_cross_card_confirms_once) ... ok
+test_search_and_submit_use_shared_configured_limits (devices.test_reservations.ScheduledReservationTests.test_search_and_submit_use_shared_configured_limits) ... ok
+test_slow_first_intake_and_recheck_keep_later_overlap_waiting (devices.test_reservations.ScheduledReservationTests.test_slow_first_intake_and_recheck_keep_later_overlap_waiting) ... ok
+test_start_passing_while_postgres_gpu_lock_blocks_recheck (devices.test_reservations.ScheduledReservationTests.test_start_passing_while_postgres_gpu_lock_blocks_recheck) ... ok
+test_timely_processing_hold_blocks_until_its_processing_deadline (devices.test_reservations.ScheduledReservationTests.test_timely_processing_hold_blocks_until_its_processing_deadline) ... ok
+test_used_uuid_precedes_start_validation_and_is_scoped_to_account (devices.test_reservations.ScheduledReservationTests.test_used_uuid_precedes_start_validation_and_is_scoped_to_account) ... ok
+test_blocked_usage_insert_times_out_without_unlocking (devices.test_start_http.ReservationStartHttpTests.test_blocked_usage_insert_times_out_without_unlocking) ... ok
+test_cancel_confirms_while_start_recheck_is_processing (devices.test_start_http.ReservationStartHttpTests.test_cancel_confirms_while_start_recheck_is_processing) ... ok
+test_clock_rollback_does_not_create_usage_before_reservation (devices.test_start_http.ReservationStartHttpTests.test_clock_rollback_does_not_create_usage_before_reservation) ... ok
+test_continuous_scanner_processes_reservation_due_after_first_pass (devices.test_start_http.ReservationStartHttpTests.test_continuous_scanner_processes_reservation_due_after_first_pass) ... ok
+test_exact_processing_cutoff_scan_rejects_late_recheck (devices.test_start_http.ReservationStartHttpTests.test_exact_processing_cutoff_scan_rejects_late_recheck) ... ok
+test_exact_registration_cutoff_rejects_without_admission (devices.test_start_http.ReservationStartHttpTests.test_exact_registration_cutoff_rejects_without_admission) ... ok
+test_expired_receipt_does_not_block_fresh_start_in_open_window (devices.test_start_http.ReservationStartHttpTests.test_expired_receipt_does_not_block_fresh_start_in_open_window) ... ok
+test_newly_committed_device_fault_rejects_actual_start (devices.test_start_http.ReservationStartHttpTests.test_newly_committed_device_fault_rejects_actual_start) ... ok
+test_no_timely_request_at_cutoff_blocks_cancel_before_scan (devices.test_start_http.ReservationStartHttpTests.test_no_timely_request_at_cutoff_blocks_cancel_before_scan) ... ok
+test_nonowner_and_stale_version_never_publish_ingress (devices.test_start_http.ReservationStartHttpTests.test_nonowner_and_stale_version_never_publish_ingress) ... ok
+test_scan_waits_before_admission_commit_and_during_committed_processing (devices.test_start_http.ReservationStartHttpTests.test_scan_waits_before_admission_commit_and_during_committed_processing) ... ok
+test_scanner_waits_when_receipt_timestamp_is_still_being_published (devices.test_start_http.ReservationStartHttpTests.test_scanner_waits_when_receipt_timestamp_is_still_being_published) ... ok
+test_search_snapshot_captures_time_before_registration_and_original_end (devices.test_start_http.ReservationStartHttpTests.test_search_snapshot_captures_time_before_registration_and_original_end) ... ok
+test_search_snapshot_keeps_reservation_until_next_query_sees_start (devices.test_start_http.ReservationStartHttpTests.test_search_snapshot_keeps_reservation_until_next_query_sees_start) ... ok
+test_start_confirms_first_when_both_real_mutations_wait_for_gpu (devices.test_start_http.ReservationStartHttpTests.test_start_confirms_first_when_both_real_mutations_wait_for_gpu) ... ok
+test_use_insert_wait_cannot_confirm_at_or_after_original_end (devices.test_start_http.ReservationStartHttpTests.test_use_insert_wait_cannot_confirm_at_or_after_original_end) ... ok
+
+----------------------------------------------------------------------
+Ran 194 tests in 286.632s
+
+OK
+Destroying test database for alias 'default' ('test_r28_review_full_1')...
+
+Destroying test database for alias 'default' ('test_r28_review_full_2')...
+
+Destroying test database for alias 'default' ('test_r28_review_full_3')...
+
+Destroying test database for alias 'default' ('test_r28_review_full_4')...
+
+Destroying test database for alias 'default' ('test_r28_review_full')...
+
+  Applying sessions.0001_initial... OK
+System check identified no issues (0 silenced).
+
+Creating test database for alias 'default' ('test_r28_patch_backend')...
+
+Found 32 test(s).
+Operations to perform:
+  Synchronize unmigrated apps: accounts, rest_framework
+  Apply all migrations: auth, contenttypes, devices, sessions
+Synchronizing apps without migrations:
+  Creating tables...
+    Running deferred SQL...
+Running migrations:
+  Applying contenttypes.0001_initial... OK
+  Applying contenttypes.0002_remove_content_type_name... OK
+  Applying auth.0001_initial... OK
+  Applying auth.0002_alter_permission_name_max_length... OK
+  Applying auth.0003_alter_user_email_max_length... OK
+  Applying auth.0004_alter_user_username_opts... OK
+  Applying auth.0005_alter_user_last_login_null... OK
+  Applying auth.0006_require_contenttypes_0002... OK
+  Applying auth.0007_alter_validators_add_error_messages... OK
+  Applying auth.0008_alter_user_username_max_length... OK
+  Applying auth.0009_alter_user_last_name_max_length... OK
+  Applying auth.0010_alter_group_name_max_length... OK
+  Applying auth.0011_update_proxy_permissions... OK
+  Applying auth.0012_alter_user_first_name_max_length... OK
+  Applying devices.0001_initial... OK
+  Applying devices.0002_availability_facts... OK
+  Applying devices.0003_availability_integrity... OK
+  Applying devices.0004_scheduled_application... OK
+  Applying devices.0005_immediate_application... OK
+  Applying devices.0006_reservation_change... OK
+  Applying devices.0007_reservation_cancellation... OK
+  Applying devices.0008_reservation_start... OK
+  Applying devices.0009_start_contact_references... OK
+  Applying devices.0010_device_use_release_match... OK
+  Applying devices.0011_deviceuse_initial_confirmed_end_at_and_more... OK
+test_concurrent_same_request_and_competing_new_requests (devices.test_extensions.ExtensionTests.test_concurrent_same_request_and_competing_new_requests) ... ok
+test_conflicts_report_only_new_interval_and_actual_sources (devices.test_extensions.ExtensionTests.test_conflicts_report_only_new_interval_and_actual_sources)
+AC-07,13,11,14: same GPU, owner cross GPU and effective maintenance all intersect 16:15–16:30. ... ok
+test_datetime_overflow_is_a_durable_rejection (devices.test_extensions.ExtensionTests.test_datetime_overflow_is_a_durable_rejection) ... ok
+test_downgrade_preserves_affected_wait_without_extension_receipts (devices.test_extensions.ExtensionTests.test_downgrade_preserves_affected_wait_without_extension_receipts) ... ok
+test_durable_success_and_rejection_replay_and_changed_parameters (devices.test_extensions.ExtensionTests.test_durable_success_and_rejection_replay_and_changed_parameters) ... ok
+test_duration_integer_and_string_use_identical_numeric_bounds (devices.test_extensions.ExtensionTests.test_duration_integer_and_string_use_identical_numeric_bounds) ... ok
+test_existing_records_migrate_with_no_fabricated_extensions (devices.test_extensions.ExtensionTests.test_existing_records_migrate_with_no_fabricated_extensions) ... ok
+test_extension_competes_with_real_reservation_entrypoint (devices.test_extensions.ExtensionTests.test_extension_competes_with_real_reservation_entrypoint) ... ok
+test_fault_added_while_waiting_is_rechecked (devices.test_extensions.ExtensionTests.test_fault_added_while_waiting_is_rechecked) ... ok
+test_individual_sources_and_touching_boundaries (devices.test_extensions.ExtensionTests.test_individual_sources_and_touching_boundaries) ... ok
+test_legacy_partial_minutes_keep_exact_quota (devices.test_extensions.ExtensionTests.test_legacy_partial_minutes_keep_exact_quota) ... ok
+test_membership_revoked_after_intake (devices.test_extensions.ExtensionTests.test_membership_revoked_after_intake) ... ok
+test_new_waiter_and_new_end_are_rechecked_after_lock_wait (devices.test_extensions.ExtensionTests.test_new_waiter_and_new_end_are_rechecked_after_lock_wait) ... ok
+test_original_reservation_duration_and_cumulative_limit (devices.test_extensions.ExtensionTests.test_original_reservation_duration_and_cumulative_limit)
+AC-04,05: punctual and late registration both consume the original 420 minutes. ... ok
+test_permissions_input_and_release_state (devices.test_extensions.ExtensionTests.test_permissions_input_and_release_state) ... ok
+test_receipt_failure_rolls_back_end_and_baseline (devices.test_extensions.ExtensionTests.test_receipt_failure_rolls_back_end_and_baseline) ... ok
+test_release_wins_while_extension_waits (devices.test_extensions.ExtensionTests.test_release_wins_while_extension_waits) ... ok
+test_strict_intake_endpoint_skips_business_recheck (devices.test_extensions.ExtensionTests.test_strict_intake_endpoint_skips_business_recheck)
+AC-06,12: receipt at 15:59:59 remains valid after lock delay; exactly 16:00 does not recheck. ... ok
+test_success_preserves_estimate_reservation_and_release_facts (devices.test_extensions.ExtensionTests.test_success_preserves_estimate_reservation_and_release_facts)
+AC-01,02,03: 14–16 + 30 → 16:30 / 150; later estimate/release remain valid. ... ok
+test_timely_http_intake_keeps_receipt_time_while_gpu_lock_delays_confirmation (devices.test_extensions.ExtensionTests.test_timely_http_intake_keeps_receipt_time_while_gpu_lock_delays_confirmation) ... ok
+test_waiting_fault_and_affected_only (devices.test_extensions.ExtensionTests.test_waiting_fault_and_affected_only)
+AC-08,09,10: only WAITING peers prohibit; affected arrangements alone do not. ... ok
+test_concurrent_release_replays_single_result_on_independent_connections (devices.test_uses.DeviceUseTests.test_concurrent_release_replays_single_result_on_independent_connections)
+AC-2.7-10 ... ok
+test_current_hold_and_future_maintenance_clip_handoff_window (devices.test_uses.DeviceUseTests.test_current_hold_and_future_maintenance_clip_handoff_window) ... ok
+test_estimate_empty_updated_and_cleared_preserves_period_and_quota (devices.test_uses.DeviceUseTests.test_estimate_empty_updated_and_cleared_preserves_period_and_quota)
+AC-2.7-01、02、03、11 ... ok
+test_immediate_use_can_release_at_confirmed_start_without_a_task (devices.test_uses.DeviceUseTests.test_immediate_use_can_release_at_confirmed_start_without_a_task)
+AC-2.7-05 ... ok
+test_legacy_release_keeps_timestamp_and_event_failure_rolls_back (devices.test_uses.DeviceUseTests.test_legacy_release_keeps_timestamp_and_event_failure_rolls_back) ... ok
+test_only_bound_member_owner_can_read_or_mutate (devices.test_uses.DeviceUseTests.test_only_bound_member_owner_can_read_or_mutate)
+AC-2.7-08 ... ok
+test_overdue_use_can_release_and_clear_handoff_obstruction (devices.test_uses.DeviceUseTests.test_overdue_use_can_release_and_clear_handoff_obstruction) ... ok
+test_release_checks_current_membership_after_waiting_for_gpu (devices.test_uses.DeviceUseTests.test_release_checks_current_membership_after_waiting_for_gpu) ... ok
+test_release_exact_time_replays_and_search_keeps_next_reservation (devices.test_uses.DeviceUseTests.test_release_exact_time_replays_and_search_keeps_next_reservation)
+AC-2.7-06、09、12 ... ok
+test_release_preserves_linked_reservation (devices.test_uses.DeviceUseTests.test_release_preserves_linked_reservation)
+AC-2.7-04 ... ok
+test_release_saves_waiting_match_when_handoff_blocked (devices.test_uses.DeviceUseTests.test_release_saves_waiting_match_when_handoff_blocked)
+AC-2.7-07 ... ok
+
+----------------------------------------------------------------------
+Ran 32 tests in 18.371s
+
+OK
+Destroying test database for alias 'default' ('test_r28_patch_backend')...
+
+  Applying sessions.0001_initial... OK
+System check identified no issues (0 silenced).
+
+Creating test database for alias 'default' ('test_r28_browser_patched')...
+
+Found 14 test(s).
+Operations to perform:
+  Synchronize unmigrated apps: accounts, rest_framework
+  Apply all migrations: auth, contenttypes, devices, sessions
+Synchronizing apps without migrations:
+  Creating tables...
+    Running deferred SQL...
+Running migrations:
+  Applying contenttypes.0001_initial... OK
+  Applying contenttypes.0002_remove_content_type_name... OK
+  Applying auth.0001_initial... OK
+  Applying auth.0002_alter_permission_name_max_length... OK
+  Applying auth.0003_alter_user_email_max_length... OK
+  Applying auth.0004_alter_user_username_opts... OK
+  Applying auth.0005_alter_user_last_login_null... OK
+  Applying auth.0006_require_contenttypes_0002... OK
+  Applying auth.0007_alter_validators_add_error_messages... OK
+  Applying auth.0008_alter_user_username_max_length... OK
+  Applying auth.0009_alter_user_last_name_max_length... OK
+  Applying auth.0010_alter_group_name_max_length... OK
+  Applying auth.0011_update_proxy_permissions... OK
+  Applying auth.0012_alter_user_first_name_max_length... OK
+  Applying devices.0001_initial... OK
+  Applying devices.0002_availability_facts... OK
+  Applying devices.0003_availability_integrity... OK
+  Applying devices.0004_scheduled_application... OK
+  Applying devices.0005_immediate_application... OK
+  Applying devices.0006_reservation_change... OK
+  Applying devices.0007_reservation_cancellation... OK
+  Applying devices.0008_reservation_start... OK
+  Applying devices.0009_start_contact_references... OK
+  Applying devices.0010_device_use_release_match... OK
+  Applying devices.0011_deviceuse_initial_confirmed_end_at_and_more... OK
+  Applying sessions.0001_initial... OK
+System check identified no issues (0 silenced).
+STORY28_BROWSER {"case": "test_concurrent_http_retries_return_one_original_result", "uses": [{"id": 1, "device_id": 1, "user_id": 1, "start_at": "2026-12-31 06:00:00+00:00", "end_at": "2026-12-31 08:30:00+00:00", "initial_confirmed_end_at": "2026-12-31 08:00:00+00:00", "estimated_end_at": null, "estimate_updated_at": null, "released_at": null, "release_pending_verification": false, "release_verified_at": null, "reservation_id": null}], "receipts": [{"id": 1, "usage_id": 1, "account_id": 1, "request_id": "c45c752c-d2c8-4fc0-af63-bc8a0873182d", "expected_end_at": "2026-12-31 08:00:00+00:00", "duration_minutes": 30, "received_at": "2026-12-31 07:10:00+00:00", "decided_at": "2026-12-31 07:10:00+00:00", "result": {"code": "USE_EXTENDED", "usage": {"id": 1, "end_at": "2026-12-31T08:30:00+00:00", "server": "服务器 A", "status": "IN_USE", "start_at": "2026-12-31T06:00:00+00:00", "device_id": 1, "released_at": null, "gpu_identifier": "GPU-A", "reservation_id": null, "estimated_end_at": null, "release_event_id": null, "release_ready_at": null, "estimate_updated_at": null, "initial_confirmed_end_at": "2026-12-31T08:00:00+00:00", "approved_extension_minutes": 30, "confirmed_duration_minutes": 150.0, "remaining_extension_minutes": 330, "initial_confirmed_duration_minutes": 120.0}, "message": "已确认续用", "decided_at": "2026-12-31T07:10:00+00:00", "request_id": "c45c752c-d2c8-4fc0-af63-bc8a0873182d", "received_at": "2026-12-31T07:10:00+00:00", "approved_minutes": 30, "confirmed_duration_minutes": 150.0}}], "responses": [[200, {"code": "USE_EXTENDED", "usage": {"id": 1, "end_at": "2026-12-31T08:30:00+00:00", "server": "服务器 A", "status": "IN_USE", "start_at": "2026-12-31T06:00:00+00:00", "device_id": 1, "released_at": null, "gpu_identifier": "GPU-A", "reservation_id": null, "estimated_end_at": null, "release_event_id": null, "release_ready_at": null, "estimate_updated_at": null, "initial_confirmed_end_at": "2026-12-31T08:00:00+00:00", "approved_extension_minutes": 30, "confirmed_duration_minutes": 150.0, "remaining_extension_minutes": 330, "initial_confirmed_duration_minutes": 120.0}, "message": "已确认续用", "decided_at": "2026-12-31T07:10:00+00:00", "request_id": "c45c752c-d2c8-4fc0-af63-bc8a0873182d", "received_at": "2026-12-31T07:10:00+00:00", "approved_minutes": 30, "confirmed_duration_minutes": 150.0}], [200, {"request_id": "c45c752c-d2c8-4fc0-af63-bc8a0873182d", "received_at": "2026-12-31T07:10:00+00:00", "decided_at": "2026-12-31T07:10:00+00:00", "code": "USE_EXTENDED", "message": "已确认续用", "usage": {"id": 1, "reservation_id": null, "device_id": 1, "server": "服务器 A", "gpu_identifier": "GPU-A", "status": "IN_USE", "estimated_end_at": null, "estimate_updated_at": null, "start_at": "2026-12-31T06:00:00+00:00", "end_at": "2026-12-31T08:30:00+00:00", "released_at": null, "release_event_id": null, "release_ready_at": null, "initial_confirmed_end_at": "2026-12-31T08:00:00+00:00", "initial_confirmed_duration_minutes": 120.0, "approved_extension_minutes": 30, "confirmed_duration_minutes": 150.0, "remaining_extension_minutes": 330}, "approved_minutes": 30, "confirmed_duration_minutes": 150.0}]]}
+test_concurrent_http_retries_return_one_original_result (browser_extension.BrowserExtensionTests.test_concurrent_http_retries_return_one_original_result) ... ok
+STORY28_BROWSER {"case": "test_conflict_preserves_input_then_modified_new_request_succeeds", "uses": [{"id": 2, "device_id": 4, "user_id": 4, "start_at": "2026-12-31 06:00:00+00:00", "end_at": "2026-12-31 08:15:00+00:00", "initial_confirmed_end_at": "2026-12-31 08:00:00+00:00", "estimated_end_at": null, "estimate_updated_at": null, "released_at": null, "release_pending_verification": false, "release_verified_at": null, "reservation_id": null}], "receipts": [{"id": 2, "usage_id": 2, "account_id": 4, "request_id": "4dbf3496-962d-4ac9-9014-815a4432cdda", "expected_end_at": "2026-12-31 08:00:00+00:00", "duration_minutes": 30, "received_at": "2026-12-31 07:10:00+00:00", "decided_at": "2026-12-31 07:10:00+00:00", "result": {"code": "USE_EXTENSION_REJECTED", "message": "与已确认预约重叠", "conflicts": [{"code": "RESERVATION_OVERLAP", "source": {"id": 1, "type": "reservation", "device_id": 4}, "message": "与已确认预约重叠", "overlap": {"end_at": "2026-12-31T08:30:00+00:00", "start_at": "2026-12-31T08:15:00+00:00"}}], "decided_at": "2026-12-31T07:10:00+00:00", "request_id": "4dbf3496-962d-4ac9-9014-815a4432cdda", "reason_code": "RESERVATION_OVERLAP", "received_at": "2026-12-31T07:10:00+00:00", "remaining_extension_minutes": 360}}, {"id": 3, "usage_id": 2, "account_id": 4, "request_id": "37a1557f-b6ad-440b-b997-349751567f8e", "expected_end_at": "2026-12-31 08:00:00+00:00", "duration_minutes": 15, "received_at": "2026-12-31 07:10:00+00:00", "decided_at": "2026-12-31 07:10:00+00:00", "result": {"code": "USE_EXTENDED", "usage": {"id": 2, "end_at": "2026-12-31T08:15:00+00:00", "server": "服务器 A", "status": "IN_USE", "start_at": "2026-12-31T06:00:00+00:00", "device_id": 4, "released_at": null, "gpu_identifier": "GPU-A", "reservation_id": null, "estimated_end_at": null, "release_event_id": null, "release_ready_at": null, "estimate_updated_at": null, "initial_confirmed_end_at": "2026-12-31T08:00:00+00:00", "approved_extension_minutes": 15, "confirmed_duration_minutes": 135.0, "remaining_extension_minutes": 345, "initial_confirmed_duration_minutes": 120.0}, "message": "已确认续用", "decided_at": "2026-12-31T07:10:00+00:00", "request_id": "37a1557f-b6ad-440b-b997-349751567f8e", "received_at": "2026-12-31T07:10:00+00:00", "approved_minutes": 15, "confirmed_duration_minutes": 135.0}}], "rejection": {"request_id": "4dbf3496-962d-4ac9-9014-815a4432cdda", "received_at": "2026-12-31T07:10:00+00:00", "decided_at": "2026-12-31T07:10:00+00:00", "code": "USE_EXTENSION_REJECTED", "reason_code": "RESERVATION_OVERLAP", "message": "与已确认预约重叠", "conflicts": [{"code": "RESERVATION_OVERLAP", "message": "与已确认预约重叠", "overlap": {"start_at": "2026-12-31T08:15:00+00:00", "end_at": "2026-12-31T08:30:00+00:00"}, "source": {"type": "reservation", "id": 1, "device_id": 4}}], "remaining_extension_minutes": 360}, "success": {"request_id": "37a1557f-b6ad-440b-b997-349751567f8e", "received_at": "2026-12-31T07:10:00+00:00", "decided_at": "2026-12-31T07:10:00+00:00", "code": "USE_EXTENDED", "message": "已确认续用", "usage": {"id": 2, "reservation_id": null, "device_id": 4, "server": "服务器 A", "gpu_identifier": "GPU-A", "status": "IN_USE", "estimated_end_at": null, "estimate_updated_at": null, "start_at": "2026-12-31T06:00:00+00:00", "end_at": "2026-12-31T08:15:00+00:00", "released_at": null, "release_event_id": null, "release_ready_at": null, "initial_confirmed_end_at": "2026-12-31T08:00:00+00:00", "initial_confirmed_duration_minutes": 120.0, "approved_extension_minutes": 15, "confirmed_duration_minutes": 135.0, "remaining_extension_minutes": 345}, "approved_minutes": 15, "confirmed_duration_minutes": 135.0}}
+test_conflict_preserves_input_then_modified_new_request_succeeds (browser_extension.BrowserExtensionTests.test_conflict_preserves_input_then_modified_new_request_succeeds) ... ok
+STORY28_BROWSER {"case": "test_large_scientific_input_reports_validation_error", "uses": [{"id": 3, "device_id": 7, "user_id": 7, "start_at": "2026-12-31 06:00:00+00:00", "end_at": "2026-12-31 08:00:00+00:00", "initial_confirmed_end_at": null, "estimated_end_at": null, "estimate_updated_at": null, "released_at": null, "release_pending_verification": false, "release_verified_at": null, "reservation_id": null}], "receipts": [], "rejection": {"code": "INVALID_INPUT", "message": "续用时长须为正整数分钟"}, "input": "1e+21"}
+test_large_scientific_input_reports_validation_error (browser_extension.BrowserExtensionTests.test_large_scientific_input_reports_validation_error) ... ok
+STORY28_BROWSER {"case": "test_legacy_subminute_record_can_be_displayed_and_released", "uses": [{"id": 4, "device_id": 10, "user_id": 10, "start_at": "2026-12-31 07:59:30+00:00", "end_at": "2026-12-31 08:00:00+00:00", "initial_confirmed_end_at": null, "estimated_end_at": null, "estimate_updated_at": null, "released_at": "2026-12-31 08:00:01+00:00", "release_pending_verification": false, "release_verified_at": null, "reservation_id": null}], "receipts": [], "release": {"code": "USE_RELEASED", "message": "已登记释放", "usage": {"id": 4, "reservation_id": null, "device_id": 10, "server": "服务器 A", "gpu_identifier": "GPU-A", "status": "RELEASED", "estimated_end_at": null, "estimate_updated_at": null, "start_at": "2026-12-31T07:59:30+00:00", "end_at": "2026-12-31T08:00:00+00:00", "released_at": "2026-12-31T08:00:01+00:00", "release_event_id": 1, "release_ready_at": "2026-12-31T08:00:01+00:00", "initial_confirmed_end_at": "2026-12-31T08:00:00+00:00", "initial_confirmed_duration_minutes": 0.5, "approved_extension_minutes": 0, "confirmed_duration_minutes": 0.5, "remaining_extension_minutes": 479}}}
+test_legacy_subminute_record_can_be_displayed_and_released (browser_extension.BrowserExtensionTests.test_legacy_subminute_record_can_be_displayed_and_released) ... ok
+STORY28_BROWSER {"case": "test_lost_response_retry_reuses_uuid_and_persisted_original", "uses": [{"id": 5, "device_id": 13, "user_id": 13, "start_at": "2026-12-31 06:00:00+00:00", "end_at": "2026-12-31 08:30:00+00:00", "initial_confirmed_end_at": "2026-12-31 08:00:00+00:00", "estimated_end_at": null, "estimate_updated_at": null, "released_at": null, "release_pending_verification": false, "release_verified_at": null, "reservation_id": null}], "receipts": [{"id": 4, "usage_id": 5, "account_id": 13, "request_id": "29eaae8b-8324-435f-8891-afed0ab557e6", "expected_end_at": "2026-12-31 08:00:00+00:00", "duration_minutes": 30, "received_at": "2026-12-31 07:10:00+00:00", "decided_at": "2026-12-31 07:10:00+00:00", "result": {"code": "USE_EXTENDED", "usage": {"id": 5, "end_at": "2026-12-31T08:30:00+00:00", "server": "服务器 A", "status": "IN_USE", "start_at": "2026-12-31T06:00:00+00:00", "device_id": 13, "released_at": null, "gpu_identifier": "GPU-A", "reservation_id": null, "estimated_end_at": null, "release_event_id": null, "release_ready_at": null, "estimate_updated_at": null, "initial_confirmed_end_at": "2026-12-31T08:00:00+00:00", "approved_extension_minutes": 30, "confirmed_duration_minutes": 150.0, "remaining_extension_minutes": 330, "initial_confirmed_duration_minutes": 120.0}, "message": "已确认续用", "decided_at": "2026-12-31T07:10:00+00:00", "request_id": "29eaae8b-8324-435f-8891-afed0ab557e6", "received_at": "2026-12-31T07:10:00+00:00", "approved_minutes": 30, "confirmed_duration_minutes": 150.0}}], "original": {"request_id": "29eaae8b-8324-435f-8891-afed0ab557e6", "received_at": "2026-12-31T07:10:00+00:00", "decided_at": "2026-12-31T07:10:00+00:00", "code": "USE_EXTENDED", "message": "已确认续用", "usage": {"id": 5, "reservation_id": null, "device_id": 13, "server": "服务器 A", "gpu_identifier": "GPU-A", "status": "IN_USE", "estimated_end_at": null, "estimate_updated_at": null, "start_at": "2026-12-31T06:00:00+00:00", "end_at": "2026-12-31T08:30:00+00:00", "released_at": null, "release_event_id": null, "release_ready_at": null, "initial_confirmed_end_at": "2026-12-31T08:00:00+00:00", "initial_confirmed_duration_minutes": 120.0, "approved_extension_minutes": 30, "confirmed_duration_minutes": 150.0, "remaining_extension_minutes": 330}, "approved_minutes": 30, "confirmed_duration_minutes": 150.0}, "retry": {"code": "USE_EXTENDED", "usage": {"id": 5, "end_at": "2026-12-31T08:30:00+00:00", "server": "服务器 A", "status": "IN_USE", "start_at": "2026-12-31T06:00:00+00:00", "device_id": 13, "released_at": null, "gpu_identifier": "GPU-A", "reservation_id": null, "estimated_end_at": null, "release_event_id": null, "release_ready_at": null, "estimate_updated_at": null, "initial_confirmed_end_at": "2026-12-31T08:00:00+00:00", "approved_extension_minutes": 30, "confirmed_duration_minutes": 150.0, "remaining_extension_minutes": 330, "initial_confirmed_duration_minutes": 120.0}, "message": "已确认续用", "decided_at": "2026-12-31T07:10:00+00:00", "request_id": "29eaae8b-8324-435f-8891-afed0ab557e6", "received_at": "2026-12-31T07:10:00+00:00", "approved_minutes": 30, "confirmed_duration_minutes": 150.0}}
+test_lost_response_retry_reuses_uuid_and_persisted_original (browser_extension.BrowserExtensionTests.test_lost_response_retry_reuses_uuid_and_persisted_original) ... ok
+STORY28_BROWSER {"case": "test_mismatched_receipt_retains_original_request", "uses": [{"id": 6, "device_id": 16, "user_id": 16, "start_at": "2026-12-31 06:00:00+00:00", "end_at": "2026-12-31 08:30:00+00:00", "initial_confirmed_end_at": "2026-12-31 08:00:00+00:00", "estimated_end_at": null, "estimate_updated_at": null, "released_at": null, "release_pending_verification": false, "release_verified_at": null, "reservation_id": null}], "receipts": [{"id": 5, "usage_id": 6, "account_id": 16, "request_id": "c2d1e8a7-60ec-42e8-b411-50ad8e3b5742", "expected_end_at": "2026-12-31 08:00:00+00:00", "duration_minutes": 30, "received_at": "2026-12-31 07:10:00+00:00", "decided_at": "2026-12-31 07:10:00+00:00", "result": {"code": "USE_EXTENDED", "usage": {"id": 6, "end_at": "2026-12-31T08:30:00+00:00", "server": "服务器 A", "status": "IN_USE", "start_at": "2026-12-31T06:00:00+00:00", "device_id": 16, "released_at": null, "gpu_identifier": "GPU-A", "reservation_id": null, "estimated_end_at": null, "release_event_id": null, "release_ready_at": null, "estimate_updated_at": null, "initial_confirmed_end_at": "2026-12-31T08:00:00+00:00", "approved_extension_minutes": 30, "confirmed_duration_minutes": 150.0, "remaining_extension_minutes": 330, "initial_confirmed_duration_minutes": 120.0}, "message": "已确认续用", "decided_at": "2026-12-31T07:10:00+00:00", "request_id": "c2d1e8a7-60ec-42e8-b411-50ad8e3b5742", "received_at": "2026-12-31T07:10:00+00:00", "approved_minutes": 30, "confirmed_duration_minutes": 150.0}}], "original": {"request_id": "c2d1e8a7-60ec-42e8-b411-50ad8e3b5742", "received_at": "2026-12-31T07:10:00+00:00", "decided_at": "2026-12-31T07:10:00+00:00", "code": "USE_EXTENDED", "message": "已确认续用", "usage": {"id": 6, "reservation_id": null, "device_id": 16, "server": "服务器 A", "gpu_identifier": "GPU-A", "status": "IN_USE", "estimated_end_at": null, "estimate_updated_at": null, "start_at": "2026-12-31T06:00:00+00:00", "end_at": "2026-12-31T08:30:00+00:00", "released_at": null, "release_event_id": null, "release_ready_at": null, "initial_confirmed_end_at": "2026-12-31T08:00:00+00:00", "initial_confirmed_duration_minutes": 120.0, "approved_extension_minutes": 30, "confirmed_duration_minutes": 150.0, "remaining_extension_minutes": 330}, "approved_minutes": 30, "confirmed_duration_minutes": 150.0}, "retry": {"code": "USE_EXTENDED", "usage": {"id": 6, "end_at": "2026-12-31T08:30:00+00:00", "server": "服务器 A", "status": "IN_USE", "start_at": "2026-12-31T06:00:00+00:00", "device_id": 16, "released_at": null, "gpu_identifier": "GPU-A", "reservation_id": null, "estimated_end_at": null, "release_event_id": null, "release_ready_at": null, "estimate_updated_at": null, "initial_confirmed_end_at": "2026-12-31T08:00:00+00:00", "approved_extension_minutes": 30, "confirmed_duration_minutes": 150.0, "remaining_extension_minutes": 330, "initial_confirmed_duration_minutes": 120.0}, "message": "已确认续用", "decided_at": "2026-12-31T07:10:00+00:00", "request_id": "c2d1e8a7-60ec-42e8-b411-50ad8e3b5742", "received_at": "2026-12-31T07:10:00+00:00", "approved_minutes": 30, "confirmed_duration_minutes": 150.0}, "mismatched_reply_was_unconfirmed": true}
+test_mismatched_receipt_retains_original_request (browser_extension.BrowserExtensionTests.test_mismatched_receipt_retains_original_request) ... ok
+STORY28_BROWSER {"case": "test_parameter_mismatch_removes_only_terminal_recovery", "uses": [{"id": 7, "device_id": 19, "user_id": 19, "start_at": "2026-12-31 06:00:00+00:00", "end_at": "2026-12-31 08:30:00+00:00", "initial_confirmed_end_at": "2026-12-31 08:00:00+00:00", "estimated_end_at": null, "estimate_updated_at": null, "released_at": null, "release_pending_verification": false, "release_verified_at": null, "reservation_id": null}], "receipts": [{"id": 6, "usage_id": 7, "account_id": 19, "request_id": "6a599c1c-c433-4efe-a3cb-1dd9fa13ea17", "expected_end_at": "2026-12-31 08:00:00+00:00", "duration_minutes": 30, "received_at": "2026-12-31 07:10:00+00:00", "decided_at": "2026-12-31 07:10:00+00:00", "result": {"code": "USE_EXTENDED", "usage": {"id": 7, "end_at": "2026-12-31T08:30:00+00:00", "server": "服务器 A", "status": "IN_USE", "start_at": "2026-12-31T06:00:00+00:00", "device_id": 19, "released_at": null, "gpu_identifier": "GPU-A", "reservation_id": null, "estimated_end_at": null, "release_event_id": null, "release_ready_at": null, "estimate_updated_at": null, "initial_confirmed_end_at": "2026-12-31T08:00:00+00:00", "approved_extension_minutes": 30, "confirmed_duration_minutes": 150.0, "remaining_extension_minutes": 330, "initial_confirmed_duration_minutes": 120.0}, "message": "已确认续用", "decided_at": "2026-12-31T07:10:00+00:00", "request_id": "6a599c1c-c433-4efe-a3cb-1dd9fa13ea17", "received_at": "2026-12-31T07:10:00+00:00", "approved_minutes": 30, "confirmed_duration_minutes": 150.0}}], "rejection": {"code": "REQUEST_ID_ALREADY_USED", "message": "请求编号已绑定其他参数，请作为新申请提交"}, "original": {"request_id": "6a599c1c-c433-4efe-a3cb-1dd9fa13ea17", "received_at": "2026-12-31T07:10:00+00:00", "decided_at": "2026-12-31T07:10:00+00:00", "code": "USE_EXTENDED", "message": "已确认续用", "usage": {"id": 7, "reservation_id": null, "device_id": 19, "server": "服务器 A", "gpu_identifier": "GPU-A", "status": "IN_USE", "estimated_end_at": null, "estimate_updated_at": null, "start_at": "2026-12-31T06:00:00+00:00", "end_at": "2026-12-31T08:30:00+00:00", "released_at": null, "release_event_id": null, "release_ready_at": null, "initial_confirmed_end_at": "2026-12-31T08:00:00+00:00", "initial_confirmed_duration_minutes": 120.0, "approved_extension_minutes": 30, "confirmed_duration_minutes": 150.0, "remaining_extension_minutes": 330}, "approved_minutes": 30, "confirmed_duration_minutes": 150.0}}
+test_parameter_mismatch_removes_only_terminal_recovery (browser_extension.BrowserExtensionTests.test_parameter_mismatch_removes_only_terminal_recovery) ... ok
+STORY28_BROWSER {"case": "test_released_usage_can_recover_original_without_restoring_old_facts", "uses": [{"id": 8, "device_id": 22, "user_id": 22, "start_at": "2026-12-31 06:00:00+00:00", "end_at": "2026-12-31 08:45:00+00:00", "initial_confirmed_end_at": "2026-12-31 08:00:00+00:00", "estimated_end_at": "2026-12-31 08:50:00+00:00", "estimate_updated_at": "2026-12-31 07:10:00+00:00", "released_at": "2026-12-31 07:35:00+00:00", "release_pending_verification": false, "release_verified_at": null, "reservation_id": null}], "receipts": [{"id": 7, "usage_id": 8, "account_id": 22, "request_id": "061288e6-b4e7-4687-8c48-f0fd939cfae3", "expected_end_at": "2026-12-31 08:00:00+00:00", "duration_minutes": 30, "received_at": "2026-12-31 07:10:00+00:00", "decided_at": "2026-12-31 07:10:00+00:00", "result": {"code": "USE_EXTENDED", "usage": {"id": 8, "end_at": "2026-12-31T08:30:00+00:00", "server": "服务器 A", "status": "IN_USE", "start_at": "2026-12-31T06:00:00+00:00", "device_id": 22, "released_at": null, "gpu_identifier": "GPU-A", "reservation_id": null, "estimated_end_at": null, "release_event_id": null, "release_ready_at": null, "estimate_updated_at": null, "initial_confirmed_end_at": "2026-12-31T08:00:00+00:00", "approved_extension_minutes": 30, "confirmed_duration_minutes": 150.0, "remaining_extension_minutes": 330, "initial_confirmed_duration_minutes": 120.0}, "message": "已确认续用", "decided_at": "2026-12-31T07:10:00+00:00", "request_id": "061288e6-b4e7-4687-8c48-f0fd939cfae3", "received_at": "2026-12-31T07:10:00+00:00", "approved_minutes": 30, "confirmed_duration_minutes": 150.0}}, {"id": 8, "usage_id": 8, "account_id": 22, "request_id": "0a275343-4f59-4f4c-9590-58e8235f2cdf", "expected_end_at": "2026-12-31 08:30:00+00:00", "duration_minutes": 15, "received_at": "2026-12-31 07:10:00+00:00", "decided_at": "2026-12-31 07:10:00+00:00", "result": {"code": "USE_EXTENDED", "usage": {"id": 8, "end_at": "2026-12-31T08:45:00+00:00", "server": "服务器 A", "status": "IN_USE", "start_at": "2026-12-31T06:00:00+00:00", "device_id": 22, "released_at": null, "gpu_identifier": "GPU-A", "reservation_id": null, "estimated_end_at": null, "release_event_id": null, "release_ready_at": null, "estimate_updated_at": null, "initial_confirmed_end_at": "2026-12-31T08:00:00+00:00", "approved_extension_minutes": 45, "confirmed_duration_minutes": 165.0, "remaining_extension_minutes": 315, "initial_confirmed_duration_minutes": 120.0}, "message": "已确认续用", "decided_at": "2026-12-31T07:10:00+00:00", "request_id": "0a275343-4f59-4f4c-9590-58e8235f2cdf", "received_at": "2026-12-31T07:10:00+00:00", "approved_minutes": 15, "confirmed_duration_minutes": 165.0}}], "original": {"request_id": "061288e6-b4e7-4687-8c48-f0fd939cfae3", "received_at": "2026-12-31T07:10:00+00:00", "decided_at": "2026-12-31T07:10:00+00:00", "code": "USE_EXTENDED", "message": "已确认续用", "usage": {"id": 8, "reservation_id": null, "device_id": 22, "server": "服务器 A", "gpu_identifier": "GPU-A", "status": "IN_USE", "estimated_end_at": null, "estimate_updated_at": null, "start_at": "2026-12-31T06:00:00+00:00", "end_at": "2026-12-31T08:30:00+00:00", "released_at": null, "release_event_id": null, "release_ready_at": null, "initial_confirmed_end_at": "2026-12-31T08:00:00+00:00", "initial_confirmed_duration_minutes": 120.0, "approved_extension_minutes": 30, "confirmed_duration_minutes": 150.0, "remaining_extension_minutes": 330}, "approved_minutes": 30, "confirmed_duration_minutes": 150.0}, "replay": {"code": "USE_EXTENDED", "usage": {"id": 8, "end_at": "2026-12-31T08:30:00+00:00", "server": "服务器 A", "status": "IN_USE", "start_at": "2026-12-31T06:00:00+00:00", "device_id": 22, "released_at": null, "gpu_identifier": "GPU-A", "reservation_id": null, "estimated_end_at": null, "release_event_id": null, "release_ready_at": null, "estimate_updated_at": null, "initial_confirmed_end_at": "2026-12-31T08:00:00+00:00", "approved_extension_minutes": 30, "confirmed_duration_minutes": 150.0, "remaining_extension_minutes": 330, "initial_confirmed_duration_minutes": 120.0}, "message": "已确认续用", "decided_at": "2026-12-31T07:10:00+00:00", "request_id": "061288e6-b4e7-4687-8c48-f0fd939cfae3", "received_at": "2026-12-31T07:10:00+00:00", "approved_minutes": 30, "confirmed_duration_minutes": 150.0}, "current_released": {"id": 8, "reservation_id": null, "device_id": 22, "server": "服务器 A", "gpu_identifier": "GPU-A", "status": "RELEASED", "estimated_end_at": "2026-12-31T08:50:00+00:00", "estimate_updated_at": "2026-12-31T07:10:00+00:00", "start_at": "2026-12-31T06:00:00+00:00", "end_at": "2026-12-31T08:45:00+00:00", "released_at": "2026-12-31T07:35:00+00:00", "release_event_id": 2, "release_ready_at": "2026-12-31T07:35:00+00:00", "initial_confirmed_end_at": "2026-12-31T08:00:00+00:00", "initial_confirmed_duration_minutes": 120.0, "approved_extension_minutes": 45, "confirmed_duration_minutes": 165.0, "remaining_extension_minutes": 315}, "current_end": "2026-12-31T08:45:00+00:00"}
+test_released_usage_can_recover_original_without_restoring_old_facts (browser_extension.BrowserExtensionTests.test_released_usage_can_recover_original_without_restoring_old_facts) ... ok
+STORY28_BROWSER {"case": "test_stale_estimate_and_release_forms_accept_new_confirmed_end", "uses": [{"id": 9, "device_id": 25, "user_id": 25, "start_at": "2026-12-31 06:00:00+00:00", "end_at": "2026-12-31 08:45:00+00:00", "initial_confirmed_end_at": "2026-12-31 08:00:00+00:00", "estimated_end_at": "2026-12-31 08:45:00+00:00", "estimate_updated_at": "2026-12-31 07:10:00+00:00", "released_at": "2026-12-31 07:10:00+00:00", "release_pending_verification": false, "release_verified_at": null, "reservation_id": null}], "receipts": [{"id": 9, "usage_id": 9, "account_id": 25, "request_id": "6822574a-8357-4e53-a9ac-6d3093002245", "expected_end_at": "2026-12-31 08:00:00+00:00", "duration_minutes": 30, "received_at": "2026-12-31 07:10:00+00:00", "decided_at": "2026-12-31 07:10:00+00:00", "result": {"code": "USE_EXTENDED", "usage": {"id": 9, "end_at": "2026-12-31T08:30:00+00:00", "server": "服务器 A", "status": "IN_USE", "start_at": "2026-12-31T06:00:00+00:00", "device_id": 25, "released_at": null, "gpu_identifier": "GPU-A", "reservation_id": null, "estimated_end_at": null, "release_event_id": null, "release_ready_at": null, "estimate_updated_at": null, "initial_confirmed_end_at": "2026-12-31T08:00:00+00:00", "approved_extension_minutes": 30, "confirmed_duration_minutes": 150.0, "remaining_extension_minutes": 330, "initial_confirmed_duration_minutes": 120.0}, "message": "已确认续用", "decided_at": "2026-12-31T07:10:00+00:00", "request_id": "6822574a-8357-4e53-a9ac-6d3093002245", "received_at": "2026-12-31T07:10:00+00:00", "approved_minutes": 30, "confirmed_duration_minutes": 150.0}}, {"id": 10, "usage_id": 9, "account_id": 25, "request_id": "6f593c76-622e-4d41-9949-7fd926010480", "expected_end_at": "2026-12-31 08:30:00+00:00", "duration_minutes": 15, "received_at": "2026-12-31 07:10:00+00:00", "decided_at": "2026-12-31 07:10:00+00:00", "result": {"code": "USE_EXTENDED", "usage": {"id": 9, "end_at": "2026-12-31T08:45:00+00:00", "server": "服务器 A", "status": "IN_USE", "start_at": "2026-12-31T06:00:00+00:00", "device_id": 25, "released_at": null, "gpu_identifier": "GPU-A", "reservation_id": null, "estimated_end_at": "2026-12-31T08:45:00+00:00", "release_event_id": null, "release_ready_at": null, "estimate_updated_at": "2026-12-31T07:10:00+00:00", "initial_confirmed_end_at": "2026-12-31T08:00:00+00:00", "approved_extension_minutes": 45, "confirmed_duration_minutes": 165.0, "remaining_extension_minutes": 315, "initial_confirmed_duration_minutes": 120.0}, "message": "已确认续用", "decided_at": "2026-12-31T07:10:00+00:00", "request_id": "6f593c76-622e-4d41-9949-7fd926010480", "received_at": "2026-12-31T07:10:00+00:00", "approved_minutes": 15, "confirmed_duration_minutes": 165.0}}], "estimate": {"code": "USE_ESTIMATE_UPDATED", "message": "已更新预计结束", "usage": {"id": 9, "reservation_id": null, "device_id": 25, "server": "服务器 A", "gpu_identifier": "GPU-A", "status": "IN_USE", "estimated_end_at": "2026-12-31T08:45:00+00:00", "estimate_updated_at": "2026-12-31T07:10:00+00:00", "start_at": "2026-12-31T06:00:00+00:00", "end_at": "2026-12-31T08:30:00+00:00", "released_at": null, "release_event_id": null, "release_ready_at": null, "initial_confirmed_end_at": "2026-12-31T08:00:00+00:00", "initial_confirmed_duration_minutes": 120.0, "approved_extension_minutes": 30, "confirmed_duration_minutes": 150.0, "remaining_extension_minutes": 330}}, "release": {"code": "USE_RELEASED", "message": "已登记释放", "usage": {"id": 9, "reservation_id": null, "device_id": 25, "server": "服务器 A", "gpu_identifier": "GPU-A", "status": "RELEASED", "estimated_end_at": "2026-12-31T08:45:00+00:00", "estimate_updated_at": "2026-12-31T07:10:00+00:00", "start_at": "2026-12-31T06:00:00+00:00", "end_at": "2026-12-31T08:45:00+00:00", "released_at": "2026-12-31T07:10:00+00:00", "release_event_id": 3, "release_ready_at": "2026-12-31T07:10:00+00:00", "initial_confirmed_end_at": "2026-12-31T08:00:00+00:00", "initial_confirmed_duration_minutes": 120.0, "approved_extension_minutes": 45, "confirmed_duration_minutes": 165.0, "remaining_extension_minutes": 315}}}
+test_stale_estimate_and_release_forms_accept_new_confirmed_end (browser_extension.BrowserExtensionTests.test_stale_estimate_and_release_forms_accept_new_confirmed_end) ... ok
+STORY28_BROWSER {"case": "test_stale_form_refresh_preserves_minutes_and_rebinds_end", "uses": [{"id": 10, "device_id": 28, "user_id": 28, "start_at": "2026-12-31 06:00:00+00:00", "end_at": "2026-12-31 09:15:00+00:00", "initial_confirmed_end_at": "2026-12-31 08:00:00+00:00", "estimated_end_at": null, "estimate_updated_at": null, "released_at": null, "release_pending_verification": false, "release_verified_at": null, "reservation_id": null}], "receipts": [{"id": 11, "usage_id": 10, "account_id": 28, "request_id": "b3c20a07-0ea8-46ae-80ec-1a6a1a426b13", "expected_end_at": "2026-12-31 08:00:00+00:00", "duration_minutes": 30, "received_at": "2026-12-31 07:10:00+00:00", "decided_at": "2026-12-31 07:10:00+00:00", "result": {"code": "USE_EXTENDED", "usage": {"id": 10, "end_at": "2026-12-31T08:30:00+00:00", "server": "服务器 A", "status": "IN_USE", "start_at": "2026-12-31T06:00:00+00:00", "device_id": 28, "released_at": null, "gpu_identifier": "GPU-A", "reservation_id": null, "estimated_end_at": null, "release_event_id": null, "release_ready_at": null, "estimate_updated_at": null, "initial_confirmed_end_at": "2026-12-31T08:00:00+00:00", "approved_extension_minutes": 30, "confirmed_duration_minutes": 150.0, "remaining_extension_minutes": 330, "initial_confirmed_duration_minutes": 120.0}, "message": "已确认续用", "decided_at": "2026-12-31T07:10:00+00:00", "request_id": "b3c20a07-0ea8-46ae-80ec-1a6a1a426b13", "received_at": "2026-12-31T07:10:00+00:00", "approved_minutes": 30, "confirmed_duration_minutes": 150.0}}, {"id": 12, "usage_id": 10, "account_id": 28, "request_id": "9b1217c5-25d4-4581-8043-94e3bdefe2ac", "expected_end_at": "2026-12-31 08:00:00+00:00", "duration_minutes": 45, "received_at": "2026-12-31 07:10:00+00:00", "decided_at": "2026-12-31 07:10:00+00:00", "result": {"code": "USE_EXTENSION_REJECTED", "message": "确认结束已变更，请刷新用卡后核对，已保留续用时长", "conflicts": [], "decided_at": "2026-12-31T07:10:00+00:00", "request_id": "9b1217c5-25d4-4581-8043-94e3bdefe2ac", "reason_code": "STALE_USE_END", "received_at": "2026-12-31T07:10:00+00:00", "remaining_extension_minutes": 330}}, {"id": 13, "usage_id": 10, "account_id": 28, "request_id": "59fca987-4b70-4fb8-817d-fb421b385f88", "expected_end_at": "2026-12-31 08:30:00+00:00", "duration_minutes": 45, "received_at": "2026-12-31 07:10:00+00:00", "decided_at": "2026-12-31 07:10:00+00:00", "result": {"code": "USE_EXTENDED", "usage": {"id": 10, "end_at": "2026-12-31T09:15:00+00:00", "server": "服务器 A", "status": "IN_USE", "start_at": "2026-12-31T06:00:00+00:00", "device_id": 28, "released_at": null, "gpu_identifier": "GPU-A", "reservation_id": null, "estimated_end_at": null, "release_event_id": null, "release_ready_at": null, "estimate_updated_at": null, "initial_confirmed_end_at": "2026-12-31T08:00:00+00:00", "approved_extension_minutes": 75, "confirmed_duration_minutes": 195.0, "remaining_extension_minutes": 285, "initial_confirmed_duration_minutes": 120.0}, "message": "已确认续用", "decided_at": "2026-12-31T07:10:00+00:00", "request_id": "59fca987-4b70-4fb8-817d-fb421b385f88", "received_at": "2026-12-31T07:10:00+00:00", "approved_minutes": 45, "confirmed_duration_minutes": 195.0}}], "response": {"request_id": "59fca987-4b70-4fb8-817d-fb421b385f88", "received_at": "2026-12-31T07:10:00+00:00", "decided_at": "2026-12-31T07:10:00+00:00", "code": "USE_EXTENDED", "message": "已确认续用", "usage": {"id": 10, "reservation_id": null, "device_id": 28, "server": "服务器 A", "gpu_identifier": "GPU-A", "status": "IN_USE", "estimated_end_at": null, "estimate_updated_at": null, "start_at": "2026-12-31T06:00:00+00:00", "end_at": "2026-12-31T09:15:00+00:00", "released_at": null, "release_event_id": null, "release_ready_at": null, "initial_confirmed_end_at": "2026-12-31T08:00:00+00:00", "initial_confirmed_duration_minutes": 120.0, "approved_extension_minutes": 75, "confirmed_duration_minutes": 195.0, "remaining_extension_minutes": 285}, "approved_minutes": 45, "confirmed_duration_minutes": 195.0}}
+test_stale_form_refresh_preserves_minutes_and_rebinds_end (browser_extension.BrowserExtensionTests.test_stale_form_refresh_preserves_minutes_and_rebinds_end) ... ok
+STORY28_BROWSER {"case": "test_success_retains_estimate_and_updates_linked_panel_then_release", "uses": [{"id": 11, "device_id": 31, "user_id": 31, "start_at": "2026-12-31 06:00:00+00:00", "end_at": "2026-12-31 08:30:00+00:00", "initial_confirmed_end_at": "2026-12-31 08:00:00+00:00", "estimated_end_at": "2026-12-31 08:35:00+00:00", "estimate_updated_at": "2026-12-31 07:10:00+00:00", "released_at": "2026-12-31 07:10:00+00:00", "release_pending_verification": false, "release_verified_at": null, "reservation_id": 2}], "receipts": [{"id": 14, "usage_id": 11, "account_id": 31, "request_id": "b58b03b7-4044-4bf1-a606-44b9154a0d95", "expected_end_at": "2026-12-31 08:00:00+00:00", "duration_minutes": 30, "received_at": "2026-12-31 07:10:00+00:00", "decided_at": "2026-12-31 07:10:00+00:00", "result": {"code": "USE_EXTENDED", "usage": {"id": 11, "end_at": "2026-12-31T08:30:00+00:00", "server": "服务器 A", "status": "IN_USE", "start_at": "2026-12-31T06:00:00+00:00", "device_id": 31, "released_at": null, "gpu_identifier": "GPU-A", "reservation_id": 2, "estimated_end_at": "2026-12-31T08:20:00+00:00", "release_event_id": null, "release_ready_at": null, "estimate_updated_at": "2026-12-31T06:00:00+00:00", "initial_confirmed_end_at": "2026-12-31T08:00:00+00:00", "approved_extension_minutes": 30, "confirmed_duration_minutes": 150.0, "remaining_extension_minutes": 330, "initial_confirmed_duration_minutes": 120.0}, "message": "已确认续用", "decided_at": "2026-12-31T07:10:00+00:00", "request_id": "b58b03b7-4044-4bf1-a606-44b9154a0d95", "received_at": "2026-12-31T07:10:00+00:00", "approved_minutes": 30, "confirmed_duration_minutes": 150.0}}], "response": {"request_id": "b58b03b7-4044-4bf1-a606-44b9154a0d95", "received_at": "2026-12-31T07:10:00+00:00", "decided_at": "2026-12-31T07:10:00+00:00", "code": "USE_EXTENDED", "message": "已确认续用", "usage": {"id": 11, "reservation_id": 2, "device_id": 31, "server": "服务器 A", "gpu_identifier": "GPU-A", "status": "IN_USE", "estimated_end_at": "2026-12-31T08:20:00+00:00", "estimate_updated_at": "2026-12-31T06:00:00+00:00", "start_at": "2026-12-31T06:00:00+00:00", "end_at": "2026-12-31T08:30:00+00:00", "released_at": null, "release_event_id": null, "release_ready_at": null, "initial_confirmed_end_at": "2026-12-31T08:00:00+00:00", "initial_confirmed_duration_minutes": 120.0, "approved_extension_minutes": 30, "confirmed_duration_minutes": 150.0, "remaining_extension_minutes": 330}, "approved_minutes": 30, "confirmed_duration_minutes": 150.0}, "group_search": {"id": 31, "server": "服务器 A", "gpu_identifier": "GPU-A", "model": null, "memory_gb": 24, "availability": {"status": "CONFLICT", "label": "存在已登记冲突", "waiting_count": 0, "reasons": [{"code": "USE_OVERLAP", "status": "CONFLICT", "message": "与当前用卡的确认时段重叠", "person": {"id": 31, "name": "story11-member"}, "contact": {"user_id": 31, "name": "story11-member", "value": null}, "period": {"start_at": "2026-12-31T06:00:00+00:00", "end_at": "2026-12-31T08:30:00+00:00"}, "estimated_end_at": "2026-12-31T08:20:00+00:00", "estimate_updated_at": "2026-12-31T06:00:00+00:00", "overlap": {"start_at": "2026-12-31T08:00:00+00:00", "end_at": "2026-12-31T08:30:00+00:00"}}, {"code": "ESTIMATE_AFTER_START", "status": "NEEDS_CONFIRMATION", "message": "预计结束晚于查询开始", "person": {"id": 31, "name": "story11-member"}, "contact": {"user_id": 31, "name": "story11-member", "value": null}, "period": {"start_at": "2026-12-31T06:00:00+00:00", "end_at": "2026-12-31T08:30:00+00:00"}, "estimated_end_at": "2026-12-31T08:20:00+00:00", "estimate_updated_at": "2026-12-31T06:00:00+00:00"}], "handoff_window": null}}}
+test_success_retains_estimate_and_updates_linked_panel_then_release (browser_extension.BrowserExtensionTests.test_success_retains_estimate_and_updates_linked_panel_then_release) ... ok
+STORY28_BROWSER {"case": "test_two_pages_keep_distinct_unknown_requests", "uses": [{"id": 12, "device_id": 34, "user_id": 34, "start_at": "2026-12-31 06:00:00+00:00", "end_at": "2026-12-31 09:15:00+00:00", "initial_confirmed_end_at": "2026-12-31 08:00:00+00:00", "estimated_end_at": null, "estimate_updated_at": null, "released_at": null, "release_pending_verification": false, "release_verified_at": null, "reservation_id": null}], "receipts": [{"id": 15, "usage_id": 12, "account_id": 34, "request_id": "96b11f5f-50b9-43e7-b24f-cfb6515d7b51", "expected_end_at": "2026-12-31 08:00:00+00:00", "duration_minutes": 30, "received_at": "2026-12-31 07:10:00+00:00", "decided_at": "2026-12-31 07:10:00+00:00", "result": {"code": "USE_EXTENDED", "usage": {"id": 12, "end_at": "2026-12-31T08:30:00+00:00", "server": "服务器 A", "status": "IN_USE", "start_at": "2026-12-31T06:00:00+00:00", "device_id": 34, "released_at": null, "gpu_identifier": "GPU-A", "reservation_id": null, "estimated_end_at": null, "release_event_id": null, "release_ready_at": null, "estimate_updated_at": null, "initial_confirmed_end_at": "2026-12-31T08:00:00+00:00", "approved_extension_minutes": 30, "confirmed_duration_minutes": 150.0, "remaining_extension_minutes": 330, "initial_confirmed_duration_minutes": 120.0}, "message": "已确认续用", "decided_at": "2026-12-31T07:10:00+00:00", "request_id": "96b11f5f-50b9-43e7-b24f-cfb6515d7b51", "received_at": "2026-12-31T07:10:00+00:00", "approved_minutes": 30, "confirmed_duration_minutes": 150.0}}, {"id": 16, "usage_id": 12, "account_id": 34, "request_id": "259695a7-7fce-41b2-9f19-20deb1cf4715", "expected_end_at": "2026-12-31 08:30:00+00:00", "duration_minutes": 45, "received_at": "2026-12-31 07:10:00+00:00", "decided_at": "2026-12-31 07:10:00+00:00", "result": {"code": "USE_EXTENDED", "usage": {"id": 12, "end_at": "2026-12-31T09:15:00+00:00", "server": "服务器 A", "status": "IN_USE", "start_at": "2026-12-31T06:00:00+00:00", "device_id": 34, "released_at": null, "gpu_identifier": "GPU-A", "reservation_id": null, "estimated_end_at": null, "release_event_id": null, "release_ready_at": null, "estimate_updated_at": null, "initial_confirmed_end_at": "2026-12-31T08:00:00+00:00", "approved_extension_minutes": 75, "confirmed_duration_minutes": 195.0, "remaining_extension_minutes": 285, "initial_confirmed_duration_minutes": 120.0}, "message": "已确认续用", "decided_at": "2026-12-31T07:10:00+00:00", "request_id": "259695a7-7fce-41b2-9f19-20deb1cf4715", "received_at": "2026-12-31T07:10:00+00:00", "approved_minutes": 45, "confirmed_duration_minutes": 195.0}}], "original_a": {"request_id": "96b11f5f-50b9-43e7-b24f-cfb6515d7b51", "received_at": "2026-12-31T07:10:00+00:00", "decided_at": "2026-12-31T07:10:00+00:00", "code": "USE_EXTENDED", "message": "已确认续用", "usage": {"id": 12, "reservation_id": null, "device_id": 34, "server": "服务器 A", "gpu_identifier": "GPU-A", "status": "IN_USE", "estimated_end_at": null, "estimate_updated_at": null, "start_at": "2026-12-31T06:00:00+00:00", "end_at": "2026-12-31T08:30:00+00:00", "released_at": null, "release_event_id": null, "release_ready_at": null, "initial_confirmed_end_at": "2026-12-31T08:00:00+00:00", "initial_confirmed_duration_minutes": 120.0, "approved_extension_minutes": 30, "confirmed_duration_minutes": 150.0, "remaining_extension_minutes": 330}, "approved_minutes": 30, "confirmed_duration_minutes": 150.0}, "original_b": {"request_id": "259695a7-7fce-41b2-9f19-20deb1cf4715", "received_at": "2026-12-31T07:10:00+00:00", "decided_at": "2026-12-31T07:10:00+00:00", "code": "USE_EXTENDED", "message": "已确认续用", "usage": {"id": 12, "reservation_id": null, "device_id": 34, "server": "服务器 A", "gpu_identifier": "GPU-A", "status": "IN_USE", "estimated_end_at": null, "estimate_updated_at": null, "start_at": "2026-12-31T06:00:00+00:00", "end_at": "2026-12-31T09:15:00+00:00", "released_at": null, "release_event_id": null, "release_ready_at": null, "initial_confirmed_end_at": "2026-12-31T08:00:00+00:00", "initial_confirmed_duration_minutes": 120.0, "approved_extension_minutes": 75, "confirmed_duration_minutes": 195.0, "remaining_extension_minutes": 285}, "approved_minutes": 45, "confirmed_duration_minutes": 195.0}, "independent_recovery": true}
+test_two_pages_keep_distinct_unknown_requests (browser_extension.BrowserExtensionTests.test_two_pages_keep_distinct_unknown_requests) ... ok
+STORY28_BROWSER {"case": "test_unknown_request_survives_csrf_fetch_failure", "uses": [{"id": 13, "device_id": 37, "user_id": 37, "start_at": "2026-12-31 06:00:00+00:00", "end_at": "2026-12-31 08:30:00+00:00", "initial_confirmed_end_at": "2026-12-31 08:00:00+00:00", "estimated_end_at": null, "estimate_updated_at": null, "released_at": null, "release_pending_verification": false, "release_verified_at": null, "reservation_id": null}], "receipts": [{"id": 17, "usage_id": 13, "account_id": 37, "request_id": "0b9e0b8c-2915-4fed-8fe3-0687e349b0bb", "expected_end_at": "2026-12-31 08:00:00+00:00", "duration_minutes": 30, "received_at": "2026-12-31 07:10:00+00:00", "decided_at": "2026-12-31 07:10:00+00:00", "result": {"code": "USE_EXTENDED", "usage": {"id": 13, "end_at": "2026-12-31T08:30:00+00:00", "server": "服务器 A", "status": "IN_USE", "start_at": "2026-12-31T06:00:00+00:00", "device_id": 37, "released_at": null, "gpu_identifier": "GPU-A", "reservation_id": null, "estimated_end_at": null, "release_event_id": null, "release_ready_at": null, "estimate_updated_at": null, "initial_confirmed_end_at": "2026-12-31T08:00:00+00:00", "approved_extension_minutes": 30, "confirmed_duration_minutes": 150.0, "remaining_extension_minutes": 330, "initial_confirmed_duration_minutes": 120.0}, "message": "已确认续用", "decided_at": "2026-12-31T07:10:00+00:00", "request_id": "0b9e0b8c-2915-4fed-8fe3-0687e349b0bb", "received_at": "2026-12-31T07:10:00+00:00", "approved_minutes": 30, "confirmed_duration_minutes": 150.0}}], "original": {"request_id": "0b9e0b8c-2915-4fed-8fe3-0687e349b0bb", "received_at": "2026-12-31T07:10:00+00:00", "decided_at": "2026-12-31T07:10:00+00:00", "code": "USE_EXTENDED", "message": "已确认续用", "usage": {"id": 13, "reservation_id": null, "device_id": 37, "server": "服务器 A", "gpu_identifier": "GPU-A", "status": "IN_USE", "estimated_end_at": null, "estimate_updated_at": null, "start_at": "2026-12-31T06:00:00+00:00", "end_at": "2026-12-31T08:30:00+00:00", "released_at": null, "release_event_id": null, "release_ready_at": null, "initial_confirmed_end_at": "2026-12-31T08:00:00+00:00", "initial_confirmed_duration_minutes": 120.0, "approved_extension_minutes": 30, "confirmed_duration_minutes": 150.0, "remaining_extension_minutes": 330}, "approved_minutes": 30, "confirmed_duration_minutes": 150.0}, "retry": {"code": "USE_EXTENDED", "usage": {"id": 13, "end_at": "2026-12-31T08:30:00+00:00", "server": "服务器 A", "status": "IN_USE", "start_at": "2026-12-31T06:00:00+00:00", "device_id": 37, "released_at": null, "gpu_identifier": "GPU-A", "reservation_id": null, "estimated_end_at": null, "release_event_id": null, "release_ready_at": null, "estimate_updated_at": null, "initial_confirmed_end_at": "2026-12-31T08:00:00+00:00", "approved_extension_minutes": 30, "confirmed_duration_minutes": 150.0, "remaining_extension_minutes": 330, "initial_confirmed_duration_minutes": 120.0}, "message": "已确认续用", "decided_at": "2026-12-31T07:10:00+00:00", "request_id": "0b9e0b8c-2915-4fed-8fe3-0687e349b0bb", "received_at": "2026-12-31T07:10:00+00:00", "approved_minutes": 30, "confirmed_duration_minutes": 150.0}, "csrf_failure_preserved_request": true}
+test_unknown_request_survives_csrf_fetch_failure (browser_extension.BrowserExtensionTests.test_unknown_request_survives_csrf_fetch_failure) ... ok
+STORY28_BROWSER {"case": "test_unrecognized_rejection_preserves_recovery", "uses": [{"id": 14, "device_id": 40, "user_id": 40, "start_at": "2026-12-31 06:00:00+00:00", "end_at": "2026-12-31 08:00:00+00:00", "initial_confirmed_end_at": null, "estimated_end_at": null, "estimate_updated_at": null, "released_at": null, "release_pending_verification": false, "release_verified_at": null, "reservation_id": null}], "receipts": [{"id": 18, "usage_id": 14, "account_id": 40, "request_id": "84cea267-efdb-48d3-8d0a-e21cf123543b", "expected_end_at": "2026-12-31 08:00:00+00:00", "duration_minutes": 30, "received_at": "2026-12-31 07:10:00+00:00", "decided_at": "2026-12-31 07:10:00+00:00", "result": {"code": "USE_EXTENSION_REJECTED", "message": "与已确认预约重叠", "conflicts": [{"code": "RESERVATION_OVERLAP", "source": {"id": 3, "type": "reservation", "device_id": 40}, "message": "与已确认预约重叠", "overlap": {"end_at": "2026-12-31T08:30:00+00:00", "start_at": "2026-12-31T08:15:00+00:00"}}], "decided_at": "2026-12-31T07:10:00+00:00", "request_id": "84cea267-efdb-48d3-8d0a-e21cf123543b", "reason_code": "RESERVATION_OVERLAP", "received_at": "2026-12-31T07:10:00+00:00", "remaining_extension_minutes": 360}}], "rejection": {"request_id": "84cea267-efdb-48d3-8d0a-e21cf123543b", "received_at": "2026-12-31T07:10:00+00:00", "decided_at": "2026-12-31T07:10:00+00:00", "code": "USE_EXTENSION_REJECTED", "reason_code": "RESERVATION_OVERLAP", "message": "与已确认预约重叠", "conflicts": [{"code": "RESERVATION_OVERLAP", "message": "与已确认预约重叠", "overlap": {"start_at": "2026-12-31T08:15:00+00:00", "end_at": "2026-12-31T08:30:00+00:00"}, "source": {"type": "reservation", "id": 3, "device_id": 40}}], "remaining_extension_minutes": 360}, "unexpected_reason_was_unconfirmed": true}
+test_unrecognized_rejection_preserves_recovery (browser_extension.BrowserExtensionTests.test_unrecognized_rejection_preserves_recovery) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 80.004s
+
+OK
+Destroying test database for alias 'default' ('test_r28_browser_patched')...
+

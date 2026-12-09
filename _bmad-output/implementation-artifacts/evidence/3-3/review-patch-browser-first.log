@@ -1,0 +1,62 @@
+Creating test database for alias 'default' ('story33_review_patch_browser_first')...
+
+Found 5 test(s).
+Operations to perform:
+  Synchronize unmigrated apps: accounts, rest_framework
+  Apply all migrations: auth, contenttypes, devices, sessions
+Synchronizing apps without migrations:
+  Creating tables...
+    Running deferred SQL...
+Running migrations:
+  Applying contenttypes.0001_initial... OK
+  Applying contenttypes.0002_remove_content_type_name... OK
+  Applying auth.0001_initial... OK
+  Applying auth.0002_alter_permission_name_max_length... OK
+  Applying auth.0003_alter_user_email_max_length... OK
+  Applying auth.0004_alter_user_username_opts... OK
+  Applying auth.0005_alter_user_last_login_null... OK
+  Applying auth.0006_require_contenttypes_0002... OK
+  Applying auth.0007_alter_validators_add_error_messages... OK
+  Applying auth.0008_alter_user_username_max_length... OK
+  Applying auth.0009_alter_user_last_name_max_length... OK
+  Applying auth.0010_alter_group_name_max_length... OK
+  Applying auth.0011_update_proxy_permissions... OK
+  Applying auth.0012_alter_user_first_name_max_length... OK
+  Applying devices.0001_initial... OK
+  Applying devices.0002_availability_facts... OK
+  Applying devices.0003_availability_integrity... OK
+  Applying devices.0004_scheduled_application... OK
+  Applying devices.0005_immediate_application... OK
+  Applying devices.0006_reservation_change... OK
+  Applying devices.0007_reservation_cancellation... OK
+  Applying devices.0008_reservation_start... OK
+  Applying devices.0009_start_contact_references... OK
+  Applying devices.0010_device_use_release_match... OK
+  Applying devices.0011_deviceuse_initial_confirmed_end_at_and_more... OK
+  Applying devices.0012_notification... OK
+  Applying devices.0013_pendingadminreminder... OK
+  Applying devices.0014_application_recovery... OK
+  Applying devices.0015_recovery_fence... OK
+  Applying devices.0016_durable_recovery_timeout... OK
+  Applying devices.0017_wait_registration... OK
+  Applying devices.0018_gap_match_handoff... OK
+  Applying devices.0019_claim_publication... OK
+  Applying sessions.0001_initial... OK
+System check identified no issues (0 silenced).
+STORY33_BROWSER {"allocation_id": 1, "old_response": {"server_time": "2026-12-31T05:06:02.198231+00:00", "application_max_duration_minutes": 480, "waits": [{"id": 1, "device_id": 1, "server": "服务器 A", "gpu_identifier": "GPU-A", "duration_minutes": 30, "status": "READY", "registered_at": "2026-12-31T05:05:00+00:00", "sequence": 1, "request_id": null, "allocation": {"id": 1, "wait_id": 1, "device_id": 1, "server": "服务器 A", "gpu_identifier": "GPU-A", "duration_minutes": 30, "status": "READY", "visible_at": "2026-12-31T05:06:00.677285+00:00", "expires_at": "2026-12-31T05:16:00.677285+00:00", "window_seconds": 600, "start_at": "2026-12-31T05:06:00.677285+00:00", "end_at": "2026-12-31T05:46:00.677285+00:00", "notification_id": 1, "notification": "已有领取机会，请核对领取信息", "detail_url": "/api/claim-allocations/1/", "eligible_since": "2026-12-31T05:06:00+00:00"}}]}, "identity": "story11-dual"}
+test_damaged_detail_and_late_old_identity_response_never_restore_claim (__main__.BrowserClaimPublicationTests.test_damaged_detail_and_late_old_identity_response_never_restore_claim) ... ok
+STORY33_BROWSER {"allocation_id": 2, "detail_read_count": 1, "double_click_guard": true}
+test_double_click_slow_detail_dispatches_one_read (__main__.BrowserClaimPublicationTests.test_double_click_slow_detail_dispatches_one_read) ... ok
+STORY33_BROWSER {"allocation_id": 3, "deadline_crossed": true, "same_allocation_after_poll": true}
+test_open_detail_crosses_deadline_while_poll_keeps_same_allocation (__main__.BrowserClaimPublicationTests.test_open_detail_crosses_deadline_while_poll_keeps_same_allocation) ... ok
+STORY33_BROWSER {"join_receipts": [{"code": "WAIT_JOINED", "message": "已加入等待", "request_id": "d17fbe51-748d-44e5-b642-739d78849d4e", "wait": {"id": 4, "device_id": 10, "server": "服务器 A", "gpu_identifier": "GPU-A", "duration_minutes": 90, "status": "WAITING", "registered_at": "2026-12-31T05:04:00+00:00", "sequence": 1, "request_id": "d17fbe51-748d-44e5-b642-739d78849d4e", "allocation": null}}, {"code": "WAIT_JOINED", "message": "已加入等待", "request_id": "832fc445-be75-4836-b082-955aa49d4e81", "wait": {"id": 5, "device_id": 10, "server": "服务器 A", "gpu_identifier": "GPU-A", "duration_minutes": 50, "status": "WAITING", "registered_at": "2026-12-31T05:05:00+00:00", "sequence": 2, "request_id": "832fc445-be75-4836-b082-955aa49d4e81", "allocation": null}}], "release_receipt": {"code": "USE_RELEASED", "message": "已登记释放", "usage": {"id": 4, "reservation_id": null, "device_id": 10, "server": "服务器 A", "gpu_identifier": "GPU-A", "status": "RELEASED", "estimated_end_at": null, "estimate_updated_at": null, "start_at": "2026-12-31T03:06:00+00:00", "end_at": "2026-12-31T04:06:00+00:00", "released_at": "2026-12-31T05:06:05.031063+00:00", "release_event_id": 4, "release_ready_at": "2026-12-31T05:06:05.031063+00:00", "initial_confirmed_end_at": "2026-12-31T04:06:00+00:00", "initial_confirmed_duration_minutes": 60.0, "approved_extension_minutes": 0, "confirmed_duration_minutes": 60.0, "remaining_extension_minutes": 420}}, "allocation_id": 5, "nfr005": {"elapsed_seconds": 3.535823199999868, "passes": true, "includes_notification_failure_retry_and_two_second_get": true, "threshold_checks": {"5_seconds": true, "6_seconds": false, "not_generated": false}}}
+test_real_join_release_notification_failure_retry_and_two_second_poll_complete_under_five_seconds (__main__.BrowserClaimPublicationTests.test_real_join_release_notification_failure_retry_and_two_second_poll_complete_under_five_seconds) ... ok
+STORY33_BROWSER {"allocation_id": 6, "identity": "story11-member", "stale_list_hidden_until_fresh_success": true}
+test_same_account_identity_recheck_requires_fresh_successful_list (__main__.BrowserClaimPublicationTests.test_same_account_identity_recheck_requires_fresh_successful_list) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 36.012s
+
+OK
+Destroying test database for alias 'default' ('story33_review_patch_browser_first')...
+

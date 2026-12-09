@@ -1,0 +1,213 @@
+{
+  "story": "2.9 到期未释放与提醒",
+  "status": "review",
+  "recorded_at": "2026/11/18 16:00:18",
+  "timezone": "Asia/Shanghai",
+  "actual_start": "2026/11/18 15:17:49",
+  "review_verified_at": "2026/11/18 15:58:51",
+  "actual_finish": null,
+  "recipient_rule": "优先对应有效管理员；缺失、停用或撤角色时通知所有有效管理员；无有效管理员时持久保留触发事实待补投",
+  "environment": {
+    "database": "PostgreSQL 17.12，全部全新隔离测试库",
+    "browser": "Chromium 159.0.8154.6",
+    "clock": "受控业务时钟；真实 PostgreSQL 锁/事务、登录、CSRF、HTTP；原始 SQL ingress 保留，仅注入测试接收时间",
+    "vcs": "无 HEAD，使用已关闭 2.8 的源码快照及 SHA256 追溯，不暂存整个仓库"
+  },
+  "suites": [
+    {
+      "name": "后端全套",
+      "tests": 217,
+      "seconds": 291.457,
+      "result": "PASS",
+      "command": "python backend/manage.py test accounts devices --noinput --parallel 4 -v 2",
+      "log": "full-reviewed.log",
+      "database": "test_story29_root_reviewed_1553 及四个并行克隆",
+      "includes": "23 项通知专项、原 30 轮同卡并发、两个登记截止竞态"
+    },
+    {
+      "name": "通知专项",
+      "tests": 23,
+      "seconds": 35.736,
+      "result": "PASS",
+      "command": "python backend/manage.py test devices.test_notifications --noinput --verbosity 2",
+      "log": "notification-review-fixes-tests.log"
+    },
+    {
+      "name": "通知 Chromium",
+      "tests": 13,
+      "seconds": 93.664,
+      "result": "PASS",
+      "command": "python frontend/tests/browser_notifications.py",
+      "log": "notification-review-fixes-browser.log",
+      "snapshots": "browser-evidence-review-fixes/"
+    },
+    {
+      "name": "既有登记开始、用卡、续用 Chromium",
+      "tests": 30,
+      "seconds": 177.572,
+      "result": "PASS",
+      "command": "DiscoverRunner.run_tests([browser_reservation_start.BrowserReservationStartTests,browser_usage.BrowserUsageTests,browser_extension.BrowserExtensionTests])，端口43135/43136/43137",
+      "log": "browser-reviewed.log"
+    },
+    {
+      "name": "Django check",
+      "result": "PASS",
+      "command": "python backend/manage.py check",
+      "log": "django-check.log"
+    },
+    {
+      "name": "迁移一致性",
+      "result": "PASS",
+      "command": "python backend/manage.py makemigrations --check --dry-run",
+      "log": "migration-check.log",
+      "applied_migrations": [
+        "0012_notification",
+        "0013_pendingadminreminder"
+      ]
+    },
+    {
+      "name": "Vite生产构建",
+      "result": "PASS",
+      "milliseconds": 306,
+      "command": "npm --prefix frontend run build",
+      "log": "build-reviewed.log"
+    }
+  ],
+  "ac_mapping": {
+    "AC-01/02/10": "到点仍使用中、原结束不变、使用者提醒",
+    "AC-03/04/11": "预约受阻、原因/当前可见联系人、管理员关联预约及用卡",
+    "AC-05": "真实释放16:20，恢复16:20/截止16:30，真实开始成功",
+    "AC-06/07/08": "16:14:59无管理员延迟提醒，16:15有；16:14释放则无",
+    "AC-09/12": "三类入口实际可达、精确关联ID、管理员只读"
+  },
+  "review": {
+    "layers": [
+      "blind29",
+      "edge29",
+      "verify29"
+    ],
+    "finding_count": 12,
+    "verdicts": "10条patch发现按共同根因修正；1条低影响容量项拒绝新增分页；1条未证明可达的泛化吞异常建议否定",
+    "triage": "spec-2-9-overdue-reminders.md / Review Triage Log",
+    "followup": "原edge和verification审查者只读复核原问题修正，主代理实跑最终全套",
+    "remaining_acceptance_blockers": [],
+    "capacity_observation": "通知历史尚未分页，联系人已按单次响应批量读取；1条与41条通知查询总数相同"
+  },
+  "boundaries": [
+    "提醒不自动释放或修改确认结束",
+    "管理员核实及代登记写入留4.4",
+    "2.9实际完成时间待用户验收",
+    "未开始2.10"
+  ],
+  "final_source_hashes": [
+    {
+      "Path": "C:\\Users\\chenyuren\\Downloads\\bmad-course(9)\\bmad-course\\backend\\devices\\models.py",
+      "Hash": "D92AEF4ECA7764BB737C7EFF5A92A38F944A65CB282FE843EE54C04C538EA667"
+    },
+    {
+      "Path": "C:\\Users\\chenyuren\\Downloads\\bmad-course(9)\\bmad-course\\backend\\devices\\notifications.py",
+      "Hash": "9F0B5F3D2DC635B7273651942CE5BEB32FEBAB0D71D0889D87EAA2989114FC67"
+    },
+    {
+      "Path": "C:\\Users\\chenyuren\\Downloads\\bmad-course(9)\\bmad-course\\backend\\devices\\views.py",
+      "Hash": "6510A532B88E4FA3F48546F0F7B70056F09A2A8DC9E90C9CFAD1B9455E18E9C3"
+    },
+    {
+      "Path": "C:\\Users\\chenyuren\\Downloads\\bmad-course(9)\\bmad-course\\backend\\config\\urls.py",
+      "Hash": "CC80D82741E644B6CB60DB6303B75F11052EBEA2BD31EE38774BB844B10372E3"
+    },
+    {
+      "Path": "C:\\Users\\chenyuren\\Downloads\\bmad-course(9)\\bmad-course\\backend\\config\\settings.py",
+      "Hash": "FF95FB61161C5A9FB8E6D1C999BADA0F78D3D0D61B878E445B51DF777D496935"
+    },
+    {
+      "Path": "C:\\Users\\chenyuren\\Downloads\\bmad-course(9)\\bmad-course\\backend\\config\\course.toml",
+      "Hash": "F520ADF060F1B80B67EB983B3334D4B1511465DE05B5CF3904F5B3F64613D2AE"
+    },
+    {
+      "Path": "C:\\Users\\chenyuren\\Downloads\\bmad-course(9)\\bmad-course\\backend\\devices\\management\\commands\\scan_reservation_starts.py",
+      "Hash": "5A869AFDD3421F4F025DE5D3253A3EE0DA3B15037E1C0193C7D517B79DF372F4"
+    },
+    {
+      "Path": "C:\\Users\\chenyuren\\Downloads\\bmad-course(9)\\bmad-course\\backend\\devices\\migrations\\0012_notification.py",
+      "Hash": "A5087C2D14D96F43085B804F911E9F1C7D3BB5E3312D7D33C873844F1368E6F9"
+    },
+    {
+      "Path": "C:\\Users\\chenyuren\\Downloads\\bmad-course(9)\\bmad-course\\backend\\devices\\migrations\\0013_pendingadminreminder.py",
+      "Hash": "1C88401788F65AEC1E202ADC5FE7FFE809ECC8AFEA2C6ABDBB6C466919776923"
+    },
+    {
+      "Path": "C:\\Users\\chenyuren\\Downloads\\bmad-course(9)\\bmad-course\\backend\\devices\\test_notifications.py",
+      "Hash": "9BB7A79E19572B6E5A6F48FFFF4C42EDAB3834BA0A05A4E368E44E28AD204DF9"
+    },
+    {
+      "Path": "C:\\Users\\chenyuren\\Downloads\\bmad-course(9)\\bmad-course\\frontend\\src\\App.vue",
+      "Hash": "AC53924B08C6836C851B40D823EB3AE0E7D8D7C820C2F3C40E06C8F7912A0B13"
+    },
+    {
+      "Path": "C:\\Users\\chenyuren\\Downloads\\bmad-course(9)\\bmad-course\\frontend\\src\\api.js",
+      "Hash": "FF31EB50C3F462AC7EBB987805D32A2C4390902A05367D89B7AD4E3FD4C4EEB6"
+    },
+    {
+      "Path": "C:\\Users\\chenyuren\\Downloads\\bmad-course(9)\\bmad-course\\frontend\\src\\NotificationPanel.vue",
+      "Hash": "A16A42C7975E2EDC84D8F33428FE1FB00F4AB0EE79F13E42D35324CAF1FB16E6"
+    },
+    {
+      "Path": "C:\\Users\\chenyuren\\Downloads\\bmad-course(9)\\bmad-course\\frontend\\src\\UsagePanel.vue",
+      "Hash": "DE2C7257B3B02A421670C0C7336B6AED6B96C8FE09338D565185CAC27627E586"
+    },
+    {
+      "Path": "C:\\Users\\chenyuren\\Downloads\\bmad-course(9)\\bmad-course\\frontend\\src\\ReservationPanel.vue",
+      "Hash": "B974C09683C50198C02D37D56F61DAA23E25A14D04B7603FB9DEBF3B778435DF"
+    },
+    {
+      "Path": "C:\\Users\\chenyuren\\Downloads\\bmad-course(9)\\bmad-course\\frontend\\tests\\browser_notifications.py",
+      "Hash": "E98295E452C24A1A1F89E686F41D0BDB5E39C166A52900775B447DDAE5F47974"
+    },
+    {
+      "Path": "C:\\Users\\chenyuren\\Downloads\\bmad-course(9)\\bmad-course\\docs\\api-contract.md",
+      "Hash": "52E6D53DD57899E39466E5149F513972D23EF6B72FCAF63FFAA71AD43C0D5D47"
+    }
+  ],
+  "document_hashes": [
+    {
+      "Path": "C:\\Users\\chenyuren\\Downloads\\bmad-course(9)\\bmad-course\\README.md",
+      "Hash": "FB5FA8EA43A0B05FDB95E76E7F4EFDF25E084D01AD6747591AF301A35F74C629"
+    },
+    {
+      "Path": "C:\\Users\\chenyuren\\Downloads\\bmad-course(9)\\bmad-course\\docs\\api-contract.md",
+      "Hash": "52E6D53DD57899E39466E5149F513972D23EF6B72FCAF63FFAA71AD43C0D5D47"
+    },
+    {
+      "Path": "C:\\Users\\chenyuren\\Downloads\\bmad-course(9)\\bmad-course\\_bmad-output\\implementation-artifacts\\spec-2-9-overdue-reminders.md",
+      "Hash": "2CE0A78E68A80BAABE3BB92678D4183A25E4DA1E0988F1349B0D2292381453CA"
+    },
+    {
+      "Path": "C:\\Users\\chenyuren\\Downloads\\bmad-course(9)\\bmad-course\\_bmad-output\\implementation-artifacts\\readiness-2-9.md",
+      "Hash": "9BF4490306A1F11FE750B52E965FFC7725B3966CDBDCDF9105FFA92F93ADFED0"
+    },
+    {
+      "Path": "C:\\Users\\chenyuren\\Downloads\\bmad-course(9)\\bmad-course\\_bmad-output\\implementation-artifacts\\sprint-status.yaml",
+      "Hash": "4C54B6AF3584CC4CB9016FC5736C9B856E7F294656755D089247A2EFBD6D1E32"
+    },
+    {
+      "Path": "C:\\Users\\chenyuren\\Downloads\\bmad-course(9)\\bmad-course\\_bmad-output\\planning-artifacts\\iteration-plan.md",
+      "Hash": "639F022326829EB818BBCFDB4A03742D2F1C670317AFA3F885035E612C742387"
+    }
+  ],
+  "build_hashes": [
+    {
+      "Path": "C:\\Users\\chenyuren\\Downloads\\bmad-course(9)\\bmad-course\\frontend\\dist\\index.html",
+      "Hash": "E9F0E32DAFCD829993D18C78DE0B80812EFEDF323FD8049E34FA680C386C9E27"
+    },
+    {
+      "Path": "C:\\Users\\chenyuren\\Downloads\\bmad-course(9)\\bmad-course\\frontend\\dist\\assets\\index-Tg0uatU0.js",
+      "Hash": "4E5D2F0A5597D4D0A79DBBE6977F063786C978CF8502C07CF5043A8EECE7A491"
+    },
+    {
+      "Path": "C:\\Users\\chenyuren\\Downloads\\bmad-course(9)\\bmad-course\\frontend\\dist\\assets\\index-BgaLDJ2R.css",
+      "Hash": "920D8AC0BD48A29C0A42A58E43599D1453E909FF9BA75A408A987058DF274FEA"
+    }
+  ],
+  "reviewed_diff": "story29-reviewed.diff"
+}

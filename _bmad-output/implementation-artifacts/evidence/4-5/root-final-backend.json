@@ -1,0 +1,83 @@
+{
+  "status": "PASS",
+  "returncode": 0,
+  "execution_strategy": "First run 545/546 passed; unchanged production, one historical-migration assertion adapted for new derived field, targeted rerun 1/1 passed. Original failed logs preserved.",
+  "stages": [
+    {
+      "stage": "arrangement-coordination",
+      "status": "PASS",
+      "returncode": 0,
+      "expected_tests": 50,
+      "tests": 50,
+      "runner_seconds": 79.57,
+      "wall_seconds": 101.38821489999827,
+      "parallel": 1,
+      "database": "story45_verified_arrangement-coordination_f25357f5b3",
+      "log": "root-final-backend-arrangement-coordination.log"
+    },
+    {
+      "stage": "recovery",
+      "status": "PASS",
+      "returncode": 0,
+      "expected_tests": 22,
+      "tests": 22,
+      "runner_seconds": 55.307,
+      "wall_seconds": 67.45883379999941,
+      "parallel": 1,
+      "database": "story45_verified_recovery_43408a38ce",
+      "log": "root-final-backend-recovery.log"
+    },
+    {
+      "stage": "claims",
+      "status": "PASS",
+      "returncode": 0,
+      "expected_tests": 31,
+      "tests": 31,
+      "runner_seconds": 145.587,
+      "wall_seconds": 157.24375149999833,
+      "parallel": 1,
+      "database": "story45_verified_claims_faa53076a9",
+      "log": "root-final-backend-claims.log"
+    },
+    {
+      "stage": "remaining-reused-pass",
+      "status": "PASS",
+      "returncode": 0,
+      "expected_tests": 443,
+      "tests": 442,
+      "runner_seconds": 648.91,
+      "wall_seconds": 677.1692828999985,
+      "parallel": 2,
+      "database": "story45_verified_remaining_78fa645d0f",
+      "log": "first-wide-attempt/root-final-backend-remaining.log",
+      "original_run_status": "FAIL",
+      "original_run_tests": 443,
+      "excluded_failed_ids": [
+        "devices.test_claim_migration.ClaimHistoricalMigrationTests.test_0019_inactive_row_gets_explicit_unknown_terminal_without_fake_clock"
+      ]
+    },
+    {
+      "stage": "migration-rerun",
+      "status": "PASS",
+      "returncode": 0,
+      "tests": 1,
+      "log": "root-migration-rerun.log"
+    }
+  ],
+  "runner_summary": [
+    [
+      "546",
+      "929.374"
+    ]
+  ],
+  "duration_seconds": 1003.2731823000031,
+  "log": "root-final-backend.log",
+  "test_inventory": "root-final-backend-inventory.json",
+  "unique_discovered_test_ids": 546,
+  "evidence_directory": "be-3fa9c7a33c",
+  "quiet_without_browser_load": true,
+  "physical_executions": 547,
+  "successful_unique_tests": 546,
+  "rerun_tests": 1,
+  "first_attempt_report": "first-wide-attempt/root-final-backend.json"
+}

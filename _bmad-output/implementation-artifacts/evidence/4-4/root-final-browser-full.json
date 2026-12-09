@@ -1,0 +1,207 @@
+{
+  "status": "PASS",
+  "suites": [
+    {
+      "module": "browser_application",
+      "cls": "BrowserApplicationTests",
+      "tests": 7,
+      "seconds": 23.551,
+      "returncode": 0,
+      "wall_seconds": 28.349934300000314,
+      "database": "story44_browser_0_950d71dd5b95",
+      "log": "root-final-browser_application-BrowserApplicationTests.log"
+    },
+    {
+      "module": "browser_reservation",
+      "cls": "BrowserReservationTests",
+      "tests": 13,
+      "seconds": 51.771,
+      "returncode": 0,
+      "wall_seconds": 58.27073389999987,
+      "database": "story44_browser_1_b03b0125a40c",
+      "log": "root-final-browser_reservation-BrowserReservationTests.log"
+    },
+    {
+      "module": "browser_immediate",
+      "cls": "BrowserImmediateTests",
+      "tests": 7,
+      "seconds": 34.241,
+      "returncode": 0,
+      "wall_seconds": 40.67992850000064,
+      "database": "story44_browser_2_5d91de717946",
+      "log": "root-final-browser_immediate-BrowserImmediateTests.log"
+    },
+    {
+      "module": "browser_reservation_cancel",
+      "cls": "BrowserReservationCancelTests",
+      "tests": 5,
+      "seconds": 18.943,
+      "returncode": 0,
+      "wall_seconds": 26.615001799999845,
+      "database": "story44_browser_3_9a56467e8e3f",
+      "log": "root-final-browser_reservation_cancel-BrowserReservationCancelTests.log"
+    },
+    {
+      "module": "browser_reservation_start",
+      "cls": "BrowserReservationStartTests",
+      "tests": 9,
+      "seconds": 33.126,
+      "returncode": 0,
+      "wall_seconds": 38.953400299999885,
+      "database": "story44_browser_4_d5013ea38aaf",
+      "log": "root-final-browser_reservation_start-BrowserReservationStartTests.log"
+    },
+    {
+      "module": "browser_usage",
+      "cls": "BrowserUsageTests",
+      "tests": 7,
+      "seconds": 22.441,
+      "returncode": 0,
+      "wall_seconds": 29.191240499999367,
+      "database": "story44_browser_5_fdfdbbc361b8",
+      "log": "root-final-browser_usage-BrowserUsageTests.log"
+    },
+    {
+      "module": "browser_extension",
+      "cls": "BrowserExtensionTests",
+      "tests": 14,
+      "seconds": 53.852,
+      "returncode": 0,
+      "wall_seconds": 62.75738380000075,
+      "database": "story44_browser_6_2ccfe2f82f81",
+      "log": "root-final-browser_extension-BrowserExtensionTests.log"
+    },
+    {
+      "module": "browser_notifications",
+      "cls": "BrowserNotificationTests",
+      "tests": 13,
+      "seconds": 71.095,
+      "returncode": 0,
+      "wall_seconds": 77.92485140000008,
+      "database": "story44_browser_7_d728afcdc8d2",
+      "log": "root-final-browser_notifications-BrowserNotificationTests.log"
+    },
+    {
+      "module": "browser_recovery",
+      "cls": "BrowserRecoveryTests",
+      "tests": 25,
+      "seconds": 105.301,
+      "returncode": 0,
+      "wall_seconds": 115.2518482000005,
+      "database": "story44_browser_8_1aaf8115459e",
+      "log": "root-final-browser_recovery-BrowserRecoveryTests.log"
+    },
+    {
+      "module": "browser_waiting",
+      "cls": "BrowserWaitingTests",
+      "tests": 27,
+      "seconds": 123.639,
+      "returncode": 0,
+      "wall_seconds": 131.53878950000035,
+      "database": "story44_browser_9_0230ff919111",
+      "log": "root-final-browser_waiting-BrowserWaitingTests.log"
+    },
+    {
+      "module": "browser_matching",
+      "cls": "BrowserMatchingTests",
+      "tests": 1,
+      "seconds": 9.873,
+      "returncode": 0,
+      "wall_seconds": 16.704452400000264,
+      "database": "story44_browser_10_7ccd12dd187e",
+      "log": "root-final-browser_matching-BrowserMatchingTests.log"
+    },
+    {
+      "module": "browser_claims",
+      "cls": "BrowserClaimTests",
+      "tests": 19,
+      "seconds": 89.137,
+      "returncode": 0,
+      "wall_seconds": 96.27590189999955,
+      "database": "story44_browser_11_95a294098add",
+      "log": "root-final-browser_claims-BrowserClaimTests.log"
+    },
+    {
+      "module": "browser_wait_cancellations",
+      "cls": "BrowserWaitCancellationTests",
+      "tests": 25,
+      "seconds": 100.335,
+      "returncode": 0,
+      "wall_seconds": 108.27178039999944,
+      "database": "story44_browser_12_d321465e89e1",
+      "log": "root-final-browser_wait_cancellations-BrowserWaitCancellationTests.log"
+    },
+    {
+      "module": "browser_maintenance_preview",
+      "cls": "BrowserMaintenancePreviewTests",
+      "tests": 17,
+      "seconds": 76.802,
+      "returncode": 0,
+      "wall_seconds": 83.42705070000011,
+      "database": "story44_browser_13_486b55d359e5",
+      "log": "root-final-browser_maintenance_preview-BrowserMaintenancePreviewTests.log"
+    },
+    {
+      "module": "browser_legacy_devices41",
+      "cls": "LegacyDeviceRegression",
+      "tests": 13,
+      "seconds": 59.835,
+      "returncode": 0,
+      "wall_seconds": 65.09856599999966,
+      "database": "story44_browser_14_bc53a1417b41",
+      "log": "root-final-browser_legacy_devices41-LegacyDeviceRegression.log"
+    },
+    {
+      "module": "browser_maintenance",
+      "cls": "BrowserMaintenanceCoordinationTests",
+      "tests": 14,
+      "seconds": 77.882,
+      "returncode": 0,
+      "wall_seconds": 82.5921202999998,
+      "database": "story44_browser_15_1174d9e0dbe5",
+      "log": "root-final-browser_maintenance-BrowserMaintenanceCoordinationTests.log"
+    },
+    {
+      "module": "browser_maintenance_codereview",
+      "cls": "BrowserMaintenanceCodeReviewTests",
+      "tests": 9,
+      "seconds": 45.806,
+      "returncode": 0,
+      "wall_seconds": 52.03387350000048,
+      "database": "story44_browser_16_c8bfe7ff331d",
+      "log": "root-final-browser_maintenance_codereview-BrowserMaintenanceCodeReviewTests.log"
+    },
+    {
+      "module": "browser_fault_recovery",
+      "cls": "BrowserFaultRecoveryTests",
+      "tests": 4,
+      "seconds": 20.301,
+      "returncode": 0,
+      "wall_seconds": 27.803985499999726,
+      "database": "story44_browser_17_c8f889c9b89f",
+      "log": "root-final-browser_fault_recovery-BrowserFaultRecoveryTests.log"
+    },
+    {
+      "module": "browser_release_verification",
+      "cls": "BrowserReleaseVerificationTests",
+      "tests": 23,
+      "seconds": 135.822,
+      "returncode": 0,
+      "wall_seconds": 141.2701976999997,
+      "database": "story44_browser_18_4b952c86a6cd",
+      "log": "root-final-browser_release_verification-BrowserReleaseVerificationTests.log"
+    },
+    {
+      "module": "browser_reservation_change",
+      "cls": "BrowserReservationChangeTests",
+      "tests": 11,
+      "seconds": 48.572,
+      "returncode": 0,
+      "wall_seconds": 54.37319219999972,
+      "database": "story44_browser_19_8b0711a798af",
+      "log": "root-final-browser_reservation_change-BrowserReservationChangeTests.log"
+    }
+  ],
+  "tests": 263,
+  "isolation": "Each subprocess has its own exact POSTGRES_TEST_DB; no cloned-name guard is bypassed."
+}

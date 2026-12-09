@@ -1,0 +1,137 @@
+{
+  "status": "PASS",
+  "database": "story35_process_817c1097188f",
+  "daemon_pid": 18412,
+  "restart_pids": [
+    27900,
+    37320
+  ],
+  "default_interval_seconds": 1,
+  "held_card_observation": {
+    "busy_card_active": true,
+    "other_outcomes": [
+      {
+        "id": 2,
+        "outcome": "CLAIM_PROCESSING_TIMEOUT",
+        "decided_at": "2026-11-19 11:19:11.227869+00:00"
+      },
+      {
+        "id": 3,
+        "outcome": "MAINTENANCE",
+        "decided_at": "2026-11-19 11:19:11.406917+00:00"
+      }
+    ]
+  },
+  "after": [
+    {
+      "id": 1,
+      "wait_id": 1,
+      "hold_id": 1,
+      "visible_at": "2026-11-19 11:08:59.689610+00:00",
+      "expires_at": "2026-11-19 11:18:59.689610+00:00",
+      "window_seconds": 600,
+      "eligible_since": null,
+      "active": false,
+      "received_at": null,
+      "processing_deadline": null,
+      "decided_at": "2026-11-19 11:19:12.715916+00:00",
+      "outcome": "CLAIM_EXPIRED",
+      "result": {
+        "code": "CLAIM_REJECTED",
+        "message": "领取超时，等待已结束，名额已释放；需要时请重新加入等待",
+        "outcome": "CLAIM_EXPIRED",
+        "wait_id": 1,
+        "decided_at": "2026-11-19T11:19:12.715916+00:00",
+        "wait_status": "CLOSED",
+        "allocation_id": 1
+      }
+    },
+    {
+      "id": 2,
+      "wait_id": 2,
+      "hold_id": 2,
+      "visible_at": "2026-11-19 11:17:09.689610+00:00",
+      "expires_at": "2026-11-19 11:27:09.689610+00:00",
+      "window_seconds": 600,
+      "eligible_since": null,
+      "active": false,
+      "received_at": "2026-11-19 11:18:38.689610+00:00",
+      "processing_deadline": "2026-11-19 11:19:08.689610+00:00",
+      "decided_at": "2026-11-19 11:19:11.227869+00:00",
+      "outcome": "CLAIM_PROCESSING_TIMEOUT",
+      "result": {
+        "code": "CLAIM_REJECTED",
+        "message": "领取处理已超时，已保留原顺序回到等待队列",
+        "outcome": "CLAIM_PROCESSING_TIMEOUT",
+        "wait_id": 2,
+        "decided_at": "2026-11-19T11:19:11.227869+00:00",
+        "wait_status": "WAITING",
+        "allocation_id": 2
+      }
+    },
+    {
+      "id": 3,
+      "wait_id": 3,
+      "hold_id": 3,
+      "visible_at": "2026-11-19 11:17:09.689610+00:00",
+      "expires_at": "2026-11-19 11:27:09.689610+00:00",
+      "window_seconds": 600,
+      "eligible_since": null,
+      "active": false,
+      "received_at": null,
+      "processing_deadline": null,
+      "decided_at": "2026-11-19 11:19:11.406917+00:00",
+      "outcome": "MAINTENANCE",
+      "result": {
+        "code": "CLAIM_REJECTED",
+        "message": "设备维护，领取资格已结束，保留原顺序及名额",
+        "outcome": "MAINTENANCE",
+        "wait_id": 3,
+        "decided_at": "2026-11-19T11:19:11.406917+00:00",
+        "wait_status": "AFFECTED",
+        "allocation_id": 3
+      }
+    },
+    {
+      "id": 4,
+      "wait_id": 2,
+      "hold_id": 4,
+      "visible_at": "2026-11-19 11:19:11.380953+00:00",
+      "expires_at": "2026-11-19 11:29:11.380953+00:00",
+      "window_seconds": 600,
+      "eligible_since": "2026-11-19 11:19:08.689610+00:00",
+      "active": true,
+      "received_at": null,
+      "processing_deadline": null,
+      "decided_at": null,
+      "outcome": "",
+      "result": null
+    }
+  ],
+  "notice_count_unchanged": 4,
+  "late_result": [
+    409,
+    {
+      "code": "CLAIM_REJECTED",
+      "message": "领取处理已超时，已保留原顺序回到等待队列",
+      "outcome": "CLAIM_PROCESSING_TIMEOUT",
+      "wait_id": 2,
+      "decided_at": "2026-11-19T11:19:11.227869+00:00",
+      "wait_status": "WAITING",
+      "allocation_id": 2
+    }
+  ],
+  "old_maintenance_timeout": [
+    409,
+    {
+      "code": "CLAIM_REJECTED",
+      "message": "设备维护，领取资格已结束，保留原顺序及名额",
+      "outcome": "MAINTENANCE",
+      "wait_id": 3,
+      "decided_at": "2026-11-19T11:19:11.406917+00:00",
+      "wait_status": "AFFECTED",
+      "allocation_id": 3
+    }
+  ],
+  "new_use_count": 0
+}

@@ -1,0 +1,15 @@
+{
+  "status": "PASS",
+  "head": "3c6fb2f374338bacac652382e31277cf050b87e3",
+  "main_commit_count": 40,
+  "planning_head": "64e45e8d22872651ec4fa4118b8e0ba144dfe730",
+  "planning_commit_count": 11,
+  "sprint_status_main_commits": 11,
+  "simulation_branch": "codex/classroom-b-simulation",
+  "simulation_head": "49e82521956b85f0d3921de9cd1552ac94522963",
+  "bundle_sha256": "29366542a467b9ad52067ff88b3e917c3286cb7f85f64abbe7cb9867d115cf6e",
+  "cloned_successfully": true,
+  "restored_main_and_team_history": true,
+  "verified_with_git_fsck": true,
+  "requirements_audit_on_restored_clone": "PASS"
+}

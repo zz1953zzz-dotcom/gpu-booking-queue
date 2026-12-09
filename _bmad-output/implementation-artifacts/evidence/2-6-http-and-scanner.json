@@ -1,0 +1,441 @@
+{
+  "故事": "2.6",
+  "验收日期": "2026-11-17",
+  "运行环境": {
+    "PostgreSQL": "17.12",
+    "Django": "5.2.19",
+    "Chromium": "159.0.8154.6",
+    "HTTP": "Django 实际监听的 LiveServer；两份独立组员登录会话；隔离数据库",
+    "时钟": "HTTP 场景可控；回执用 UTC，故事验收用北京时间"
+  },
+  "通过": {
+    "后端全量": {
+      "测试数": 147,
+      "耗时秒": 167.084
+    },
+    "真实 HTTP 与扫描专项": {
+      "测试数": 7,
+      "耗时秒": 107.726
+    },
+    "Chromium": {
+      "登记开始": {
+        "测试数": 6,
+        "耗时秒": 34.086
+      },
+      "取消": {
+        "测试数": 5,
+        "耗时秒": 17.634
+      },
+      "改期换卡": {
+        "测试数": 11,
+        "耗时秒": 48.355
+      },
+      "申请入口": {
+        "测试数": 7,
+        "耗时秒": 30.396
+      },
+      "提前预约": {
+        "测试数": 13,
+        "耗时秒": 64.869
+      },
+      "立即使用": {
+        "测试数": 7,
+        "耗时秒": 46.712
+      }
+    },
+    "入口调整后后端专项": {
+      "测试数": 22,
+      "耗时秒": 22.744
+    },
+    "入口调整后真实 HTTP": {
+      "测试数": 2,
+      "耗时秒": 30.238
+    }
+  },
+  "真实 HTTP 回执与独立数据库断言": [
+    {
+      "case": "test_cancel_confirms_while_start_recheck_is_processing",
+      "cancellation": [
+        200,
+        {
+          "code": "RESERVATION_CANCELLED",
+          "message": "预约已取消",
+          "reservation": {
+            "id": 1,
+            "device_id": 1,
+            "server": "start-http",
+            "gpu_identifier": "GPU-START",
+            "start_at": "2026-12-31T06:00:00+00:00",
+            "end_at": "2026-12-31T08:00:00+00:00",
+            "version": 2,
+            "status": "CANCELLED",
+            "can_edit": false,
+            "can_cancel": false,
+            "cancelled_at": "2026-12-31T06:10:01+00:00",
+            "min_memory_gb": null,
+            "can_start": false,
+            "start_pending": false,
+            "registration_deadline": "2026-12-31T06:15:00+00:00",
+            "recovery_at": null,
+            "started_at": null,
+            "start_decided_at": null,
+            "start_blockers": [],
+            "start_reasons": [],
+            "usage": null
+          }
+        }
+      ],
+      "registration": [
+        409,
+        {
+          "code": "RESERVATION_START_REJECTED",
+          "request_id": "9abaf2de-50d1-4ea8-97cc-ec07ce42635c",
+          "reason_code": "RESERVATION_CANCELLED",
+          "message": "预约已取消"
+        }
+      ],
+      "usage_count": 0,
+      "matching_count": 1,
+      "receipt": {
+        "status": "REJECTED",
+        "received_at": "2026-12-31T06:10:00+00:00",
+        "registration_deadline": "2026-12-31T06:15:00+00:00",
+        "processing_deadline": "2026-12-31T06:10:30+00:00",
+        "decided_at": "2026-12-31T06:10:02+00:00"
+      }
+    },
+    {
+      "case": "test_continuous_scanner_processes_reservation_due_after_first_pass",
+      "passes": 2,
+      "reservation_status": "EXPIRED",
+      "usage_count": 0
+    },
+    {
+      "case": "test_exact_processing_cutoff_scan_rejects_late_recheck",
+      "registration": [
+        409,
+        {
+          "code": "RESERVATION_START_REJECTED",
+          "message": "登记处理已超时",
+          "request_id": "432e887f-f18d-4b91-a125-6b63df84a6b5",
+          "reason_code": "START_PROCESSING_TIMEOUT"
+        }
+      ],
+      "cutoff": "2026-12-31T06:15:29+00:00",
+      "usage_count": 0,
+      "receipt": {
+        "status": "REJECTED",
+        "received_at": "2026-12-31T06:14:59+00:00",
+        "registration_deadline": "2026-12-31T06:15:00+00:00",
+        "processing_deadline": "2026-12-31T06:15:29+00:00",
+        "decided_at": "2026-12-31T06:15:29+00:00"
+      }
+    },
+    {
+      "case": "test_exact_registration_cutoff_rejects_without_admission",
+      "registration": [
+        409,
+        {
+          "code": "RESERVATION_START_REJECTED",
+          "request_id": "a079bd8e-691c-4050-882e-7e2ad1cb1a00",
+          "reason_code": "REGISTRATION_DEADLINE_PASSED",
+          "message": "预约已过登记截止"
+        }
+      ],
+      "receipt_count": 0,
+      "usage_count": 0
+    },
+    {
+      "case": "test_newly_committed_device_fault_rejects_actual_start",
+      "registration": [
+        409,
+        {
+          "code": "RESERVATION_START_REJECTED",
+          "request_id": "070cd1d9-36bd-47c4-ad0a-183ac68548f1",
+          "reason_code": "HANDOFF_BLOCKED",
+          "message": "GPU 暂无法交接",
+          "blockers": [
+            {
+              "code": "FAULT",
+              "message": "设备故障",
+              "contact": null
+            }
+          ]
+        }
+      ],
+      "usage_count": 0,
+      "receipt": {
+        "status": "REJECTED",
+        "received_at": "2026-12-31T06:10:00+00:00",
+        "registration_deadline": "2026-12-31T06:15:00+00:00",
+        "processing_deadline": "2026-12-31T06:10:30+00:00",
+        "decided_at": "2026-12-31T06:10:01+00:00"
+      }
+    },
+    {
+      "case": "test_scan_waits_before_admission_commit_and_during_committed_processing",
+      "registration": [
+        200,
+        {
+          "code": "RESERVATION_STARTED",
+          "request_id": "83fd4f04-f9c5-442e-a359-db731e237cd3",
+          "message": "已登记开始",
+          "reservation": {
+            "id": 6,
+            "device_id": 6,
+            "server": "start-http",
+            "gpu_identifier": "GPU-START",
+            "start_at": "2026-12-31T06:00:00+00:00",
+            "end_at": "2026-12-31T08:00:00+00:00",
+            "version": 2,
+            "status": "STARTED",
+            "can_edit": false,
+            "can_cancel": false,
+            "cancelled_at": null,
+            "min_memory_gb": null,
+            "can_start": false,
+            "start_pending": false,
+            "registration_deadline": "2026-12-31T06:15:00+00:00",
+            "recovery_at": null,
+            "started_at": "2026-12-31T06:15:01+00:00",
+            "start_decided_at": "2026-12-31T06:15:01+00:00",
+            "start_blockers": [],
+            "start_reasons": [],
+            "usage": {
+              "id": 1,
+              "reservation_id": 6,
+              "device_id": 6,
+              "server": "start-http",
+              "gpu_identifier": "GPU-START",
+              "status": "IN_USE",
+              "estimated_end_at": null,
+              "estimate_updated_at": null,
+              "start_at": "2026-12-31T06:15:01+00:00",
+              "end_at": "2026-12-31T08:00:00+00:00"
+            }
+          },
+          "usage": {
+            "id": 1,
+            "reservation_id": 6,
+            "device_id": 6,
+            "server": "start-http",
+            "gpu_identifier": "GPU-START",
+            "status": "IN_USE",
+            "estimated_end_at": null,
+            "estimate_updated_at": null,
+            "start_at": "2026-12-31T06:15:01+00:00",
+            "end_at": "2026-12-31T08:00:00+00:00"
+          }
+        }
+      ],
+      "before_commit_receipts": 0,
+      "processing_status": "PROCESSING",
+      "usage_count": 1,
+      "receipt": {
+        "status": "CONFIRMED",
+        "received_at": "2026-12-31T06:14:59+00:00",
+        "registration_deadline": "2026-12-31T06:15:00+00:00",
+        "processing_deadline": "2026-12-31T06:15:29+00:00",
+        "decided_at": "2026-12-31T06:15:01+00:00"
+      }
+    },
+    {
+      "case": "test_start_confirms_first_when_both_real_mutations_wait_for_gpu",
+      "registration": [
+        200,
+        {
+          "code": "RESERVATION_STARTED",
+          "request_id": "da9f6b23-b3e0-4f44-a674-ffe45c08a639",
+          "message": "已登记开始",
+          "reservation": {
+            "id": 7,
+            "device_id": 7,
+            "server": "start-http",
+            "gpu_identifier": "GPU-START",
+            "start_at": "2026-12-31T06:00:00+00:00",
+            "end_at": "2026-12-31T08:00:00+00:00",
+            "version": 2,
+            "status": "STARTED",
+            "can_edit": false,
+            "can_cancel": false,
+            "cancelled_at": null,
+            "min_memory_gb": null,
+            "can_start": false,
+            "start_pending": false,
+            "registration_deadline": "2026-12-31T06:15:00+00:00",
+            "recovery_at": null,
+            "started_at": "2026-12-31T06:10:01+00:00",
+            "start_decided_at": "2026-12-31T06:10:01+00:00",
+            "start_blockers": [],
+            "start_reasons": [],
+            "usage": {
+              "id": 2,
+              "reservation_id": 7,
+              "device_id": 7,
+              "server": "start-http",
+              "gpu_identifier": "GPU-START",
+              "status": "IN_USE",
+              "estimated_end_at": null,
+              "estimate_updated_at": null,
+              "start_at": "2026-12-31T06:10:01+00:00",
+              "end_at": "2026-12-31T08:00:00+00:00"
+            }
+          },
+          "usage": {
+            "id": 2,
+            "reservation_id": 7,
+            "device_id": 7,
+            "server": "start-http",
+            "gpu_identifier": "GPU-START",
+            "status": "IN_USE",
+            "estimated_end_at": null,
+            "estimate_updated_at": null,
+            "start_at": "2026-12-31T06:10:01+00:00",
+            "end_at": "2026-12-31T08:00:00+00:00"
+          }
+        }
+      ],
+      "cancellation": [
+        409,
+        {
+          "code": "RESERVATION_ALREADY_STARTED",
+          "message": "预约已登记开始，请通过『结束使用』登记释放"
+        }
+      ],
+      "usage_count": 1,
+      "matching_count": 0,
+      "receipt": {
+        "status": "CONFIRMED",
+        "received_at": "2026-12-31T06:10:00+00:00",
+        "registration_deadline": "2026-12-31T06:15:00+00:00",
+        "processing_deadline": "2026-12-31T06:10:30+00:00",
+        "decided_at": "2026-12-31T06:10:01+00:00"
+      }
+    }
+  ],
+  "入口调整后回执": [
+    {
+      "case": "test_scan_waits_before_admission_commit_and_during_committed_processing",
+      "registration": [
+        200,
+        {
+          "code": "RESERVATION_STARTED",
+          "request_id": "bf73c232-4758-4723-90ab-b3f018236749",
+          "message": "已登记开始",
+          "reservation": {
+            "id": 1,
+            "device_id": 1,
+            "server": "start-http",
+            "gpu_identifier": "GPU-START",
+            "start_at": "2026-12-31T06:00:00+00:00",
+            "end_at": "2026-12-31T08:00:00+00:00",
+            "version": 2,
+            "status": "STARTED",
+            "can_edit": false,
+            "can_cancel": false,
+            "cancelled_at": null,
+            "min_memory_gb": null,
+            "can_start": false,
+            "start_pending": false,
+            "registration_deadline": "2026-12-31T06:15:00+00:00",
+            "recovery_at": null,
+            "started_at": "2026-12-31T06:15:01+00:00",
+            "start_decided_at": "2026-12-31T06:15:01+00:00",
+            "start_blockers": [],
+            "start_reasons": [],
+            "usage": {
+              "id": 1,
+              "reservation_id": 1,
+              "device_id": 1,
+              "server": "start-http",
+              "gpu_identifier": "GPU-START",
+              "status": "IN_USE",
+              "estimated_end_at": null,
+              "estimate_updated_at": null,
+              "start_at": "2026-12-31T06:15:01+00:00",
+              "end_at": "2026-12-31T08:00:00+00:00"
+            }
+          },
+          "usage": {
+            "id": 1,
+            "reservation_id": 1,
+            "device_id": 1,
+            "server": "start-http",
+            "gpu_identifier": "GPU-START",
+            "status": "IN_USE",
+            "estimated_end_at": null,
+            "estimate_updated_at": null,
+            "start_at": "2026-12-31T06:15:01+00:00",
+            "end_at": "2026-12-31T08:00:00+00:00"
+          }
+        }
+      ],
+      "before_commit_receipts": 0,
+      "processing_status": "PROCESSING",
+      "usage_count": 1,
+      "receipt": {
+        "status": "CONFIRMED",
+        "received_at": "2026-12-31T06:14:59+00:00",
+        "registration_deadline": "2026-12-31T06:15:00+00:00",
+        "processing_deadline": "2026-12-31T06:15:29+00:00",
+        "decided_at": "2026-12-31T06:15:01+00:00"
+      }
+    },
+    {
+      "case": "test_exact_processing_cutoff_scan_rejects_late_recheck",
+      "registration": [
+        409,
+        {
+          "code": "RESERVATION_START_REJECTED",
+          "message": "登记处理已超时",
+          "request_id": "a31d0935-2c74-4c3b-b503-09d94d47dc6d",
+          "reason_code": "START_PROCESSING_TIMEOUT"
+        }
+      ],
+      "cutoff": "2026-12-31T06:15:29+00:00",
+      "usage_count": 0,
+      "receipt": {
+        "status": "REJECTED",
+        "received_at": "2026-12-31T06:14:59+00:00",
+        "registration_deadline": "2026-12-31T06:15:00+00:00",
+        "processing_deadline": "2026-12-31T06:15:29+00:00",
+        "decided_at": "2026-12-31T06:15:29+00:00"
+      }
+    }
+  ],
+  "重启补扫": {
+    "扫前": {
+      "id": 1,
+      "status": "CONFIRMED",
+      "version": 1
+    },
+    "独立进程两次启动后": [
+      {
+        "id": 1,
+        "status": "EXPIRED",
+        "version": 2,
+        "registration_deadline": "2026-11-17T06:23:27.628967+00:00",
+        "decided_at": "2026-11-17T08:09:27.100439+00:00",
+        "reasons": [
+          {
+            "code": "REGISTRATION_DEADLINE_PASSED",
+            "message": "预约已过登记截止"
+          }
+        ]
+      },
+      {
+        "id": 1,
+        "status": "EXPIRED",
+        "version": 2,
+        "registration_deadline": "2026-11-17T06:23:27.628967+00:00",
+        "decided_at": "2026-11-17T08:09:27.100439+00:00",
+        "reasons": [
+          {
+            "code": "REGISTRATION_DEADLINE_PASSED",
+            "message": "预约已过登记截止"
+          }
+        ]
+      }
+    ]
+  }
+}
